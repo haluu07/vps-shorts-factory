@@ -113,6 +113,7 @@ if [ "$MODE" = "all" ]; then
   "$VENVS_DIR/wangp/bin/pip" install --upgrade pip wheel
   "$VENVS_DIR/wangp/bin/pip" install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
   "$VENVS_DIR/wangp/bin/pip" install -r "$REPOS_DIR/WanGP/requirements.txt"
+  "$VENVS_DIR/wangp/bin/pip" install "diffusers>=0.33.0" transformers accelerate ftfy imageio imageio-ffmpeg sentencepiece
 
   # 4.5 ComfyUI venv (headless node batch workflows)
   if [ ! -d "$VENVS_DIR/comfyui" ]; then

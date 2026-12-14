@@ -1,33 +1,49 @@
-# VPS Shorts Factory — Bộ Tự Động Hóa Video Shorts 9:16 (Không Phụ Thuộc API Trả Phí)
+# VPS Shorts Factory — Full Pipeline Tự Động Hóa Shorts 9:16 (Không API Trả Phí)
 
-Kho mã nguồn điều phối chạy trên **VPS Linux có GPU NVIDIA**, tự động kéo các repo GitHub mã nguồn mở về VPS và dựng hàng loạt video YouTube Shorts / TikTok `9:16` (`1080x1920`).
+Kho mã nguồn điều phối chạy trên **VPS Linux có GPU NVIDIA**, tối ưu sẵn cho **GPU 1 (`RTX 2070 8GB Turing`)**: tự sinh clip chuyển động AI / 3D Parallax, tổng hợp giọng kể tiếng Việt tự nhiên (`VieNeu-TTS`), trộn nhạc nền + SFX kinh dị và xuất hàng loạt YouTube Shorts / TikTok `9:16`.
 
-## Cài nhanh trên VPS (sau khi clone repo private này)
+---
+
+## Chạy Full Pipeline chỉ 1 lệnh (trên GPU 1 — RTX 2070)
+
 ```bash
 git clone https://github.com/haluu07/vps-shorts-factory.git
 cd vps-shorts-factory
 chmod +x *.sh
-./bootstrap_vps.sh
+
+# 1 lệnh chạy trọn gói: tự cài nếu chưa cài -> sinh clip AI từng cảnh -> tạo voice -> ghép nhạc + phụ đề CapCut -> xuất MP4
+./run_full_pipeline.sh
 ```
 
-## Chạy riêng trên GPU 1 — NVIDIA RTX 2070 (8GB VRAM, Turing)
-Các script bên dưới đã ghim sẵn `CUDA_DEVICE_ORDER=PCI_BUS_ID` + `CUDA_VISIBLE_DEVICES=1` và cấu hình tối ưu cho Turing 8GB VRAM (`--attention sdpa`, `--profile 4`, `--force-fp16 --lowvram`):
-
-* **Chạy WanGP (AI Image-to-Video / Text-to-Video):**
+### Các chế độ chạy của `run_full_pipeline.sh`
+* **Chế độ mặc định (`wan_t2v` — AI Video chuyển động thật bằng `Wan2.1-T2V-1.3B`):**
   ```bash
-  ./run_rtx2070_wangp.sh
-  # Nếu GPU 1 trống hoàn toàn (~8GB free), có thể chạy nhanh hơn với:
-  PROFILE=3 ./run_rtx2070_wangp.sh
+  ./run_full_pipeline.sh
+  # Hoặc chạy 1 kịch bản cụ thể:
+  ./run_full_pipeline.sh scripts/shorts_o_thi_tran_nay_v2.json
   ```
-* **Chạy ComfyUI (headless/UI sinh ảnh & video hàng loạt):**
+* **Chế độ nhanh, nhẹ VRAM (`sdxl_depthflow` — `SDXL-Turbo` + `DepthFlow` 3D Parallax):**
+  *(Khuyên dùng nếu GPU 1 đang chạy chung tiến trình khác chỉ còn ~4GB VRAM trống)*
   ```bash
-  ./run_rtx2070_comfyui.sh
+  VISUAL_MODE=sdxl_depthflow ./run_full_pipeline.sh
   ```
-* **Render hàng loạt Shorts 9:16 (VieNeu-TTS + DepthFlow/Clip + Phụ đề CapCut):**
+* **Chế độ dùng kho clip Roblox quay sẵn (`existing`):**
   ```bash
-  ./run_rtx2070_shorts.sh
+  VISUAL_MODE=existing ./run_full_pipeline.sh
+  ```
+* **Chế độ dùng `ComfyUI` headless (bật ComfyUI -> bắn hết cảnh -> tắt ComfyUI giải phóng VRAM -> dựng MP4):**
+  ```bash
+  VISUAL_MODE=comfyui COMFY_WORKFLOW=/path/to/workflow_api.json ./run_full_pipeline.sh
   ```
 
-> **Lưu ý:** Nếu GPU 1 đang bị tiến trình khác chiếm bớt VRAM (ví dụ còn trống ~4.3 GB), giữ nguyên mặc định `PROFILE=4` ở `run_rtx2070_wangp.sh` và `--lowvram` ở `run_rtx2070_comfyui.sh` để không bị tràn VRAM (OOM).
+> **Mẹo giọng kể truyền cảm (0 đồng API):** Bỏ sẵn 1 file audio sạch khoảng 5 giây giọng kể trầm ấm vào `shorts_pipeline/voices/narrator.wav` — `run_full_pipeline.sh` sẽ tự nhận và clone đúng chất giọng đó cho toàn bộ kịch bản qua `VieNeu-TTS`.
 
-Xem chi tiết quy trình tạo clip & dựng hàng loạt trong [README_VPS.md](./README_VPS.md).
+---
+
+## Các script chạy lẻ theo từng công cụ (GPU 1 — RTX 2070)
+* `./bootstrap_vps.sh` — cài môi trường & kéo toàn bộ GitHub repos.
+* `./run_rtx2070_wangp.sh` — mở WebUI `WanGP` (`--profile 4 --attention sdpa`).
+* `./run_rtx2070_comfyui.sh` — mở `ComfyUI` (`--lowvram --force-fp16`).
+* `./run_rtx2070_shorts.sh` — chỉ chạy bước dựng video cuối (`generate_shorts.py`).
+
+Xem thêm chi tiết cấu trúc dự án trong [README_VPS.md](./README_VPS.md).

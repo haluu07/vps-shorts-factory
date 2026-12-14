@@ -562,6 +562,8 @@ def render_single_video(
     script_path: Path,
     vieneu_python: str | None = None,
     depthflow_bin: str | None = None,
+    tts_engine_override: str | None = None,
+    ref_audio_override: str | None = None,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -589,11 +591,15 @@ def render_single_video(
     build_dir.mkdir(parents=True, exist_ok=True)
 
     scenes = cfg["scenes"]
-    tts_engine = cfg.get("tts_engine", "vieneu")
+    tts_engine = tts_engine_override or cfg.get("tts_engine", "vieneu")
     voice = cfg.get("voice", "vi-VN-NamMinhNeural")
     lang = cfg.get("lang", "vi")
     atempo = float(cfg.get("tts_tempo", 1.0))
-    ref_audio = cfg.get("ref_audio")
+    ref_audio = ref_audio_override or cfg.get("ref_audio")
+    if not ref_audio:
+        default_narrator = root_dir / "voices" / "narrator.wav"
+        if default_narrator.exists():
+            ref_audio = str(default_narrator)
     ref_text = cfg.get("ref_text")
     use_df_global = bool(cfg.get("use_depthflow", False))
     df_bin = depthflow_bin or _discover_depthflow_bin()
@@ -787,6 +793,8 @@ def main() -> int:
     parser.add_argument("--batch", help="Directory of *.json story scripts to render in batch.")
     parser.add_argument("--vieneu-python", help="Path to VieNeu-TTS virtualenv python executable.")
     parser.add_argument("--depthflow-bin", help="Path to depthflow CLI executable.")
+    parser.add_argument("--tts-engine", help="Override TTS engine (vieneu | edge_tts | gtts | auto).")
+    parser.add_argument("--ref-audio", help="Override narrator reference WAV path for VieNeu voice cloning.")
     parser.add_argument("--gpu", help="Pin CUDA GPU index (e.g. '1' for RTX 2070) before running TTS/DepthFlow.")
     args = parser.parse_args()
 
@@ -802,14 +810,26 @@ def main() -> int:
             print(f"No .json scripts found in {batch_dir}", file=sys.stderr)
             return 1
         for sp in scripts:
-            render_single_video(sp, vieneu_python=args.vieneu_python, depthflow_bin=args.depthflow_bin)
+            render_single_video(
+                sp,
+                vieneu_python=args.vieneu_python,
+                depthflow_bin=args.depthflow_bin,
+                tts_engine_override=args.tts_engine,
+                ref_audio_override=args.ref_audio,
+            )
         return 0
 
     if not args.script:
         parser.print_help()
         return 1
 
-    render_single_video(Path(args.script), vieneu_python=args.vieneu_python, depthflow_bin=args.depthflow_bin)
+    render_single_video(
+        Path(args.script),
+        vieneu_python=args.vieneu_python,
+        depthflow_bin=args.depthflow_bin,
+        tts_engine_override=args.tts_engine,
+        ref_audio_override=args.ref_audio,
+    )
     return 0
 
 
