@@ -11,11 +11,14 @@ git clone https://github.com/haluu07/vps-shorts-factory.git
 cd vps-shorts-factory
 chmod +x *.sh
 
-# 1 lệnh chạy trọn gói: tự cài nếu chưa cài -> sinh clip AI từng cảnh -> tạo voice -> ghép nhạc + phụ đề CapCut -> xuất MP4
+# 1 lệnh chạy trọn gói (1 GPU 2070): tự cài nếu chưa cài -> sinh clip AI từng cảnh -> tạo voice -> ghép nhạc + phụ đề CapCut -> xuất MP4
 ./run_full_pipeline.sh
+
+# Hoặc chạy SONG SONG CẢ 2 GPU (GPU 0 RTX A4000 + GPU 1 RTX 2070 SUPER) nhanh gấp đôi:
+./run_dual_gpu_pipeline.sh
 ```
 
-### Các chế độ chạy của `run_full_pipeline.sh`
+### Các chế độ chạy của `run_full_pipeline.sh` / `run_dual_gpu_pipeline.sh`
 * **Chế độ mặc định (`wan_t2v` — AI Video chuyển động thật bằng `Wan2.1-T2V-1.3B`):**
   ```bash
   ./run_full_pipeline.sh

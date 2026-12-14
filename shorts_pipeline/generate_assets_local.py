@@ -54,6 +54,8 @@ def _run_wan_t2v(
     num_frames: int,
     steps: int,
     seed_base: int,
+    shard_index: int = 0,
+    shard_total: int = 1,
 ) -> None:
     import torch
     from diffusers import AutoencoderKLWan, WanPipeline
@@ -79,6 +81,8 @@ def _run_wan_t2v(
 
         for i, sc in enumerate(cfg["scenes"]):
             idx = sc.get("id", i + 1)
+            if shard_total > 1 and (idx % shard_total) != shard_index:
+                continue
             vid_name = sc.get("video") or f"clip_{idx:02d}.mp4"
             out_mp4 = assets_dir / vid_name
             if out_mp4.exists() and out_mp4.stat().st_size > 10_000:
@@ -89,7 +93,7 @@ def _run_wan_t2v(
             if not prompt:
                 raise ValueError(f"{sp.name} scene {idx} missing visual_prompt/motion_prompt")
 
-            print(f"[wan_t2v] {sp.stem} scene {idx:02d} ({w}x{h}, {num_frames}f @ {steps} steps)...")
+            print(f"[wan_t2v][shard {shard_index}/{shard_total}] {sp.stem} scene {idx:02d} ({w}x{h}, {num_frames}f @ {steps} steps)...")
             gen = torch.Generator(device="cpu").manual_seed(seed_base + idx)
             frames = pipe(
                 prompt=prompt,
@@ -101,7 +105,9 @@ def _run_wan_t2v(
                 guidance_scale=5.0,
                 generator=gen,
             ).frames[0]
-            export_to_video(frames, str(out_mp4), fps=16)
+            tmp_mp4 = out_mp4.with_suffix(".tmp.mp4")
+            export_to_video(frames, str(tmp_mp4), fps=16)
+            tmp_mp4.replace(out_mp4)
             print(f"[saved] {out_mp4}")
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
@@ -111,6 +117,8 @@ def _run_sdxl_depthflow(
     scripts: list[Path],
     depthflow_bin: str | None,
     seed_base: int,
+    shard_index: int = 0,
+    shard_total: int = 1,
 ) -> None:
     import torch
     from diffusers import AutoPipelineForText2Image
@@ -138,13 +146,15 @@ def _run_sdxl_depthflow(
 
         for i, sc in enumerate(cfg["scenes"]):
             idx = sc.get("id", i + 1)
+            if shard_total > 1 and (idx % shard_total) != shard_index:
+                continue
             img_name = sc.get("image") or f"scene_{idx:02d}.png"
             out_img = assets_dir / img_name
             if not (out_img.exists() and out_img.stat().st_size > 10_000):
                 prompt = (sc.get("visual_prompt") or _scene_prompt(sc)).strip()
                 if not prompt:
                     raise ValueError(f"{sp.name} scene {idx} missing visual_prompt")
-                print(f"[sdxl] {sp.stem} scene {idx:02d} -> {out_img.name}")
+                print(f"[sdxl][shard {shard_index}/{shard_total}] {sp.stem} scene {idx:02d} -> {out_img.name}")
                 gen = torch.Generator(device="cpu").manual_seed(seed_base + idx)
                 img = pipe(
                     prompt=prompt,
@@ -155,7 +165,9 @@ def _run_sdxl_depthflow(
                     guidance_scale=0.0,
                     generator=gen,
                 ).images[0]
-                img.save(out_img)
+                tmp_img = out_img.with_suffix(".tmp.png")
+                img.save(tmp_img)
+                tmp_img.replace(out_img)
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
 
@@ -163,14 +175,15 @@ def _run_sdxl_depthflow(
             if vid_name and df_bin:
                 out_mp4 = assets_dir / vid_name
                 if not (out_mp4.exists() and out_mp4.stat().st_size > 10_000):
-                    print(f"[depthflow] {out_img.name} -> {out_mp4.name}")
+                    print(f"[depthflow][shard {shard_index}/{shard_total}] {out_img.name} -> {out_mp4.name}")
+                    tmp_mp4 = out_mp4.with_suffix(".tmp.mp4")
                     cmd = [
                         df_bin,
                         "main",
                         "--image",
                         str(out_img),
                         "--output",
-                        str(out_mp4),
+                        str(tmp_mp4),
                         "--time",
                         "5.0",
                         "--fps",
@@ -180,7 +193,9 @@ def _run_sdxl_depthflow(
                         "--height",
                         str(out_h),
                     ]
-                    subprocess.run(cmd, check=False)
+                    res = subprocess.run(cmd, check=False)
+                    if res.returncode == 0 and tmp_mp4.exists() and tmp_mp4.stat().st_size > 10_000:
+                        tmp_mp4.replace(out_mp4)
 
 
 def _check_existing(scripts: list[Path]) -> None:
@@ -219,15 +234,30 @@ def main() -> int:
     parser.add_argument("--num-frames", type=int, default=65, help="Wan2.1 frames per clip (default: 65)")
     parser.add_argument("--steps", type=int, default=28, help="Wan2.1 inference steps (default: 28)")
     parser.add_argument("--seed", type=int, default=42000, help="Base seed")
+    parser.add_argument("--shard-index", type=int, default=0, help="Worker shard index (0-based)")
+    parser.add_argument("--shard-total", type=int, default=1, help="Total parallel GPU workers")
     args = parser.parse_args()
 
     _configure_cuda_env(args.gpu)
     scripts = _resolve_scripts(args.script, args.batch)
 
     if args.mode == "wan_t2v":
-        _run_wan_t2v(scripts, num_frames=args.num_frames, steps=args.steps, seed_base=args.seed)
+        _run_wan_t2v(
+            scripts,
+            num_frames=args.num_frames,
+            steps=args.steps,
+            seed_base=args.seed,
+            shard_index=args.shard_index,
+            shard_total=args.shard_total,
+        )
     elif args.mode == "sdxl_depthflow":
-        _run_sdxl_depthflow(scripts, depthflow_bin=args.depthflow_bin, seed_base=args.seed)
+        _run_sdxl_depthflow(
+            scripts,
+            depthflow_bin=args.depthflow_bin,
+            seed_base=args.seed,
+            shard_index=args.shard_index,
+            shard_total=args.shard_total,
+        )
     else:
         _check_existing(scripts)
     return 0
