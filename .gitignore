@@ -1,0 +1,12 @@
+repos/
+venvs/
+shorts_pipeline/build/
+shorts_pipeline/output/
+shorts_pipeline/assets/
+shorts_pipeline/voices/
+__pycache__/
+*.py[cod]
+*.mp4
+*.wav
+*.mp3
+.DS_Store

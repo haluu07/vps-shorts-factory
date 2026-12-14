@@ -1,0 +1,371 @@
+"""Procedural 48kHz stereo horror BGM, SFX synthesis, and auto-ducking mixer."""
+
+from __future__ import annotations
+
+import subprocess
+import wave
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+SAMPLE_RATE = 48000
+
+MOOD_LEVELS = {
+    "normal": 0.46,
+    "tense": 0.78,
+    "silence": 0.14,
+    "climax": 0.96,
+    "outro": 0.42,
+}
+
+
+def _smooth_lowpass(x: np.ndarray, alpha: float) -> np.ndarray:
+    """Single-pole IIR low-pass filter on 1D signal (vectorized via simple chunk/loop)."""
+    # Fast approximate smoothing via multi-pass convolution for pure numpy speed
+    k = max(3, int(round(1.0 / max(alpha, 1e-4))))
+    k = min(k, 2001)
+    if k % 2 == 0:
+        k += 1
+    win = np.hanning(k).astype(np.float32)
+    win /= win.sum()
+    return np.convolve(x, win, mode="same").astype(np.float32)
+
+
+def _envelope_smooth(env: np.ndarray, smooth_sec: float, sr: int) -> np.ndarray:
+    """Smooth a step envelope with a Hann window to avoid sudden gain jumps."""
+    k = max(3, int(round(smooth_sec * sr)))
+    if k % 2 == 0:
+        k += 1
+    win = np.hanning(k).astype(np.float32)
+    win /= win.sum()
+    padded = np.pad(env, k // 2, mode="edge")
+    return np.convolve(padded, win, mode="valid")[: len(env)].astype(np.float32)
+
+
+def generate_horror_bgm(
+    total_sec: float,
+    scene_timeline: list[dict[str, Any]],
+    sample_rate: int = SAMPLE_RATE,
+) -> np.ndarray:
+    """Synthesize layered dark drone, eerie wind, and tension pads modulated by mood."""
+    n = int(round(total_sec * sample_rate))
+    t = np.arange(n, dtype=np.float32) / float(sample_rate)
+
+    # 1. Dark bass drone (A1=55Hz, E2=82.41Hz, detuned 55.35Hz, sub 27.5Hz)
+    lfo = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.11 * t)
+    drone = (
+        0.38 * np.sin(2.0 * np.pi * 55.0 * t)
+        + 0.24 * np.sin(2.0 * np.pi * 55.35 * t + 0.7)
+        + 0.22 * np.sin(2.0 * np.pi * 82.41 * t)
+        + 0.25 * lfo * np.sin(2.0 * np.pi * 27.5 * t)
+    )
+    # Subtle slow pulsing tremor
+    drone *= 0.82 + 0.18 * np.sin(2.0 * np.pi * 0.23 * t + 1.2)
+
+    # 2. Eerie filtered wind (deterministic noise + slow sweep)
+    rng = np.random.default_rng(42)
+    noise_l = rng.standard_normal(n).astype(np.float32)
+    noise_r = rng.standard_normal(n).astype(np.float32)
+    wind_l = _smooth_lowpass(noise_l, 0.004) * 3.8
+    wind_r = _smooth_lowpass(noise_r, 0.004) * 3.8
+    wind_swell = 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2.0 * np.pi * 0.07 * t))
+    wind_l *= wind_swell
+    wind_r *= 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2.0 * np.pi * 0.07 * t + 0.9))
+
+    # 3. Eerie minor-second harmonic pad (A3=220Hz + Bb3=233.08Hz) for tension/climax
+    pad_osc = (
+        0.55 * np.sin(2.0 * np.pi * 220.0 * t)
+        + 0.45 * np.sin(2.0 * np.pi * 233.08 * t + 0.4)
+        + 0.25 * np.sin(2.0 * np.pi * 329.63 * t)
+    )
+    pad_shimmer = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.17 * t)
+    pad = pad_osc * pad_shimmer
+
+    # Build dynamic mood and pad intensity envelopes from scene timeline
+    mood_env = np.full(n, 0.46, dtype=np.float32)
+    pad_env = np.zeros(n, dtype=np.float32)
+
+    for sc in scene_timeline:
+        s_idx = max(0, int(round(sc["start_sec"] * sample_rate)))
+        e_idx = min(n, int(round(sc["end_sec"] * sample_rate)))
+        mood = sc.get("bgm_mood", "normal")
+        mood_env[s_idx:e_idx] = MOOD_LEVELS.get(mood, 0.46)
+        if mood in ("tense", "climax"):
+            pad_env[s_idx:e_idx] = 0.22 if mood == "tense" else 0.42
+        elif mood == "outro":
+            pad_env[s_idx:e_idx] = 0.12
+
+    mood_env = _envelope_smooth(mood_env, 0.55, sample_rate)
+    pad_env = _envelope_smooth(pad_env, 0.65, sample_rate)
+
+    # Gentle fade-in (0.8s) and outro fade-out (1.4s)
+    fade_in_n = min(n, int(0.8 * sample_rate))
+    fade_out_n = min(n, int(1.4 * sample_rate))
+    if fade_in_n > 0:
+        mood_env[:fade_in_n] *= np.linspace(0.0, 1.0, fade_in_n, dtype=np.float32)
+    if fade_out_n > 0:
+        mood_env[-fade_out_n:] *= np.linspace(1.0, 0.0, fade_out_n, dtype=np.float32)
+
+    # Stereo spread
+    left = (0.34 * drone + 0.22 * wind_l + pad * pad_env) * mood_env
+    right = (0.34 * np.roll(drone, 120) + 0.22 * wind_r + pad * pad_env * 0.92) * mood_env
+
+    stereo = np.stack([left, right], axis=1).astype(np.float32)
+    return stereo
+
+
+def _wood_knock(sample_rate: int, pitch_scale: float = 1.0, strength: float = 1.0) -> np.ndarray:
+    """Single realistic muffled wooden door knock."""
+    dur = 0.34
+    n = int(dur * sample_rate)
+    t = np.arange(n, dtype=np.float32) / float(sample_rate)
+    rng = np.random.default_rng(int(1000 * pitch_scale))
+
+    # Crisp transient wood tap
+    tap = rng.standard_normal(n).astype(np.float32) * np.exp(-t * 145.0)
+    tap = _smooth_lowpass(tap, 0.08)
+
+    # Resonant wood cavity modes
+    f1 = 145.0 * pitch_scale
+    f2 = 360.0 * pitch_scale
+    f3 = 68.0 * pitch_scale
+    body = (
+        0.55 * np.sin(2.0 * np.pi * f1 * t) * np.exp(-t * 28.0)
+        + 0.28 * np.sin(2.0 * np.pi * f2 * t) * np.exp(-t * 42.0)
+        + 0.35 * np.sin(2.0 * np.pi * f3 * t) * np.exp(-t * 18.0)
+    )
+    attack = np.minimum(1.0, t / 0.002)
+    mono = (0.45 * tap + 0.75 * body) * attack * strength
+    return mono.astype(np.float32)
+
+
+def _to_stereo_pan(mono: np.ndarray, pan: float = 0.0) -> np.ndarray:
+    """Convert mono signal to stereo with pan in [-1, 1]."""
+    angle = (pan + 1.0) * 0.25 * np.pi
+    l_gain = float(np.cos(angle))
+    r_gain = float(np.sin(angle))
+    return np.stack([mono * l_gain, mono * r_gain], axis=1).astype(np.float32)
+
+
+def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None:
+    """Generate a named procedural horror SFX clip as stereo float32."""
+    if not name or name == "none":
+        return None
+
+    if name == "midnight_chime":
+        dur = 3.2
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        partials = [
+            (220.0, 1.0, 1.3),
+            (325.6, 0.65, 1.8),
+            (464.2, 0.45, 2.3),
+            (653.4, 0.30, 3.1),
+            (110.0, 0.55, 1.0),
+        ]
+        mono = np.zeros(n, dtype=np.float32)
+        for freq, amp, decay in partials:
+            mono += amp * np.sin(2.0 * np.pi * freq * t) * np.exp(-t * decay)
+        mono *= np.minimum(1.0, t / 0.012) * 0.34
+        # Slight stereo shimmer delay
+        stereo = np.stack([mono, np.roll(mono, int(0.012 * sample_rate)) * 0.94], axis=1)
+        return stereo.astype(np.float32)
+
+    if name == "knock_2":
+        k1 = _wood_knock(sample_rate, pitch_scale=1.0, strength=0.85)
+        k2 = _wood_knock(sample_rate, pitch_scale=0.96, strength=0.92)
+        gap = int(0.55 * sample_rate)
+        buf = np.zeros(gap + len(k2), dtype=np.float32)
+        buf[: len(k1)] += k1
+        buf[gap : gap + len(k2)] += k2
+        return _to_stereo_pan(buf * 0.72, pan=0.18)
+
+    if name == "knock_3":
+        k1 = _wood_knock(sample_rate, pitch_scale=1.0, strength=0.85)
+        k2 = _wood_knock(sample_rate, pitch_scale=0.95, strength=0.95)
+        k3 = _wood_knock(sample_rate, pitch_scale=0.88, strength=1.15)
+        gap = int(0.45 * sample_rate)
+        # Add 50Hz sub-thud on 3rd knock
+        t3 = np.arange(int(0.65 * sample_rate), dtype=np.float32) / float(sample_rate)
+        sub = 0.55 * np.sin(2.0 * np.pi * 50.0 * t3) * np.exp(-t3 * 7.0)
+        buf = np.zeros(2 * gap + max(len(k3), len(sub)), dtype=np.float32)
+        buf[: len(k1)] += k1
+        buf[gap : gap + len(k2)] += k2
+        buf[2 * gap : 2 * gap + len(k3)] += k3
+        buf[2 * gap : 2 * gap + len(sub)] += sub
+        return _to_stereo_pan(buf * 0.75, pan=-0.12)
+
+    if name == "knock_2_silence":
+        k1 = _wood_knock(sample_rate, pitch_scale=0.98, strength=0.85)
+        k2 = _wood_knock(sample_rate, pitch_scale=0.93, strength=0.88)
+        gap = int(0.85 * sample_rate)
+        buf = np.zeros(gap + len(k2), dtype=np.float32)
+        buf[: len(k1)] += k1
+        buf[gap : gap + len(k2)] += k2
+        return _to_stereo_pan(buf * 0.72, pan=0.1)
+
+    if name == "heartbeat":
+        dur = 3.5
+        n = int(dur * sample_rate)
+        buf = np.zeros(n, dtype=np.float32)
+
+        def _beat(freq_start: float, amp: float, length_s: float) -> np.ndarray:
+            bn = int(length_s * sample_rate)
+            bt = np.arange(bn, dtype=np.float32) / float(sample_rate)
+            freq = freq_start - 14.0 * (bt / length_s)
+            phase = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+            return amp * np.sin(phase) * np.exp(-bt * 16.0) * np.minimum(1.0, bt / 0.008)
+
+        lub = _beat(58.0, 0.75, 0.24)
+        dub = _beat(50.0, 0.58, 0.24)
+        for beat_t in (0.0, 0.95, 1.9, 2.8):
+            idx = int(beat_t * sample_rate)
+            if idx + len(lub) < n:
+                buf[idx : idx + len(lub)] += lub
+            idx2 = idx + int(0.22 * sample_rate)
+            if idx2 + len(dub) < n:
+                buf[idx2 : idx2 + len(dub)] += dub
+        return _to_stereo_pan(buf * 0.68, pan=0.0)
+
+    if name == "stinger":
+        dur = 2.6
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        # Sharp close-up loud knock right at t=0
+        knock = _wood_knock(sample_rate, pitch_scale=0.82, strength=1.25)
+        # Sub drop 95Hz -> 28Hz starting at t=0.05s
+        freq = 28.0 + 67.0 * np.exp(-t * 3.8)
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+        sub_drop = 0.75 * np.sin(phase) * np.exp(-t * 1.4)
+        # Eerie dissonant metallic shimmer
+        shimmer = (
+            0.16 * np.sin(2.0 * np.pi * 987.7 * t)
+            + 0.16 * np.sin(2.0 * np.pi * 1046.5 * t)
+            + 0.12 * np.sin(2.0 * np.pi * 1480.0 * t)
+        ) * np.exp(-t * 1.9) * np.minimum(1.0, t / 0.03)
+        mono = sub_drop + shimmer
+        mono[: len(knock)] += knock
+        stereo = np.stack([mono, np.roll(mono, 90) * 0.95], axis=1)
+        return (stereo * 0.72).astype(np.float32)
+
+    if name == "creak":
+        dur = 2.4
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        # Frequency-modulated pulse train mimicking sticky wooden hinge friction
+        rate_hz = 28.0 + 18.0 * np.sin(2.0 * np.pi * 1.7 * t) - 10.0 * (t / dur)
+        phase = 2.0 * np.pi * np.cumsum(np.maximum(8.0, rate_hz)) / float(sample_rate)
+        pulses = np.tanh(3.5 * np.sin(phase)) * (0.5 + 0.5 * np.sin(2.0 * np.pi * 420.0 * t))
+        body = pulses * np.sin(np.pi * t / dur) ** 0.7
+        tail = 0.25 * np.sin(2.0 * np.pi * 58.0 * t) * np.exp(-t * 1.6)
+        mono = _smooth_lowpass(body, 0.05) * 0.55 + tail * 0.35
+        return _to_stereo_pan(mono * 0.65, pan=-0.25)
+
+    return None
+
+
+def decode_audio_to_stereo_f32(path: str | Path, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
+    """Decode any audio file (e.g. TTS MP3) to 48kHz stereo float32 using ffmpeg."""
+    cmd = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-i",
+        str(path),
+        "-f",
+        "f32le",
+        "-acodec",
+        "pcm_f32le",
+        "-ac",
+        "2",
+        "-ar",
+        str(sample_rate),
+        "pipe:1",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, check=True)
+    arr = np.frombuffer(proc.stdout, dtype=np.float32)
+    if len(arr) % 2 != 0:
+        arr = arr[:-1]
+    return arr.reshape(-1, 2).copy()
+
+
+def _normalize_voice(voice: np.ndarray, target_rms: float = 0.17) -> np.ndarray:
+    """Normalize voiceover clip to consistent target RMS with soft ceiling."""
+    if len(voice) == 0:
+        return voice
+    rms = float(np.sqrt(np.mean(voice**2)))
+    if rms < 1e-6:
+        return voice
+    gain = min(4.5, target_rms / rms)
+    scaled = voice * gain
+    peak = float(np.max(np.abs(scaled)))
+    if peak > 0.88:
+        scaled *= 0.88 / peak
+    return scaled.astype(np.float32)
+
+
+def mix_master_audio(
+    scene_audio_specs: list[dict[str, Any]],
+    total_sec: float,
+    out_wav_path: str | Path,
+    sample_rate: int = SAMPLE_RATE,
+) -> Path:
+    """Mix TTS voiceovers, mood-reactive horror BGM, and SFX with auto-ducking."""
+    n = int(round(total_sec * sample_rate))
+    voice_bus = np.zeros((n, 2), dtype=np.float32)
+    sfx_bus = np.zeros((n, 2), dtype=np.float32)
+    duck_mask = np.ones(n, dtype=np.float32)
+
+    for sc in scene_audio_specs:
+        start_sec = float(sc["start_sec"])
+        lead_pause = float(sc.get("lead_pause", 0.25))
+
+        # Place voiceover
+        tts_path = sc.get("tts_path")
+        if tts_path and Path(tts_path).exists():
+            clip = _normalize_voice(decode_audio_to_stereo_f32(tts_path, sample_rate))
+            v_start = max(0, int(round((start_sec + lead_pause) * sample_rate)))
+            v_end = min(n, v_start + len(clip))
+            if v_end > v_start:
+                voice_bus[v_start:v_end] += clip[: v_end - v_start]
+                # Duck BGM while narration is speaking (plus small pre/post cushion)
+                d_start = max(0, v_start - int(0.12 * sample_rate))
+                d_end = min(n, v_end + int(0.18 * sample_rate))
+                duck_mask[d_start:d_end] = 0.34
+
+        # Place SFX
+        sfx_name = sc.get("sfx", "none")
+        sfx_clip = generate_sfx(sfx_name, sample_rate)
+        if sfx_clip is not None:
+            if sfx_name == "stinger":
+                offset = 0.32
+            elif sfx_name == "midnight_chime":
+                offset = 0.08
+            else:
+                offset = 0.14
+            s_start = max(0, int(round((start_sec + offset) * sample_rate)))
+            s_end = min(n, s_start + len(sfx_clip))
+            if s_end > s_start:
+                sfx_bus[s_start:s_end] += sfx_clip[: s_end - s_start]
+
+    bgm_bus = generate_horror_bgm(total_sec, scene_audio_specs, sample_rate)
+    if len(bgm_bus) != n:
+        bgm_bus = bgm_bus[:n]
+
+    smooth_duck = _envelope_smooth(duck_mask, 0.28, sample_rate)[:, None]
+    mix = voice_bus + bgm_bus * smooth_duck + sfx_bus * 0.85
+
+    # Soft limiter to prevent any harsh digital clipping while keeping punch
+    mix = np.tanh(mix * 0.92) / np.tanh(0.92) * 0.92
+    pcm16 = np.clip(mix * 32767.0, -32768.0, 32767.0).astype("<i2")
+
+    out_path = Path(out_wav_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out_path), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm16.tobytes())
+
+    return out_path
