@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -786,7 +787,13 @@ def main() -> int:
     parser.add_argument("--batch", help="Directory of *.json story scripts to render in batch.")
     parser.add_argument("--vieneu-python", help="Path to VieNeu-TTS virtualenv python executable.")
     parser.add_argument("--depthflow-bin", help="Path to depthflow CLI executable.")
+    parser.add_argument("--gpu", help="Pin CUDA GPU index (e.g. '1' for RTX 2070) before running TTS/DepthFlow.")
     args = parser.parse_args()
+
+    if args.gpu is not None:
+        os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
+        os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
+        os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
     if args.batch:
         batch_dir = Path(args.batch)
