@@ -1,5 +1,6 @@
 repos/
 venvs/
+tools/
 shorts_pipeline/build/
 shorts_pipeline/output/
 shorts_pipeline/assets/

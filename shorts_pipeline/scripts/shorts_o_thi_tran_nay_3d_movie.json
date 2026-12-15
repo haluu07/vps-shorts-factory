@@ -1,0 +1,384 @@
+{
+  "title": "Ở Thị Trấn Này, Đừng Bao Giờ Quay Đầu (3D Animated Short Film)",
+  "title_overlay": "Ở THỊ TRẤN NÀY...",
+  "subtitle_overlay": "ĐỪNG BAO GIỜ QUAY ĐẦU LÚC NỬA ĐÊM",
+  "aspect_ratio": "9:16",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 1.0,
+  "voice": "Thiện Minh",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "rig_role": "",
+      "label": "",
+      "subtitle_color": "&H00FFFFFF&"
+    },
+    "main_boy": {
+      "voice": "Hải Đăng",
+      "rig_role": "minh",
+      "label": "MINH",
+      "subtitle_color": "&H00FFE6B3&"
+    },
+    "landlady": {
+      "voice": "Ngọc Linh",
+      "rig_role": "landlady",
+      "label": "BÀ CHỦ TRỌ",
+      "subtitle_color": "&H00A8A8FF&"
+    },
+    "mother_entity": {
+      "voice": "Trúc Ly",
+      "rig_role": "shadow",
+      "label": "TIẾNG GỌI",
+      "subtitle_color": "&H00B5C7FF&"
+    }
+  },
+  "output_file": "output/shorts_o_thi_tran_nay_3d_movie.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "camera_shot": "follow_behind",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.20,
+      "actor_actions": {
+        "minh": { "action": "walk_forward", "start_pos": [0.0, 2.0, 0.0], "end_pos": [0.0, 5.2, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ở thị trấn này, nếu nửa đêm có người gọi tên bạn từ phía sau, tuyệt đối đừng bao giờ quay đầu lại.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "camera_shot": "two_shot_hallway",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "midnight_chime",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.20,
+      "actor_actions": {
+        "minh": { "action": "stand_talk", "start_pos": [-0.35, 21.8, 0.0], "end_pos": [-0.35, 21.8, 0.0], "yaw_deg": -25 },
+        "landlady": { "action": "stand_talk", "start_pos": [0.45, 22.35, 0.0], "end_pos": [0.45, 22.35, 0.0], "yaw_deg": 155 },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đêm đầu tiên dọn vào nhà trọ, bà chủ nhà giữ tay tôi lại và dặn khẽ:",
+          "fx": "clean",
+          "pause_after": 0.20
+        },
+        {
+          "speaker": "landlady",
+          "text": "Sau mười hai giờ đêm, thứ đi ngoài ngõ không có giọng nói của riêng nó đâu.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "camera_shot": "closeup_landlady",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.20,
+      "actor_actions": {
+        "minh": { "action": "hidden" },
+        "landlady": { "action": "stand_talk", "start_pos": [0.45, 22.35, 0.0], "end_pos": [0.45, 22.35, 0.0], "yaw_deg": 165 },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "landlady",
+          "text": "Nó chỉ bắt chước giọng người thân để lừa cậu ngoái cổ nhìn. Tuyệt đối không được quay đầu.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "camera_shot": "walk_alley_front",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.15,
+      "tail_pause": 0.15,
+      "actor_actions": {
+        "minh": { "action": "walk_forward", "start_pos": [0.0, 7.5, 0.0], "end_pos": [0.0, 10.6, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đêm thứ ba, tôi đi bộ qua con ngõ vắng tanh lúc đồng hồ vừa điểm mười hai giờ mười lăm.",
+          "fx": "clean",
+          "pause_after": 0.10
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "camera_shot": "over_shoulder_stalk",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "heartbeat",
+      "bgm_mood": "tense",
+      "lead_pause": 0.10,
+      "tail_pause": 0.25,
+      "j_cut_sec": 0.10,
+      "actor_actions": {
+        "minh": { "action": "freeze_stop", "start_pos": [0.0, 10.6, 0.0], "end_pos": [0.0, 11.1, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "stalk_peek", "start_pos": [-1.8, 5.5, 0.0], "end_pos": [-0.3, 6.2, 0.0], "yaw_deg": 0 }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bước chân tôi vừa khựng lại, thì ngay sau gáy vang lên một giọng gọi quen đến lạnh người:",
+          "fx": "clean",
+          "pause_after": 0.22
+        },
+        {
+          "speaker": "mother_entity",
+          "text": "Minh ơi... đợi mẹ với...",
+          "fx": "distant_echo",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "camera_shot": "closeup_minh_panic",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "camera_shake": 0.014,
+      "sfx": "heartbeat",
+      "bgm_mood": "tense",
+      "lead_pause": 0.10,
+      "tail_pause": 0.15,
+      "actor_actions": {
+        "minh": { "action": "walk_fast", "start_pos": [0.0, 11.1, 0.0], "end_pos": [0.0, 13.8, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "main_boy",
+          "text": "Không thể nào... mẹ mình đang ở quê cách đây ba trăm cây số. Tuyệt đối không được quay lại!",
+          "fx": "clean",
+          "pause_after": 0.10
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "camera_shot": "puddle_low_angle",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.10,
+      "tail_pause": 0.15,
+      "actor_actions": {
+        "minh": { "action": "walk_fast", "start_pos": [0.0, 13.8, 0.0], "end_pos": [0.0, 16.9, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "walk_fast", "start_pos": [0.25, 11.5, 0.0], "end_pos": [0.20, 15.2, 0.0], "yaw_deg": 0 }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi cắn chặt môi sải bước nhanh hơn, nhưng giọng gọi vẫn bám sát ngay sau vai:",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "mother_entity",
+          "text": "Sao con không quay lại nhìn mẹ?",
+          "fx": "distant_echo",
+          "pause_after": 0.10
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "camera_shot": "door_slam_action",
+      "door_state": "slam_and_lock",
+      "crimson_twist": false,
+      "camera_shake": 0.025,
+      "sfx": "knock_2",
+      "bgm_mood": "silence",
+      "lead_pause": 0.08,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": { "action": "slam_door_lock", "start_pos": [0.15, 18.6, 0.0], "end_pos": [0.15, 18.8, 0.0], "yaw_deg": 180 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa lao được vào nhà trọ, tôi sập mạnh cửa và kéo vội then cài.",
+          "fx": "clean",
+          "pause_after": 0.10
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "camera_shot": "hallway_relief",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "knock_2_silence",
+      "bgm_mood": "silence",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actor_actions": {
+        "minh": { "action": "lean_door_relief", "start_pos": [0.0, 18.4, 0.0], "end_pos": [0.0, 18.4, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "main_boy",
+          "text": "Im bặt rồi... Chắc mình cắt đuôi được nó ngoài cổng rồi.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "camera_shot": "staircase_low_to_high",
+      "door_state": "upstairs_creak_open",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "silence",
+      "lead_pause": 0.12,
+      "tail_pause": 0.20,
+      "actor_actions": {
+        "minh": { "action": "stand_talk", "start_pos": [0.0, 21.2, 0.0], "end_pos": [0.0, 21.2, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "upstairs_emerge", "start_pos": [0.0, 30.9, 2.4], "end_pos": [0.0, 29.8, 2.4], "yaw_deg": 180 },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng lúc đó, cánh cửa trên gác hé mở. Bà chủ trọ bước ra nhìn chằm chằm xuống phía sau lưng tôi.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "camera_shot": "closeup_landlady_upstairs",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.10,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": { "action": "hidden" },
+        "landlady": { "action": "stand_talk", "start_pos": [0.0, 29.8, 2.4], "end_pos": [0.0, 29.8, 2.4], "yaw_deg": 180 },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "landlady",
+          "text": "Cậu giỏi lắm, không quay đầu thật... Nhưng sao cậu lại dẫn cả thứ đó vào chung hành lang với tôi?",
+          "fx": "whisper_reverb",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "camera_shot": "twist_orbit_reveal",
+      "door_state": "locked",
+      "crimson_twist": true,
+      "camera_shake": 0.028,
+      "sfx": "stinger",
+      "bgm_mood": "climax",
+      "lead_pause": 0.15,
+      "tail_pause": 0.30,
+      "actor_actions": {
+        "minh": { "action": "freeze_stop", "start_pos": [0.0, 21.2, 0.0], "end_pos": [0.0, 21.2, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "loom_behind_reach", "start_pos": [0.24, 20.35, 0.0], "end_pos": [0.20, 20.55, 0.0], "yaw_deg": 0 }
+      },
+      "lines": [
+        {
+          "speaker": "mother_entity",
+          "text": "Tìm thấy con rồi...",
+          "fx": "whisper_reverb",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "camera_shot": "closeup_minh_eyes",
+      "door_state": "locked",
+      "crimson_twist": true,
+      "camera_shake": 0.015,
+      "sfx": "none",
+      "bgm_mood": "climax",
+      "lead_pause": 0.10,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": { "action": "freeze_stop", "start_pos": [0.0, 21.2, 0.0], "end_pos": [0.0, 21.2, 0.0], "yaw_deg": 0 },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "loom_behind_reach", "start_pos": [0.20, 20.55, 0.0], "end_pos": [0.20, 20.55, 0.0], "yaw_deg": 0 }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Thì ra nó chưa từng đứng ngoài cửa. Từ lúc tiếng gọi vang lên, nó đã bước trùng vào bóng của tôi rồi.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "camera_shot": "outro_pullback",
+      "door_state": "ajar_outro",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "outro",
+      "lead_pause": 0.15,
+      "tail_pause": 0.90,
+      "actor_actions": {
+        "minh": { "action": "hidden" },
+        "landlady": { "action": "hidden" },
+        "shadow": { "action": "hidden" }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu bạn đến thị trấn này, đừng chỉ nhớ đừng quay đầu. Hãy đếm xem dưới chân mình có mấy cái bóng.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    }
+  ]
+}
