@@ -3,21 +3,21 @@ set -euo pipefail
 
 # Dual-GPU parallel full pipeline (GPU 0 RTX A4000 + GPU 1 RTX 2070 SUPER)
 # Usage:
-#   ./run_dual_gpu_pipeline.sh                                  # Wan2.1 parallel (41 frames, 20 steps)
-#   VISUAL_MODE=sdxl_depthflow ./run_dual_gpu_pipeline.sh       # Fast 3D parallax (~1-2 min/video)
+#   ./run_dual_gpu_pipeline.sh                                  # Default: dreamshaper_3d parallel (~1-2 min/video)
+#   VISUAL_MODE=wan_t2v ./run_dual_gpu_pipeline.sh              # Wan2.1 parallel
 #   ./run_dual_gpu_pipeline.sh scripts/my_story.json            # Single script on both GPUs
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_A="${GPU_A:-0}"
 GPU_B="${GPU_B:-1}"
-VISUAL_MODE="${VISUAL_MODE:-wan_t2v}"
+VISUAL_MODE="${VISUAL_MODE:-dreamshaper_3d}"
+SD_MODEL="${SD_MODEL:-Lykon/dreamshaper-xl-v2-turbo}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
 WAN_FRAMES="${WAN_FRAMES:-41}"
 WAN_STEPS="${WAN_STEPS:-20}"
 REF_AUDIO="${REF_AUDIO:-}"
 
-# Auto-reuse existing /mnt/hdd2/qtech/hf_cache if present and HF_HOME is unset
 if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then
   export HF_HOME="/mnt/hdd2/qtech/hf_cache"
   echo "=== Using HF_HOME=$HF_HOME ==="
@@ -49,7 +49,7 @@ if [ ! -x "$DF_BIN" ]; then
   DF_BIN=""
 fi
 
-if [ "$VISUAL_MODE" = "wan_t2v" ] || [ "$VISUAL_MODE" = "sdxl_depthflow" ]; then
+if [ "$VISUAL_MODE" = "dreamshaper_3d" ] || [ "$VISUAL_MODE" = "sdxl_depthflow" ] || [ "$VISUAL_MODE" = "wan_t2v" ]; then
   echo "=== [1/3] Stage 1: Dual-GPU Parallel Visuals (mode=$VISUAL_MODE, GPU $GPU_A + GPU $GPU_B) ==="
   PID_A=""
   PID_B=""
@@ -65,6 +65,7 @@ if [ "$VISUAL_MODE" = "wan_t2v" ] || [ "$VISUAL_MODE" = "sdxl_depthflow" ]; then
   CUDA_VISIBLE_DEVICES="$GPU_A" "$ROOT_DIR/venvs/wangp/bin/python" -u generate_assets_local.py \
     "${TARGET_ARGS[@]}" \
     --mode "$VISUAL_MODE" \
+    --sd-model "$SD_MODEL" \
     --gpu "$GPU_A" \
     --num-frames "$WAN_FRAMES" \
     --steps "$WAN_STEPS" \
@@ -77,6 +78,7 @@ if [ "$VISUAL_MODE" = "wan_t2v" ] || [ "$VISUAL_MODE" = "sdxl_depthflow" ]; then
   CUDA_VISIBLE_DEVICES="$GPU_B" "$ROOT_DIR/venvs/wangp/bin/python" -u generate_assets_local.py \
     "${TARGET_ARGS[@]}" \
     --mode "$VISUAL_MODE" \
+    --sd-model "$SD_MODEL" \
     --gpu "$GPU_B" \
     --num-frames "$WAN_FRAMES" \
     --steps "$WAN_STEPS" \
@@ -99,16 +101,16 @@ if [ "$VISUAL_MODE" = "wan_t2v" ] || [ "$VISUAL_MODE" = "sdxl_depthflow" ]; then
 elif [ "$VISUAL_MODE" = "existing" ]; then
   "$ROOT_DIR/venvs/shorts/bin/python" generate_assets_local.py "${TARGET_ARGS[@]}" --mode existing --gpu "$GPU_B"
 else
-  echo "ERROR: Dual-GPU runner supports wan_t2v, sdxl_depthflow, or existing." >&2
+  echo "ERROR: Dual-GPU runner supports dreamshaper_3d, sdxl_depthflow, wan_t2v, or existing." >&2
   exit 1
 fi
 
-echo "=== [2/3] Stage 2 & 3: Voiceover ($TTS_ENGINE) + Audio Mix + CapCut Captions + Render ==="
+echo "=== [2/3] Stage 2 & 3: Multi-Voice ($TTS_ENGINE) + Audio Mix + Pro Cuts + CapCut Captions ==="
 if [ -z "$REF_AUDIO" ] && [ -f "$PIPELINE_DIR/voices/narrator.wav" ]; then
   REF_AUDIO="$PIPELINE_DIR/voices/narrator.wav"
 fi
 
-"$ROOT_DIR/venvs/shorts/bin/python" generate_shorts.py \
+"$ROOT_DIR/venvs/shorts/bin/python" -u generate_shorts.py \
   "${TARGET_ARGS[@]}" \
   --gpu "$GPU_B" \
   --tts-engine "$TTS_ENGINE" \

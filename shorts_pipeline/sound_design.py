@@ -320,12 +320,13 @@ def mix_master_audio(
     for sc in scene_audio_specs:
         start_sec = float(sc["start_sec"])
         lead_pause = float(sc.get("lead_pause", 0.25))
+        j_cut_sec = float(sc.get("j_cut_sec", 0.0))
 
-        # Place voiceover
+        # Place voiceover (optionally leading in via J-cut across hard cuts)
         tts_path = sc.get("tts_path")
         if tts_path and Path(tts_path).exists():
             clip = _normalize_voice(decode_audio_to_stereo_f32(tts_path, sample_rate))
-            v_start = max(0, int(round((start_sec + lead_pause) * sample_rate)))
+            v_start = max(0, int(round((start_sec + lead_pause - j_cut_sec) * sample_rate)))
             v_end = min(n, v_start + len(clip))
             if v_end > v_start:
                 voice_bus[v_start:v_end] += clip[: v_end - v_start]

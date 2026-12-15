@@ -1,52 +1,46 @@
-# VPS Shorts Factory — Full Pipeline Tự Động Hóa Shorts 9:16 (Không API Trả Phí)
+# VPS Shorts Factory (v3 Pro) — Tạo Hình Đẹp + Nối Cảnh Mượt + Đa Giọng Hội Thoại
 
-Kho mã nguồn điều phối chạy trên **VPS Linux có GPU NVIDIA**, tối ưu sẵn cho **GPU 1 (`RTX 2070 8GB Turing`)**: tự sinh clip chuyển động AI / 3D Parallax, tổng hợp giọng kể tiếng Việt tự nhiên (`VieNeu-TTS`), trộn nhạc nền + SFX kinh dị và xuất hàng loạt YouTube Shorts / TikTok `9:16`.
+Kho mã nguồn chạy **100% local trên VPS GPU NVIDIA (không tốn API)**, đã nâng cấp lên **v3 Pro**:
+1. **Tạo hình đẹp & đồng nhất nhân vật:** Dùng `Lykon/dreamshaper-xl-v2-turbo` (style 3D / Dark Anime điện ảnh sắc nét `832x1216 -> 1080x1920`, không còn bị méo mặt kiểu Roblox T2V), có `character_bible` + `locations` giữ nguyên ngoại hình & ánh sáng qua từng cảnh. *(Có thể đổi sang anime Nhật qua `SD_MODEL=cagliostrolab/animagine-xl-3.1`)*.
+2. **Nối cảnh liên mạch & dựng phim mượt:** Img2Img nối tiếp cảnh trong cùng bối cảnh (`chain_from_prev`), `DepthFlow` 3D Parallax chạy **tiến mượt (bỏ lặp tua ngược ping-pong)**, **bỏ mờ đen từng cảnh** — thay bằng Hard Cut, Whip-Zoom, Flash-Cut và J-Cut âm thanh.
+3. **Đa giọng hội thoại nam/nữ (VieNeu-TTS load 1 lần):**
+   - Người dẫn chuyện: `Thiện Minh` (nam Bắc kể chuyện)
+   - Nhân vật chính: `Hải Đăng` (nam Bắc tự nhiên)
+   - Bà chủ trọ: `Ngọc Linh` (nữ Bắc kể chuyện + `whisper_reverb`)
+   - Tiếng gọi ma quái: `Trúc Ly` (nữ Bắc + `distant_echo`)
+   - Phụ đề CapCut tự đổi màu & hiện tên nhân vật đang nói.
 
 ---
 
-## Chạy Full Pipeline chỉ 1 lệnh (trên GPU 1 — RTX 2070)
+## Chạy trên VPS ngay (chỉ mất ~3–5 phút / video)
 
 ```bash
-git clone https://github.com/haluu07/vps-shorts-factory.git
-cd vps-shorts-factory
+cd /mnt/hdd2/qtech/vps-shorts-factory
+git pull
 chmod +x *.sh
 
-# 1 lệnh chạy trọn gói (1 GPU 2070): tự cài nếu chưa cài -> sinh clip AI từng cảnh -> tạo voice -> ghép nhạc + phụ đề CapCut -> xuất MP4
+# Chạy v3 Pro (1 GPU RTX 2070 — giữ nguyên continuity chain_from_prev giữa các cảnh liền kề):
 ./run_full_pipeline.sh
-
-# Hoặc chạy SONG SONG CẢ 2 GPU (GPU 0 RTX A4000 + GPU 1 RTX 2070 SUPER) nhanh gấp đôi:
-./run_dual_gpu_pipeline.sh
 ```
 
-### Các chế độ chạy của `run_full_pipeline.sh` / `run_dual_gpu_pipeline.sh`
-* **Chế độ mặc định (`wan_t2v` — AI Video chuyển động thật bằng `Wan2.1-T2V-1.3B`):**
+> **Mẹo dọn ổ đĩa trên VPS:** Nếu không cần giữ cache `Wan2.1-T2V-1.3B` cũ (~26 GB), anh có thể xóa cho nhẹ ổ `/mnt/hdd2`:
+> ```bash
+> rm -rf /mnt/hdd2/qtech/hf_cache/hub/models--Wan-AI*
+> ```
+> Model `DreamShaper XL v2 Turbo` mới chỉ nặng khoảng ~6.5 GB và chạy nhanh gấp ~15 lần!
+
+---
+
+## Các tùy chọn thêm
+* **Đổi sang style Anime Nhật (`Animagine XL 3.1`):**
   ```bash
-  ./run_full_pipeline.sh
-  # Hoặc chạy 1 kịch bản cụ thể:
-  ./run_full_pipeline.sh scripts/shorts_o_thi_tran_nay_v2.json
+  SD_MODEL=cagliostrolab/animagine-xl-3.1 ./run_full_pipeline.sh
   ```
-* **Chế độ nhanh, nhẹ VRAM (`sdxl_depthflow` — `SDXL-Turbo` + `DepthFlow` 3D Parallax):**
-  *(Khuyên dùng nếu GPU 1 đang chạy chung tiến trình khác chỉ còn ~4GB VRAM trống)*
+* **Chạy song song 2 GPU cho nhiều kịch bản (`scripts/*.json`):**
   ```bash
-  VISUAL_MODE=sdxl_depthflow ./run_full_pipeline.sh
+  ./run_dual_gpu_pipeline.sh
   ```
-* **Chế độ dùng kho clip Roblox quay sẵn (`existing`):**
+* **Chỉ dựng lại MP4 khi sửa lời thoại / phụ đề / giọng đọc (không vẽ lại ảnh):**
   ```bash
   VISUAL_MODE=existing ./run_full_pipeline.sh
   ```
-* **Chế độ dùng `ComfyUI` headless (bật ComfyUI -> bắn hết cảnh -> tắt ComfyUI giải phóng VRAM -> dựng MP4):**
-  ```bash
-  VISUAL_MODE=comfyui COMFY_WORKFLOW=/path/to/workflow_api.json ./run_full_pipeline.sh
-  ```
-
-> **Mẹo giọng kể truyền cảm (0 đồng API):** Bỏ sẵn 1 file audio sạch khoảng 5 giây giọng kể trầm ấm vào `shorts_pipeline/voices/narrator.wav` — `run_full_pipeline.sh` sẽ tự nhận và clone đúng chất giọng đó cho toàn bộ kịch bản qua `VieNeu-TTS`.
-
----
-
-## Các script chạy lẻ theo từng công cụ (GPU 1 — RTX 2070)
-* `./bootstrap_vps.sh` — cài môi trường & kéo toàn bộ GitHub repos.
-* `./run_rtx2070_wangp.sh` — mở WebUI `WanGP` (`--profile 4 --attention sdpa`).
-* `./run_rtx2070_comfyui.sh` — mở `ComfyUI` (`--lowvram --force-fp16`).
-* `./run_rtx2070_shorts.sh` — chỉ chạy bước dựng video cuối (`generate_shorts.py`).
-
-Xem thêm chi tiết cấu trúc dự án trong [README_VPS.md](./README_VPS.md).
