@@ -1,0 +1,1992 @@
+{
+  "title": "Ở Thị Trấn Này: Ba Luật Ngầm Lúc Nửa Đêm (Phim 3D Đầy Đủ)",
+  "title_overlay": "Ở THỊ TRẤN NÀY...",
+  "subtitle_overlay": "BA LUẬT NGẦM LÚC NỬA ĐÊM",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 1.0,
+  "voice": "Thiện Minh",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "rig_role": "",
+      "label": "",
+      "subtitle_color": "&H00FFFFFF&"
+    },
+    "main_boy": {
+      "voice": "Hải Đăng",
+      "rig_role": "minh",
+      "label": "MINH",
+      "subtitle_color": "&H00FFE6B3&"
+    },
+    "landlady": {
+      "voice": "Ngọc Linh",
+      "rig_role": "landlady",
+      "label": "BÀ CHỦ TRỌ",
+      "subtitle_color": "&H00A8A8FF&"
+    },
+    "neighbor": {
+      "voice": "Thanh Bình",
+      "rig_role": "neighbor",
+      "label": "HÙNG",
+      "subtitle_color": "&H00B8F5C8&"
+    },
+    "mother_entity": {
+      "voice": "Trúc Ly",
+      "rig_role": "shadow",
+      "label": "TIẾNG GỌI",
+      "subtitle_color": "&H00B5C7FF&"
+    }
+  },
+  "output_file": "output/movie_o_thi_tran_nay_6min_3d.mp4",
+  "scenes": [
+    {
+      "id": 1,
+      "camera_shot": "bus_stop_intro",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -3.0,
+            1.4,
+            0.0
+          ],
+          "end_pos": [
+            -2.7,
+            2.0,
+            0.0
+          ],
+          "yaw_deg": -20
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chuyến xe cuối ngày thả tôi xuống bến thị trấn sương mù lúc gần mười một giờ đêm.",
+          "fx": "clean",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "narrator",
+          "text": "Cả thị trấn lặng ngắt như tờ, chỉ còn ánh đèn đường vàng vọt hắt xuống mặt đường ướt sũng.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "camera_shot": "follow_behind",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_forward",
+          "start_pos": [
+            -1.2,
+            2.5,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            7.2,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi khoác ba lô đi sâu vào con ngõ nhỏ tìm khu nhà trọ giá rẻ vừa thuê được trên mạng.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Lạ thật... mới mười một giờ mà nhà nào cũng đóng kín cửa tắt đèn tối om thế này?",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "camera_shot": "porch_approach",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_forward",
+          "start_pos": [
+            0.0,
+            14.5,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            16.9,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.35,
+            18.2,
+            0.0
+          ],
+          "end_pos": [
+            0.35,
+            18.2,
+            0.0
+          ],
+          "yaw_deg": 175
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tới cuối ngõ, cánh cửa gỗ của khu trọ hé mở. Bà chủ nhà đã đứng sẵn sau bậc thềm, tay cầm chùm chìa khóa cũ.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "landlady",
+          "text": "Cậu là Minh đúng không? Mau vào nhà đi, sắp tới giờ giới nghiêm rồi.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "camera_shot": "two_shot_hallway",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "midnight_chime",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.4,
+            21.6,
+            0.0
+          ],
+          "end_pos": [
+            -0.4,
+            21.6,
+            0.0
+          ],
+          "yaw_deg": -28
+        },
+        "landlady": {
+          "action": "point_warning",
+          "start_pos": [
+            0.48,
+            22.35,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            22.35,
+            0.0
+          ],
+          "yaw_deg": 152
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa bước qua cửa, bà Lan vội kéo mạnh chốt sắt lại rồi dúi vào tay tôi một mảnh giấy vàng ố.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "landlady",
+          "text": "Ở thị trấn này có ba luật ngầm. Nếu muốn sống yên ổn qua tuần đầu tiên, cậu phải học thuộc ngay đêm nay.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "camera_shot": "closeup_landlady",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "hidden"
+        },
+        "landlady": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.45,
+            22.35,
+            0.0
+          ],
+          "end_pos": [
+            0.45,
+            22.35,
+            0.0
+          ],
+          "yaw_deg": 162
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "landlady",
+          "text": "Luật thứ nhất: sau đúng mười hai giờ đêm, nếu có tiếng gõ cửa, hãy nín thở đếm thật kỹ số lần gõ.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "landlady",
+          "text": "Nếu chỉ là một hoặc hai tiếng gõ, tuyệt đối không được mở cửa hay lên tiếng trả lời.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "camera_shot": "neighbor_hallway_talk",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "end_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "yaw_deg": -32
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "yaw_deg": 148
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Từ phía cầu thang, Hùng — người thuê phòng đối diện — bước xuống, mặt anh ta nghiêm nghị lạ thường.",
+          "fx": "clean",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "neighbor",
+          "text": "Đừng tưởng bà Lan hù dọa cậu. Tuần trước có thằng sinh viên mới dọn tới không tin, mở cửa sau tiếng gõ thứ ba...",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Rồi sao hả anh? Cậu ta chuyển đi rồi à?",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "camera_shot": "neighbor_hallway_talk",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "heartbeat",
+      "bgm_mood": "tense",
+      "lead_pause": 0.1,
+      "tail_pause": 0.22,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "end_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "yaw_deg": -32
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "point_warning",
+          "start_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "yaw_deg": 148
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "neighbor",
+          "text": "Không. Hành lý vẫn còn nguyên trong phòng, chỉ có người là biến mất không một dấu vết.",
+          "fx": "clean",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "neighbor",
+          "text": "Nhớ luật thứ hai: đi ngoài ngõ sau nửa đêm, nghe ai gọi đúng tên mình từ phía sau cũng cấm tuyệt đối quay đầu.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "camera_shot": "two_shot_hallway",
+      "door_state": "bedroom_open",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "normal",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.4,
+            21.6,
+            0.0
+          ],
+          "end_pos": [
+            -0.4,
+            21.6,
+            0.0
+          ],
+          "yaw_deg": -28
+        },
+        "landlady": {
+          "action": "point_warning",
+          "start_pos": [
+            0.48,
+            22.35,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            22.35,
+            0.0
+          ],
+          "yaw_deg": 152
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "landlady",
+          "text": "Và luật thứ ba quan trọng nhất: trước khi đi ngủ, phải khóa chặt cánh cửa tủ quần áo trong phòng cậu từ bên ngoài.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Khóa cả tủ quần áo sao cô? Trong đó làm gì có ai?",
+          "fx": "clean",
+          "pause_after": 0.1
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "camera_shot": "closeup_landlady",
+      "door_state": "bedroom_open",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.1,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "hidden"
+        },
+        "landlady": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.45,
+            22.35,
+            0.0
+          ],
+          "end_pos": [
+            0.45,
+            22.35,
+            0.0
+          ],
+          "yaw_deg": 162
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "landlady",
+          "text": "Thứ đó không chỉ gõ cửa từ ngoài đường đâu cậu ạ. Đừng hỏi lý do, cứ làm theo nếu muốn thấy mặt trời ngày mai.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "camera_shot": "bedroom_wide",
+      "door_state": "bedroom_open",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_forward",
+          "start_pos": [
+            2.2,
+            22.4,
+            0.0
+          ],
+          "end_pos": [
+            3.9,
+            22.2,
+            0.0
+          ],
+          "yaw_deg": -95
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi bước vào căn phòng trọ cuối hành lang. Căn phòng hơi ẩm mốc nhưng gọn gàng, chỉ có chiếc tủ gỗ cũ sừng sững ở góc tường.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "camera_shot": "bedroom_desk_closeup",
+      "door_state": "bedroom_locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "sit_desk_work",
+          "start_pos": [
+            4.3,
+            21.15,
+            0.0
+          ],
+          "end_pos": [
+            4.3,
+            21.15,
+            0.0
+          ],
+          "yaw_deg": 180
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngồi vào bàn làm việc, tôi bật đèn đọc lại tờ giấy ghi ba điều luật rồi bật cười khẽ.",
+          "fx": "clean",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Chắc dân thị trấn này mê tín thật rồi. Cứ làm quá lên cho người mới sợ chơi thôi.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "camera_shot": "bedroom_bed_midnight",
+      "door_state": "bedroom_locked",
+      "crimson_twist": false,
+      "sfx": "midnight_chime",
+      "bgm_mood": "tense",
+      "lead_pause": 0.15,
+      "tail_pause": 0.22,
+      "actor_actions": {
+        "minh": {
+          "action": "sit_bed_wake",
+          "start_pos": [
+            4.6,
+            24.2,
+            0.0
+          ],
+          "end_pos": [
+            4.6,
+            24.2,
+            0.0
+          ],
+          "yaw_deg": 90
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nửa đêm hôm đó, khi đồng hồ điện tử trên tủ đầu giường vừa nhảy sang đúng không giờ không phút, tôi giật mình tỉnh giấc.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Cái gì vậy? Hình như có tiếng gì đó cào nhẹ ngoài kính cửa sổ...",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "camera_shot": "bedroom_bed_midnight",
+      "door_state": "bedroom_locked",
+      "crimson_twist": false,
+      "sfx": "knock_2",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "sit_bed_wake",
+          "start_pos": [
+            4.6,
+            24.2,
+            0.0
+          ],
+          "end_pos": [
+            4.6,
+            24.2,
+            0.0
+          ],
+          "yaw_deg": -75
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cốc. Cốc. Hai tiếng gõ trầm đục vang lên đều đặn trên khung cửa gỗ.",
+          "fx": "clean",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "narrator",
+          "text": "Tôi nín chặt hơi thở, đếm từng giây trôi qua nặng nề trong bóng tối.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "camera_shot": "bedroom_window_peek",
+      "door_state": "bedroom_locked",
+      "crimson_twist": false,
+      "sfx": "heartbeat",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "peek_window",
+          "start_pos": [
+            5.75,
+            22.9,
+            0.0
+          ],
+          "end_pos": [
+            5.85,
+            22.9,
+            0.0
+          ],
+          "yaw_deg": -90
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "stalk_peek",
+          "start_pos": [
+            7.5,
+            22.9,
+            0.0
+          ],
+          "end_pos": [
+            7.3,
+            22.9,
+            0.0
+          ],
+          "yaw_deg": 90
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tò mò thắng nỗi sợ, tôi rón rén lại gần cửa sổ hé mắt nhìn ra ngoài màn sương.",
+          "fx": "clean",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Trời đất ơi... Có một cái bóng cao lênh khênh đang đứng bất động ngay bên kia kính!",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "camera_shot": "bedroom_closet_creak",
+      "door_state": "closet_creak_open",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "silence",
+      "lead_pause": 0.12,
+      "tail_pause": 0.3,
+      "actor_actions": {
+        "minh": {
+          "action": "freeze_stop",
+          "start_pos": [
+            4.9,
+            23.0,
+            0.0
+          ],
+          "end_pos": [
+            4.9,
+            23.0,
+            0.0
+          ],
+          "yaw_deg": 115
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngay lúc tiếng gõ ngoài cửa sổ vừa dứt, cánh tủ quần áo sau lưng tôi bỗng tự động bật chốt kêu kẽo kẹt.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "narrator",
+          "text": "Lúc đó tôi mới sực nhớ: trước khi lên giường, mình đã quên bẵng việc khóa chiếc tủ đó lại.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "camera_shot": "bedroom_closet_creak",
+      "door_state": "bedroom_locked",
+      "crimson_twist": false,
+      "sfx": "knock_3",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.22,
+      "actor_actions": {
+        "minh": {
+          "action": "slam_door_lock",
+          "start_pos": [
+            3.2,
+            24.4,
+            0.0
+          ],
+          "end_pos": [
+            3.2,
+            24.4,
+            0.0
+          ],
+          "yaw_deg": 90
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi lao tới đẩy sập cửa tủ, vặn mạnh ổ khóa rồi thức trắng đến sáng trong nỗi kinh hoàng.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "camera_shot": "neighbor_hallway_talk",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.15,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "end_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "yaw_deg": -32
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "yaw_deg": 148
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sáng hôm sau, thấy mặt tôi trắng bệch bước ra hành lang, Hùng vội hỏi thăm ngay.",
+          "fx": "clean",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "neighbor",
+          "text": "Đêm qua cậu cũng gặp nó rồi đúng không? Đừng dại nhìn thẳng qua cửa sổ thêm lần nào nữa.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Em tưởng chuyện đùa... Chắc cuối tuần này em phải xin chuyển đi thôi anh ạ.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "camera_shot": "bedroom_desk_closeup",
+      "door_state": "bedroom_open",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "sit_desk_work",
+          "start_pos": [
+            4.3,
+            21.15,
+            0.0
+          ],
+          "end_pos": [
+            4.3,
+            21.15,
+            0.0
+          ],
+          "yaw_deg": 180
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nhưng đến chiều, khi dọn lại ngăn kéo bàn làm việc cũ, tôi bất ngờ tìm thấy một cuốn sổ tay bìa sờn của người thuê phòng trước.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Trang cuối viết vội bằng nét chữ run rẩy: Đừng bao giờ đếm nhầm số tiếng gõ... và đừng tin khi nó im lặng.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "camera_shot": "two_shot_hallway",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.4,
+            21.6,
+            0.0
+          ],
+          "end_pos": [
+            -0.4,
+            21.6,
+            0.0
+          ],
+          "yaw_deg": -28
+        },
+        "landlady": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.48,
+            22.35,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            22.35,
+            0.0
+          ],
+          "yaw_deg": 152
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi mang cuốn sổ ra hành lang hỏi thẳng bà Lan, sắc mặt bà lập tức tối sầm lại.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "landlady",
+          "text": "Thằng bé đó đã phạm vào luật thứ nhất. Đêm thứ hai bao giờ cũng yên ắng giả tạo để đánh lừa người mới mất cảnh giác.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "camera_shot": "closeup_landlady",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "hidden"
+        },
+        "landlady": {
+          "action": "point_warning",
+          "start_pos": [
+            0.45,
+            22.35,
+            0.0
+          ],
+          "end_pos": [
+            0.45,
+            22.35,
+            0.0
+          ],
+          "yaw_deg": 162
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "landlady",
+          "text": "Nếu tối nay cậu có việc phải ra khỏi nhà, bằng mọi giá phải bước qua cổng trước mười hai giờ.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "landlady",
+          "text": "Một khi đã trễ dù chỉ một phút, thứ ngoài ngõ sẽ thuộc lòng giọng nói của người cậu thương nhớ nhất.",
+          "fx": "whisper_reverb",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "camera_shot": "bedroom_bed_midnight",
+      "door_state": "bedroom_locked",
+      "crimson_twist": false,
+      "sfx": "midnight_chime",
+      "bgm_mood": "silence",
+      "lead_pause": 0.15,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "sit_bed_wake",
+          "start_pos": [
+            4.6,
+            24.2,
+            0.0
+          ],
+          "end_pos": [
+            4.6,
+            24.2,
+            0.0
+          ],
+          "yaw_deg": 90
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đêm thứ hai trôi qua trong tĩnh lặng đến nghẹt thở. Không một tiếng cào cửa, không một bóng đen nào ngoài cửa sổ.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Thế này là sao... Hôm nay cả khu trọ im ắng lạ thường, thậm chí không nghe cả tiếng bước chân anh Hùng.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "camera_shot": "hallway_relief",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "knock_3",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "freeze_stop",
+          "start_pos": [
+            0.0,
+            20.5,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            19.6,
+            0.0
+          ],
+          "yaw_deg": 180
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng hai giờ sáng, ba tiếng gõ chậm rãi bất ngờ dội thẳng vào cửa chính khiến tim tôi nhảy lên tận cổ.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "mother_entity",
+          "text": "Minh ơi... mở cửa cho mẹ vào với...",
+          "fx": "distant_echo",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "camera_shot": "neighbor_hallway_talk",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "end_pos": [
+            -0.38,
+            22.7,
+            0.0
+          ],
+          "yaw_deg": -32
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "point_warning",
+          "start_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "end_pos": [
+            0.48,
+            23.6,
+            0.0
+          ],
+          "yaw_deg": 148
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sáng hôm sau gặp lại ở hành lang, Hùng vỗ vai tôi nhắc nhở lần cuối trước khi anh ấy đi làm.",
+          "fx": "clean",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "neighbor",
+          "text": "Nó bắt đầu đổi giọng dụ cậu rồi đấy. Hôm nay có về muộn cũng nhớ đừng bao giờ đáp lời hay quay lưng nhìn.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "camera_shot": "bus_stop_intro",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.15,
+      "tail_pause": 0.2,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_fast",
+          "start_pos": [
+            -3.0,
+            1.4,
+            0.0
+          ],
+          "end_pos": [
+            -1.2,
+            2.5,
+            0.0
+          ],
+          "yaw_deg": -25
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi gật đầu ghi nhớ rất kỹ. Nào ngờ tối ngày thứ ba, định mệnh lại đẩy tôi đúng vào cái bẫy chết người đó.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "camera_shot": "walk_alley_front",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.15,
+      "tail_pause": 0.18,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_forward",
+          "start_pos": [
+            0.0,
+            2.5,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            6.4,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Thế nhưng tối ngày thứ ba, xe khách bị hỏng giữa đường khiến tôi về tới đầu ngõ lúc đồng hồ đã qua nửa đêm.",
+          "fx": "clean",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Khốn thật, muộn mười lăm phút rồi... Phải đi thật nhanh về nhà trọ mới được.",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "camera_shot": "follow_behind",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.12,
+      "tail_pause": 0.18,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_forward",
+          "start_pos": [
+            0.0,
+            6.4,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            9.8,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cả con ngõ chìm trong làn sương lạnh buốt. Chỉ có tiếng giày của tôi gõ cồm cộp trên mặt đường ẩm ướt.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "camera_shot": "over_shoulder_stalk",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "heartbeat",
+      "bgm_mood": "tense",
+      "lead_pause": 0.1,
+      "tail_pause": 0.25,
+      "j_cut_sec": 0.1,
+      "actor_actions": {
+        "minh": {
+          "action": "freeze_stop",
+          "start_pos": [
+            0.0,
+            9.8,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            10.3,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "stalk_peek",
+          "start_pos": [
+            -1.8,
+            5.2,
+            0.0
+          ],
+          "end_pos": [
+            -0.35,
+            6.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng lúc tôi vừa đi qua ngọn đèn đường thứ ba, phía sau gáy bỗng có tiếng gọi khẽ khàng quen thuộc đến rợn người:",
+          "fx": "clean",
+          "pause_after": 0.25
+        },
+        {
+          "speaker": "mother_entity",
+          "text": "Minh ơi... con đi đâu giờ này mới về? Đợi mẹ với...",
+          "fx": "distant_echo",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "camera_shot": "closeup_minh_panic",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "camera_shake": 0.012,
+      "sfx": "heartbeat",
+      "bgm_mood": "tense",
+      "lead_pause": 0.1,
+      "tail_pause": 0.18,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_fast",
+          "start_pos": [
+            0.0,
+            10.3,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            12.8,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Toàn thân tôi cứng đờ. Giọng nói đó giống hệt giọng mẹ tôi từng chữ một.",
+          "fx": "clean",
+          "pause_after": 0.16
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Không thể nào! Mẹ mình ở quê cách đây hơn ba trăm cây số! Luật thứ hai... tuyệt đối không được quay đầu!",
+          "fx": "clean",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "camera_shot": "puddle_low_angle",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.1,
+      "tail_pause": 0.18,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_fast",
+          "start_pos": [
+            0.0,
+            12.8,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            15.8,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "walk_fast",
+          "start_pos": [
+            0.22,
+            10.2,
+            0.0
+          ],
+          "end_pos": [
+            0.18,
+            14.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi cúi gằm mặt bước vội về phía ánh đèn cổng trọ, không dám liếc mắt sang hai bên dù chỉ một phân.",
+          "fx": "clean",
+          "pause_after": 0.18
+        },
+        {
+          "speaker": "mother_entity",
+          "text": "Sao con đi nhanh thế? Quay lại nhìn mẹ một chút đi con...",
+          "fx": "distant_echo",
+          "pause_after": 0.12
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "camera_shot": "porch_approach",
+      "door_state": "open_alley",
+      "crimson_twist": false,
+      "camera_shake": 0.016,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.08,
+      "tail_pause": 0.15,
+      "actor_actions": {
+        "minh": {
+          "action": "walk_fast",
+          "start_pos": [
+            0.0,
+            15.8,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            17.8,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "walk_fast",
+          "start_pos": [
+            0.2,
+            14.0,
+            0.0
+          ],
+          "end_pos": [
+            0.2,
+            16.5,
+            0.0
+          ],
+          "yaw_deg": 0
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Khoảng cách chỉ còn vài bước chân, nhưng luồng hơi lạnh buốt đã phả thẳng vào sau cổ tôi.",
+          "fx": "clean",
+          "pause_after": 0.1
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "camera_shot": "door_slam_action",
+      "door_state": "slam_and_lock",
+      "crimson_twist": false,
+      "camera_shake": 0.025,
+      "sfx": "knock_2",
+      "bgm_mood": "silence",
+      "lead_pause": 0.08,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "slam_door_lock",
+          "start_pos": [
+            0.15,
+            18.6,
+            0.0
+          ],
+          "end_pos": [
+            0.15,
+            18.8,
+            0.0
+          ],
+          "yaw_deg": 180
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa lách qua được ngưỡng cửa, tôi dùng hết sức sập mạnh cánh gỗ và gạt phắt thanh chốt sắt.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "camera_shot": "hallway_relief",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "knock_2_silence",
+      "bgm_mood": "silence",
+      "lead_pause": 0.15,
+      "tail_pause": 0.4,
+      "actor_actions": {
+        "minh": {
+          "action": "lean_door_relief",
+          "start_pos": [
+            0.0,
+            18.4,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            18.4,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngoài đường bỗng im bặt. Không còn tiếng gọi, cũng chẳng có tiếng gõ cửa thứ ba.",
+          "fx": "clean",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "main_boy",
+          "text": "Thoát rồi... May quá, mình giữ đúng luật nên nó không làm gì được mình cả.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "camera_shot": "staircase_low_to_high",
+      "door_state": "upstairs_creak_open",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "silence",
+      "lead_pause": 0.12,
+      "tail_pause": 0.22,
+      "actor_actions": {
+        "minh": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.0,
+            21.2,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            21.2,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "upstairs_emerge",
+          "start_pos": [
+            0.0,
+            30.9,
+            2.4
+          ],
+          "end_pos": [
+            0.0,
+            29.8,
+            2.4
+          ],
+          "yaw_deg": 180
+        },
+        "neighbor": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.75,
+            29.9,
+            2.4
+          ],
+          "end_pos": [
+            0.75,
+            29.9,
+            2.4
+          ],
+          "yaw_deg": 180
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi chậm rãi bước vào giữa hành lang định về phòng. Nhưng vừa ngẩng lên cầu thang, tôi thấy bà chủ trọ và Hùng đang đứng chết lặng nhìn xuống.",
+          "fx": "clean",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "camera_shot": "closeup_landlady_upstairs",
+      "door_state": "locked",
+      "crimson_twist": false,
+      "sfx": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.1,
+      "tail_pause": 0.22,
+      "actor_actions": {
+        "minh": {
+          "action": "hidden"
+        },
+        "landlady": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.0,
+            29.8,
+            2.4
+          ],
+          "end_pos": [
+            0.0,
+            29.8,
+            2.4
+          ],
+          "yaw_deg": 180
+        },
+        "neighbor": {
+          "action": "stand_talk",
+          "start_pos": [
+            0.75,
+            29.9,
+            2.4
+          ],
+          "end_pos": [
+            0.75,
+            29.9,
+            2.4
+          ],
+          "yaw_deg": 180
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "neighbor",
+          "text": "Minh... đứng im đó, đừng cử động!",
+          "fx": "clean",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "landlady",
+          "text": "Cậu giỏi lắm, không quay đầu thật... Nhưng sao cậu lại dẫn cả thứ đó vào chung hành lang với tôi?",
+          "fx": "whisper_reverb",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "camera_shot": "twist_orbit_reveal",
+      "door_state": "locked",
+      "crimson_twist": true,
+      "camera_shake": 0.028,
+      "sfx": "stinger",
+      "bgm_mood": "climax",
+      "lead_pause": 0.15,
+      "tail_pause": 0.3,
+      "actor_actions": {
+        "minh": {
+          "action": "freeze_stop",
+          "start_pos": [
+            0.0,
+            21.2,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            21.2,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "loom_behind_reach",
+          "start_pos": [
+            0.24,
+            20.35,
+            0.0
+          ],
+          "end_pos": [
+            0.2,
+            20.55,
+            0.0
+          ],
+          "yaw_deg": 0
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ánh đèn hành lang bỗng nhấp nháy đỏ rực. Ngay sát sau vai tôi, một bàn tay dài ngoẵng lạnh ngắt từ từ giơ lên.",
+          "fx": "clean",
+          "pause_after": 0.22
+        },
+        {
+          "speaker": "mother_entity",
+          "text": "Con ngoan lắm... cuối cùng mẹ cũng vào được nhà với con rồi...",
+          "fx": "whisper_reverb",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "camera_shot": "closeup_minh_eyes",
+      "door_state": "locked",
+      "crimson_twist": true,
+      "camera_shake": 0.015,
+      "sfx": "heartbeat",
+      "bgm_mood": "climax",
+      "lead_pause": 0.1,
+      "tail_pause": 0.25,
+      "actor_actions": {
+        "minh": {
+          "action": "freeze_stop",
+          "start_pos": [
+            0.0,
+            21.2,
+            0.0
+          ],
+          "end_pos": [
+            0.0,
+            21.2,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "loom_behind_reach",
+          "start_pos": [
+            0.2,
+            20.55,
+            0.0
+          ],
+          "end_pos": [
+            0.2,
+            20.55,
+            0.0
+          ],
+          "yaw_deg": 0
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hóa ra nó chưa từng đứng ngoài cửa. Ngay khoảnh khắc tôi không quay đầu mà bước tiếp, nó đã nhập thẳng vào bóng của tôi và cùng bước qua ngưỡng cửa.",
+          "fx": "clean",
+          "pause_after": 0.18
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "camera_shot": "outro_pullback",
+      "door_state": "ajar_outro",
+      "crimson_twist": false,
+      "sfx": "creak",
+      "bgm_mood": "outro",
+      "lead_pause": 0.18,
+      "tail_pause": 1.1,
+      "actor_actions": {
+        "minh": {
+          "action": "hidden"
+        },
+        "landlady": {
+          "action": "hidden"
+        },
+        "neighbor": {
+          "action": "hidden"
+        },
+        "shadow": {
+          "action": "hidden"
+        }
+      },
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu một ngày bạn lạc vào thị trấn sương mù này, đừng chỉ nhớ ba điều luật trên giấy. Trước khi khóa cửa bước vào nhà, hãy cúi xuống đếm kỹ xem dưới chân mình có mấy cái bóng.",
+          "fx": "clean",
+          "pause_after": 0.2
+        }
+      ]
+    }
+  ]
+}

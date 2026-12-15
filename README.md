@@ -1,37 +1,26 @@
-# VPS Shorts Factory (v4 Blender 3D Movie Engine)
+# VPS Shorts Factory (v5 Studio 3D Movie Engine)
 
-Hệ thống tự động sản xuất **phim ngắn hoạt hình 3D kinh dị (9:16)** chuẩn TikTok / YouTube Shorts / FB Reels — **100% mã nguồn mở, chạy ngay trên VPS GPU NVIDIA (0 đồng API)**:
-- **Phim 3D thật bằng Blender 4.2 LTS Headless:** Nhân vật có khung xương đi bộ, khựng lại, quay đầu, đóng sập cửa gỗ, gạt chốt khóa sắt, bước ra từ cửa tầng trên, ánh đèn đường sương mù nhấp nháy và bóng đen vươn tay phía sau lưng — **không lặp động tác, không méo mặt, 100% đồng nhất bối cảnh từ đầu tới cuối**.
-- **Đa giọng hội thoại tiếng Việt (`VieNeu-TTS`) + Nhép miệng khớp lời nói:** Dẫn chuyện (`Thiện Minh`), Nhân vật chính (`Hải Đăng`), Bà chủ trọ (`Ngọc Linh` + `whisper_reverb`), Tiếng gọi ngoài ngõ (`Trúc Ly` + `distant_echo`), tự động tính sóng âm để mấp máy môi 3D và chớp mắt tự nhiên.
-- **Nhạc nền, SFX & Phụ đề CapCut:** Tự động mix BGM kinh dị + tiếng bước/gõ cửa/chốt khóa + phụ đề đổi màu theo nhân vật đang nói.
+Hệ thống tự động sản xuất **phim hoạt hình 3D kinh dị dài 4–7 phút (hoặc bản dọc 9:16 cho TikTok / Shorts / Reels)** — **100% mã nguồn mở, chạy ngay trên VPS GPU NVIDIA (0 đồng API)**:
+- **Khung xương 3D chuẩn giải phẫu & 5 phòng nối liền nhau (`Blender 4.2 LTS`):** Đã sửa triệt để lỗi cổ lơ lửng, đầu quay ngược 180°, khủy tay/đầu gối gập ngược; nâng cấp tạo hình 4 nhân vật (*Minh*, *Bà chủ trọ*, *Hùng*, *Bóng đen*) với cổ áo, mũi, lông mày, tóc lớp, kính, giày; nối thông 5 khu vực (*Trạm xe buýt & Ngõ sương mù* → *Cổng nhà trọ* → *Hành lang* → *Phòng ngủ có giường/bàn/cửa sổ/tủ quần áo* → *Cầu thang tầng trên*).
+- **Render nhanh bằng `BLENDER_EEVEE_NEXT` (NVIDIA EGL / Xvfb) + tự fallback sang `CYCLES` GPU:** Phim dài hơn nhưng render nhanh gấp nhiều lần so với Cycles.
+- **Đa giọng hội thoại tiếng Việt (`VieNeu-TTS`) + Nhép miệng khớp sóng âm:** 5 vai giọng thật (`Thiện Minh`, `Hải Đăng`, `Ngọc Linh`, `Thanh Bình`, `Trúc Ly`) + hiệu ứng `whisper_reverb` / `distant_echo` + phụ đề đổi màu theo nhân vật.
 
 ---
 
-## Chạy Phim 3D chỉ 1 lệnh trên VPS (GPU 1 — RTX 2070 SUPER)
+## Chạy Phim 3D 5–6 phút chỉ 1 lệnh trên VPS
 
 ```bash
 cd /mnt/hdd2/qtech/vps-shorts-factory
 git pull
 chmod +x *.sh
 
-# Chạy full phim 3D (tự tải Blender 4.2 ~330MB ở lần đầu, rồi render phim hoàn chỉnh):
-./run_3d_movie_pipeline.sh
+# Xuất bản 16:9 (YouTube) chạy ngầm trong tmux:
+(tmux kill-session -t movie3d 2>/dev/null || true) && tmux new-session -d -s movie3d "cd /mnt/hdd2/qtech/vps-shorts-factory && ./run_3d_movie_pipeline.sh 2>&1 | tee /mnt/hdd2/qtech/movie_3d.log"
+
+# Hoặc xuất bản dọc 9:16 (TikTok / Shorts / FB Reels):
+# ASPECT_RATIO=9:16 ./run_3d_movie_pipeline.sh
 ```
 
-### Tùy chọn nhanh
-* **Render siêu nhanh bằng EEVEE-Next (~1–3 phút/phim):**
-  ```bash
-  BLENDER_ENGINE=EEVEE ./run_3d_movie_pipeline.sh
-  ```
-* **Chạy trên GPU 0 (`RTX A4000`):**
-  ```bash
-  GPU_ID=0 ./run_3d_movie_pipeline.sh
-  ```
-* **Chạy hàng loạt nhiều kịch bản phim 3D (`scripts/*_3d_movie.json`):**
-  ```bash
-  ./run_3d_movie_pipeline.sh --batch scripts/
-  ```
+> **Nâng cấp nhân vật về sau:** Chỉ cần thả file `.glb` hoặc `.fbx` vào `blender_3d/models/<role>.glb` (`minh.glb`, `landlady.glb`, `neighbor.glb`, `shadow.glb`).
 
-File phim thành phẩm xuất tại: `shorts_pipeline/output/shorts_o_thi_tran_nay_3d_movie.mp4`.
-
-*(Các chế độ ảnh AI 2.5D cũ vẫn được giữ nguyên trong `run_full_pipeline.sh` và `run_dual_gpu_pipeline.sh` nếu cần).*
+File phim thành phẩm xuất tại: `shorts_pipeline/output/movie_o_thi_tran_nay_6min_3d.mp4`.

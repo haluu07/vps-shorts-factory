@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-command v4 Blender 3D Movie Engine on GPU VPS (default GPU 1 = RTX 2070 SUPER)
+# One-command v5 Studio 3D Movie Engine on GPU VPS (default: EEVEE-Next fast + 6-7 min multi-voice horror)
 # Usage:
-#   ./run_3d_movie_pipeline.sh                                      # Render scripts/shorts_o_thi_tran_nay_3d_movie.json
+#   ./run_3d_movie_pipeline.sh                                      # Render 6-7 min 16:9 3D horror movie
+#   ASPECT_RATIO=9:16 ./run_3d_movie_pipeline.sh                    # Render vertical 9:16 for TikTok / Shorts / FB Reels
 #   ./run_3d_movie_pipeline.sh scripts/my_3d_movie.json             # Render a specific 3D movie script
 #   ./run_3d_movie_pipeline.sh --batch scripts/                     # Batch render all *_3d_movie.json scripts
-#   BLENDER_ENGINE=EEVEE ./run_3d_movie_pipeline.sh                 # Ultra-fast EEVEE-Next render
+#   BLENDER_ENGINE=CYCLES ./run_3d_movie_pipeline.sh                # Force Cycles OPTIX/CUDA ray-tracing
 #   GPU_ID=0 ./run_3d_movie_pipeline.sh                             # Run on GPU 0 (RTX A4000)
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-1}"
-BLENDER_ENGINE="${BLENDER_ENGINE:-CYCLES}"
+BLENDER_ENGINE="${BLENDER_ENGINE:-EEVEE}"
 SAMPLES="${SAMPLES:-16}"
-RENDER_W="${RENDER_W:-720}"
-RENDER_H="${RENDER_H:-1280}"
+ASPECT_RATIO="${ASPECT_RATIO:-}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
 REF_AUDIO="${REF_AUDIO:-}"
 
@@ -25,6 +25,7 @@ fi
 
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES="$GPU_ID"
+export NVIDIA_DRIVER_CAPABILITIES="${NVIDIA_DRIVER_CAPABILITIES:-compute,graphics,utility}"
 
 if [ ! -x "$ROOT_DIR/tools/blender/blender" ]; then
   echo "=== [0/2] Blender missing -> running setup_blender_vps.sh ==="
@@ -40,7 +41,7 @@ if command -v nvidia-smi >/dev/null 2>&1; then
   echo "=== Target GPU [$GPU_ID]: $(nvidia-smi --id="$GPU_ID" --query-gpu=name,memory.used,memory.free,memory.total --format=csv,noheader 2>/dev/null || true) ==="
 fi
 
-TARGET_ARGS=("scripts/shorts_o_thi_tran_nay_3d_movie.json")
+TARGET_ARGS=("scripts/movie_o_thi_tran_nay_6min_3d_movie.json")
 if [ "$#" -gt 0 ]; then
   TARGET_ARGS=("$@")
 fi
@@ -55,11 +56,10 @@ fi
   --blender-bin "$ROOT_DIR/tools/blender/blender" \
   --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
   --engine "$BLENDER_ENGINE" \
-  --width "$RENDER_W" \
-  --height "$RENDER_H" \
   --samples "$SAMPLES" \
   --tts-engine "$TTS_ENGINE" \
   --gpu "$GPU_ID" \
+  ${ASPECT_RATIO:+--aspect "$ASPECT_RATIO"} \
   ${REF_AUDIO:+--ref-audio "$REF_AUDIO"}
 
 echo "=== 3D Movie Output ==="

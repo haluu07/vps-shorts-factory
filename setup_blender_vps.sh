@@ -18,6 +18,7 @@ if command -v apt-get >/dev/null 2>&1; then
   $SUDO apt-get update -y
   $SUDO apt-get install -y --no-install-recommends \
     wget xz-utils xvfb libxi6 libgomp1 libgl1 libglib2.0-0 \
+    libglvnd0 libegl1 libgles2 libgl1-mesa-dri \
     libxrender1 libxfixes3 libxxf86vm1 libxkbcommon0 libsm6 libice6
 fi
 
