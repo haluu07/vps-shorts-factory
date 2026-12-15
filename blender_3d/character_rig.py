@@ -111,108 +111,176 @@ def _maybe_import_dropin_model(role: str) -> bpy.types.Object | None:
 
 
 def build_character_rig(role: str) -> dict[str, Any]:
-    """Create a sculpted, gap-free stylized 3D humanoid rig (`minh`, `landlady`, `neighbor`, `shadow`)."""
+    """Create a sculpted, distinct 3D humanoid rig with articulated face (`minh`, `landlady`, `neighbor`, `shadow`)."""
     _ = _maybe_import_dropin_model(role)  # reserved for future armature retargeting
 
+    lip_mat = make_material(f"{role}Lips", (0.48, 0.24, 0.22, 1.0), roughness=0.45)
+    teeth_mat = make_material(f"{role}Teeth", (0.93, 0.91, 0.86, 1.0), roughness=0.28)
+    metal_mat = make_material(f"{role}Metal", (0.68, 0.70, 0.74, 1.0), roughness=0.28, metallic=0.85)
+
     if role == "minh":
-        skin = make_material("MinhSkin", (0.78, 0.61, 0.50, 1.0), roughness=0.52)
-        top = make_material("MinhJacket", (0.10, 0.11, 0.15, 1.0), roughness=0.75)
-        accent = make_material("MinhTee", (0.58, 0.60, 0.65, 1.0), roughness=0.80)
-        pants = make_material("MinhJeans", (0.06, 0.08, 0.13, 1.0), roughness=0.82)
-        hair = make_material("MinhHair", (0.025, 0.025, 0.03, 1.0), roughness=0.42)
-        shoe_mat = make_material("MinhShoes", (0.15, 0.15, 0.17, 1.0), roughness=0.6)
-        eye_mat = make_material("MinhEyes", (0.94, 0.94, 0.96, 1.0), roughness=0.12)
-        pupil_mat = make_material("MinhPupils", (0.03, 0.03, 0.04, 1.0), roughness=0.1)
-        mouth_mat = make_material("MinhMouth", (0.20, 0.06, 0.06, 1.0), roughness=0.4)
-        height_scale, shoulder_w, arm_len, leg_len = 1.0, 0.40, 0.56, 0.78
+        skin = make_material("MinhSkin", (0.79, 0.62, 0.51, 1.0), roughness=0.50)
+        top = make_material("MinhJacket", (0.10, 0.12, 0.17, 1.0), roughness=0.72)
+        accent = make_material("MinhTee", (0.76, 0.78, 0.80, 1.0), roughness=0.80)
+        pants = make_material("MinhJeans", (0.06, 0.08, 0.14, 1.0), roughness=0.82)
+        hair = make_material("MinhHair", (0.025, 0.025, 0.032, 1.0), roughness=0.40)
+        shoe_mat = make_material("MinhShoes", (0.18, 0.18, 0.20, 1.0), roughness=0.55)
+        eye_mat = make_material("MinhEyes", (0.95, 0.95, 0.97, 1.0), roughness=0.10)
+        iris_mat = make_material("MinhIris", (0.15, 0.09, 0.06, 1.0), roughness=0.15)
+        pupil_mat = make_material("MinhPupils", (0.02, 0.02, 0.03, 1.0), roughness=0.08)
+        mouth_mat = make_material("MinhMouth", (0.16, 0.04, 0.05, 1.0), roughness=0.42)
+        height_scale, shoulder_w, arm_len, leg_len = 1.0, 0.39, 0.56, 0.78
     elif role == "landlady":
-        skin = make_material("LanSkin", (0.68, 0.55, 0.47, 1.0), roughness=0.62)
-        top = make_material("LanBaBa", (0.16, 0.09, 0.06, 1.0), roughness=0.80)
-        accent = make_material("LanCollar", (0.24, 0.15, 0.10, 1.0), roughness=0.80)
+        skin = make_material("LanSkin", (0.66, 0.53, 0.45, 1.0), roughness=0.68)
+        top = make_material("LanBaBa", (0.22, 0.09, 0.10, 1.0), roughness=0.78)
+        accent = make_material("LanCollar", (0.42, 0.33, 0.25, 1.0), roughness=0.78)
         pants = make_material("LanPants", (0.04, 0.04, 0.05, 1.0), roughness=0.85)
-        hair = make_material("LanSilverHair", (0.52, 0.53, 0.56, 1.0), roughness=0.52)
-        shoe_mat = make_material("LanShoes", (0.06, 0.04, 0.03, 1.0), roughness=0.7)
-        eye_mat = make_material("LanEyes", (0.90, 0.88, 0.84, 1.0), roughness=0.15)
-        pupil_mat = make_material("LanPupils", (0.02, 0.02, 0.02, 1.0), roughness=0.1)
-        mouth_mat = make_material("LanMouth", (0.16, 0.04, 0.04, 1.0), roughness=0.4)
-        height_scale, shoulder_w, arm_len, leg_len = 0.94, 0.35, 0.52, 0.74
+        hair = make_material("LanSilverHair", (0.56, 0.57, 0.60, 1.0), roughness=0.48)
+        shoe_mat = make_material("LanShoes", (0.07, 0.05, 0.04, 1.0), roughness=0.68)
+        eye_mat = make_material("LanEyes", (0.91, 0.89, 0.85, 1.0), roughness=0.14)
+        iris_mat = make_material("LanIris", (0.18, 0.13, 0.09, 1.0), roughness=0.18)
+        pupil_mat = make_material("LanPupils", (0.02, 0.02, 0.02, 1.0), roughness=0.10)
+        mouth_mat = make_material("LanMouth", (0.14, 0.04, 0.04, 1.0), roughness=0.42)
+        lip_mat = make_material("LanLips", (0.40, 0.19, 0.18, 1.0), roughness=0.52)
+        height_scale, shoulder_w, arm_len, leg_len = 0.93, 0.34, 0.52, 0.74
     elif role == "neighbor":  # Hùng
-        skin = make_material("HungSkin", (0.74, 0.58, 0.47, 1.0), roughness=0.55)
-        top = make_material("HungJacket", (0.08, 0.16, 0.12, 1.0), roughness=0.76)
-        accent = make_material("HungShirt", (0.20, 0.22, 0.24, 1.0), roughness=0.82)
-        pants = make_material("HungPants", (0.08, 0.07, 0.06, 1.0), roughness=0.82)
+        skin = make_material("HungSkin", (0.71, 0.54, 0.43, 1.0), roughness=0.58)
+        top = make_material("HungJacket", (0.11, 0.21, 0.13, 1.0), roughness=0.75)
+        accent = make_material("HungShirt", (0.18, 0.19, 0.21, 1.0), roughness=0.82)
+        pants = make_material("HungPants", (0.09, 0.08, 0.07, 1.0), roughness=0.82)
         hair = make_material("HungHair", (0.03, 0.025, 0.02, 1.0), roughness=0.45)
         shoe_mat = make_material("HungShoes", (0.10, 0.10, 0.11, 1.0), roughness=0.65)
-        eye_mat = make_material("HungEyes", (0.92, 0.92, 0.94, 1.0), roughness=0.14)
-        pupil_mat = make_material("HungPupils", (0.03, 0.03, 0.03, 1.0), roughness=0.1)
-        mouth_mat = make_material("HungMouth", (0.18, 0.05, 0.05, 1.0), roughness=0.4)
-        height_scale, shoulder_w, arm_len, leg_len = 1.03, 0.43, 0.57, 0.80
+        eye_mat = make_material("HungEyes", (0.93, 0.93, 0.95, 1.0), roughness=0.12)
+        iris_mat = make_material("HungIris", (0.12, 0.08, 0.05, 1.0), roughness=0.16)
+        pupil_mat = make_material("HungPupils", (0.02, 0.02, 0.02, 1.0), roughness=0.08)
+        mouth_mat = make_material("HungMouth", (0.16, 0.05, 0.05, 1.0), roughness=0.40)
+        height_scale, shoulder_w, arm_len, leg_len = 1.04, 0.44, 0.58, 0.80
     else:  # shadow
-        pitch = make_material("ShadowSkin", (0.015, 0.015, 0.02, 1.0), roughness=0.85)
-        skin = top = accent = pants = hair = shoe_mat = mouth_mat = pitch
+        pitch = make_material("ShadowSkin", (0.012, 0.012, 0.018, 1.0), roughness=0.90)
+        skin = top = accent = pants = hair = shoe_mat = mouth_mat = lip_mat = teeth_mat = metal_mat = pitch
         eye_mat = make_material(
             "ShadowGlowEye",
-            (0.95, 0.95, 1.0, 1.0),
+            (0.92, 0.97, 1.0, 1.0),
             roughness=0.1,
-            **{"Emission Color": (0.85, 0.92, 1.0, 1.0), "Emission Strength": 15.0},
+            **{"Emission Color": (0.75, 0.92, 1.0, 1.0), "Emission Strength": 18.0},
         )
-        pupil_mat = eye_mat
-        height_scale, shoulder_w, arm_len, leg_len = 1.24, 0.44, 0.84, 0.96
+        iris_mat = eye_mat
+        pupil_mat = pitch
+        height_scale, shoulder_w, arm_len, leg_len = 1.24, 0.43, 0.84, 0.96
 
     root = _empty(f"{role}_Root", (0.0, 0.0, -40.0))
     root.scale = (height_scale, height_scale, height_scale)
 
     pelvis = _empty(f"{role}_Pelvis", (0.0, 0.0, leg_len + 0.05), parent=root)
-    _sculpted_box(f"{role}_Hips", (0.29, 0.19, 0.16), (0.0, 0.0, 0.0), pants, pelvis)
-    _sculpted_box(f"{role}_Belt", (0.30, 0.20, 0.045), (0.0, 0.0, 0.07), shoe_mat, pelvis, bevel_w=0.01)
+    hips_w = 0.27 if role == "landlady" else (0.31 if role == "neighbor" else 0.29)
+    _sculpted_box(f"{role}_Hips", (hips_w, 0.19, 0.16), (0.0, 0.0, 0.0), pants, pelvis)
+    _sculpted_box(f"{role}_Belt", (hips_w + 0.01, 0.20, 0.045), (0.0, 0.0, 0.07), shoe_mat, pelvis, bevel_w=0.01)
 
     torso = _empty(f"{role}_Torso", (0.0, 0.0, 0.08), parent=pelvis)
     _sculpted_box(f"{role}_Chest", (shoulder_w, 0.22, 0.44), (0.0, 0.0, 0.23), top, torso, bevel_w=0.04)
-    # Inner shirt & jacket collar for depth
-    _sculpted_box(f"{role}_InnerShirt", (0.14, 0.23, 0.36), (0.0, 0.01, 0.24), accent, torso, bevel_w=0.015)
+    _sculpted_box(f"{role}_InnerShirt", (0.13, 0.232, 0.36), (0.0, 0.01, 0.24), accent, torso, bevel_w=0.015)
     _cyl(f"{role}_Collar", 0.095, 0.06, (0.0, 0.0, 0.45), top, torso)
 
     # SOLID TAPERED NECK overlapping chest (Z=0.40) and head (Z=0.58) -> NEVER FLOATS!
-    _cyl(f"{role}_Neck", 0.058, 0.20, (0.0, 0.0, 0.50), skin, torso)
+    _cyl(f"{role}_Neck", 0.056 if role != "landlady" else 0.050, 0.20, (0.0, 0.0, 0.50), skin, torso)
 
     if role == "minh":
         _sculpted_box("minh_Backpack", (0.26, 0.13, 0.34), (0.0, -0.17, 0.24), pants, torso, bevel_w=0.03)
+        _sculpted_box("minh_StrapL", (0.04, 0.24, 0.34), (-0.11, 0.01, 0.26), pants, torso, bevel_w=0.008)
+        _sculpted_box("minh_StrapR", (0.04, 0.24, 0.34), (0.11, 0.01, 0.26), pants, torso, bevel_w=0.008)
         _sculpted_box("minh_Hood", (0.22, 0.13, 0.11), (0.0, -0.11, 0.44), top, torso, bevel_w=0.03)
+        _sculpted_box("minh_ZipL", (0.012, 0.012, 0.36), (-0.066, 0.122, 0.24), metal_mat, torso, bevel_w=0.003)
+        _sculpted_box("minh_ZipR", (0.012, 0.012, 0.36), (0.066, 0.122, 0.24), metal_mat, torso, bevel_w=0.003)
+    elif role == "landlady":
+        shawl_mat = make_material("LanShawl", (0.09, 0.07, 0.08, 1.0), roughness=0.86)
+        _sculpted_box("lan_Shawl", (0.37, 0.245, 0.09), (0.0, -0.01, 0.40), shawl_mat, torso, bevel_w=0.025, rot=(0.0, 0.06, 0.0))
+        for idx, bz in enumerate((0.36, 0.28, 0.20, 0.12)):
+            _sphere(f"lan_Btn{idx}", (0.016, 0.012, 0.016), (0.0, 0.125, bz), accent, torso)
+    elif role == "neighbor":
+        _sculpted_box("hung_PocketL", (0.095, 0.022, 0.105), (-0.125, 0.115, 0.31), top, torso, bevel_w=0.008)
+        _sculpted_box("hung_PocketR", (0.095, 0.022, 0.105), (0.125, 0.115, 0.31), top, torso, bevel_w=0.008)
+    else:  # shadow tattered wisps
+        for idx, (tx, ty, tilt) in enumerate(((-0.18, -0.08, 0.15), (0.18, -0.08, -0.15), (-0.11, -0.13, 0.08), (0.11, -0.13, -0.08))):
+            _sculpted_box(f"shadow_Tatter{idx}", (0.065, 0.02, 0.28), (tx, ty, 0.16), top, torso, bevel_w=0.005, rot=(0.12, tilt, 0.0))
 
     head = _empty(f"{role}_Head", (0.0, 0.0, 0.56), parent=torso)
-    # Sculpted cranium + jaw base
-    _sphere(f"{role}_HeadMesh", (0.22, 0.24, 0.27), (0.0, 0.01, 0.11), skin, head)
-    # Nose bridge + ears
-    _sculpted_box(f"{role}_Nose", (0.028, 0.045, 0.055), (0.0, 0.128, 0.105), skin, head, bevel_w=0.01)
-    _sphere(f"{role}_EarL", (0.025, 0.05, 0.075), (-0.11, 0.0, 0.11), skin, head)
-    _sphere(f"{role}_EarR", (0.025, 0.05, 0.075), (0.11, 0.0, 0.11), skin, head)
-
-    # Hair layers
     if role == "minh":
-        _sphere("minh_HairTop", (0.245, 0.26, 0.18), (0.0, -0.01, 0.20), hair, head)
-        _sculpted_box("minh_Bangs", (0.18, 0.07, 0.06), (0.0, 0.10, 0.21), hair, head, bevel_w=0.02, rot=(0.25, 0.0, 0.0))
-    elif role == "neighbor":
-        _sphere("hung_HairTop", (0.24, 0.25, 0.16), (0.0, -0.01, 0.20), hair, head)
-        _sculpted_box("hung_Glasses", (0.16, 0.02, 0.04), (0.0, 0.135, 0.135), shoe_mat, head, bevel_w=0.005)
+        _sphere("minh_HeadMesh", (0.205, 0.235, 0.265), (0.0, 0.01, 0.11), skin, head)
+        _sculpted_box("minh_Chin", (0.105, 0.11, 0.075), (0.0, 0.04, 0.028), skin, head, bevel_w=0.025)
     elif role == "landlady":
-        _sphere("lan_HairTop", (0.235, 0.25, 0.17), (0.0, -0.01, 0.19), hair, head)
-        _sphere("lan_Bun", (0.11, 0.11, 0.11), (0.0, -0.14, 0.15), hair, head)
+        _sphere("lan_HeadMesh", (0.19, 0.225, 0.255), (0.0, 0.01, 0.11), skin, head)
+        _sphere("lan_CheekL", (0.062, 0.055, 0.045), (-0.066, 0.082, 0.092), skin, head)
+        _sphere("lan_CheekR", (0.062, 0.055, 0.045), (0.066, 0.082, 0.092), skin, head)
+        _sculpted_box("lan_Chin", (0.085, 0.095, 0.06), (0.0, 0.042, 0.022), skin, head, bevel_w=0.02)
+    elif role == "neighbor":
+        _sphere("hung_HeadMesh", (0.225, 0.245, 0.27), (0.0, 0.01, 0.11), skin, head)
+        _sculpted_box("hung_JawBlock", (0.15, 0.145, 0.08), (0.0, 0.032, 0.030), skin, head, bevel_w=0.028)
+        stubble = make_material("HungStubble", (0.34, 0.26, 0.22, 1.0), roughness=0.78)
+        _sculpted_box("hung_Stubble", (0.125, 0.06, 0.05), (0.0, 0.088, 0.026), stubble, head, bevel_w=0.015)
+    else:
+        _sphere("shadow_HeadMesh", (0.175, 0.23, 0.305), (0.0, 0.01, 0.125), skin, head)
 
-    # Eyes, pupils, eyebrows, eyelids on +Y face side
-    _sphere(f"{role}_EyeL", (0.046, 0.026, 0.038), (-0.048, 0.115, 0.135), eye_mat, head)
-    _sphere(f"{role}_EyeR", (0.046, 0.026, 0.038), (0.048, 0.115, 0.135), eye_mat, head)
+    # Nose bridge + nostrils/tip + ears
+    nose_w = 0.034 if role == "neighbor" else 0.026
+    _sculpted_box(f"{role}_Nose", (nose_w, 0.048, 0.058), (0.0, 0.126, 0.105), skin, head, bevel_w=0.01)
+    _sphere(f"{role}_NoseTip", (nose_w + 0.008, 0.032, 0.024), (0.0, 0.140, 0.086), skin, head)
+    _sphere(f"{role}_EarL", (0.024, 0.05, 0.075), (-0.108, 0.0, 0.11), skin, head)
+    _sphere(f"{role}_EarR", (0.024, 0.05, 0.075), (0.108, 0.0, 0.11), skin, head)
+
+    # Role-specific hair & eyewear
+    if role == "minh":
+        _sphere("minh_HairTop", (0.230, 0.255, 0.175), (0.0, -0.015, 0.198), hair, head)
+        _sculpted_box("minh_BangL", (0.105, 0.075, 0.062), (-0.045, 0.102, 0.205), hair, head, bevel_w=0.02, rot=(0.24, 0.18, 0.0))
+        _sculpted_box("minh_BangR", (0.095, 0.072, 0.058), (0.050, 0.100, 0.208), hair, head, bevel_w=0.02, rot=(0.22, -0.14, 0.0))
+        _sculpted_box("minh_SideL", (0.035, 0.08, 0.11), (-0.102, 0.02, 0.145), hair, head, bevel_w=0.012)
+        _sculpted_box("minh_SideR", (0.035, 0.08, 0.11), (0.102, 0.02, 0.145), hair, head, bevel_w=0.012)
+    elif role == "neighbor":
+        _sphere("hung_HairTop", (0.232, 0.245, 0.14), (0.0, -0.015, 0.205), hair, head)
+        # Dual-rim glasses so Hùng's eyes & brows stay completely visible
+        for side, sx in (("L", -0.048), ("R", 0.048)):
+            _sculpted_box(f"hung_RimTop{side}", (0.062, 0.012, 0.007), (sx, 0.142, 0.157), shoe_mat, head, bevel_w=0.002)
+            _sculpted_box(f"hung_RimBot{side}", (0.060, 0.012, 0.006), (sx, 0.142, 0.112), shoe_mat, head, bevel_w=0.002)
+            _sculpted_box(f"hung_RimOut{side}", (0.007, 0.012, 0.048), (sx + (-0.028 if sx < 0 else 0.028), 0.142, 0.135), shoe_mat, head, bevel_w=0.002)
+            _sculpted_box(f"hung_RimIn{side}", (0.007, 0.012, 0.048), (sx + (0.028 if sx < 0 else -0.028), 0.142, 0.135), shoe_mat, head, bevel_w=0.002)
+            _sculpted_box(f"hung_Temple{side}", (0.006, 0.115, 0.006), (sx + (-0.032 if sx < 0 else 0.032), 0.082, 0.148), shoe_mat, head, bevel_w=0.002)
+        _sculpted_box("hung_Bridge", (0.038, 0.012, 0.007), (0.0, 0.143, 0.144), shoe_mat, head, bevel_w=0.002)
+    elif role == "landlady":
+        _sphere("lan_HairL", (0.145, 0.23, 0.16), (-0.035, -0.012, 0.19), hair, head)
+        _sphere("lan_HairR", (0.145, 0.23, 0.16), (0.035, -0.012, 0.19), hair, head)
+        _sphere("lan_Bun", (0.115, 0.115, 0.115), (0.0, -0.145, 0.145), hair, head)
+        pin_mat = make_material("LanHairpin", (0.28, 0.13, 0.05, 1.0), roughness=0.40)
+        _cyl("lan_Hairpin", 0.006, 0.19, (0.0, -0.155, 0.155), pin_mat, head, rot=(0.0, 1.15, 0.15))
+
+    # Eyes, irises, pupils, eyebrows, upper + lower eyelids on +Y face side
+    _sphere(f"{role}_EyeL", (0.048, 0.028, 0.038), (-0.048, 0.114, 0.135), eye_mat, head)
+    _sphere(f"{role}_EyeR", (0.048, 0.028, 0.038), (0.048, 0.114, 0.135), eye_mat, head)
+    brow_l = None
+    brow_r = None
+    iris_l = None
+    iris_r = None
+    pupil_l = None
+    pupil_r = None
     if role != "shadow":
-        _sphere(f"{role}_PupilL", (0.021, 0.018, 0.024), (-0.048, 0.126, 0.135), pupil_mat, head)
-        _sphere(f"{role}_PupilR", (0.021, 0.018, 0.024), (0.048, 0.126, 0.135), pupil_mat, head)
-        _sculpted_box(f"{role}_BrowL", (0.048, 0.02, 0.012), (-0.048, 0.126, 0.168), hair, head, bevel_w=0.004)
-        _sculpted_box(f"{role}_BrowR", (0.048, 0.02, 0.012), (0.048, 0.126, 0.168), hair, head, bevel_w=0.004)
-    lid_l = _sculpted_box(f"{role}_LidL", (0.052, 0.03, 0.04), (-0.048, 0.118, 0.155), skin, head, bevel_w=0.004)
-    lid_r = _sculpted_box(f"{role}_LidR", (0.052, 0.03, 0.04), (0.048, 0.118, 0.155), skin, head, bevel_w=0.004)
-    lid_l.scale[2] = 0.004
-    lid_r.scale[2] = 0.004
+        iris_l = _sphere(f"{role}_IrisL", (0.028, 0.016, 0.029), (-0.048, 0.123, 0.135), iris_mat, head)
+        iris_r = _sphere(f"{role}_IrisR", (0.028, 0.016, 0.029), (0.048, 0.123, 0.135), iris_mat, head)
+        pupil_l = _sphere(f"{role}_PupilL", (0.015, 0.014, 0.016), (-0.048, 0.128, 0.135), pupil_mat, head)
+        pupil_r = _sphere(f"{role}_PupilR", (0.015, 0.014, 0.016), (0.048, 0.128, 0.135), pupil_mat, head)
+        brow_l = _sculpted_box(f"{role}_BrowL", (0.054, 0.022, 0.013), (-0.048, 0.126, 0.168), hair, head, bevel_w=0.004)
+        brow_r = _sculpted_box(f"{role}_BrowR", (0.054, 0.022, 0.013), (0.048, 0.126, 0.168), hair, head, bevel_w=0.004)
+    lid_l = _sculpted_box(f"{role}_LidL", (0.054, 0.032, 0.038), (-0.048, 0.118, 0.153), skin, head, bevel_w=0.004)
+    lid_r = _sculpted_box(f"{role}_LidR", (0.054, 0.032, 0.038), (0.048, 0.118, 0.153), skin, head, bevel_w=0.004)
+    lid_l.scale[2] = 0.18
+    lid_r.scale[2] = 0.18
+    low_lid_l = _sculpted_box(f"{role}_LowLidL", (0.052, 0.030, 0.032), (-0.048, 0.118, 0.116), skin, head, bevel_w=0.004)
+    low_lid_r = _sculpted_box(f"{role}_LowLidR", (0.052, 0.030, 0.032), (0.048, 0.118, 0.116), skin, head, bevel_w=0.004)
+    low_lid_l.scale[2] = 0.16
+    low_lid_r.scale[2] = 0.16
 
     jaw = _empty(f"{role}_Jaw", (0.0, 0.112, 0.048), parent=head)
-    _sculpted_box(f"{role}_MouthMesh", (0.062, 0.025, 0.020), (0.0, 0.0, 0.0), mouth_mat, jaw, bevel_w=0.004)
+    _sculpted_box(f"{role}_MouthMesh", (0.056, 0.024, 0.022), (0.0, 0.0, 0.0), mouth_mat, jaw, bevel_w=0.004)
+    _sculpted_box(f"{role}_Teeth", (0.044, 0.014, 0.008), (0.0, 0.007, 0.005), teeth_mat, jaw, bevel_w=0.002)
+    mouth_l = _sphere(f"{role}_MouthCornerL", (0.016, 0.018, 0.014), (-0.028, 0.116, 0.048), lip_mat, head)
+    mouth_r = _sphere(f"{role}_MouthCornerR", (0.016, 0.018, 0.014), (0.028, 0.116, 0.048), lip_mat, head)
 
     # Arms + hands (elbow bends strictly forward with rot_x >= 0)
     arm_x = shoulder_w * 0.5 + 0.055
@@ -222,6 +290,11 @@ def build_character_rig(role: str) -> dict[str, Any]:
     forearm_l = _empty(f"{role}_ForearmL", (0.0, 0.0, -arm_len * 0.52), parent=arm_l)
     _cyl(f"{role}_LowerArmL", 0.042, arm_len * 0.46, (0.0, 0.0, -arm_len * 0.23), skin, forearm_l)
     _sculpted_box(f"{role}_HandL", (0.06, 0.08, 0.09), (0.0, 0.01, -arm_len * 0.48), skin, forearm_l, bevel_w=0.015)
+    if role == "neighbor":
+        _cyl("hung_Watch", 0.047, 0.025, (0.0, 0.0, -arm_len * 0.39), metal_mat, forearm_l)
+    elif role == "shadow":
+        for ci, cx in enumerate((-0.022, -0.007, 0.007, 0.022)):
+            _cyl(f"shadow_ClawL{ci}", 0.006, 0.10, (cx, 0.02, -arm_len * 0.56), skin, forearm_l, rot=(0.25, 0.0, 0.0))
 
     arm_r = _empty(f"{role}_ArmR", (arm_x, 0.0, 0.42), parent=torso)
     _sphere(f"{role}_ShoulderR", (0.11, 0.11, 0.11), (0.0, 0.0, 0.0), top, arm_r)
@@ -229,6 +302,9 @@ def build_character_rig(role: str) -> dict[str, Any]:
     forearm_r = _empty(f"{role}_ForearmR", (0.0, 0.0, -arm_len * 0.52), parent=arm_r)
     _cyl(f"{role}_LowerArmR", 0.042, arm_len * 0.46, (0.0, 0.0, -arm_len * 0.23), skin, forearm_r)
     _sculpted_box(f"{role}_HandR", (0.06, 0.08, 0.09), (0.0, 0.01, -arm_len * 0.48), skin, forearm_r, bevel_w=0.015)
+    if role == "shadow":
+        for ci, cx in enumerate((-0.022, -0.007, 0.007, 0.022)):
+            _cyl(f"shadow_ClawR{ci}", 0.006, 0.10, (cx, 0.02, -arm_len * 0.56), skin, forearm_r, rot=(0.25, 0.0, 0.0))
 
     # Legs + shoes pointing forward +Y (knee bends strictly backward with rot_x <= 0)
     leg_l = _empty(f"{role}_LegL", (-0.092, 0.0, 0.0), parent=pelvis)
@@ -250,8 +326,18 @@ def build_character_rig(role: str) -> dict[str, Any]:
         "torso": torso,
         "head": head,
         "jaw": jaw,
+        "brow_l": brow_l,
+        "brow_r": brow_r,
+        "iris_l": iris_l,
+        "iris_r": iris_r,
+        "pupil_l": pupil_l,
+        "pupil_r": pupil_r,
         "lid_l": lid_l,
         "lid_r": lid_r,
+        "low_lid_l": low_lid_l,
+        "low_lid_r": low_lid_r,
+        "mouth_l": mouth_l,
+        "mouth_r": mouth_r,
         "arm_l": arm_l,
         "forearm_l": forearm_l,
         "arm_r": arm_r,
@@ -362,6 +448,65 @@ def resolve_scene_actor_paths(
     return paths
 
 
+# expression -> (brow_dz, brow_inner_tilt_rad, lid_dz, low_lid_dz, low_lid_sz, pupil_scale, mouth_dx, mouth_dz)
+FACIAL_EXPRESSIONS: dict[str, tuple[float, float, float, float, float, float, float, float]] = {
+    "neutral": (0.0, 0.0, 0.0, 0.0, 0.16, 1.0, 0.0, 0.0),
+    "skeptical": (0.004, 0.14, -0.005, 0.005, 0.34, 0.92, -0.002, -0.003),
+    "worried": (0.010, -0.22, 0.004, -0.002, 0.14, 1.08, -0.003, -0.007),
+    "stern": (-0.008, 0.26, -0.006, 0.004, 0.32, 0.88, -0.002, -0.006),
+    "eerie_smile": (0.006, 0.06, -0.006, 0.008, 0.42, 0.72, 0.009, 0.010),
+    "shocked": (0.016, -0.10, 0.011, -0.006, 0.08, 0.74, -0.004, -0.008),
+    "terrified": (0.018, -0.26, 0.013, -0.007, 0.08, 0.65, -0.005, -0.011),
+    "relieved": (0.007, -0.08, 0.0, 0.004, 0.26, 1.04, 0.006, 0.006),
+}
+
+
+def apply_facial_expression(rig: dict[str, Any], expression: str, f_start: int, f_end: int) -> None:
+    """Animate eyebrows, upper/lower eyelids, pupils, and mouth corners for a readable expression."""
+    preset = FACIAL_EXPRESSIONS.get(expression, FACIAL_EXPRESSIONS["neutral"])
+    brow_dz, inner_tilt, lid_dz, low_dz, low_sz, p_scale, m_dx, m_dz = preset
+
+    # Subtle asymmetry on skeptical expression (one brow arched higher!)
+    l_brow_extra = 0.008 if expression == "skeptical" else 0.0
+    l_tilt = inner_tilt if expression != "skeptical" else -0.14
+
+    frames = (f_start, max(f_start, f_end - 1))
+    for frame in frames:
+        for side, sx, obj_key, tilt, extra in (
+            ("L", -0.048, "brow_l", l_tilt, l_brow_extra),
+            ("R", 0.048, "brow_r", -inner_tilt, 0.0),
+        ):
+            brow = rig.get(obj_key)
+            if brow is not None:
+                _kf_loc(brow, (sx, 0.126, 0.168 + brow_dz + extra), frame)
+                _kf_rot(brow, (0.0, tilt, 0.0), frame)
+
+        for sx, obj_key in ((-0.048, "lid_l"), (0.048, "lid_r")):
+            lid = rig.get(obj_key)
+            if lid is not None:
+                lid.location = (sx, 0.118, 0.153 + lid_dz)
+                lid.keyframe_insert(data_path="location", frame=frame)
+
+        for sx, obj_key in ((-0.048, "low_lid_l"), (0.048, "low_lid_r")):
+            llid = rig.get(obj_key)
+            if llid is not None:
+                llid.location = (sx, 0.118, 0.116 + low_dz)
+                llid.keyframe_insert(data_path="location", frame=frame)
+                llid.scale[2] = low_sz
+                llid.keyframe_insert(data_path="scale", index=2, frame=frame)
+
+        for obj_key in ("pupil_l", "pupil_r"):
+            pup = rig.get(obj_key)
+            if pup is not None:
+                pup.scale = (p_scale, 1.0, p_scale)
+                pup.keyframe_insert(data_path="scale", frame=frame)
+
+        for sx_sign, obj_key in ((-1.0, "mouth_l"), (1.0, "mouth_r")):
+            mc = rig.get(obj_key)
+            if mc is not None:
+                _kf_loc(mc, (sx_sign * (0.028 + m_dx), 0.116, 0.048 + m_dz), frame)
+
+
 def apply_character_action(
     rig: dict[str, Any],
     spec: dict[str, Any],
@@ -391,6 +536,7 @@ def apply_character_action(
     _kf_rot(root, (0.0, 0.0, yaw_rad), f_start)
     _kf_rot(root, (0.0, 0.0, yaw_rad), f_end)
     _reset_neutral_pose(rig, f_start)
+    apply_facial_expression(rig, str(spec.get("expression", "neutral")), f_start, f_end)
 
     dur_frames = max(1, f_end - f_start)
     step = max(3, fps // 6)
@@ -606,9 +752,9 @@ def apply_audio_lipsync_and_blinks(
     offset = 17 if rig["role"] == "minh" else 39
     for bf in range(offset, total_frames - 4, blink_interval):
         for lid in (lid_l, lid_r):
-            lid.scale[2] = 0.004
+            lid.scale[2] = 0.18
             lid.keyframe_insert(data_path="scale", index=2, frame=bf)
-            lid.scale[2] = 0.050
+            lid.scale[2] = 0.95
             lid.keyframe_insert(data_path="scale", index=2, frame=bf + 2)
-            lid.scale[2] = 0.004
+            lid.scale[2] = 0.18
             lid.keyframe_insert(data_path="scale", index=2, frame=bf + 4)

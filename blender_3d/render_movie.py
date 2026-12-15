@@ -83,7 +83,7 @@ def _configure_render(engine: str, width: int, height: int, samples: int, fps: i
             for attr, val in (
                 ("taa_render_samples", max(12, samples)),
                 ("use_volumetric_lights", True),
-                ("volumetric_start", 0.5),
+                ("volumetric_start", 2.2),
                 ("volumetric_end", 36.0),
                 ("use_shadow_jitter_overblur", False),
             ):
@@ -137,10 +137,19 @@ def _create_camera() -> tuple[bpy.types.Object, bpy.types.Object]:
     cam_data.clip_end = 120.0
     cam_data.dof.use_dof = True
     cam_data.dof.focus_object = target
-    cam_data.dof.aperture_fstop = 2.8
+    cam_data.dof.aperture_fstop = 5.6
 
     cam_obj = bpy.data.objects.new("MainCamera", cam_data)
     bpy.context.collection.objects.link(cam_obj)
+
+    fill_data = bpy.data.lights.new("CamFaceLight", type="AREA")
+    fill_data.color = (1.0, 0.94, 0.88)
+    fill_data.energy = 14.0
+    fill_data.size = 0.9
+    fill_obj = bpy.data.objects.new("CamFaceLight", fill_data)
+    bpy.context.collection.objects.link(fill_obj)
+    fill_obj.parent = cam_obj
+    fill_obj.location = (-0.35, 0.45, -0.25)
 
     con = cam_obj.constraints.new(type="TRACK_TO")
     con.target = target
@@ -304,8 +313,24 @@ def main() -> int:
             lipsync_map[role].append(seg)
     for role, rig in rigs.items():
         apply_audio_lipsync_and_blinks(rig, lipsync_map[role], total_frames, fps)
-        for obj_key in ("root", "pelvis", "torso", "head"):
-            enforce_linear_fcurves(rig[obj_key])
+        for obj_key in (
+            "root",
+            "pelvis",
+            "torso",
+            "head",
+            "brow_l",
+            "brow_r",
+            "lid_l",
+            "lid_r",
+            "low_lid_l",
+            "low_lid_r",
+            "mouth_l",
+            "mouth_r",
+            "pupil_l",
+            "pupil_r",
+        ):
+            if rig.get(obj_key) is not None:
+                enforce_linear_fcurves(rig[obj_key])
 
     enforce_linear_fcurves(cam)
     enforce_linear_fcurves(cam_target)

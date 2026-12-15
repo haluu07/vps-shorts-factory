@@ -131,7 +131,13 @@ def render_3d_movie(
     aspect = aspect_override or cfg.get("aspect_ratio", "16:9")
     if aspect not in ASPECT_RENDER_SIZES:
         raise ValueError(f"Unsupported aspect_ratio '{aspect}', expected {list(ASPECT_RENDER_SIZES)}")
-    (def_rw, def_rh), (out_w, out_h) = ASPECT_RENDER_SIZES[aspect]
+    if engine == "EEVEE":
+        chosen_engine, cmd_prefix, run_env = _probe_eevee_cmd(blender_exe)
+    else:
+        chosen_engine, cmd_prefix, run_env = "CYCLES", [], os.environ.copy()
+
+    (cycles_rw, cycles_rh), (out_w, out_h) = ASPECT_RENDER_SIZES[aspect]
+    def_rw, def_rh = (out_w, out_h) if chosen_engine == "EEVEE" else (cycles_rw, cycles_rh)
     render_w = render_w_override or def_rw
     render_h = render_h_override or def_rh
 
@@ -265,11 +271,6 @@ def render_3d_movie(
         subtitle_overlay=cfg.get("subtitle_overlay", ""),
     )
 
-    if engine == "EEVEE":
-        chosen_engine, cmd_prefix, run_env = _probe_eevee_cmd(blender_exe)
-    else:
-        chosen_engine, cmd_prefix, run_env = "CYCLES", [], os.environ.copy()
-
     print(f"[{slug}] 4/5 Rendering 3D animated film in Blender ({chosen_engine}, {render_w}x{render_h}, {samples} samples)...")
     blender_cmd = [
         *cmd_prefix,
@@ -306,7 +307,7 @@ def render_3d_movie(
         "-i",
         master_wav.name,
         "-vf",
-        f"scale={out_w}:{out_h}:flags=lanczos,ass={ass_path.name}",
+        f"scale={out_w}:{out_h}:flags=lanczos,unsharp=3:3:0.45:3:3:0.0,ass={ass_path.name}",
         "-c:v",
         "libx264",
         "-preset",

@@ -158,7 +158,7 @@ def setup_night_world() -> None:
 
     vol = nt.nodes.new("ShaderNodeVolumeScatter")
     vol.inputs["Color"].default_value = (0.35, 0.55, 0.68, 1.0)
-    vol.inputs["Density"].default_value = 0.0085
+    vol.inputs["Density"].default_value = 0.005
     vol.inputs["Anisotropy"].default_value = 0.45
 
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
