@@ -1742,12 +1742,12 @@
         "landlady": {
           "action": "upstairs_emerge",
           "start_pos": [
-            0.0,
+            -0.25,
             30.9,
             2.4
           ],
           "end_pos": [
-            0.0,
+            -0.25,
             29.8,
             2.4
           ],
@@ -1756,12 +1756,12 @@
         "neighbor": {
           "action": "stand_talk",
           "start_pos": [
-            0.75,
+            0.8,
             29.9,
             2.4
           ],
           "end_pos": [
-            0.75,
+            0.8,
             29.9,
             2.4
           ],
@@ -1796,12 +1796,12 @@
         "landlady": {
           "action": "stand_talk",
           "start_pos": [
-            0.0,
+            -0.25,
             29.8,
             2.4
           ],
           "end_pos": [
-            0.0,
+            -0.25,
             29.8,
             2.4
           ],
@@ -1810,12 +1810,12 @@
         "neighbor": {
           "action": "stand_talk",
           "start_pos": [
-            0.75,
+            0.8,
             29.9,
             2.4
           ],
           "end_pos": [
-            0.75,
+            0.8,
             29.9,
             2.4
           ],
@@ -1874,13 +1874,13 @@
         "shadow": {
           "action": "loom_behind_reach",
           "start_pos": [
-            0.24,
-            20.35,
+            0.28,
+            20.22,
             0.0
           ],
           "end_pos": [
-            0.2,
-            20.55,
+            0.26,
+            20.36,
             0.0
           ],
           "yaw_deg": 0
@@ -1935,13 +1935,13 @@
         "shadow": {
           "action": "loom_behind_reach",
           "start_pos": [
-            0.2,
-            20.55,
+            0.26,
+            20.36,
             0.0
           ],
           "end_pos": [
-            0.2,
-            20.55,
+            0.26,
+            20.36,
             0.0
           ],
           "yaw_deg": 0

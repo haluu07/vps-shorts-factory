@@ -23,6 +23,8 @@ from character_rig import (  # noqa: E402
     apply_audio_lipsync_and_blinks,
     apply_character_action,
     build_character_rig,
+    enforce_linear_fcurves,
+    resolve_scene_actor_paths,
 )
 from scene_builder import (  # noqa: E402
     animate_environment_effects,
@@ -282,8 +284,16 @@ def main() -> int:
         set_crimson_twist_keyframes(env_refs, bool(sc.get("crimson_twist", False)), f0, f1)
 
         actor_actions = sc.get("actor_actions", {})
+        resolved_paths = resolve_scene_actor_paths(actor_actions, f0, f1, step=max(2, fps // 6))
         for role, rig in rigs.items():
-            apply_character_action(rig, actor_actions.get(role, {"action": "hidden"}), f0, f1, fps)
+            apply_character_action(
+                rig,
+                actor_actions.get(role, {"action": "hidden"}),
+                f0,
+                f1,
+                fps,
+                resolved_path=resolved_paths.get(role),
+            )
 
         animate_camera_shot(cam, cam_target, sc, f0, f1, fps)
 
@@ -294,6 +304,14 @@ def main() -> int:
             lipsync_map[role].append(seg)
     for role, rig in rigs.items():
         apply_audio_lipsync_and_blinks(rig, lipsync_map[role], total_frames, fps)
+        for obj_key in ("root", "pelvis", "torso", "head"):
+            enforce_linear_fcurves(rig[obj_key])
+
+    enforce_linear_fcurves(cam)
+    enforce_linear_fcurves(cam_target)
+    for ref_key in ("front_door_pivot", "front_door_bolt", "bedroom_door_pivot", "closet_door_pivot", "upstairs_door_pivot"):
+        if ref_key in env_refs:
+            enforce_linear_fcurves(env_refs[ref_key])
 
     _configure_render(args.engine, args.width, args.height, args.samples, fps, total_frames)
 

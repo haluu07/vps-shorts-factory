@@ -289,12 +289,86 @@ def _reset_neutral_pose(rig: dict[str, Any], frame: int) -> None:
         _kf_rot(rig[key], (0.0, 0.0, 0.0), frame)
 
 
+def enforce_linear_fcurves(obj: bpy.types.Object) -> None:
+    """Force LINEAR keyframe interpolation on an object to eliminate Bezier overshoot across cuts."""
+    if not obj or not obj.animation_data or not obj.animation_data.action:
+        return
+    for fc in obj.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+
+
+def resolve_scene_actor_paths(
+    actor_actions: dict[str, dict[str, Any]],
+    f_start: int,
+    f_end: int,
+    step: int,
+) -> dict[str, list[tuple[int, tuple[float, float, float]]]]:
+    """Per-frame 3D collision solver preventing any two active characters from intersecting."""
+    active_roles = [r for r, spec in actor_actions.items() if spec.get("action", "hidden") != "hidden"]
+    if not active_roles:
+        return {}
+
+    frames = list(range(f_start, f_end + 1, max(1, step)))
+    if frames[-1] != f_end:
+        frames.append(f_end)
+
+    paths: dict[str, list[tuple[int, tuple[float, float, float]]]] = {r: [] for r in active_roles}
+    denom = float(max(1, f_end - f_start))
+
+    for f in frames:
+        t = (f - f_start) / denom
+        pos_map: dict[str, list[float]] = {}
+        for r in active_roles:
+            spec = actor_actions[r]
+            s = spec.get("start_pos", (0.0, 0.0, 0.0))
+            e = spec.get("end_pos", s)
+            pos_map[r] = [
+                float(s[0]) + (float(e[0]) - float(s[0])) * t,
+                float(s[1]) + (float(e[1]) - float(s[1])) * t,
+                float(s[2]) + (float(e[2]) - float(s[2])) * t,
+            ]
+
+        # Iterative pairwise separation on same floor (abs(dz) < 1.2m)
+        for _ in range(3):
+            for i in range(len(active_roles)):
+                for j in range(i + 1, len(active_roles)):
+                    r1, r2 = active_roles[i], active_roles[j]
+                    p1, p2 = pos_map[r1], pos_map[r2]
+                    if abs(p1[2] - p2[2]) >= 1.2:
+                        continue
+                    min_dist = 0.84 if ("shadow" in (r1, r2)) else 0.90
+                    dx = p2[0] - p1[0]
+                    dy = p2[1] - p1[1]
+                    dist = math.hypot(dx, dy)
+                    if dist < min_dist:
+                        if dist < 1e-4:
+                            ux, uy = 1.0, 0.0
+                        else:
+                            ux, uy = dx / dist, dy / dist
+                        push = (min_dist - dist) * 0.52
+                        p1[0] -= ux * push
+                        p1[1] -= uy * push
+                        p2[0] += ux * push
+                        p2[1] += uy * push
+                        # Keep actors inside boarding hallway X walls if in hallway
+                        for p in (p1, p2):
+                            if 18.0 <= p[1] <= 31.4 and p[0] <= 1.7:
+                                p[0] = max(-1.45, min(1.45, p[0]))
+
+        for r in active_roles:
+            paths[r].append((f, (pos_map[r][0], pos_map[r][1], pos_map[r][2])))
+
+    return paths
+
+
 def apply_character_action(
     rig: dict[str, Any],
     spec: dict[str, Any],
     f_start: int,
     f_end: int,
     fps: int,
+    resolved_path: list[tuple[int, tuple[float, float, float]]] | None = None,
 ) -> None:
     """Apply anatomically verified procedural acting across [f_start, f_end]."""
     action = spec.get("action", "hidden")
@@ -308,8 +382,12 @@ def apply_character_action(
     end_pos = tuple(float(v) for v in spec.get("end_pos", start_pos))
     yaw_rad = math.radians(float(spec.get("yaw_deg", 0.0)))
 
-    _kf_loc(root, start_pos, f_start)
-    _kf_loc(root, end_pos, f_end)
+    if resolved_path:
+        for rf, rpos in resolved_path:
+            _kf_loc(root, rpos, rf)
+    else:
+        _kf_loc(root, start_pos, f_start)
+        _kf_loc(root, end_pos, f_end)
     _kf_rot(root, (0.0, 0.0, yaw_rad), f_start)
     _kf_rot(root, (0.0, 0.0, yaw_rad), f_end)
     _reset_neutral_pose(rig, f_start)
