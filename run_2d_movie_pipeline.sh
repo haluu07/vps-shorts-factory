@@ -11,7 +11,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-0}"
-AI_BG="${AI_BG:-1}"
+AI_BG="${AI_BG:-0}"
 BG_MODEL="${BG_MODEL:-Lykon/dreamshaper-8}"
 ASPECT_RATIO="${ASPECT_RATIO:-}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"

@@ -7,6 +7,12 @@
 export const VALID_ENVIRONMENTS = new Set([
   "misty_pine_pass",
   "guard_post_interior",
+  "guard_post_desk",
+  "guard_post_door_porch",
+  "guard_post_clock_wall",
+  "guard_post_floor_dry",
+  "mountain_ravine_storm",
+  "dawn_memorial_pass",
   "graveyard_shack",
   "interior_beam",
   "village_bamboo_road",
@@ -20,8 +26,18 @@ export function getSceneRimColor(sceneSpec) {
     return "rgba(255, 78, 78, 0.58)";
   }
   const env = (sceneSpec && sceneSpec.environment) || "misty_pine_pass";
-  if (env === "guard_post_interior" || env === "interior_beam") {
+  if (
+    env === "guard_post_interior" ||
+    env === "guard_post_desk" ||
+    env === "guard_post_door_porch" ||
+    env === "guard_post_clock_wall" ||
+    env === "guard_post_floor_dry" ||
+    env === "interior_beam"
+  ) {
     return "rgba(255, 212, 138, 0.48)";
+  }
+  if (env === "dawn_memorial_pass") {
+    return "rgba(255, 218, 175, 0.46)";
   }
   if (env === "foggy_alley") {
     return "rgba(255, 198, 118, 0.42)";
@@ -692,6 +708,23 @@ function _drawMistyPinePass(ctx, W, H, cam, t) {
   ctx.beginPath();
   ctx.arc(wx + ww * 0.5, wy + wh * 0.5, 130, 0, Math.PI * 2);
   ctx.fill();
+
+  // Roadside KM 47 milestone marker beside road on left edge
+  const mx2 = W * 0.36 - px * 0.62;
+  const my2 = H * 0.78;
+  ctx.fillStyle = "#d9dce0";
+  ctx.strokeStyle = "#101218";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(mx2 - 18, my2 - 42, 36, 48, [12, 12, 2, 2]);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#c93636";
+  ctx.fillRect(mx2 - 18, my2 - 36, 36, 12);
+  ctx.fillStyle = "#161920";
+  ctx.font = "bold 12px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("47", mx2, my2 - 10);
 }
 
 function _drawGuardPostInterior(ctx, W, H, cam, t, crimson) {
@@ -768,15 +801,391 @@ function _drawGuardPostInterior(ctx, W, H, cam, t, crimson) {
   ctx.fill();
 }
 
+function _drawGuardPostDesk(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  ctx.fillStyle = crimson ? "#240a0e" : "#1f1812";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(10, 8, 6, 0.55)";
+  ctx.lineWidth = 3;
+  for (let y = 36; y < H * 0.68; y += 64) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Warm timber desk filling lower strip; group props cleanly on right side clear of left-third character
+  const deskY = H * 0.74;
+  const dg = ctx.createLinearGradient(0, deskY, 0, H);
+  dg.addColorStop(0, "#463423");
+  dg.addColorStop(0.28, "#332418");
+  dg.addColorStop(1, "#1c130c");
+  ctx.fillStyle = dg;
+  ctx.fillRect(0, deskY, W, H - deskY);
+  ctx.strokeStyle = "#100c08";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, deskY); ctx.lineTo(W, deskY); ctx.stroke();
+
+  // Warm overhead desk lamp cone over right table props
+  const lx = W * 0.74 - px * 0.35;
+  const cg = ctx.createRadialGradient(lx, H * 0.32, 16, lx, deskY + 30, W * 0.38);
+  cg.addColorStop(0, crimson ? "rgba(255, 65, 65, 0.42)" : "rgba(255, 206, 120, 0.44)");
+  cg.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = cg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Open torn logbook on right side of desk
+  const bx = W * 0.79 - px * 0.5;
+  const by = deskY + 18;
+  ctx.fillStyle = "#cfc6b2";
+  ctx.strokeStyle = "#161412";
+  ctx.lineWidth = 3;
+  ctx.fillRect(bx - 114, by, 108, 72);
+  ctx.strokeRect(bx - 114, by, 108, 72);
+  ctx.beginPath();
+  ctx.moveTo(bx, by); ctx.lineTo(bx + 108, by); ctx.lineTo(bx + 108, by + 46);
+  ctx.lineTo(bx + 58, by + 70); ctx.lineTo(bx, by + 72); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#a32222";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(bx + 14, by + 20); ctx.lineTo(bx + 82, by + 24);
+  ctx.moveTo(bx + 14, by + 36); ctx.lineTo(bx + 68, by + 38); ctx.stroke();
+
+  // Rugged VHF table radio on desk center-right with green glow dial + blinking red LED
+  const rx = W * 0.54 - px * 0.48;
+  const ry = deskY - 56;
+  ctx.fillStyle = "#1d222b";
+  ctx.strokeStyle = "#0b0d12";
+  ctx.lineWidth = 3.5;
+  ctx.fillRect(rx, ry, 124, 78);
+  ctx.strokeRect(rx, ry, 124, 78);
+  ctx.beginPath(); ctx.moveTo(rx + 20, ry); ctx.lineTo(rx + 20, ry - 86);
+  ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = "#48cf78";
+  ctx.fillRect(rx + 18, ry + 16, 62, 20);
+  ctx.fillStyle = (Math.sin(t * 7) > 0) ? "#ff3e3e" : "#4a1212";
+  ctx.beginPath(); ctx.arc(rx + 100, ry + 26, 6, 0, Math.PI * 2); ctx.fill();
+
+  // Steaming porcelain tea mug next to radio (completely clear of left character!)
+  const mx = W * 0.66 - px * 0.5;
+  const my = deskY - 12;
+  ctx.fillStyle = "#b8afa2";
+  ctx.fillRect(mx, my, 36, 40);
+  ctx.strokeStyle = "#141210";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(mx, my, 36, 40);
+  ctx.strokeStyle = "rgba(230, 236, 240, 0.35)";
+  ctx.lineWidth = 2.6;
+  for (const dx of [10, 24]) {
+    ctx.beginPath();
+    ctx.moveTo(mx + dx, my - 6);
+    ctx.quadraticCurveTo(mx + dx + Math.sin(t * 2 + dx) * 10, my - 28, mx + dx - 4, my - 52);
+    ctx.stroke();
+  }
+}
+
+function _drawGuardPostDoorPorch(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  ctx.fillStyle = crimson ? "#240a0e" : "#211912";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#110d0a";
+  ctx.lineWidth = 3;
+
+  // Rain-streaked left corner glass window pane showing wet misty porch outside
+  const wx = W * 0.14 - px * 0.35;
+  const wy = H * 0.18;
+  const ww = W * 0.24;
+  const wh = H * 0.46;
+  const ext = ctx.createLinearGradient(0, wy, 0, wy + wh);
+  ext.addColorStop(0, "#0b1420");
+  ext.addColorStop(0.6, "#1a2733");
+  ext.addColorStop(1, "#2c2822");
+  ctx.fillStyle = ext;
+  ctx.fillRect(wx, wy, ww, wh);
+  // Outside rain streaks through left glass
+  ctx.strokeStyle = "rgba(180, 210, 235, 0.28)";
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < 16; i++) {
+    const rx = wx + ((i * 53 + t * 40) % ww);
+    const ry = wy + ((i * 71 + t * 240) % (wh - 20));
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 18); ctx.stroke();
+  }
+  ctx.strokeStyle = "#14100d";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(wx, wy, ww, wh);
+
+  // Heavy wooden cabin front door + iron slide bolt
+  const dx = W * 0.48 - px * 0.42;
+  const dy = H * 0.10;
+  const dw = W * 0.32;
+  const dh = H * 0.80;
+  ctx.fillStyle = "#3c2a1c";
+  ctx.fillRect(dx, dy, dw, dh);
+  ctx.strokeRect(dx, dy, dw, dh);
+  for (let i = 1; i <= 4; i++) {
+    ctx.beginPath(); ctx.moveTo(dx + (dw * i) / 5, dy); ctx.lineTo(dx + (dw * i) / 5, dy + dh);
+    ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  // Heavy iron bolt bar
+  ctx.fillStyle = "#525861";
+  ctx.fillRect(dx - 16, H * 0.48, 86, 18);
+  ctx.strokeRect(dx - 16, H * 0.48, 86, 18);
+
+  // Warm porch lantern amber glow
+  const pg = ctx.createRadialGradient(wx + ww * 0.5, wy + wh * 0.85, 8, wx + ww * 0.5, wy + wh * 0.8, 170);
+  pg.addColorStop(0, "rgba(255, 198, 98, 0.45)");
+  pg.addColorStop(1, "rgba(255, 198, 98, 0)");
+  ctx.fillStyle = pg;
+  ctx.fillRect(wx, wy, ww, wh);
+}
+
+function _drawGuardPostClockWall(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  ctx.fillStyle = crimson ? "#260b0f" : "#241c15";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(10, 8, 6, 0.55)";
+  ctx.lineWidth = 3;
+  for (let y = 36; y < H; y += 68) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // Framed topographic mountain terrain map on left wall
+  const mx = W * 0.12 - px * 0.35;
+  const my = H * 0.20;
+  const mw = W * 0.24;
+  const mh = H * 0.34;
+  ctx.fillStyle = "#c8beaa";
+  ctx.strokeStyle = "#161210";
+  ctx.lineWidth = 6;
+  ctx.fillRect(mx, my, mw, mh);
+  ctx.strokeRect(mx, my, mw, mh);
+  // Contour rings & mountain symbols
+  ctx.strokeStyle = "rgba(60, 52, 42, 0.35)";
+  ctx.lineWidth = 1.8;
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.ellipse(mx + mw * 0.45, my + mh * 0.48, mw * 0.12 * i, mh * 0.10 * i, 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = "#8a2b22";
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(mx + 25, my + mh * 0.78);
+  ctx.quadraticCurveTo(mx + mw * 0.48, my + mh * 0.22, mx + mw * 0.86, my + mh * 0.62);
+  ctx.stroke();
+  // Red pin marking KM 47 guard post
+  ctx.fillStyle = "#c92a2a";
+  ctx.beginPath();
+  ctx.arc(mx + mw * 0.48, my + mh * 0.42, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Large vintage pendulum wall clock on East wall (animated swinging pendulum + hands near 12:00)
+  const cx = W * 0.72 - px * 0.40;
+  const cy = H * 0.30;
+  // Wooden pendulum case
+  ctx.fillStyle = "#3a2718";
+  ctx.strokeStyle = "#120e0b";
+  ctx.lineWidth = 5;
+  ctx.fillRect(cx - 46, cy + 40, 92, 190);
+  ctx.strokeRect(cx - 46, cy + 40, 92, 190);
+  ctx.fillStyle = "#17110c";
+  ctx.fillRect(cx - 28, cy + 68, 56, 138);
+  const swing = Math.sin(t * 3.1) * 0.22;
+  ctx.save();
+  ctx.translate(cx, cy + 68);
+  ctx.rotate(swing);
+  ctx.strokeStyle = "#c8a45a";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 108); ctx.stroke();
+  ctx.fillStyle = "#d9b462";
+  ctx.beginPath(); ctx.arc(0, 114, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Clock dial
+  ctx.beginPath(); ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+  ctx.fillStyle = "#e3ddd0"; ctx.fill();
+  ctx.lineWidth = 7; ctx.strokeStyle = "#4d3522"; ctx.stroke();
+  ctx.strokeStyle = "#161412";
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 48); ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - 12, cy - 52); ctx.stroke();
+
+  const wg = ctx.createRadialGradient(cx, cy, 20, cx, cy, W * 0.45);
+  wg.addColorStop(0, crimson ? "rgba(255, 50, 50, 0.34)" : "rgba(255, 206, 120, 0.28)");
+  wg.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = wg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function _drawGuardPostFloorDry(ctx, W, H, cam, t) {
+  const px = cam.x;
+  ctx.fillStyle = "#1d1611";
+  ctx.fillRect(0, 0, W, H * 0.56);
+
+  // Back wooden doorway
+  const dx = W * 0.44 - px * 0.35;
+  ctx.fillStyle = "#2e2016";
+  ctx.strokeStyle = "#100c08";
+  ctx.lineWidth = 4;
+  ctx.fillRect(dx, H * 0.14, W * 0.18, H * 0.42);
+  ctx.strokeRect(dx, H * 0.14, W * 0.18, H * 0.42);
+
+  // Perspective bone-dry wooden floorboards
+  const fg = ctx.createLinearGradient(0, H * 0.56, 0, H);
+  fg.addColorStop(0, "#38291d");
+  fg.addColorStop(1, "#241910");
+  ctx.fillStyle = fg;
+  ctx.fillRect(0, H * 0.56, W, H * 0.44);
+  ctx.strokeStyle = "rgba(15, 10, 6, 0.72)";
+  ctx.lineWidth = 2.6;
+  for (let i = -5; i <= 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 + i * W * 0.08 - px * 0.35, H * 0.56);
+    ctx.lineTo(W * 0.5 + i * W * 0.22 - px * 0.65, H);
+    ctx.stroke();
+  }
+
+  // Warm kerosene heating stove glowing on left
+  const sx = W * 0.18 - px * 0.45;
+  const sy = H * 0.46;
+  ctx.fillStyle = "#22262c";
+  ctx.fillRect(sx, sy, 84, 130);
+  ctx.strokeRect(sx, sy, 84, 130);
+  const flick = 0.75 + 0.25 * Math.sin(t * 8);
+  const hg = ctx.createRadialGradient(sx + 42, sy + 72, 8, sx + 42, sy + 72, 210);
+  hg.addColorStop(0, `rgba(255, 148, 52, ${0.65 * flick})`);
+  hg.addColorStop(1, "rgba(255, 148, 52, 0)");
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#ff9933";
+  ctx.fillRect(sx + 22, sy + 52, 40, 32);
+}
+
+function _drawMountainRavineStorm(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+  sky.addColorStop(0, crimson ? "#26090e" : "#08101a");
+  sky.addColorStop(1, crimson ? "#45111a" : "#1c2c3c");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H * 0.55);
+
+  _drawSoftClouds(ctx, W, H, t, px);
+
+  // Distant jagged cliff ridges falling into ravine
+  const horY = H * 0.52;
+  ctx.fillStyle = "#101922";
+  ctx.beginPath();
+  ctx.moveTo(0, horY + 40);
+  ctx.lineTo(W * 0.28 - px * 0.2, H * 0.34);
+  ctx.lineTo(W * 0.56 - px * 0.2, H * 0.58);
+  ctx.lineTo(W * 0.85 - px * 0.2, H * 0.30);
+  ctx.lineTo(W, H * 0.44);
+  ctx.lineTo(W, H); ctx.lineTo(0, H);
+  ctx.closePath();
+  ctx.fill();
+
+  // Deep swirling mist filling ravine bottom
+  const mg = ctx.createLinearGradient(0, H * 0.48, 0, H);
+  mg.addColorStop(0, "rgba(120, 145, 170, 0)");
+  mg.addColorStop(0.55, "rgba(130, 155, 175, 0.24)");
+  mg.addColorStop(1, "#0d131a");
+  ctx.fillStyle = mg;
+  ctx.fillRect(0, H * 0.48, W, H * 0.52);
+
+  // Faint flickering wreck headlights glowing deep in misty ravine
+  const flick = Math.sin(t * 14) > -0.4 ? 0.8 : 0.2;
+  for (const hx of [W * 0.66 - px * 0.35, W * 0.69 - px * 0.35]) {
+    const hg = ctx.createRadialGradient(hx, H * 0.72, 2, hx, H * 0.72, 52);
+    hg.addColorStop(0, `rgba(255, 226, 150, ${0.65 * flick})`);
+    hg.addColorStop(1, "rgba(255, 226, 150, 0)");
+    ctx.fillStyle = hg;
+    ctx.beginPath(); ctx.arc(hx, H * 0.72, 52, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Steep asphalt edge + bent steel highway guardrail in foreground left/center
+  ctx.fillStyle = "#1b2128";
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.64);
+  ctx.quadraticCurveTo(W * 0.42, H * 0.68, W * 0.58 - px * 0.5, H);
+  ctx.lineTo(0, H);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle = "#b9c0c9";
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(0, H * 0.62);
+  ctx.quadraticCurveTo(W * 0.34, H * 0.66, W * 0.46 - px * 0.5, H * 0.84);
+  ctx.stroke();
+}
+
+function _drawDawnMemorialPass(ctx, W, H, cam, t) {
+  const px = cam.x;
+  // Peaceful blue-gold morning twilight breaking over the mountain pass
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+  sky.addColorStop(0, "#182b42");
+  sky.addColorStop(0.6, "#46637a");
+  sky.addColorStop(1, "#c88d5e");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H * 0.58);
+
+  // Soft morning horizon mist glow
+  const horY = H * 0.56;
+  for (let i = 0; i < 10; i++) {
+    const tx = W * (-0.02 + i * 0.12) - px * 0.30;
+    _drawPineTree(ctx, tx, horY + 10, H * (0.28 + (i % 3) * 0.05), i, t, "#142022");
+  }
+
+  ctx.fillStyle = "#1b251f";
+  ctx.fillRect(0, horY, W, H - horY);
+
+  // Winding wet asphalt road
+  ctx.beginPath();
+  ctx.moveTo(W * 0.46 - px * 0.4, horY); ctx.lineTo(W * 0.54 - px * 0.4, horY);
+  ctx.lineTo(W * 0.78 - px * 0.75, H); ctx.lineTo(W * 0.22 - px * 0.75, H);
+  ctx.closePath();
+  ctx.fillStyle = "#2b3238";
+  ctx.fill();
+
+  // Roadside memorial stone & solar orange warning blinker on right
+  const sx = W * 0.20 - px * 0.55;
+  ctx.fillStyle = "#626a73";
+  ctx.strokeStyle = "#14181e";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(sx - 26, H * 0.68, 52, 72, [10, 10, 2, 2]); ctx.fill(); ctx.stroke();
+  for (const dx of [-6, 0, 6]) {
+    ctx.strokeStyle = "#6e5138"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx + dx, H * 0.76); ctx.lineTo(sx + dx, H * 0.72); ctx.stroke();
+    ctx.fillStyle = "#ff5b28"; ctx.beginPath(); ctx.arc(sx + dx, H * 0.72, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const px2 = W * 0.78 - px * 0.55;
+  ctx.strokeStyle = "#2c333d"; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(px2, H * 0.78); ctx.lineTo(px2, H * 0.44); ctx.stroke();
+  const blink = 0.5 + 0.5 * Math.sin(t * 4.5);
+  const bg = ctx.createRadialGradient(px2, H * 0.44, 4, px2, H * 0.44, 65);
+  bg.addColorStop(0, `rgba(255, 165, 45, ${0.8 * blink})`);
+  bg.addColorStop(1, "rgba(255, 165, 45, 0)");
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.arc(px2, H * 0.44, 65, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffb84d";
+  ctx.beginPath(); ctx.arc(px2, H * 0.44, 7, 0, Math.PI * 2); ctx.fill();
+}
+
 export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t) {
   const env = sceneSpec.environment || "misty_pine_pass";
+  const crimson = Boolean(sceneSpec.crimson_twist);
   if (env === "misty_pine_pass") _drawMistyPinePass(ctx, W, H, cam, t);
-  else if (env === "guard_post_interior") _drawGuardPostInterior(ctx, W, H, cam, t, Boolean(sceneSpec.crimson_twist));
+  else if (env === "guard_post_interior") _drawGuardPostInterior(ctx, W, H, cam, t, crimson);
+  else if (env === "guard_post_desk") _drawGuardPostDesk(ctx, W, H, cam, t, crimson);
+  else if (env === "guard_post_door_porch") _drawGuardPostDoorPorch(ctx, W, H, cam, t, crimson);
+  else if (env === "guard_post_clock_wall") _drawGuardPostClockWall(ctx, W, H, cam, t, crimson);
+  else if (env === "guard_post_floor_dry") _drawGuardPostFloorDry(ctx, W, H, cam, t);
+  else if (env === "mountain_ravine_storm") _drawMountainRavineStorm(ctx, W, H, cam, t, crimson);
+  else if (env === "dawn_memorial_pass") _drawDawnMemorialPass(ctx, W, H, cam, t);
   else if (env === "graveyard_shack") _drawGraveyardShack(ctx, W, H, cam, t);
   else if (env === "interior_beam") _drawInteriorBeam(ctx, W, H, cam, t);
   else if (env === "village_bamboo_road") _drawVillageBambooRoad(ctx, W, H, cam, t);
   else if (env === "foggy_alley") _drawFoggyAlley(ctx, W, H, cam, t);
-  else if (env === "boarding_hallway") _drawBoardingHallway(ctx, W, H, cam, t, Boolean(sceneSpec.crimson_twist));
+  else if (env === "boarding_hallway") _drawBoardingHallway(ctx, W, H, cam, t, crimson);
   else _drawNightBedroom(ctx, W, H, cam, t);
 }
 
@@ -799,7 +1208,14 @@ export function drawSceneForeground(ctx, W, H, sceneSpec, cam, t) {
   }
 
   // Foreground out-of-focus dark foliage silhouettes on exterior shots
-  if (env === "misty_pine_pass" || env === "graveyard_shack" || env === "village_bamboo_road" || env === "foggy_alley") {
+  if (
+    env === "misty_pine_pass" ||
+    env === "mountain_ravine_storm" ||
+    env === "dawn_memorial_pass" ||
+    env === "graveyard_shack" ||
+    env === "village_bamboo_road" ||
+    env === "foggy_alley"
+  ) {
     ctx.fillStyle = "rgba(10, 14, 12, 0.92)";
     const fx = W * 0.96 - cam.x * 1.15;
     for (const ang of [-1.2, -0.8, -0.45, -0.15]) {
@@ -814,7 +1230,15 @@ export function drawSceneForeground(ctx, W, H, sceneSpec, cam, t) {
   }
 
   // Floating atmospheric particles (suppress falling rain drops inside roofed interiors)
-  const isIndoor = env === "guard_post_interior" || env === "interior_beam" || env === "night_bedroom" || env === "boarding_hallway";
+  const isIndoor =
+    env === "guard_post_interior" ||
+    env === "guard_post_desk" ||
+    env === "guard_post_door_porch" ||
+    env === "guard_post_clock_wall" ||
+    env === "guard_post_floor_dry" ||
+    env === "interior_beam" ||
+    env === "night_bedroom" ||
+    env === "boarding_hallway";
   if (weather === "fireflies" && !isIndoor) {
     for (let i = 0; i < 16; i++) {
       const fx = ((i * 251 + t * 18) % (W + 40)) - 20;

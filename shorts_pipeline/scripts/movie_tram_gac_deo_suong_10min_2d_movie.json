@@ -9,12 +9,34 @@
   "voice": "Thiện Minh",
   "output_file": "output/movie_tram_gac_deo_suong_v7_2d.mp4",
   "cast": {
-    "narrator": { "voice": "Thiện Minh", "fx": "narrator" },
-    "chu_nam": { "voice": "Thiền Tâm Đức", "fx": "elder_male", "char_id": "chu_nam" },
-    "kien": { "voice": "Hải Đăng", "fx": "young_male", "char_id": "kien" },
-    "chi_hanh": { "voice": "Ngọc Linh", "fx": "female", "char_id": "chi_hanh" },
-    "thuc_the": { "voice": "Trúc Ly", "fx": "ghost", "char_id": "thuc_the" },
-    "radio_voice": { "voice": "Hải Đăng", "fx": "radio_static" }
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "chu_nam": {
+      "voice": "Thiền Tâm Đức",
+      "fx": "elder_male",
+      "char_id": "chu_nam"
+    },
+    "kien": {
+      "voice": "Hải Đăng",
+      "fx": "young_male",
+      "char_id": "kien"
+    },
+    "chi_hanh": {
+      "voice": "Ngọc Linh",
+      "fx": "female",
+      "char_id": "chi_hanh"
+    },
+    "thuc_the": {
+      "voice": "Trúc Ly",
+      "fx": "ghost",
+      "char_id": "thuc_the"
+    },
+    "radio_voice": {
+      "voice": "Hải Đăng",
+      "fx": "radio_static"
+    }
   },
   "characters": {
     "kien": {
@@ -41,7 +63,10 @@
       "outfit_color": "#4f3728",
       "inner_color": "#9a8f82",
       "accent_color": "#2b1f17",
-      "face_features": ["mustache_goatee", "wrinkles"],
+      "face_features": [
+        "mustache_goatee",
+        "wrinkles"
+      ],
       "prop": "lantern",
       "scale": 1.03
     },
@@ -55,7 +80,9 @@
       "outfit_color": "#253145",
       "inner_color": "#18202c",
       "accent_color": "#c9bca9",
-      "face_features": ["eyebags"],
+      "face_features": [
+        "eyebags"
+      ],
       "prop": "umbrella",
       "scale": 0.96
     },
@@ -109,7 +136,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "walk", "expression": "neutral", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "walk",
+          "expression": "neutral",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -135,8 +167,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "stern", "facing": 1 },
-        { "char_id": "kien", "action": "idle", "expression": "skeptical", "facing": -1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -151,7 +193,7 @@
     },
     {
       "id": 4,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_door_porch",
       "bg_prompt": "close perspective inside rustic timber cabin looking toward wooden front door with heavy iron bolt lock and a small left corner glass pane showing misty night porch light",
       "camera_shot": "closeup_center",
       "transition": "cut",
@@ -162,7 +204,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "lean_in", "expression": "stern", "facing": 1 }
+        {
+          "char_id": "chu_nam",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -173,7 +220,7 @@
     },
     {
       "id": 5,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_door_porch",
       "bg_prompt": "view from inside a wooden guard post window looking downward at wet rain-soaked dark asphalt concrete threshold illuminated by dim amber bulb",
       "camera_shot": "two_shot_dialogue",
       "transition": "cut",
@@ -184,8 +231,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "worried", "facing": 1 },
-        { "char_id": "chu_nam", "action": "idle", "expression": "tired", "facing": -1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "tired",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -200,7 +257,7 @@
     },
     {
       "id": 6,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_desk",
       "bg_prompt": "closeup moody shot of an old vintage rugged VHF walkie talkie radio on a wooden timber table beside a steaming porcelain mug, dim glowing green dial 14.2 MHz, dark cabin wood shadows",
       "camera_shot": "medium_left",
       "transition": "crossfade",
@@ -211,7 +268,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "worried", "facing": 1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -222,7 +284,7 @@
     },
     {
       "id": 7,
-      "environment": "interior_beam",
+      "environment": "guard_post_desk",
       "bg_prompt": "dusty wooden study corner inside watchtower with an old forestry logbook and yellow bulb shaft slicing diagonally across timber wall",
       "camera_shot": "closeup_center",
       "transition": "cut",
@@ -233,7 +295,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "skeptical", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -248,7 +315,7 @@
     },
     {
       "id": 8,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_clock_wall",
       "bg_prompt": "dark wooden interior east wall of guard post featuring an antique round brass-rimmed pendulum wall clock mounted above stacked forestry maps, moody amber shadows",
       "camera_shot": "two_shot_dialogue",
       "transition": "cut",
@@ -260,8 +327,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "stern", "facing": 1 },
-        { "char_id": "kien", "action": "idle", "expression": "worried", "facing": -1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -276,7 +353,7 @@
     },
     {
       "id": 9,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_clock_wall",
       "bg_prompt": "dramatic macro closeup of antique round wall clock dial illuminated dimly, hands near midnight, deep moody shadows on wooden planks",
       "camera_shot": "closeup_center",
       "transition": "crossfade",
@@ -288,7 +365,12 @@
       "lead_pause": 0.3,
       "tail_pause": 0.4,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "worried", "facing": 1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -320,7 +402,7 @@
     },
     {
       "id": 11,
-      "environment": "interior_beam",
+      "environment": "guard_post_desk",
       "bg_prompt": "open handwritten forestry logbook on worn wooden table, lower half of page torn out roughly, hurried red ballpoint pen warning notes visible under warm desk lamp cone",
       "camera_shot": "medium_left",
       "transition": "crossfade",
@@ -331,7 +413,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "skeptical", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -346,7 +433,7 @@
     },
     {
       "id": 12,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_desk",
       "bg_prompt": "close view of wooden guard desk in dim stormy darkness, rugged radio transceiver crackling beside overturned coffee cup, rain pelting black windowpanes behind",
       "camera_shot": "closeup_center",
       "transition": "cut",
@@ -358,7 +445,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "look_around", "expression": "shocked", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "look_around",
+          "expression": "shocked",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -373,7 +465,7 @@
     },
     {
       "id": 13,
-      "environment": "guard_post_interior",
+      "environment": "mountain_ravine_storm",
       "bg_prompt": "moody dark macro framing of black VHF radio speaker glowing with a tiny red LED light in deep shadows of timber watchtower",
       "camera_shot": "slow_push_in",
       "transition": "flash_white",
@@ -385,7 +477,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
-        { "char_id": "kien", "action": "tremble", "expression": "terrified", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -400,7 +497,7 @@
     },
     {
       "id": 14,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_desk",
       "bg_prompt": "dark wooden tabletop inside guard post with detached black radio battery pack lying separately beside silent transceiver, tense dimly lit timber background",
       "camera_shot": "medium_left",
       "transition": "cut",
@@ -411,7 +508,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "tremble", "expression": "worried", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -426,7 +528,7 @@
     },
     {
       "id": 15,
-      "environment": "misty_pine_pass",
+      "environment": "guard_post_door_porch",
       "bg_prompt": "exterior view of wet wooden watchtower porch under pouring mountain rain at midnight, warm amber doorway lantern reflecting off dark puddle on asphalt steps",
       "camera_shot": "medium_right",
       "transition": "dip_black",
@@ -438,7 +540,12 @@
       "lead_pause": 0.3,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chi_hanh", "action": "walk", "expression": "worried", "facing": -1 }
+        {
+          "char_id": "chi_hanh",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -453,7 +560,7 @@
     },
     {
       "id": 16,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_door_porch",
       "bg_prompt": "rain-streaked left corner glass window inside watchtower looking down onto concrete doorstep soaked with rainwater puddles illuminated by warm light",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -464,8 +571,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "worried", "facing": 1 },
-        { "char_id": "chi_hanh", "action": "tremble", "expression": "worried", "facing": -1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -492,8 +609,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "relieved", "facing": 1 },
-        { "char_id": "chi_hanh", "action": "idle", "expression": "tired", "facing": -1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "tired",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -508,7 +635,7 @@
     },
     {
       "id": 18,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_floor_dry",
       "bg_prompt": "warmly lit wooden tea table and kerosene stove corner inside forestry cabin, steaming kettle and porcelain cup, rainy dark window in background",
       "camera_shot": "two_shot_dialogue",
       "transition": "cut",
@@ -519,8 +646,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chi_hanh", "action": "idle", "expression": "tired", "facing": 1 },
-        { "char_id": "kien", "action": "idle", "expression": "neutral", "facing": -1 }
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "neutral",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -535,7 +672,7 @@
     },
     {
       "id": 19,
-      "environment": "interior_beam",
+      "environment": "guard_post_desk",
       "bg_prompt": "dramatic dark timber cabin closeup with dusty golden light shaft cutting across frame, faint steam rising from steel kettle on wooden counter",
       "camera_shot": "closeup_center",
       "transition": "flash_white",
@@ -547,7 +684,12 @@
       "lead_pause": 0.3,
       "tail_pause": 0.4,
       "actors": [
-        { "char_id": "kien", "action": "tremble", "expression": "shocked", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "tremble",
+          "expression": "shocked",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -562,7 +704,7 @@
     },
     {
       "id": 20,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_floor_dry",
       "bg_prompt": "low angle shot of dark wooden floorboards inside watchtower stretching from front door to table chair, completely bone dry wood with zero wet footprints",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -573,8 +715,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chi_hanh", "action": "idle", "expression": "worried", "facing": 1 },
-        { "char_id": "kien", "action": "idle", "expression": "worried", "facing": -1 }
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -601,7 +753,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "walk", "expression": "stern", "facing": 1 }
+        {
+          "char_id": "chu_nam",
+          "action": "walk",
+          "expression": "stern",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -616,7 +773,7 @@
     },
     {
       "id": 22,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_door_porch",
       "bg_prompt": "tense dim interior wooden room near watchtower window, rain streaks shimmering against black glass outside, faint warm lantern shadows across timber planks",
       "camera_shot": "two_shot_dialogue",
       "transition": "cut",
@@ -627,8 +784,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "worried", "facing": 1 },
-        { "char_id": "chu_nam", "action": "idle", "expression": "stern", "facing": -1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "stern",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -639,7 +806,7 @@
     },
     {
       "id": 23,
-      "environment": "guard_post_interior",
+      "environment": "mountain_ravine_storm",
       "bg_prompt": "dramatic dark closeup of wooden cabin interior bathed in sudden cold blue lightning flare outside cracked window frame, deep shadows",
       "camera_shot": "closeup_center",
       "transition": "flash_white",
@@ -651,7 +818,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "tremble", "expression": "terrified", "facing": 1 }
+        {
+          "char_id": "chu_nam",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -662,7 +834,7 @@
     },
     {
       "id": 24,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_floor_dry",
       "bg_prompt": "eerie pitch dark wooden room corner lit only by dying ember stove light casting ominous long shadows upward along wood wall",
       "camera_shot": "closeup_center",
       "transition": "crossfade",
@@ -674,7 +846,12 @@
       "lead_pause": 0.3,
       "tail_pause": 0.4,
       "actors": [
-        { "char_id": "chi_hanh", "action": "idle", "expression": "eerie_smile", "facing": 1 }
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -701,8 +878,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "lean_in", "expression": "stern", "facing": 1 },
-        { "char_id": "chi_hanh", "action": "idle", "expression": "eerie_smile", "facing": -1 }
+        {
+          "char_id": "chu_nam",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -729,7 +916,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "look_around", "expression": "terrified", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "look_around",
+          "expression": "terrified",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -744,7 +936,7 @@
     },
     {
       "id": 27,
-      "environment": "misty_pine_pass",
+      "environment": "mountain_ravine_storm",
       "bg_prompt": "wet empty mountain road just outside guard tower window glowing red in emergency warning mist, dark pine shadows crowding the guardrail",
       "camera_shot": "slow_push_in",
       "transition": "flash_white",
@@ -756,7 +948,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "thuc_the", "action": "lean_in", "expression": "ghost_stare", "facing": 1 }
+        {
+          "char_id": "thuc_the",
+          "action": "lean_in",
+          "expression": "ghost_stare",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -782,8 +979,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "stern", "facing": 1 },
-        { "char_id": "kien", "action": "tremble", "expression": "terrified", "facing": -1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -798,7 +1005,7 @@
     },
     {
       "id": 29,
-      "environment": "interior_beam",
+      "environment": "guard_post_clock_wall",
       "bg_prompt": "eerie red-lit interior beam slicing across broken cabin room, dramatic horror shadows and swirling cabin dust",
       "camera_shot": "closeup_center",
       "transition": "flash_white",
@@ -810,7 +1017,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chi_hanh", "action": "tremble", "expression": "ghost_stare", "facing": 1 }
+        {
+          "char_id": "chi_hanh",
+          "action": "tremble",
+          "expression": "ghost_stare",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -833,8 +1045,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "walk", "expression": "terrified", "facing": 1 },
-        { "char_id": "thuc_the", "action": "lean_in", "expression": "ghost_stare", "facing": -1 }
+        {
+          "char_id": "kien",
+          "action": "walk",
+          "expression": "terrified",
+          "facing": 1
+        },
+        {
+          "char_id": "thuc_the",
+          "action": "lean_in",
+          "expression": "ghost_stare",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -849,7 +1071,7 @@
     },
     {
       "id": 31,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_clock_wall",
       "bg_prompt": "close view of rustic east timber wall with pendulum clock hands nearly overlapping at 12:00, dramatic crimson flickering light",
       "camera_shot": "slow_push_in",
       "transition": "crossfade",
@@ -861,7 +1083,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "shocked", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -887,8 +1114,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chi_hanh", "action": "idle", "expression": "stern", "facing": 1 },
-        { "char_id": "chu_nam", "action": "tremble", "expression": "worried", "facing": -1 }
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "chu_nam",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -903,7 +1140,7 @@
     },
     {
       "id": 33,
-      "environment": "guard_post_interior",
+      "environment": "guard_post_desk",
       "bg_prompt": "sad quiet wooden desk inside watchtower at 4 AM before dawn, kerosene lantern resting calmly beside an open red-ink forestry diary",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -914,8 +1151,18 @@
       "lead_pause": 0.3,
       "tail_pause": 0.4,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "sigh_closed", "facing": 1 },
-        { "char_id": "chi_hanh", "action": "idle", "expression": "worried", "facing": -1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -930,7 +1177,7 @@
     },
     {
       "id": 34,
-      "environment": "misty_pine_pass",
+      "environment": "dawn_memorial_pass",
       "bg_prompt": "peaceful misty early dawn breaking blue-gold over mountain pine pass km 47, storm clouds clearing above asphalt road",
       "camera_shot": "two_shot_dialogue",
       "transition": "dip_black",
@@ -941,8 +1188,18 @@
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
-        { "char_id": "chu_nam", "action": "idle", "expression": "tired", "facing": 1 },
-        { "char_id": "kien", "action": "idle", "expression": "relieved", "facing": -1 }
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": -1
+        }
       ],
       "lines": [
         {
@@ -957,7 +1214,7 @@
     },
     {
       "id": 35,
-      "environment": "interior_beam",
+      "environment": "guard_post_desk",
       "bg_prompt": "quiet sunlight dust shaft inside renovated ranger desk holding dusty broken walkie talkie with burnt internal copper coil",
       "camera_shot": "closeup_center",
       "transition": "crossfade",
@@ -969,7 +1226,12 @@
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
-        { "char_id": "kien", "action": "idle", "expression": "skeptical", "facing": 1 }
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": 1
+        }
       ],
       "lines": [
         {
@@ -984,7 +1246,7 @@
     },
     {
       "id": 36,
-      "environment": "misty_pine_pass",
+      "environment": "dawn_memorial_pass",
       "bg_prompt": "wide atmospheric night-to-dawn mountain pass road beside small roadside stone memorial and solar orange warning blinker beneath towering pines",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",
