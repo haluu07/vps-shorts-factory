@@ -1,0 +1,206 @@
+{
+  "title": "Phòng Trọ Cuối Ngõ (2D Cutout)",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 1.0,
+  "voice": "Thiện Minh",
+  "output_file": "output/movie_phong_tro_cuoi_ngo_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "minh": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "char_id": "minh"
+    },
+    "ba_lan": {
+      "voice": "Ngọc Linh",
+      "fx": "none",
+      "char_id": "ba_lan"
+    },
+    "hung": {
+      "voice": "Thanh Bình",
+      "fx": "none",
+      "char_id": "hung"
+    },
+    "bong_den": {
+      "voice": "Trúc Ly",
+      "fx": "ghost",
+      "char_id": "bong_den"
+    }
+  },
+  "characters": {
+    "minh": {
+      "name": "Minh",
+      "skin": "#8a6d5c",
+      "hair_color": "#13151d",
+      "hair_style": "parted_youth",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#1b2436",
+      "inner_color": "#d0d3d8",
+      "accent_color": "#2f3e59",
+      "face_features": ["eyebags"],
+      "prop": "notebook",
+      "scale": 1.0
+    },
+    "ba_lan": {
+      "name": "Bà Lan",
+      "skin": "#755d4e",
+      "hair_color": "#90959e",
+      "hair_style": "bun_pin",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#381e22",
+      "inner_color": "#181518",
+      "accent_color": "#cbbca9",
+      "face_features": ["wrinkles"],
+      "prop": "cane",
+      "scale": 0.94
+    },
+    "hung": {
+      "name": "Hùng",
+      "skin": "#7b604d",
+      "hair_color": "#181614",
+      "hair_style": "slick_short",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#233627",
+      "inner_color": "#383b40",
+      "accent_color": "#18241b",
+      "face_features": ["glasses", "stubble"],
+      "prop": "flashlight",
+      "scale": 1.03
+    },
+    "bong_den": {
+      "name": "Bóng Đen",
+      "skin": "#949aa3",
+      "hair_color": "#0e1015",
+      "hair_style": "hoodie_up",
+      "outfit_style": "raincoat",
+      "outfit_color": "#14161c",
+      "inner_color": "#0b0c10",
+      "accent_color": "#22252e",
+      "face_features": [],
+      "prop": null,
+      "scale": 1.08
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "foggy_alley",
+      "camera_shot": "wide_establishing",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "lead_pause": 0.3,
+      "tail_pause": 0.3,
+      "actors": [
+        { "char_id": "minh", "action": "walk", "expression": "worried", "facing": 1 }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mười một giờ đêm, tôi xách hành lý rẽ vào con ngõ nhỏ cuối thị trấn. Cả dãy nhà hai bên đều tắt đèn đóng cửa im ỉm đến rợn người."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "boarding_hallway",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        { "char_id": "ba_lan", "action": "idle", "expression": "stern", "facing": 1 },
+        { "char_id": "minh", "action": "idle", "expression": "skeptical", "facing": -1 }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_lan",
+          "text": "Cậu là Minh đúng không? Vào nhà đóng chặt chốt sắt lại. Sau mười hai giờ đêm, có ai gõ hai tiếng thì tuyệt đối đừng mở."
+        },
+        {
+          "speaker": "minh",
+          "text": "Sao phải kỹ vậy cô? Ở đây hay có trộm đêm ạ?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "boarding_hallway",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        { "char_id": "hung", "action": "lean_in", "expression": "worried", "facing": 1 },
+        { "char_id": "minh", "action": "idle", "expression": "worried", "facing": -1 }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Không phải trộm đâu cậu em. Tuần trước có đứa không nghe lời, sáng hôm sau đồ đạc còn nguyên mà người biến mất biệt."
+        },
+        {
+          "speaker": "minh",
+          "text": "Anh đừng dọa em... Em mới chuyển tới đêm đầu tiên đấy."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "night_bedroom",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "sfx": "knock_2",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        { "char_id": "minh", "action": "tremble", "expression": "shocked", "facing": 1 }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng hai giờ sáng, ngoài cửa sổ vang lên hai tiếng cào sột soạt, ngay sau đó cánh tủ quần áo khẽ bật ra một khe tối đen."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "boarding_hallway",
+      "camera_shot": "shake_horror",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.4,
+      "actors": [
+        { "char_id": "minh", "action": "tremble", "expression": "terrified", "facing": 1 },
+        { "char_id": "bong_den", "action": "lean_in", "expression": "ghost_stare", "facing": -1 }
+      ],
+      "lines": [
+        {
+          "speaker": "bong_den",
+          "text": "Sao cậu không quay lại nhìn... Khi nãy cậu vừa bước vào cửa nhưng chưa hề cài chốt."
+        }
+      ]
+    }
+  ]
+}

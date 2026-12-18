@@ -1,0 +1,630 @@
+/**
+ * Multi-layer 2.5D Parallax Vietnamese Horror Environments (@truyenkydi Style)
+ * 6 distinct environments: graveyard_shack, interior_beam, village_bamboo_road,
+ * foggy_alley, boarding_hallway, night_bedroom.
+ */
+
+export const VALID_ENVIRONMENTS = new Set([
+  "graveyard_shack",
+  "interior_beam",
+  "village_bamboo_road",
+  "foggy_alley",
+  "boarding_hallway",
+  "night_bedroom",
+]);
+
+function _drawStars(ctx, W, H, t, camX, count = 45) {
+  for (let i = 0; i < count; i++) {
+    const sx = (((i * 397.7) % W) - camX * 0.08 + W) % W;
+    const sy = ((i * 193.3) % (H * 0.46));
+    const twinkle = 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(t * 1.4 + i * 1.7));
+    ctx.fillStyle = `rgba(220, 232, 248, ${twinkle.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, (i % 3 === 0 ? 1.8 : 1.1), 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function _drawSoftClouds(ctx, W, H, t, camX) {
+  const drift = (t * 8) % (W + 400);
+  const clouds = [
+    [W * 0.36 + drift * 0.2 - camX * 0.12, H * 0.18, W * 0.26, H * 0.11, 0.16],
+    [W * 0.72 - drift * 0.15 - camX * 0.12, H * 0.15, W * 0.28, H * 0.13, 0.22],
+    [W * 0.15 + drift * 0.1 - camX * 0.10, H * 0.24, W * 0.20, H * 0.08, 0.12],
+  ];
+  for (const [cx, cy, rx, ry, alpha] of clouds) {
+    const g = ctx.createRadialGradient(0, 0, ry * 0.1, 0, 0, rx);
+    g.addColorStop(0, `rgba(170, 192, 212, ${alpha})`);
+    g.addColorStop(0.55, `rgba(170, 192, 212, ${(alpha * 0.35).toFixed(3)})`);
+    g.addColorStop(1, "rgba(170, 192, 212, 0)");
+    ctx.fillStyle = g;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / rx);
+    ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+    ctx.restore();
+  }
+}
+
+function _drawBambooCluster(ctx, baseX, baseY, height, scale, t, seed) {
+  const stalks = [-2, -1, 0, 1, 2];
+  ctx.strokeStyle = "rgba(38, 44, 34, 0.85)";
+  for (const idx of stalks) {
+    const sway = Math.sin(t * 1.15 + seed + idx * 0.8) * 10 * scale;
+    const x0 = baseX + idx * 14 * scale;
+    const tipX = baseX + idx * 52 * scale + sway;
+    const tipY = baseY - height * (0.88 + ((idx + 3) % 2) * 0.12);
+    ctx.lineWidth = 4.2 * scale;
+    ctx.beginPath();
+    ctx.moveTo(x0, baseY);
+    ctx.quadraticCurveTo(x0 + idx * 18 * scale, baseY - height * 0.55, tipX, tipY);
+    ctx.stroke();
+
+    // Bamboo leaf fans along upper stem
+    ctx.fillStyle = "rgba(34, 40, 30, 0.86)";
+    for (let k = 0.45; k <= 0.96; k += 0.17) {
+      const lx = x0 + (tipX - x0) * k;
+      const ly = baseY + (tipY - baseY) * k;
+      for (const ang of [-0.9, -0.4, 0.4, 0.9]) {
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(ang + idx * 0.15 + sway * 0.008);
+        ctx.beginPath();
+        ctx.ellipse(16 * scale, 0, 18 * scale, 3.6 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+}
+
+function _drawTombstone(ctx, x, y, s, withIncense = true) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  // Earth mound
+  ctx.beginPath();
+  ctx.ellipse(0, 14, 52, 16, 0, Math.PI, 0);
+  ctx.closePath();
+  ctx.fillStyle = "#1c2219";
+  ctx.fill();
+  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = "#111410";
+  ctx.stroke();
+
+  // Stone base slab + stele
+  ctx.beginPath();
+  ctx.roundRect(-30, 4, 60, 12, 3);
+  ctx.fillStyle = "#343b37";
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(-20, 4);
+  ctx.lineTo(-20, -44);
+  ctx.arc(0, -44, 20, Math.PI, 0);
+  ctx.lineTo(20, 4);
+  ctx.closePath();
+  ctx.fillStyle = "#3a403d";
+  ctx.fill();
+  ctx.stroke();
+
+  // Subtle carved lines
+  ctx.strokeStyle = "#242926";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -46);
+  ctx.lineTo(0, -14);
+  ctx.moveTo(-10, -34);
+  ctx.lineTo(10, -34);
+  ctx.stroke();
+
+  if (withIncense) {
+    for (const ix of [-6, 0, 6]) {
+      ctx.strokeStyle = "#5a4636";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(ix, 2);
+      ctx.lineTo(ix, -16);
+      ctx.stroke();
+      ctx.fillStyle = "#ff5b2b";
+      ctx.beginPath();
+      ctx.arc(ix, -17, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function _drawGraveyardShack(ctx, W, H, cam, t) {
+  const px = cam.x;
+  // 1. Deep night sky
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+  sky.addColorStop(0, "#0b111a");
+  sky.addColorStop(0.65, "#192634");
+  sky.addColorStop(1, "#2a3840");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H * 0.56);
+
+  _drawStars(ctx, W, H, t, px, 48);
+  _drawSoftClouds(ctx, W, H, t, px);
+
+  // 2. Bamboo silhouettes along horizon
+  const horizonY = H * 0.54;
+  for (let i = 0; i < 6; i++) {
+    const bx = W * (0.08 + i * 0.18) - px * 0.25;
+    _drawBambooCluster(ctx, bx, horizonY + 8, H * 0.34, W / 1920, t, i * 1.3);
+  }
+
+  // 3. Dark olive ground plane
+  const ground = ctx.createLinearGradient(0, horizonY, 0, H);
+  ground.addColorStop(0, "#212b1f");
+  ground.addColorStop(1, "#161d14");
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, horizonY, W, H - horizonY);
+
+  // Horizon mist band
+  const hMist = ctx.createLinearGradient(0, horizonY - 35, 0, horizonY + 55);
+  hMist.addColorStop(0, "rgba(110, 130, 145, 0)");
+  hMist.addColorStop(0.5, "rgba(110, 130, 145, 0.20)");
+  hMist.addColorStop(1, "rgba(110, 130, 145, 0)");
+  ctx.fillStyle = hMist;
+  ctx.fillRect(0, horizonY - 35, W, 90);
+
+  // 4. Perspective dirt cemetery path with glowing incense/candle rows
+  const pathTopX = W * 0.56 - px * 0.5;
+  const pathBotX = W * 0.44 - px * 0.72;
+  ctx.beginPath();
+  ctx.moveTo(pathTopX - W * 0.025, horizonY);
+  ctx.lineTo(pathTopX + W * 0.025, horizonY);
+  ctx.lineTo(pathBotX + W * 0.11, H);
+  ctx.lineTo(pathBotX - W * 0.11, H);
+  ctx.closePath();
+  ctx.fillStyle = "#363329";
+  ctx.fill();
+
+  for (let i = 0; i < 8; i++) {
+    const p = i / 7;
+    const py = horizonY + 18 + Math.pow(p, 1.45) * (H - horizonY - 40);
+    const cx = pathTopX + (pathBotX - pathTopX) * Math.pow(p, 1.45);
+    const halfW = W * (0.028 + Math.pow(p, 1.45) * 0.088);
+    const cH = 12 + p * 18;
+    for (const side of [-1, 1]) {
+      const ix = cx + side * halfW;
+      ctx.fillStyle = "#dbd4c4";
+      ctx.fillRect(ix - 3, py - cH, 6, cH);
+      const flick = 0.7 + 0.3 * Math.sin(t * 9 + i + side);
+      const cg = ctx.createRadialGradient(ix, py - cH, 1, ix, py - cH, 14 + p * 10);
+      cg.addColorStop(0, `rgba(255, 165, 80, ${0.85 * flick})`);
+      cg.addColorStop(1, "rgba(255, 110, 40, 0)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(ix, py - cH, 14 + p * 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Scattered tombs at varying depths (cleanly clear of wooden shack)
+  const tombs = [
+    [0.14, 0.74, 0.95], [0.47, 0.70, 0.85], [0.32, 0.88, 1.30],
+    [0.57, 0.84, 1.05], [0.22, 0.62, 0.62], [0.68, 0.60, 0.56],
+  ];
+  for (const [tx, ty, ts] of tombs) {
+    _drawTombstone(ctx, W * tx - px * (0.4 + ts * 0.25), H * ty, ts * (W / 1920), ts > 0.7);
+  }
+
+  // 5. Watchman wooden shack + swaying warm kerosene lantern (right side)
+  const sx = W * 0.78 - px * 0.65;
+  const sy = H * 0.60;
+  const sw = W * 0.24;
+  const sh = H * 0.24;
+  ctx.save();
+  // Shack body
+  ctx.fillStyle = "#483a27";
+  ctx.strokeStyle = "#161412";
+  ctx.lineWidth = 3.5;
+  ctx.fillRect(sx - sw * 0.5, sy, sw, sh);
+  ctx.strokeRect(sx - sw * 0.5, sy, sw, sh);
+  // Dark interior door/bunk on right half
+  ctx.fillStyle = "#241d15";
+  ctx.fillRect(sx + sw * 0.04, sy + sh * 0.08, sw * 0.42, sh * 0.92);
+  // Sloped corrugated roof
+  ctx.beginPath();
+  ctx.moveTo(sx - sw * 0.58, sy + 8);
+  ctx.lineTo(sx - sw * 0.50, sy - sh * 0.22);
+  ctx.lineTo(sx + sw * 0.56, sy - sh * 0.26);
+  ctx.lineTo(sx + sw * 0.52, sy + 6);
+  ctx.closePath();
+  ctx.fillStyle = "#2c343d";
+  ctx.fill();
+  ctx.stroke();
+
+  // Warm swaying kerosene lantern + atmospheric radial light
+  const lx = sx + sw * 0.02;
+  const ly = sy + sh * 0.36;
+  const lanternGlow = ctx.createRadialGradient(lx, ly, 8, lx, ly, sw * 0.85);
+  lanternGlow.addColorStop(0, "rgba(255, 222, 130, 0.72)");
+  lanternGlow.addColorStop(0.35, "rgba(235, 168, 78, 0.28)");
+  lanternGlow.addColorStop(1, "rgba(235, 168, 78, 0)");
+  ctx.fillStyle = lanternGlow;
+  ctx.beginPath();
+  ctx.arc(lx, ly, sw * 0.85, 0, Math.PI * 2);
+  ctx.fill();
+
+  const swg = Math.sin(t * 2.1) * 0.06;
+  ctx.translate(lx, sy);
+  ctx.rotate(swg);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, sh * 0.24);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.roundRect(-12, sh * 0.24, 24, 34, 8);
+  ctx.fillStyle = "#ffd97d";
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function _drawInteriorBeam(ctx, W, H, cam, t) {
+  // Rich sepia brown interior wall (matching Thang Sinh close-up shot)
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#3d3324");
+  bg.addColorStop(0.72, "#242228");
+  bg.addColorStop(1, "#181a24");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Faint ceiling rafters / diagonal lines at top
+  ctx.strokeStyle = "rgba(25, 20, 14, 0.45)";
+  ctx.lineWidth = 3;
+  for (let x = -120; x < W + 240; x += 64) {
+    ctx.beginPath();
+    ctx.moveTo(x - cam.x * 0.3, 0);
+    ctx.lineTo(x + 48 - cam.x * 0.3, H * 0.14);
+    ctx.stroke();
+  }
+
+  // Soft back ambient rim highlight behind center
+  const halo = ctx.createRadialGradient(W * 0.48, H * 0.56, 30, W * 0.48, H * 0.56, W * 0.42);
+  halo.addColorStop(0, "rgba(180, 150, 105, 0.16)");
+  halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, W, H);
+
+  // Dramatic diagonal warm light shaft cutting across right side
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(W * 0.56 - cam.x * 0.4, 0);
+  ctx.lineTo(W * 0.72 - cam.x * 0.4, 0);
+  ctx.lineTo(W * 0.94 - cam.x * 0.4, H);
+  ctx.lineTo(W * 0.68 - cam.x * 0.4, H);
+  ctx.closePath();
+  const beamG = ctx.createLinearGradient(0, 0, 0, H);
+  beamG.addColorStop(0, "rgba(255, 232, 185, 0.14)");
+  beamG.addColorStop(1, "rgba(255, 220, 170, 0.04)");
+  ctx.fillStyle = beamG;
+  ctx.fill();
+  ctx.restore();
+}
+
+function _drawVillageBambooRoad(ctx, W, H, cam, t) {
+  const px = cam.x;
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+  sky.addColorStop(0, "#0a1018");
+  sky.addColorStop(1, "#1e2c36");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H * 0.58);
+  _drawStars(ctx, W, H, t, px, 35);
+
+  // Hazy pale full moon
+  const mx = W * 0.30 - px * 0.1;
+  const my = H * 0.22;
+  const mg = ctx.createRadialGradient(mx, my, 18, mx, my, 150);
+  mg.addColorStop(0, "rgba(225, 236, 245, 0.65)");
+  mg.addColorStop(0.25, "rgba(180, 204, 224, 0.22)");
+  mg.addColorStop(1, "rgba(180, 204, 224, 0)");
+  ctx.fillStyle = mg;
+  ctx.beginPath();
+  ctx.arc(mx, my, 150, 0, Math.PI * 2);
+  ctx.fill();
+
+  const horY = H * 0.56;
+  ctx.fillStyle = "#182118";
+  ctx.fillRect(0, horY, W, H - horY);
+
+  // Winding dirt path
+  ctx.beginPath();
+  ctx.moveTo(W * 0.48 - px * 0.4, horY);
+  ctx.quadraticCurveTo(W * 0.42, H * 0.78, W * 0.34 - px * 0.7, H);
+  ctx.lineTo(W * 0.66 - px * 0.7, H);
+  ctx.quadraticCurveTo(W * 0.56, H * 0.78, W * 0.54 - px * 0.4, horY);
+  ctx.closePath();
+  ctx.fillStyle = "#2b2922";
+  ctx.fill();
+
+  // Overarching swaying bamboo clusters on left & right
+  _drawBambooCluster(ctx, W * 0.12 - px * 0.45, horY + 40, H * 0.48, (W / 1920) * 1.25, t, 0.5);
+  _drawBambooCluster(ctx, W * 0.88 - px * 0.45, horY + 40, H * 0.48, (W / 1920) * 1.25, t, 2.1);
+
+  // Roadside small brick shrine with glowing incense
+  const rx = W * 0.72 - px * 0.58;
+  const ry = H * 0.62;
+  ctx.fillStyle = "#3a322c";
+  ctx.strokeStyle = "#121318";
+  ctx.lineWidth = 3;
+  ctx.fillRect(rx - 22, ry, 44, 52);
+  ctx.strokeRect(rx - 22, ry, 44, 52);
+  ctx.beginPath();
+  ctx.moveTo(rx - 30, ry);
+  ctx.lineTo(rx, ry - 20);
+  ctx.lineTo(rx + 30, ry);
+  ctx.closePath();
+  ctx.fillStyle = "#522f24";
+  ctx.fill();
+  ctx.stroke();
+  const sg = ctx.createRadialGradient(rx, ry + 18, 2, rx, ry + 18, 55);
+  sg.addColorStop(0, "rgba(255, 110, 45, 0.6)");
+  sg.addColorStop(1, "rgba(255, 110, 45, 0)");
+  ctx.fillStyle = sg;
+  ctx.beginPath();
+  ctx.arc(rx, ry + 18, 55, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function _drawFoggyAlley(ctx, W, H, cam, t) {
+  const px = cam.x;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#0b131d");
+  bg.addColorStop(0.55, "#19242f");
+  bg.addColorStop(1, "#12181f");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Row-house silhouettes narrowing toward center
+  ctx.fillStyle = "#151c24";
+  ctx.strokeStyle = "#0b0e12";
+  ctx.lineWidth = 3;
+  for (const [bx, bw, bh] of [[-0.02, 0.24, 0.52], [0.18, 0.14, 0.36], [0.68, 0.14, 0.36], [0.80, 0.24, 0.52]]) {
+    const x = W * bx - px * 0.4;
+    const y = H * (0.62 - bh * 0.5);
+    ctx.fillRect(x, y, W * bw, H * bh);
+    ctx.strokeRect(x, y, W * bw, H * bh);
+  }
+
+  // Asphalt lane
+  ctx.beginPath();
+  ctx.moveTo(W * 0.40 - px * 0.45, H * 0.56);
+  ctx.lineTo(W * 0.60 - px * 0.45, H * 0.56);
+  ctx.lineTo(W * 0.90 - px * 0.7, H);
+  ctx.lineTo(W * 0.10 - px * 0.7, H);
+  ctx.closePath();
+  ctx.fillStyle = "#1e2329";
+  ctx.fill();
+
+  // Warm streetlamp + cone
+  const lx = W * 0.27 - px * 0.52;
+  const ly = H * 0.22;
+  ctx.strokeStyle = "#2b323b";
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(lx, H * 0.78);
+  ctx.lineTo(lx, ly);
+  ctx.lineTo(lx + 42, ly);
+  ctx.stroke();
+
+  const cone = ctx.createRadialGradient(lx + 42, ly + 8, 6, lx + 42, H * 0.55, H * 0.52);
+  cone.addColorStop(0, "rgba(255, 200, 105, 0.55)");
+  cone.addColorStop(0.5, "rgba(255, 170, 75, 0.14)");
+  cone.addColorStop(1, "rgba(255, 170, 75, 0)");
+  ctx.fillStyle = cone;
+  ctx.beginPath();
+  ctx.moveTo(lx + 32, ly + 6);
+  ctx.lineTo(lx + 210, H * 0.88);
+  ctx.lineTo(lx - 120, H * 0.88);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function _drawBoardingHallway(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  const vx = W * 0.5 - px * 0.25;
+  const vy = H * 0.42;
+
+  // Damp corridor back wall + walls
+  ctx.fillStyle = crimson ? "#260c10" : "#1f2422";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "#101314";
+  ctx.lineWidth = 3;
+  // Perspective ceiling & floor
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(vx - 110, vy - 120);
+  ctx.lineTo(vx + 110, vy - 120); ctx.lineTo(W, 0);
+  ctx.closePath();
+  ctx.fillStyle = crimson ? "#1e090c" : "#171b1a";
+  ctx.fill(); ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(0, H); ctx.lineTo(vx - 110, vy + 150);
+  ctx.lineTo(vx + 110, vy + 150); ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fillStyle = "#262825";
+  ctx.fill(); ctx.stroke();
+
+  // Perspective hallway doors on left & right walls
+  for (const [d0, d1] of [[0.14, 0.28], [0.38, 0.56]]) {
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      const xA = vx + side * (110 + d0 * W * 0.34);
+      const xB = vx + side * (110 + d1 * W * 0.34);
+      const yTopA = vy - 110 - d0 * H * 0.22;
+      const yTopB = vy - 110 - d1 * H * 0.22;
+      const yBotA = vy + 145 + d0 * H * 0.26;
+      const yBotB = vy + 145 + d1 * H * 0.26;
+      ctx.moveTo(xA, yTopA + 40);
+      ctx.lineTo(xB, yTopB + 40);
+      ctx.lineTo(xB, yBotB);
+      ctx.lineTo(xA, yBotA);
+      ctx.closePath();
+      ctx.fillStyle = "#3a291f";
+      ctx.fill();
+      ctx.stroke();
+      // Door handle
+      const hx = side === -1 ? xB - 10 : xB + 10;
+      const hy = (yTopB + yBotB) * 0.52;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#9e8855";
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  // Ceiling fluorescent tube fixture
+  ctx.fillStyle = crimson ? "#ff8888" : "#d8efe5";
+  ctx.fillRect(vx - 38, vy - 122, 76, 8);
+  ctx.strokeRect(vx - 38, vy - 122, 76, 8);
+
+  // Flickering ceiling fluorescent light
+  const flick = crimson ? (0.55 + 0.45 * Math.sin(t * 14)) : (Math.sin(t * 19) > -0.82 ? 1.0 : 0.25);
+  const lc = crimson ? `rgba(255, 50, 50, ${0.42 * flick})` : `rgba(205, 240, 225, ${0.32 * flick})`;
+  const lg = ctx.createRadialGradient(vx, vy - 135, 10, vx, vy, W * 0.52);
+  lg.addColorStop(0, lc);
+  lg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = lg;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function _drawNightBedroom(ctx, W, H, cam, t) {
+  const px = cam.x;
+  ctx.fillStyle = "#191c22";
+  ctx.fillRect(0, 0, W, H);
+
+  // Night window with iron bars on left/center
+  const wx = W * 0.24 - px * 0.4;
+  const wy = H * 0.14;
+  const ww = W * 0.26;
+  const wh = H * 0.36;
+  const winSky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+  winSky.addColorStop(0, "#0b1420");
+  winSky.addColorStop(1, "#223344");
+  ctx.fillStyle = winSky;
+  ctx.fillRect(wx, wy, ww, wh);
+  ctx.strokeStyle = "#121318";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(wx, wy, ww, wh);
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(wx + (ww * i) / 4, wy);
+    ctx.lineTo(wx + (ww * i) / 4, wy + wh);
+    ctx.stroke();
+  }
+
+  // Slightly ajar wooden wardrobe on right
+  const cx = W * 0.72 - px * 0.45;
+  ctx.fillStyle = "#36271d";
+  ctx.fillRect(cx, H * 0.16, W * 0.20, H * 0.68);
+  ctx.strokeRect(cx, H * 0.16, W * 0.20, H * 0.68);
+  // Dark crack inside wardrobe
+  ctx.fillStyle = "#08080b";
+  ctx.fillRect(cx + W * 0.08, H * 0.17, 16, H * 0.66);
+}
+
+export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t) {
+  const env = sceneSpec.environment || "graveyard_shack";
+  if (env === "graveyard_shack") _drawGraveyardShack(ctx, W, H, cam, t);
+  else if (env === "interior_beam") _drawInteriorBeam(ctx, W, H, cam, t);
+  else if (env === "village_bamboo_road") _drawVillageBambooRoad(ctx, W, H, cam, t);
+  else if (env === "foggy_alley") _drawFoggyAlley(ctx, W, H, cam, t);
+  else if (env === "boarding_hallway") _drawBoardingHallway(ctx, W, H, cam, t, Boolean(sceneSpec.crimson_twist));
+  else _drawNightBedroom(ctx, W, H, cam, t);
+}
+
+export function drawSceneForeground(ctx, W, H, sceneSpec, cam, t) {
+  const env = sceneSpec.environment || "graveyard_shack";
+  const weather = sceneSpec.weather || "mist";
+
+  // Subtle diagonal light beam overlay if requested
+  if (sceneSpec.light_beam && env !== "interior_beam") {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(W * 0.62 - cam.x * 0.3, 0);
+    ctx.lineTo(W * 0.76 - cam.x * 0.3, 0);
+    ctx.lineTo(W * 0.92 - cam.x * 0.3, H);
+    ctx.lineTo(W * 0.70 - cam.x * 0.3, H);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(255, 226, 178, 0.08)";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Foreground out-of-focus dark foliage silhouettes on exterior shots (like Image 3)
+  if (env === "graveyard_shack" || env === "village_bamboo_road" || env === "foggy_alley") {
+    ctx.fillStyle = "rgba(10, 14, 12, 0.92)";
+    const fx = W * 0.96 - cam.x * 1.15;
+    for (const ang of [-1.2, -0.8, -0.45, -0.15]) {
+      ctx.save();
+      ctx.translate(fx, H * 0.96);
+      ctx.rotate(ang + Math.sin(t * 1.8) * 0.04);
+      ctx.beginPath();
+      ctx.ellipse(-65, -24, 95, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Floating atmospheric particles (dust / fireflies / mist / rain)
+  if (weather === "fireflies") {
+    for (let i = 0; i < 16; i++) {
+      const fx = ((i * 251 + t * 18) % (W + 40)) - 20;
+      const fy = H * 0.38 + Math.sin(t * 1.3 + i * 2.1) * H * 0.22;
+      const glow = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3.1 + i));
+      ctx.fillStyle = `rgba(215, 255, 160, ${glow.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(fx, fy, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (weather === "rain") {
+    ctx.strokeStyle = "rgba(175, 205, 230, 0.22)";
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < 55; i++) {
+      const rx = ((i * 173 + t * 180) % (W + 80)) - 40;
+      const ry = ((i * 211 + t * 920) % (H + 80)) - 40;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 14, ry + 34);
+      ctx.stroke();
+    }
+  } else {
+    // Soft drifting mist / dust motes
+    for (let i = 0; i < 18; i++) {
+      const dx = ((i * 199 + t * 14) % W);
+      const dy = ((i * 143 + Math.sin(t + i) * 16) % H);
+      ctx.fillStyle = "rgba(220, 228, 235, 0.14)";
+      ctx.beginPath();
+      ctx.arc(dx, dy, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Crimson horror pulse on climax
+  if (sceneSpec.crimson_twist) {
+    const pulse = 0.10 + 0.10 * (0.5 + 0.5 * Math.sin(t * 6.0));
+    ctx.fillStyle = `rgba(180, 12, 18, ${pulse.toFixed(2)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Dark vignette + bottom subtitle contrast gradient
+  const vig = ctx.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+  vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+  vig.addColorStop(1, "rgba(4, 6, 10, 0.52)");
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  const subGrad = ctx.createLinearGradient(0, H * 0.78, 0, H);
+  subGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+  subGrad.addColorStop(1, "rgba(0, 0, 0, 0.54)");
+  ctx.fillStyle = subGrad;
+  ctx.fillRect(0, H * 0.78, W, H * 0.22);
+}

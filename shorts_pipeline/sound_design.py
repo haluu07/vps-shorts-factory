@@ -262,6 +262,41 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         mono = _smooth_lowpass(body, 0.05) * 0.55 + tail * 0.35
         return _to_stereo_pan(mono * 0.65, pan=-0.25)
 
+    if name == "shovel_dig":
+        dur = 1.4
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(108)
+        grit = rng.standard_normal(n).astype(np.float32)
+        scrape = _smooth_lowpass(grit, 0.14) * np.exp(-((t - 0.22) / 0.16) ** 2) * 0.85
+        scrape += _smooth_lowpass(grit, 0.08) * np.exp(-((t - 0.58) / 0.20) ** 2) * 0.65
+        thud = 0.55 * np.sin(2.0 * np.pi * 68.0 * t) * np.exp(-t * 5.2)
+        mono = scrape + thud
+        return _to_stereo_pan(mono * 0.65, pan=-0.15)
+
+    if name == "crickets_night":
+        dur = 2.8
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        pulse = np.maximum(0.0, np.sin(2.0 * np.pi * 16.0 * t)) * (0.5 + 0.5 * np.sin(2.0 * np.pi * 1.8 * t))
+        chirp = (
+            0.28 * np.sin(2.0 * np.pi * 4320.0 * t)
+            + 0.18 * np.sin(2.0 * np.pi * 4680.0 * t)
+        ) * pulse * np.sin(np.pi * t / dur) ** 0.5
+        return _to_stereo_pan(chirp * 0.38, pan=0.22)
+
+    if name == "thunder_distant":
+        dur = 3.2
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(77)
+        noise = rng.standard_normal(n).astype(np.float32)
+        rumble = _smooth_lowpass(noise, 0.008) * 5.5
+        sub = 0.45 * np.sin(2.0 * np.pi * 42.0 * t)
+        env = np.minimum(1.0, t / 0.18) * np.exp(-t * 0.72)
+        mono = (rumble + sub) * env
+        return _to_stereo_pan(mono * 0.78, pan=0.08)
+
     return None
 
 

@@ -11,3 +11,5 @@ __pycache__/
 *.wav
 *.mp3
 .DS_Store
+cutout_2d/node_modules/
+cutout_2d/preview/

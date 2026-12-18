@@ -1,0 +1,10 @@
+{
+  "name": "cutout-2d-horror-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2D/2.5D Vector Paper-Cutout Horror Movie Renderer (@napi-rs/canvas + FFmpeg)",
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.68"
+  }
+}
