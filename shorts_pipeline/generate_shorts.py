@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -29,7 +30,7 @@ from typing import Any
 import cv2
 import numpy as np
 
-from sound_design import mix_master_audio
+from sound_design import active_speech_rms_normalize, mix_master_audio
 
 ASPECT_PRESETS: dict[str, tuple[int, int]] = {
     "9:16": (1080, 1920),
@@ -45,9 +46,12 @@ VOICE_FX_FILTERS: dict[str, str] = {
         "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120"
     ),
     "elder_male": (
-        "aresample=48000,asetrate=43008,aresample=48000,atempo=1.08,"
-        "highpass=f=68,lowpass=f=4800,equalizer=f=130:t=q:w=1.1:g=4.0,"
-        "acompressor=threshold=-18dB:ratio=2.6:attack=10:release=120"
+        "aresample=48000,asetrate=44160,aresample=48000,atempo=1.087,"
+        "highpass=f=70,lowpass=f=7600,"
+        "equalizer=f=140:t=q:w=1.2:g=1.8,"
+        "equalizer=f=1200:t=q:w=1.4:g=1.5,"
+        "equalizer=f=2400:t=q:w=1.3:g=3.0,"
+        "acompressor=threshold=-22dB:ratio=3.2:attack=8:release=110:makeup=4dB"
     ),
     "young_male": (
         "highpass=f=85,equalizer=f=2400:t=q:w=1.5:g=1.4,"
@@ -58,19 +62,19 @@ VOICE_FX_FILTERS: dict[str, str] = {
         "acompressor=threshold=-18dB:ratio=2.4:attack=10:release=120"
     ),
     "radio_static": (
-        "highpass=f=420,lowpass=f=2400,"
+        "highpass=f=420,lowpass=f=2600,"
         "acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,"
-        "acompressor=threshold=-22dB:ratio=5.0:attack=4:release=60,volume=0.95"
+        "acompressor=threshold=-22dB:ratio=4.5:attack=4:release=60"
     ),
     "ghost": (
         "aresample=48000,asetrate=44640,aresample=48000,atempo=1.04,"
-        "highpass=f=150,lowpass=f=4200,aecho=0.8:0.72:65|140:0.42|0.24,"
+        "highpass=f=150,lowpass=f=4600,aecho=0.8:0.72:65|140:0.42|0.24,"
         "acompressor=threshold=-19dB:ratio=3.0:attack=8:release=100"
     ),
     "distant_echo": (
-        "highpass=f=240,lowpass=f=3600,"
+        "highpass=f=240,lowpass=f=3800,"
         "aecho=0.7:0.65:95|190:0.38|0.22,"
-        "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120,volume=0.92"
+        "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120"
     ),
     "whisper_reverb": (
         "highpass=f=180,treble=g=2,"
@@ -141,8 +145,7 @@ def _postprocess_tts_audio(
     parts = [fx_chain]
     if abs(atempo - 1.0) > 1e-3:
         parts.insert(0, f"atempo={atempo:.3f}")
-    parts.append("loudnorm=I=-16:TP=-1.5:LRA=7")
-    cmd = [
+    cmd_decode = [
         "ffmpeg",
         "-y",
         "-v",
@@ -155,13 +158,48 @@ def _postprocess_tts_audio(
         "48000",
         "-ac",
         "2",
+        "-f",
+        "f32le",
+        "-acodec",
+        "pcm_f32le",
+        "pipe:1",
+    ]
+    proc = subprocess.run(cmd_decode, capture_output=True, check=True)
+    arr = np.frombuffer(proc.stdout, dtype=np.float32)
+    if len(arr) % 2 != 0:
+        arr = arr[:-1]
+    stereo = arr.reshape(-1, 2).copy()
+
+    if fx == "elder_male":
+        target_rms = 0.235
+    elif fx == "radio_static":
+        target_rms = 0.200
+    else:
+        target_rms = 0.215
+    normed = active_speech_rms_normalize(stereo, target_rms=target_rms, sample_rate=48000, max_gain=14.0)
+
+    cmd_encode = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "f32le",
+        "-acodec",
+        "pcm_f32le",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-i",
+        "pipe:0",
         "-c:a",
         "libmp3lame",
         "-b:a",
         "192k",
         str(final_mp3),
     ]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd_encode, input=normed.tobytes(), check=True)
     raw_audio.unlink(missing_ok=True)
 
 
@@ -259,17 +297,34 @@ async def synthesize_dialogue_scenes(
 ) -> list[dict[str, Any]]:
     """Synthesize all lines (batch single-load for VieNeu-TTS) and stitch per-scene MP3s."""
     tts_dir.mkdir(parents=True, exist_ok=True)
-    cast_sig = json.dumps(cast, sort_keys=True, ensure_ascii=False)
+    scene_lines_list = [_normalize_scene_lines(sc, cast, default_voice) for sc in scenes]
+    sig_payload = json.dumps(
+        {
+            "v": "v8_active_rms",
+            "engine": tts_engine,
+            "voice": default_voice,
+            "lang": lang,
+            "atempo": round(atempo, 3),
+            "ref": default_ref_audio or "",
+            "fx": VOICE_FX_FILTERS,
+            "cast": cast,
+            "lines": [
+                [(ln["speaker"], ln["voice"], ln["fx"], ln["text"]) for ln in sl]
+                for sl in scene_lines_list
+            ],
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+    sig_hash = hashlib.sha256(sig_payload.encode("utf-8")).hexdigest()[:24]
     marker_file = tts_dir / ".engine"
-    marker_val = f"{tts_engine}:{default_voice}:{lang}:{atempo:.3f}:{default_ref_audio or ''}:{hash(cast_sig)}"
+    marker_val = f"v8:{sig_hash}"
     if marker_file.exists() and marker_file.read_text(encoding="utf-8").strip() != marker_val:
         for stale in tts_dir.glob("*.mp3"):
             stale.unlink(missing_ok=True)
         for stale_w in tts_dir.glob("*.wav"):
             stale_w.unlink(missing_ok=True)
     marker_file.write_text(marker_val, encoding="utf-8")
-
-    scene_lines_list = [_normalize_scene_lines(sc, cast, default_voice) for sc in scenes]
 
     # Pre-synthesize all uncached VieNeu lines in ONE subprocess call (loads model once!)
     vieneu_jobs: list[dict[str, Any]] = []
@@ -302,7 +357,7 @@ async def synthesize_dialogue_scenes(
             manifest_path.write_text(json.dumps(vieneu_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
             py_exe = vieneu_python or _discover_venv_python("vieneu") or sys.executable
             batch_script = Path(__file__).resolve().parent / "vieneu_batch_tts.py"
-            subprocess.run([py_exe, str(batch_script), "--manifest", str(manifest_path)], check=True)
+            subprocess.run([py_exe, "-u", str(batch_script), "--manifest", str(manifest_path)], check=True)
             for raw_wav, line_mp3, fx in vieneu_pending:
                 _postprocess_tts_audio(raw_wav, line_mp3, fx=fx, atempo=atempo)
 

@@ -173,11 +173,12 @@ def render_2d_movie(
 
     if dry_preview:
         tl = _build_dry_preview_timeline(cfg, out_w, out_h)
-        for idx, sc in enumerate(tl["scenes"], start=1):
-            sid = int(sc.get("id", idx))
-            bgp = bg_dir / f"bg_s{sid:02d}.png"
-            if bgp.exists() and bgp.stat().st_size > 10_000:
-                sc["bg_image"] = str(bgp.resolve())
+        if generate_bg or bg_dir_override:
+            for idx, sc in enumerate(tl["scenes"], start=1):
+                sid = int(sc.get("id", idx))
+                bgp = bg_dir / f"bg_s{sid:02d}.png"
+                if bgp.exists() and bgp.stat().st_size > 10_000:
+                    sc["bg_image"] = str(bgp.resolve())
         movie_timeline_path.write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
         subprocess.run(
             [
@@ -261,7 +262,8 @@ def render_2d_movie(
             )
 
         bgp = bg_dir / f"bg_s{int(sid):02d}.png"
-        bg_entry = {"bg_image": str(bgp.resolve())} if (bgp.exists() and bgp.stat().st_size > 10_000) else {}
+        use_ai_bg = bool(generate_bg or bg_dir_override)
+        bg_entry = {"bg_image": str(bgp.resolve())} if (use_ai_bg and bgp.exists() and bgp.stat().st_size > 10_000) else {}
         timeline.append(
             {
                 **sc,

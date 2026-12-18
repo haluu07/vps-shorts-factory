@@ -159,7 +159,7 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
     if not name or name == "none":
         return None
 
-    if name == "midnight_chime":
+    if name in ("midnight_chime", "bell"):
         dur = 3.2
         n = int(dur * sample_rate)
         t = np.arange(n, dtype=np.float32) / float(sample_rate)
@@ -303,6 +303,49 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         mono = (rumble + sub) * env
         return _to_stereo_pan(mono * 0.78, pan=0.08)
 
+    if name == "thunder_crack":
+        dur = 3.6
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(88)
+        noise = rng.standard_normal(n).astype(np.float32)
+        crack = _smooth_lowpass(noise, 0.25) * np.exp(-t * 16.0) * 1.4
+        rumble = _smooth_lowpass(noise, 0.007) * 6.5 * np.minimum(1.0, t / 0.08) * np.exp(-t * 0.65)
+        sub = 0.60 * np.sin(2.0 * np.pi * 38.0 * t) * np.minimum(1.0, t / 0.05) * np.exp(-t * 0.85)
+        mono = crack + rumble + sub
+        stereo = np.stack([mono, np.roll(mono, int(0.018 * sample_rate)) * 0.94], axis=1)
+        return (stereo * 0.80).astype(np.float32)
+
+    if name == "radio_burst":
+        dur = 1.1
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(142)
+        squelch_on = 0.42 * np.sin(2.0 * np.pi * 1220.0 * t) * np.exp(-((t - 0.04) / 0.022) ** 2)
+        squelch_off = 0.36 * np.sin(2.0 * np.pi * 980.0 * t) * np.exp(-((t - 0.98) / 0.025) ** 2)
+        raw_n = rng.standard_normal(n).astype(np.float32)
+        bp = _smooth_lowpass(raw_n, 0.35) - _smooth_lowpass(raw_n, 0.04)
+        burst_env = np.where((t > 0.08) & (t < 0.94), 0.72, 0.08).astype(np.float32)
+        mono = squelch_on + squelch_off + bp * burst_env * 0.62
+        return _to_stereo_pan(mono * 0.72, pan=0.14)
+
+    if name == "glass_shatter":
+        dur = 1.8
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(313)
+        raw_n = rng.standard_normal(n).astype(np.float32)
+        wind = _smooth_lowpass(raw_n, 0.015) * 4.5 * np.minimum(1.0, t / 0.08) * np.exp(-t * 1.1)
+        thud = 0.75 * np.sin(2.0 * np.pi * 64.0 * t) * np.exp(-t * 11.0)
+        shards = np.zeros(n, dtype=np.float32)
+        for s_t, freq in [(0.02, 3150.0), (0.05, 4420.0), (0.09, 5780.0), (0.14, 6910.0), (0.21, 3890.0), (0.28, 7650.0)]:
+            dt = np.maximum(0.0, t - s_t)
+            gate = (t >= s_t).astype(np.float32)
+            shards += 0.24 * np.sin(2.0 * np.pi * freq * dt) * np.exp(-dt * 18.0) * gate
+        mono = wind + thud + shards + (raw_n * np.exp(-t * 9.0) * 0.35)
+        stereo = np.stack([mono, np.roll(mono, 45) * 0.92], axis=1)
+        return (stereo * 0.76).astype(np.float32)
+
     return None
 
 
@@ -331,19 +374,37 @@ def decode_audio_to_stereo_f32(path: str | Path, sample_rate: int = SAMPLE_RATE)
     return arr.reshape(-1, 2).copy()
 
 
-def _normalize_voice(voice: np.ndarray, target_rms: float = 0.17) -> np.ndarray:
-    """Normalize voiceover clip to consistent target RMS with soft ceiling."""
-    if len(voice) == 0:
-        return voice
-    rms = float(np.sqrt(np.mean(voice**2)))
-    if rms < 1e-6:
-        return voice
-    gain = min(4.5, target_rms / rms)
-    scaled = voice * gain
-    peak = float(np.max(np.abs(scaled)))
-    if peak > 0.88:
-        scaled *= 0.88 / peak
+def active_speech_rms_normalize(
+    arr: np.ndarray,
+    target_rms: float = 0.215,
+    sample_rate: int = SAMPLE_RATE,
+    max_gain: float = 14.0,
+) -> np.ndarray:
+    """Normalize stereo f32 speech using active 20ms frames and soft tanh limiting."""
+    if len(arr) == 0:
+        return arr
+    mono = 0.5 * (arr[:, 0] + arr[:, 1])
+    hop = max(1, sample_rate // 50)
+    usable = (len(mono) // hop) * hop
+    if usable >= hop:
+        frames = mono[:usable].reshape(-1, hop)
+        f_rms = np.sqrt(np.mean(frames ** 2, axis=1))
+        thresh = max(0.012, 0.15 * float(np.max(f_rms)))
+        active_mask = f_rms > thresh
+        active_samples = frames[active_mask].ravel() if np.any(active_mask) else mono
+    else:
+        active_samples = mono
+    active_rms = float(np.sqrt(np.mean(active_samples ** 2)))
+    if active_rms < 1e-6:
+        return arr.astype(np.float32)
+    gain = min(max_gain, target_rms / active_rms)
+    scaled = np.tanh((arr * gain) / 0.90) * 0.90
     return scaled.astype(np.float32)
+
+
+def _normalize_voice(voice: np.ndarray, target_rms: float = 0.20, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
+    """Normalize scene voiceover using active 20ms speech frames so pauses do not skew loudness."""
+    return active_speech_rms_normalize(voice, target_rms=target_rms, sample_rate=sample_rate, max_gain=4.5)
 
 
 def mix_master_audio(

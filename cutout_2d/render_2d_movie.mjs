@@ -11,8 +11,15 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
-import { drawCharacter } from "./character_2d.mjs";
-import { drawSceneBackground, drawSceneForeground, getSceneRimColor } from "./scenes_2d.mjs";
+import { drawCharacter, CHIBI_FOOT_Y } from "./character_2d.mjs";
+import {
+  drawSceneBackground,
+  drawSceneExteriorBehindWindow,
+  drawSceneForeground,
+  drawSceneMidForeground,
+  getSceneLayoutSpec,
+  getSceneRimColor,
+} from "./scenes_2d.mjs";
 
 function parseArgs(argv) {
   const args = {};
@@ -89,59 +96,95 @@ function computeCameraState(shot, p, W, H, t) {
   return { x: camX, y: camY, zoom };
 }
 
-function resolveActorPlacements(actorsList, shot, W, H) {
+function resolveActorPlacements(actorsList, shot, W, H, layout, p, characters) {
   const isVertical = H > W;
   const n = actorsList.length;
   const baseScale = isVertical ? 1.48 : 1.0;
   const placements = [];
+  const standCount = actorsList.filter((a) => !a.behind_window).length;
+  let standIdx = 0;
 
   for (let i = 0; i < n; i++) {
     const a = actorsList[i];
+    const charDef = (characters && characters[a.char_id]) || {};
+    const charScale = Number(charDef.scale || 1.0);
+    const isWindowActor = Boolean(a.behind_window && layout && layout.windowRect);
+
     let x = W * 0.5;
-    let y = H * (isVertical ? 0.56 : 0.62);
+    let y = H * (isVertical ? 0.56 : 0.60);
     let scale = baseScale;
     let facing = a.facing ?? 1;
 
-    if (shot === "wide_establishing") {
-      x = W * (n === 1 ? 0.34 : (i === 0 ? 0.28 : 0.68));
-      y = H * (isVertical ? 0.56 : 0.60);
-      scale = baseScale * 0.72;
-    } else if (shot === "medium_left") {
-      x = W * (n === 1 ? 0.38 : (i === 0 ? 0.34 : 0.68));
-      y = H * (isVertical ? 0.54 : 0.56);
-      scale = baseScale * 0.96;
-    } else if (shot === "medium_right") {
-      x = W * (n === 1 ? 0.62 : (i === 0 ? 0.66 : 0.32));
-      y = H * (isVertical ? 0.54 : 0.56);
-      scale = baseScale * 0.96;
-      if (a.facing === undefined) facing = -1;
-    } else if (shot === "closeup_center") {
-      x = W * 0.5 + (n > 1 && i > 0 ? W * 0.28 : 0);
-      y = H * (isVertical ? 0.52 : 0.54);
-      scale = baseScale * 1.48;
-    } else if (shot === "two_shot_dialogue" || shot === "over_shoulder") {
-      if (n >= 2) {
-        x = W * (i === 0 ? (isVertical ? 0.26 : 0.30) : (isVertical ? 0.74 : 0.70));
-        y = H * (isVertical ? 0.54 : 0.55);
-        const mult = shot === "over_shoulder" && i === 0 ? 1.24 : (isVertical ? 0.86 : 1.02);
-        scale = baseScale * mult;
-        if (a.facing === undefined) facing = i === 0 ? 1 : -1;
-      } else {
-        x = W * 0.5;
-        y = H * 0.55;
-        scale = baseScale * 1.08;
+    if (isWindowActor) {
+      const wr = layout.windowRect;
+      x = wr.x + wr.w * (a.win_x_pct !== undefined ? Number(a.win_x_pct) : 0.50);
+      scale = baseScale * (a.scale !== undefined ? Number(a.scale) : 0.56);
+      const totalWinScale = scale * charScale;
+      const winFootY = wr.y + wr.h * (a.win_foot_pct !== undefined ? Number(a.win_foot_pct) : 0.90);
+      y = a.y_pct !== undefined ? H * Number(a.y_pct) : (winFootY - CHIBI_FOOT_Y * totalWinScale);
+    } else {
+      const si = standIdx++;
+      if (shot === "wide_establishing") {
+        x = W * (standCount === 1 ? 0.34 : (si === 0 ? 0.28 : 0.68));
+        scale = baseScale * 0.72;
+      } else if (shot === "medium_left") {
+        x = W * (standCount === 1 ? 0.38 : (si === 0 ? 0.34 : 0.68));
+        scale = baseScale * 0.96;
+      } else if (shot === "medium_right") {
+        x = W * (standCount === 1 ? 0.62 : (si === 0 ? 0.66 : 0.32));
+        scale = baseScale * 0.96;
+        if (a.facing === undefined) facing = -1;
+      } else if (shot === "closeup_center") {
+        x = W * 0.5 + (standCount > 1 && si > 0 ? W * 0.28 : 0);
+        scale = baseScale * 1.44;
+      } else if (shot === "two_shot_dialogue" || shot === "over_shoulder") {
+        if (standCount >= 2) {
+          x = W * (si === 0 ? (isVertical ? 0.26 : 0.30) : (isVertical ? 0.74 : 0.70));
+          const mult = shot === "over_shoulder" && si === 0 ? 1.24 : (isVertical ? 0.86 : 1.02);
+          scale = baseScale * mult;
+          if (a.facing === undefined) facing = si === 0 ? 1 : -1;
+        } else {
+          x = W * 0.5;
+          scale = baseScale * 1.04;
+        }
+      } else if (shot === "slow_push_in" || shot === "shake_horror") {
+        x = W * (standCount === 1 ? 0.5 : (si === 0 ? 0.35 : 0.65));
+        scale = baseScale * (shot === "shake_horror" ? 1.14 : 1.04);
       }
-    } else if (shot === "slow_push_in" || shot === "shake_horror") {
-      x = W * (n === 1 ? 0.5 : (i === 0 ? 0.35 : 0.65));
-      y = H * (isVertical ? 0.54 : 0.54);
-      scale = baseScale * (shot === "shake_horror" ? 1.18 : 1.08);
+
+      if (a.x_start_pct !== undefined && a.x_end_pct !== undefined) {
+        const moveP = smoothstep(p);
+        x = W * (Number(a.x_start_pct) + (Number(a.x_end_pct) - Number(a.x_start_pct)) * moveP);
+      } else if (a.x_pct !== undefined) {
+        x = W * Number(a.x_pct);
+      }
+      if (a.scale !== undefined) scale = baseScale * Number(a.scale);
+
+      const totalScale = scale * charScale;
+      if (a.y_pct !== undefined) {
+        y = H * Number(a.y_pct);
+      } else if (shot === "closeup_center") {
+        y = H * (isVertical ? 0.50 : 0.50);
+      } else if (layout && layout.behindDesk) {
+        y = H * (isVertical ? 0.50 : 0.55);
+      } else {
+        const defaultFoot = (layout && layout.footY) ? layout.footY : H * 0.855;
+        const targetFootY = a.foot_y_pct !== undefined
+          ? H * Number(a.foot_y_pct)
+          : (shot === "wide_establishing" ? Math.min(defaultFoot, H * 0.82) : defaultFoot);
+        y = targetFootY - CHIBI_FOOT_Y * totalScale;
+      }
     }
 
-    if (a.x_pct !== undefined) x = W * Number(a.x_pct);
-    if (a.y_pct !== undefined) y = H * Number(a.y_pct);
-    if (a.scale !== undefined) scale = baseScale * Number(a.scale);
-
-    placements.push({ ...a, x, y, scale, facing });
+    placements.push({
+      ...a,
+      x,
+      y,
+      scale,
+      facing,
+      wet: Boolean(a.wet),
+      behind_window: isWindowActor,
+    });
   }
   return placements;
 }
@@ -184,19 +227,7 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
   const frameLipsync = lipsyncLookup.get(frameIdx) || {};
   const speakingIds = Object.keys(frameLipsync).filter((k) => frameLipsync[k] > 0.08);
   const hasActiveSpeaker = speakingIds.length > 0;
-
-  ctx.save();
-  ctx.clearRect(0, 0, W, H);
-  ctx.translate(W * 0.5, H * 0.5);
-  ctx.scale(cam.zoom, cam.zoom);
-  ctx.translate(-W * 0.5 + cam.x * 0.15, -H * 0.5 + cam.y);
-
-  const bgImg = scene.bg_image ? bgCache.get(scene.bg_image) : null;
-  if (bgImg) {
-    drawPaintedBackground(ctx, W, H, bgImg, cam, scene);
-  } else {
-    drawSceneBackground(ctx, W, H, scene, cam, t);
-  }
+  const layout = getSceneLayoutSpec(scene, W, H, cam);
 
   const characters = timeline.characters || {};
   const rawActors = Array.isArray(scene.actors)
@@ -205,14 +236,16 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
         .filter(([, spec]) => spec && spec.action !== "hidden")
         .map(([char_id, spec]) => ({ char_id, ...spec }));
 
-  const placed = resolveActorPlacements(rawActors, shot, W, H);
+  const placed = resolveActorPlacements(rawActors, shot, W, H, layout, p, characters);
+  const windowActors = placed.filter((a) => a.behind_window);
+  const mainActors = placed.filter((a) => !a.behind_window);
   const rimColor = getSceneRimColor(scene);
-  for (let i = 0; i < placed.length; i++) {
-    const actor = placed[i];
+
+  const drawActorItem = (actor, idx, customRim) => {
     const charDef = characters[actor.char_id];
-    if (!charDef) continue;
+    if (!charDef) return;
     const mouthOpen = frameLipsync[actor.char_id] || 0;
-    const isDimmed = shot === "two_shot_dialogue" && hasActiveSpeaker && mouthOpen <= 0.08 && placed.length > 1;
+    const isDimmed = shot === "two_shot_dialogue" && hasActiveSpeaker && mouthOpen <= 0.08 && mainActors.length > 1 && !actor.behind_window;
     drawCharacter(
       ctx,
       charDef,
@@ -225,15 +258,53 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
         action: actor.action || "idle",
         mouthOpen,
         dimmed: isDimmed,
-        rimColor,
-        phase: i * 1.4,
+        wet: actor.wet,
+        rimColor: customRim || rimColor,
+        phase: idx * 1.4,
       },
       t,
     );
+  };
+
+  // Fill deep base backdrop so camera shake/zoom never exposes transparent edges
+  ctx.save();
+  ctx.fillStyle = "#080c12";
+  ctx.fillRect(0, 0, W, H);
+  ctx.translate(W * 0.5, H * 0.5);
+  ctx.scale(cam.zoom, cam.zoom);
+  ctx.translate(-W * 0.5 + cam.x * 0.15, -H * 0.5 + cam.y);
+
+  const bgImg = scene.bg_image ? bgCache.get(scene.bg_image) : null;
+  if (bgImg) {
+    drawPaintedBackground(ctx, W, H, bgImg, cam, scene);
+  } else {
+    if (layout.windowRect) {
+      drawSceneExteriorBehindWindow(ctx, W, H, scene, cam, t, p);
+      if (windowActors.length > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(layout.windowRect.x, layout.windowRect.y, layout.windowRect.w, layout.windowRect.h);
+        ctx.clip();
+        for (let i = 0; i < windowActors.length; i++) {
+          drawActorItem(windowActors[i], i + 3, "rgba(170, 210, 245, 0.45)");
+        }
+        ctx.restore();
+      }
+    }
+    drawSceneBackground(ctx, W, H, scene, cam, t, p);
   }
 
-  drawSceneForeground(ctx, W, H, scene, cam, t);
+  for (let i = 0; i < mainActors.length; i++) {
+    drawActorItem(mainActors[i], i);
+  }
+
+  if (!bgImg) {
+    drawSceneMidForeground(ctx, W, H, scene, cam, t, p);
+  }
   ctx.restore();
+
+  // Render full-bleed weather, lightning, vignette & subtitle backdrop after camera transform
+  drawSceneForeground(ctx, W, H, scene, cam, t, p);
 }
 
 function applyOutgoingTransitionOverlay(ctx, W, H, nextScene, framesToEnd) {
@@ -286,18 +357,37 @@ async function runPreview(timeline, W, H, previewDir) {
   const bgCache = await preloadSceneBackgrounds(scenes);
 
   const indices = new Set([0]);
-  const shotWanted = ["wide_establishing", "medium_left", "closeup_center", "two_shot_dialogue", "shake_horror"];
-  for (const sw of shotWanted) {
-    const found = scenes.findIndex((s) => s.camera_shot === sw);
-    if (found >= 0) indices.add(found);
+  const seenEnvs = new Set();
+  for (let idx = 0; idx < scenes.length; idx++) {
+    const s = scenes[idx];
+    const env = s.environment || "scene";
+    if (!seenEnvs.has(env)) {
+      seenEnvs.add(env);
+      indices.add(idx);
+    }
+    if ((s.actors || []).some((a) => a.behind_window || a.wet) || s.door_open || s.clock_revealed || s.lightning) {
+      indices.add(idx);
+    }
   }
-  const customBgIdx = scenes.findIndex((s) => s.bg_image && bgCache.has(s.bg_image));
-  if (customBgIdx >= 0) indices.add(customBgIdx);
   if (scenes.length > 1) indices.add(scenes.length - 1);
 
-  for (const idx of Array.from(indices).slice(0, 6)) {
+  for (const idx of Array.from(indices).sort((a, b) => a - b).slice(0, 28)) {
     const sc = scenes[idx];
-    const midFrame = Math.round((Number(sc.frame_start) + Number(sc.frame_end)) * 0.5);
+    const fStart = Number(sc.frame_start);
+    const fEnd = Number(sc.frame_end);
+    // Offset slightly to hit active lightning cycle/open-door progression clearly in previews
+    const sampleFrac = sc.door_open ? 0.68 : 0.62;
+    let midFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * sampleFrac)));
+    if (sc.lightning) {
+      const fps = Number(timeline.fps || 24);
+      for (let cf = fStart; cf <= fEnd; cf++) {
+        const cyc = ((cf - 1) / fps) % 3.2;
+        if (cyc >= 0.22 && cyc <= 0.30) {
+          midFrame = cf;
+          break;
+        }
+      }
+    }
     if (idx > 0) {
       const prevSc = scenes[idx - 1];
       renderSceneToContext(prevCtx, W, H, timeline, prevSc, Number(prevSc.frame_end), lipsyncLookup, bgCache);

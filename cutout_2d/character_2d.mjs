@@ -57,6 +57,8 @@ export const VALID_EXPRESSIONS = new Set([
   "ghost_stare",
 ]);
 
+export const CHIBI_FOOT_Y = 302;
+
 const INK = "#12141c";
 let _charScratch = null;
 let _rimScratch = null;
@@ -239,23 +241,75 @@ function _drawChibiBody(ctx, charDef, state, t) {
     _ink(ctx, 3.2);
   }
 
-  // Cute short rounded chibi sleeves + mitten hands raised cleanly at sides (y=208)
+  // Cute short rounded chibi sleeves + mitten hands (animated for knock / reach / point)
   for (const s of [-1, 1]) {
-    ctx.beginPath();
-    ctx.moveTo(s * 62, 114);
-    ctx.bezierCurveTo(s * 96, 126, s * 102, 172, s * 92, 204);
-    ctx.quadraticCurveTo(s * 78, 212, s * 64, 198);
-    ctx.bezierCurveTo(s * 70, 168, s * 66, 146, s * 58, 132);
-    ctx.closePath();
-    ctx.fillStyle = _shadeHex(outer, s === 1 ? 0.84 : 0.96);
-    ctx.fill();
-    _ink(ctx, 3.6);
+    if (s === 1 && state.action === "knock") {
+      const tap = Math.pow(Math.max(0, Math.sin(t * 9.5)), 3);
+      const kx = 114 + tap * 14;
+      const ky = 142 - tap * 8;
+      ctx.beginPath();
+      ctx.moveTo(62, 118);
+      ctx.bezierCurveTo(88, 120, 102, 134, kx, ky);
+      ctx.quadraticCurveTo(108, ky + 20, 88, 152);
+      ctx.bezierCurveTo(78, 142, 70, 136, 58, 132);
+      ctx.closePath();
+      ctx.fillStyle = _shadeHex(outer, 0.88);
+      ctx.fill();
+      _ink(ctx, 3.6);
 
-    ctx.beginPath();
-    ctx.arc(s * 79, 210, 14, 0, Math.PI * 2);
-    ctx.fillStyle = skin;
-    ctx.fill();
-    _ink(ctx, 3.2);
+      ctx.beginPath();
+      ctx.arc(kx + 4, ky, 13, 0, Math.PI * 2);
+      ctx.fillStyle = skin;
+      ctx.fill();
+      _ink(ctx, 3.2);
+
+      // Rhythmic knock impact arcs near hand peak
+      const arcAlpha = (0.35 + tap * 0.65).toFixed(2);
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 224, 150, ${arcAlpha})`;
+      ctx.lineWidth = 3.0;
+      ctx.lineCap = "round";
+      for (const r of [20, 29]) {
+        ctx.beginPath();
+        ctx.arc(kx + 6, ky, r, -0.55, 0.55);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (s === 1 && (state.action === "reach" || state.action === "point")) {
+      const rx = 114 + Math.sin(t * 4.5) * 4;
+      const ry = 146;
+      ctx.beginPath();
+      ctx.moveTo(62, 118);
+      ctx.bezierCurveTo(88, 124, 100, 136, rx, ry);
+      ctx.quadraticCurveTo(104, ry + 18, 86, 156);
+      ctx.bezierCurveTo(74, 146, 68, 138, 58, 132);
+      ctx.closePath();
+      ctx.fillStyle = _shadeHex(outer, 0.88);
+      ctx.fill();
+      _ink(ctx, 3.6);
+
+      ctx.beginPath();
+      ctx.arc(rx + 4, ry, 13, 0, Math.PI * 2);
+      ctx.fillStyle = skin;
+      ctx.fill();
+      _ink(ctx, 3.2);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(s * 62, 114);
+      ctx.bezierCurveTo(s * 96, 126, s * 102, 172, s * 92, 204);
+      ctx.quadraticCurveTo(s * 78, 212, s * 64, 198);
+      ctx.bezierCurveTo(s * 70, 168, s * 66, 146, s * 58, 132);
+      ctx.closePath();
+      ctx.fillStyle = _shadeHex(outer, s === 1 ? 0.84 : 0.96);
+      ctx.fill();
+      _ink(ctx, 3.6);
+
+      ctx.beginPath();
+      ctx.arc(s * 79, 210, 14, 0, Math.PI * 2);
+      ctx.fillStyle = skin;
+      ctx.fill();
+      _ink(ctx, 3.2);
+    }
   }
 
   // Short cute chibi neck bridging torso and plump chin
@@ -759,6 +813,49 @@ function _drawProp(ctx, propName, t) {
   }
 }
 
+function _drawWetDripping(ctx, t) {
+  // Subtle wet highlights on hair crown and coat shoulders
+  ctx.save();
+  ctx.strokeStyle = "rgba(182, 224, 255, 0.36)";
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(0, -28, 102, Math.PI * 1.15, Math.PI * 1.48);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(-44, 120, 26, Math.PI * 1.1, Math.PI * 1.65);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(44, 120, 26, Math.PI * 1.35, Math.PI * 1.9);
+  ctx.stroke();
+
+  // Animated water droplets dripping steadily downward from soaked sleeves & coat hem
+  const drops = [
+    [-82, 216, 0.0],
+    [-48, 240, 0.34],
+    [-16, 244, 0.68],
+    [18, 242, 0.22],
+    [52, 238, 0.56],
+    [82, 214, 0.84],
+  ];
+  for (const [dx, baseY, offset] of drops) {
+    const cycle = (t * 0.95 + offset) % 1.0;
+    const dy = baseY + cycle * (304 - baseY);
+    const alpha = Math.sin(cycle * Math.PI) * 0.85;
+    ctx.fillStyle = `rgba(170, 222, 255, ${alpha.toFixed(2)})`;
+    ctx.strokeStyle = `rgba(18, 26, 38, ${(alpha * 0.7).toFixed(2)})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(dx, dy - 7);
+    ctx.quadraticCurveTo(dx + 4.5, dy + 2, dx, dy + 7);
+    ctx.quadraticCurveTo(dx - 4.5, dy + 2, dx, dy - 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function _renderCharacterLocal(ctx, charDef, state, t) {
   const skin = charDef.skin || "#c59d84";
   const isBlinking = (t % 3.5) > 3.34;
@@ -800,6 +897,9 @@ function _renderCharacterLocal(ctx, charDef, state, t) {
   _drawChibiEyesAndMouth(ctx, charDef, state, t, isBlinking);
   _drawHairFront(ctx, charDef, t);
   _drawProp(ctx, charDef.prop, t);
+  if (state.wet) {
+    _drawWetDripping(ctx, t);
+  }
 }
 
 /**
