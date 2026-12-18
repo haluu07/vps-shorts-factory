@@ -10,7 +10,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createCanvas } from "@napi-rs/canvas";
 import { drawCharacter } from "./character_2d.mjs";
-import { drawSceneBackground, drawSceneForeground } from "./scenes_2d.mjs";
+import { drawSceneBackground, drawSceneForeground, getSceneRimColor } from "./scenes_2d.mjs";
 
 function parseArgs(argv) {
   const args = {};
@@ -99,9 +99,10 @@ function resolveActorPlacements(actorsList, shot, W, H) {
       scale = baseScale * 1.48;
     } else if (shot === "two_shot_dialogue" || shot === "over_shoulder") {
       if (n >= 2) {
-        x = W * (i === 0 ? 0.30 : 0.70);
+        x = W * (i === 0 ? (isVertical ? 0.26 : 0.30) : (isVertical ? 0.74 : 0.70));
         y = H * (isVertical ? 0.58 : 0.60);
-        scale = baseScale * (shot === "over_shoulder" && i === 0 ? 1.32 : 1.05);
+        const mult = shot === "over_shoulder" && i === 0 ? 1.32 : (isVertical ? 0.88 : 1.05);
+        scale = baseScale * mult;
         if (a.facing === undefined) facing = i === 0 ? 1 : -1;
       } else {
         x = W * 0.5;
@@ -154,6 +155,7 @@ function renderFrame(ctx, W, H, timeline, scene, frameIdx, lipsyncLookup) {
         .map(([char_id, spec]) => ({ char_id, ...spec }));
 
   const placed = resolveActorPlacements(rawActors, shot, W, H);
+  const rimColor = getSceneRimColor(scene);
   for (let i = 0; i < placed.length; i++) {
     const actor = placed[i];
     const charDef = characters[actor.char_id];
@@ -172,6 +174,7 @@ function renderFrame(ctx, W, H, timeline, scene, frameIdx, lipsyncLookup) {
         action: actor.action || "idle",
         mouthOpen,
         dimmed: isDimmed,
+        rimColor,
         phase: i * 1.4,
       },
       t,

@@ -33,7 +33,7 @@ if [ ! -x "$ROOT_DIR/venvs/shorts/bin/python" ] || [ ! -x "$ROOT_DIR/venvs/viene
   bash "$ROOT_DIR/bootstrap_vps.sh" --minimal
 fi
 
-TARGET_ARGS=("scripts/movie_mo_ket_dem_ba_muoi_2d_movie.json")
+TARGET_ARGS=("scripts/movie_tram_gac_deo_suong_10min_2d_movie.json")
 if [ "$#" -gt 0 ]; then
   TARGET_ARGS=("$@")
 fi

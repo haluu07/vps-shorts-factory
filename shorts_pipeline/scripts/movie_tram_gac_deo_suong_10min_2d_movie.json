@@ -1,0 +1,1077 @@
+{
+  "title": "Trạm Gác Đèo Sương — Ca Trực Đêm Thứ Bảy",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 1.0,
+  "voice": "Thiện Minh",
+  "output_file": "output/movie_tram_gac_deo_suong_10min_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "kien": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "char_id": "kien"
+    },
+    "chu_nam": {
+      "voice": "Thanh Bình",
+      "fx": "none",
+      "char_id": "chu_nam"
+    },
+    "chi_hanh": {
+      "voice": "Ngọc Linh",
+      "fx": "none",
+      "char_id": "chi_hanh"
+    },
+    "thuc_the": {
+      "voice": "Trúc Ly",
+      "fx": "ghost",
+      "char_id": "thuc_the"
+    }
+  },
+  "characters": {
+    "kien": {
+      "name": "Kiên",
+      "skin": "#c59d84",
+      "eye_color": "#261c16",
+      "hair_color": "#141821",
+      "hair_style": "spiky_wind",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#283d30",
+      "inner_color": "#22272c",
+      "accent_color": "#17241c",
+      "face_features": [],
+      "prop": "radio",
+      "scale": 1.0
+    },
+    "chu_nam": {
+      "name": "Chú Năm",
+      "skin": "#b38970",
+      "eye_color": "#231b16",
+      "hair_color": "#585d66",
+      "hair_style": "swept_mature",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#4f3728",
+      "inner_color": "#9a8f82",
+      "accent_color": "#2b1f17",
+      "face_features": [
+        "mustache_goatee",
+        "wrinkles"
+      ],
+      "prop": "lantern",
+      "scale": 1.03
+    },
+    "chi_hanh": {
+      "name": "Chị Hạnh",
+      "skin": "#cfa891",
+      "eye_color": "#2c201b",
+      "hair_color": "#1b161c",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#253145",
+      "inner_color": "#18202c",
+      "accent_color": "#c9bca9",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "umbrella",
+      "scale": 0.96
+    },
+    "thuc_the": {
+      "name": "Người Áo Mưa Đen",
+      "skin": "#98a2ad",
+      "eye_color": "#c8e4ff",
+      "hair_color": "#0e1015",
+      "hair_style": "hoodie_up",
+      "outfit_style": "raincoat",
+      "outfit_color": "#171419",
+      "inner_color": "#0b0c10",
+      "accent_color": "#2e161b",
+      "face_features": [],
+      "prop": null,
+      "scale": 1.08
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "misty_pine_pass",
+      "camera_shot": "wide_establishing",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "sfx": "crickets_night",
+      "lead_pause": 0.35,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trên cung đường đèo nối hai tỉnh miền núi phía Bắc, cứ mỗi tối thứ Bảy có sương mù dày đặc, người đi rừng lại truyền tai nhau ba nguyên tắc sinh tồn tại trạm gác cũ nằm ở km số bốn mươi bảy."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "misty_pine_pass",
+      "camera_shot": "medium_left",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "walk",
+          "expression": "neutral",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi tên Kiên, hai mươi sáu tuổi, mới nhận quyết định tăng cường lên trạm kiểm lâm Đèo Sương được ba tuần. Hôm nay đúng ca trực đêm thứ Bảy đầu tiên của tôi cùng chú Năm — người thợ gác đường sắp nghỉ hưu."
+        },
+        {
+          "speaker": "kien",
+          "text": "Đoạn đèo này mới chín giờ tối mà sương đã phủ kín ngọn thông rồi chú Năm nhỉ? Mọi khi dưới thị trấn giờ này vẫn còn nhộn nhịp lắm."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Trên độ cao hơn ngàn mét này thời tiết đổi nhanh lắm cháu ạ. Đóng chặt cửa sổ hướng vực đi, rồi ngồi xuống đây chú bàn giao ba quy tắc trực đêm thứ Bảy."
+        },
+        {
+          "speaker": "kien",
+          "text": "Lại có nội quy riêng cho tối thứ Bảy nữa hả chú? Chú nói làm cháu hơi tò mò rồi đấy."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "guard_post_interior",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Không phải chuyện đùa đâu Kiên. Quy tắc thứ nhất: sau đúng mười một giờ ba mươi đêm, dù nghe tiếng xe thắng gấp hay tiếng người gõ cửa xin trú mưa, tuyệt đối phải nhìn qua ô kính góc trái trước khi chạm vào chốt cửa."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "tired",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "kien",
+          "text": "Nhìn qua ô kính rồi thấy sao hả chú? Nếu họ gặp tai nạn thật trên đèo thì sao?"
+        },
+        {
+          "speaker": "chu_nam",
+          "text": "Nếu nhìn xuống chân người đứng ngoài cửa mà thấy mặt đường nhựa dưới giày họ khô ráo hoàn toàn trong khi trời đang mưa hoặc sương đọng vũng, thì đừng mở. Dù họ có khóc lóc van xin thảm thiết cỡ nào."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "guard_post_interior",
+      "camera_shot": "medium_left",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Quy tắc thứ hai: bộ đàm trực tuần luôn phải để đúng tần số mười bốn chấm hai. Nếu tự dưng nghe thấy giọng chính mình hoặc giọng người trực cũ phát ra từ loa đọc lại số biển kiểm soát xe lạ, hãy rút ngay cục pin ra."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "interior_beam",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": true,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi khẽ nhướn mày, đưa mắt nhìn chiếc máy bộ đàm cũ đặt cạnh ly trà nóng trên bàn gỗ. Lúc mới nhận ca, chẳng phải anh Thắng trực ca chiều vừa dặn tôi không được tắt nguồn liên lạc sao?"
+        },
+        {
+          "speaker": "kien",
+          "text": "Còn quy tắc thứ ba thì sao ạ? Chắc là cũng kỳ lạ không kém hai điều vừa rồi hả chú?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Quy tắc thứ ba quan trọng nhất: chiếc đồng hồ treo tường kia hay chạy chậm đúng mười phút vào lúc giao thừa. Nhưng tuyệt đối đừng bao giờ tự ý lên dây cót hay vặn lại kim giờ khi chưa tới năm giờ sáng."
+        },
+        {
+          "speaker": "kien",
+          "text": "Vì sao ạ? Nếu chỉnh lại cho đúng giờ thì sao chú?"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "guard_post_interior",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "sfx": "knock_2_silence",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Vì cái thứ lảng vảng ngoài khúc cua tay áo không đếm thời gian bằng đồng hồ của chúng ta. Nó chỉ chờ khoảnh khắc hai kim trùng nhau ở số mười hai lần thứ hai trong cùng một đêm để bước vào trạm."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "misty_pine_pass",
+      "camera_shot": "wide_establishing",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.3,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng mười giờ mười lăm phút, cơn mưa rừng bất ngờ trút xuống rào rào trên mái tôn trạm gác. Từng tán thông già ngoài sườn núi nghiêng ngả trong màn gió rít lạnh buốt."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "interior_beam",
+      "camera_shot": "medium_left",
+      "weather": "mist",
+      "light_beam": true,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngồi rảnh tay, tôi mở ngăn kéo bàn lấy cuốn sổ nhật ký trực cũ ra lật xem thử. Gần như trang nào ở mục tối thứ Bảy cũng bị ai đó xé mất nửa dưới, chỉ còn sót lại vài dòng chữ viết vội bằng bút bi mực đỏ."
+        },
+        {
+          "speaker": "kien",
+          "text": "Ngày mười bốn tháng Mười... không được tin giọng phụ nữ xin gọi nhờ điện thoại... Sao chữ của anh trực cũ run rẩy dữ vậy?"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "guard_post_interior",
+      "camera_shot": "closeup_center",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "look_around",
+          "expression": "shocked",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng lúc kim đồng hồ chỉ mười một giờ ba mươi lăm phút, chiếc bộ đàm trên bàn đột ngột rè lên một tràng nhiễu sóng chói tai, át cả tiếng mưa gõ ngoài khung kính."
+        },
+        {
+          "speaker": "kien",
+          "text": "Alo, trạm Đèo Sương nghe đây! Ai đang phát ở tần số mười bốn chấm hai vậy? Tín hiệu yếu quá..."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "guard_post_interior",
+      "camera_shot": "slow_push_in",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Từ đầu loa nhỏ vang ra một giọng nói trầm đục, lạnh tanh... Giọng đó giống y hệt giọng của chính tôi, từng âm sắc không sai một ly."
+        },
+        {
+          "speaker": "thuc_the",
+          "text": "Xe khách biển số hai chín B... không năm bốn hai tám... vừa lao xuống vực ngay dưới chân trạm gác... Có ai ra kéo hộ với..."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi giật mình nhớ lại quy tắc thứ nhất của chú Năm. Tôi cố rướn người áp sát ô kính góc trái, nheo mắt soi xuống bậc thềm bê tông ngay dưới mũi giày người phụ nữ kia."
+        },
+        {
+          "speaker": "kien",
+          "text": "Nước mưa chảy ướt sũng cả gấu áo khoác và đế giày... Vậy chị ấy đúng là người thật gặp nạn trên đèo sao?"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "tired",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Thấy vũng nước đọng loang ra dưới chân chị ta, tôi thở phào mở chốt cửa mời chị vào trạm sưởi ấm."
+        },
+        {
+          "speaker": "chi_hanh",
+          "text": "Cảm ơn cậu nhiều lắm... Tôi tên Hạnh, bác sĩ tuyến huyện đang trên đường về lại thị xã thì gặp trận mưa lớn quá."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "interior_beam",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": true,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "tremble",
+          "expression": "shocked",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chiếc ấm nước trên tay tôi khựng lại giữa không trung. Dãy số chị Hạnh vừa đọc... trùng khớp từng con số với đoạn âm thanh rùng rợn phát ra từ chiếc bộ đàm đã tháo pin năm phút trước!"
+        },
+        {
+          "speaker": "kien",
+          "text": "Chị... chị vừa nói biển số xe là gì cơ ạ? Có phải chị đi qua đoạn miếu đổ ở km bốn lăm không?"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chi_hanh",
+          "text": "Đúng rồi, ngay đoạn cua đó sương mù trắng xóa, không nhìn rõ cọc tiêu. May mà tôi tấp kịp lên lề rồi đi bộ ngược lên thấy ánh đèn trạm mình."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Tôi nuốt khan, lén liếc nhìn xuống sàn gỗ nơi chị Hạnh vừa bước qua. Lạ một nỗi... quần áo chị ta vẫn nhỏ nước tí tách, nhưng cả lối đi từ cửa vào ghế lại hoàn toàn khô khốc không một vết chân ướt!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "guard_post_interior",
+      "camera_shot": "medium_left",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "walk",
+          "expression": "stern",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng lúc tôi còn đang lạnh gáy không biết xử trí ra sao, cánh cửa buồng trong bật mở. Chú Năm tay cầm đèn dầu bước ra, ánh mắt sững lại ngay giây đầu tiên nhìn thấy người khách lạ."
+        },
+        {
+          "speaker": "chu_nam",
+          "text": "Kiên! Sao cháu lại để cửa ngoài mở toang giờ này? Cô đây... là ai vậy?"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "guard_post_interior",
+      "camera_shot": "closeup_center",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Trời đất ơi... Kiên ơi là Kiên! Hai chín B không năm bốn hai tám là biển số chiếc xe khách lao xuống khe núi Đèo Sương cách đây đúng hai năm rồi! Toàn bộ hành khách hôm ấy đều không qua khỏi!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "guard_post_interior",
+      "camera_shot": "closeup_center",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Không khí trong trạm đóng băng tức thì. Người phụ nữ ngồi bên bàn chậm rãi ngẩng đầu lên, nụ cười nhợt nhạt kéo dài đến tận mang tai."
+        },
+        {
+          "speaker": "chi_hanh",
+          "text": "Ông Năm trí nhớ vẫn tốt ghê... Nhưng cậu bé này đã tự tay mở cửa mời tôi vào nhà rồi mà."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "climax",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Hai năm nay tôi luôn giữ nguyên quy tắc, thắp hương đủ ngày rằm mùng một để các người yên nghỉ dưới khe. Đêm nay nó chỉ vô tình làm sai, đừng kéo thằng nhỏ theo!"
+        },
+        {
+          "speaker": "chi_hanh",
+          "text": "Các người ở trên trạm ấm áp, đâu biết dưới vực sâu lạnh đến mức nào. Hôm nay có tận hai người trực... sao lại không xuống giữ ấm giúp tôi một người?"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "misty_pine_pass",
+      "camera_shot": "slow_push_in",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "thuc_the",
+          "action": "lean_in",
+          "expression": "ghost_stare",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kẻ mặc áo mưa đen không có dáng đi của người sống. Thân hình hắn lướt là là trên mặt đường ướt, cái đầu nghiêng hẳn sang một bên rồi gõ cạch cạch lên mặt kính."
+        },
+        {
+          "speaker": "thuc_the",
+          "text": "Còn ba phút nữa là hai kim đồng hồ chạm số mười hai lần thứ hai... Mở cửa phụ đi nào..."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "interior_beam",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chi_hanh",
+          "action": "tremble",
+          "expression": "ghost_stare",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chi_hanh",
+          "text": "Đừng hòng đụng vào chiếc đồng hồ đó! Cậu vừa nhìn nước mưa giả dưới chân tôi qua ô kính góc trái — chính cậu đã phá bỏ ranh giới rồi!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "guard_post_interior",
+      "camera_shot": "shake_horror",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "walk",
+          "expression": "terrified",
+          "facing": 1
+        },
+        {
+          "char_id": "thuc_the",
+          "action": "lean_in",
+          "expression": "ghost_stare",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cửa sổ phía sau lưng tôi vỡ vụn. Gió lạnh mang theo mùi bùn đất ập vào làm ngọn đèn dầu trong tay chú Năm chao đảo dữ dội. Bàn tay tái nhợt của kẻ mặc áo mưa thò qua khung gỗ chộp thẳng lấy vai áo tôi."
+        },
+        {
+          "speaker": "kien",
+          "text": "Buông ra! Chú Năm ơi, kéo cháu với... Tay hắn lạnh như băng đá!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "night_bedroom",
+      "camera_shot": "slow_push_in",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "walk",
+          "expression": "terrified",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi vùng chạy tới vách gỗ phía Đông. Trên mặt đồng hồ tròn, kim phút chỉ còn cách vạch số mười hai đúng nửa đốt ngón tay. Tiếng còi xe khách vọng lên từ dưới khe vực nghe rùng rợn như sát bên tai."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "interior_beam",
+      "camera_shot": "closeup_center",
+      "weather": "mist",
+      "light_beam": true,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nhưng ngay khoảnh khắc tay tôi chạm vào vỏ gỗ đồng hồ, ánh mắt tôi chợt khựng lại ở dòng chữ khắc chìm phía mặt sau con lắc — một dòng ghi chú của chính chú Năm viết từ hai năm trước."
+        },
+        {
+          "speaker": "kien",
+          "text": "Cái gì thế này... Đêm mười bảy tháng Chạp, kíp trực đã bỏ mặc chiếc xe hai chín B... Chú Năm ơi, tại sao ở đây lại ghi tên chú?!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "rain",
+      "light_beam": false,
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1
+        },
+        {
+          "char_id": "chu_nam",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chi_hanh",
+          "text": "Cậu thấy rồi chứ? Không phải chúng tôi muốn hại người vô tội đâu cậu bé ạ. Đêm tai nạn năm xưa, chính người đàn ông này đã tắt đèn hiệu cảnh báo sạt lở vì ngủ quên trong trạm!"
+        },
+        {
+          "speaker": "chu_nam",
+          "text": "Tôi... tôi không cố ý! Đêm đó tôi uống cảm sốt thiếp đi... Khi bừng tỉnh chạy ra thì cả đoạn taluy đã sụp xuống khe vực rồi!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "guard_post_interior",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "silence",
+      "lead_pause": 0.25,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "facing": 1
+        },
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Tôi hèn nhát... Tôi sợ mất lương hưu, sợ phải vào tù ở tuổi gần đất xa trời. Suốt bảy trăm đêm nay tôi chưa từng ngủ yên một giấc nào..."
+        },
+        {
+          "speaker": "chi_hanh",
+          "text": "Gia đình chúng tôi chỉ cần một lời xin lỗi công bằng và tấm bia ghi đúng tên đoạn đèo xảy ra tai nạn, chứ không phải cái trạm gác đóng kín cửa này."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "guard_post_interior",
+      "camera_shot": "medium_left",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ông Năm buông chiếc đèn dầu xuống mặt bàn, đôi vai già nua như trút đi gánh nặng đè suốt hai năm ròng. Ông cầm cây bút bi mực đỏ, viết nắn nót bản tường trình sự thật vào trang cuối cùng của cuốn sổ trực."
+        },
+        {
+          "speaker": "chu_nam",
+          "text": "Tôi tự nguyện nhận hết trách nhiệm. Đợi sáng mai xe tuần tra lên, tôi sẽ theo họ về huyện trình diện đầy đủ."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "misty_pine_pass",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "normal",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chi_hanh",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": 1
+        },
+        {
+          "char_id": "thuc_the",
+          "action": "idle",
+          "expression": "neutral",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cơn gió rét ngoài đèo bỗng dịu hẳn đi. Bóng áo mưa đen đứng bên lề đường khẽ gật đầu, rồi cùng dáng người phụ nữ tan dần vào màn sương trắng trước khi tia nắng đầu tiên kịp chạm đỉnh thông."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "misty_pine_pass",
+      "camera_shot": "two_shot_dialogue",
+      "weather": "mist",
+      "light_beam": true,
+      "crimson_twist": false,
+      "bgm_mood": "outro",
+      "lead_pause": 0.2,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_nam",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_nam",
+          "text": "Trạm này từ nay giao lại cho cháu trông coi cẩn thận. Nhớ kiểm tra bóng đèn báo hiệu mỗi tối... đừng để sai lầm của chú lặp lại thêm lần nào nữa."
+        },
+        {
+          "speaker": "kien",
+          "text": "Dạ chú yên tâm giữ gìn sức khỏe. Cháu hứa sẽ trực đàng hoàng đến từng ca một."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "misty_pine_pass",
+      "camera_shot": "slow_push_in",
+      "weather": "mist",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "outro",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trong báo cáo khám nghiệm của tổ kỹ thuật sáng hôm ấy, chiếc máy bộ đàm tần số mười bốn chấm hai vốn đã cháy cuộn dây thu phát từ trận sét đánh hồi ba năm trước — nó chưa từng có khả năng nhận bất kỳ tín hiệu nào."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "misty_pine_pass",
+      "camera_shot": "wide_establishing",
+      "weather": "fireflies",
+      "light_beam": false,
+      "crimson_twist": false,
+      "bgm_mood": "outro",
+      "lead_pause": 0.2,
+      "tail_pause": 0.6,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu một đêm mưa gió nào đó phải chạy xe qua đèo vắng, nhớ bật đủ đèn sương mù và đừng dừng lại nếu nghe ai gọi tên mình từ bên kia taluy. Hãy nhấn đăng ký kênh để đón xem những tập truyện kỳ bí tiếp theo."
+        }
+      ]
+    }
+  ]
+}

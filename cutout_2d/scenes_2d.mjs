@@ -5,6 +5,8 @@
  */
 
 export const VALID_ENVIRONMENTS = new Set([
+  "misty_pine_pass",
+  "guard_post_interior",
   "graveyard_shack",
   "interior_beam",
   "village_bamboo_road",
@@ -12,6 +14,23 @@ export const VALID_ENVIRONMENTS = new Set([
   "boarding_hallway",
   "night_bedroom",
 ]);
+
+export function getSceneRimColor(sceneSpec) {
+  if (sceneSpec && sceneSpec.crimson_twist) {
+    return "rgba(255, 78, 78, 0.58)";
+  }
+  const env = (sceneSpec && sceneSpec.environment) || "misty_pine_pass";
+  if (env === "guard_post_interior" || env === "interior_beam") {
+    return "rgba(255, 212, 138, 0.48)";
+  }
+  if (env === "foggy_alley") {
+    return "rgba(255, 198, 118, 0.42)";
+  }
+  if (env === "boarding_hallway") {
+    return "rgba(175, 232, 210, 0.40)";
+  }
+  return "rgba(155, 205, 245, 0.44)";
+}
 
 function _drawStars(ctx, W, H, t, camX, count = 45) {
   for (let i = 0; i < count; i++) {
@@ -531,9 +550,229 @@ function _drawNightBedroom(ctx, W, H, cam, t) {
   ctx.fillRect(cx + W * 0.08, H * 0.17, 16, H * 0.66);
 }
 
+function _drawPineTree(ctx, x, baseY, h, swaySeed, t, color) {
+  const sway = Math.sin(t * 1.1 + swaySeed) * 6;
+  ctx.fillStyle = color;
+  // Trunk
+  ctx.fillRect(x - 4, baseY - h * 0.25, 8, h * 0.25);
+  // 4 layered jagged conifer tiers
+  for (let tier = 0; tier < 4; tier++) {
+    const tyTop = baseY - h * (0.42 + tier * 0.17);
+    const tyBot = baseY - h * (0.14 + tier * 0.18);
+    const halfW = h * (0.22 - tier * 0.036);
+    const ox = sway * (0.35 + tier * 0.2);
+    ctx.beginPath();
+    ctx.moveTo(x + ox, tyTop);
+    ctx.lineTo(x + halfW + ox * 0.5, tyBot);
+    ctx.lineTo(x - halfW + ox * 0.5, tyBot);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
+function _drawMistyPinePass(ctx, W, H, cam, t) {
+  const px = cam.x;
+  // 1. Stormy misty mountain night sky
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+  sky.addColorStop(0, "#09111c");
+  sky.addColorStop(0.6, "#172536");
+  sky.addColorStop(1, "#2a3c4a");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H * 0.58);
+
+  _drawStars(ctx, W, H, t, px, 40);
+  _drawSoftClouds(ctx, W, H, t, px);
+
+  // Hazy moon behind pass ridge
+  const mx = W * 0.72 - px * 0.12;
+  const my = H * 0.20;
+  const mg = ctx.createRadialGradient(mx, my, 12, mx, my, 140);
+  mg.addColorStop(0, "rgba(220, 238, 252, 0.70)");
+  mg.addColorStop(0.3, "rgba(170, 200, 228, 0.24)");
+  mg.addColorStop(1, "rgba(170, 200, 228, 0)");
+  ctx.fillStyle = mg;
+  ctx.beginPath();
+  ctx.arc(mx, my, 140, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 2. Layered mountain ridges
+  const horY = H * 0.56;
+  ctx.beginPath();
+  ctx.moveTo(0, horY);
+  ctx.lineTo(W * 0.18 - px * 0.18, H * 0.36);
+  ctx.lineTo(W * 0.42 - px * 0.18, H * 0.48);
+  ctx.lineTo(W * 0.68 - px * 0.18, H * 0.33);
+  ctx.lineTo(W, H * 0.46);
+  ctx.lineTo(W, horY);
+  ctx.closePath();
+  ctx.fillStyle = "#16212c";
+  ctx.fill();
+
+  // 3. Tall swaying mountain pine forest silhouette along ridge
+  for (let i = 0; i < 11; i++) {
+    const tx = W * (-0.04 + i * 0.11) - px * 0.32;
+    const th = H * (0.28 + (i % 3) * 0.06);
+    _drawPineTree(ctx, tx, horY + 12, th, i * 1.1, t, "#10191d");
+  }
+
+  // Drifting valley mist bank
+  const mist = ctx.createLinearGradient(0, horY - 45, 0, horY + 60);
+  mist.addColorStop(0, "rgba(165, 190, 210, 0)");
+  mist.addColorStop(0.5, "rgba(165, 190, 210, 0.24)");
+  mist.addColorStop(1, "rgba(165, 190, 210, 0)");
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, horY - 45, W, 105);
+
+  // 4. Mountain pass rocky ground & wet asphalt hairpin lane
+  const ground = ctx.createLinearGradient(0, horY, 0, H);
+  ground.addColorStop(0, "#151d20");
+  ground.addColorStop(1, "#0d1215");
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, horY, W, H - horY);
+
+  ctx.beginPath();
+  ctx.moveTo(W * 0.46 - px * 0.4, horY);
+  ctx.lineTo(W * 0.54 - px * 0.4, horY);
+  ctx.quadraticCurveTo(W * 0.62, H * 0.78, W * 0.78 - px * 0.75, H);
+  ctx.lineTo(W * 0.22 - px * 0.75, H);
+  ctx.quadraticCurveTo(W * 0.38, H * 0.78, W * 0.46 - px * 0.4, horY);
+  ctx.closePath();
+  ctx.fillStyle = "#222930";
+  ctx.fill();
+
+  // Roadside warning bollards with red reflectors
+  for (let i = 0; i < 6; i++) {
+    const p = i / 5;
+    const py = horY + 24 + Math.pow(p, 1.5) * (H - horY - 50);
+    const rx = W * (0.56 + Math.pow(p, 1.5) * 0.20) - px * (0.45 + p * 0.25);
+    const bw = 7 + p * 8;
+    const bh = 18 + p * 22;
+    ctx.fillStyle = "#d0d4da";
+    ctx.fillRect(rx - bw * 0.5, py - bh, bw, bh);
+    ctx.fillStyle = "#d93636";
+    ctx.fillRect(rx - bw * 0.5, py - bh * 0.8, bw, bh * 0.26);
+  }
+
+  // Timber ranger post silhouette on left edge with sloped overhang roof & window mullions
+  const gx = W * 0.14 - px * 0.58;
+  const gy = H * 0.55;
+  const gw = W * 0.18;
+  const gh = H * 0.24;
+  ctx.fillStyle = "#241d18";
+  ctx.strokeStyle = "#0e1014";
+  ctx.lineWidth = 3;
+  ctx.fillRect(gx, gy, gw, gh);
+  ctx.strokeRect(gx, gy, gw, gh);
+  // Sloped corrugated roof overhang
+  ctx.beginPath();
+  ctx.moveTo(gx - gw * 0.09, gy + 6);
+  ctx.lineTo(gx - gw * 0.03, gy - gh * 0.22);
+  ctx.lineTo(gx + gw * 1.06, gy - gh * 0.14);
+  ctx.lineTo(gx + gw * 1.04, gy + 6);
+  ctx.closePath();
+  ctx.fillStyle = "#192028";
+  ctx.fill();
+  ctx.stroke();
+  // Glowing amber cabin window with cross mullions
+  const wx = gx + gw * 0.22;
+  const wy = gy + gh * 0.22;
+  const ww = gw * 0.44;
+  const wh = gh * 0.36;
+  ctx.fillStyle = "#f2b857";
+  ctx.fillRect(wx, wy, ww, wh);
+  ctx.strokeRect(wx, wy, ww, wh);
+  ctx.beginPath();
+  ctx.moveTo(wx + ww * 0.5, wy); ctx.lineTo(wx + ww * 0.5, wy + wh);
+  ctx.moveTo(wx, wy + wh * 0.5); ctx.lineTo(wx + ww, wy + wh * 0.5);
+  ctx.stroke();
+  const wg = ctx.createRadialGradient(wx + ww * 0.5, wy + wh * 0.5, 6, wx + ww * 0.5, wy + wh * 0.5, 130);
+  wg.addColorStop(0, "rgba(255, 196, 95, 0.52)");
+  wg.addColorStop(1, "rgba(255, 196, 95, 0)");
+  ctx.fillStyle = wg;
+  ctx.beginPath();
+  ctx.arc(wx + ww * 0.5, wy + wh * 0.5, 130, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function _drawGuardPostInterior(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  // Dark timber cabin walls + horizontal wood planks
+  ctx.fillStyle = crimson ? "#260b0f" : "#221b15";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(10, 8, 6, 0.55)";
+  ctx.lineWidth = 3;
+  for (let y = 40; y < H; y += 68) {
+    ctx.beginPath();
+    ctx.moveTo(0, y); ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+
+  // Wide panoramic night watchtower window looking out into misty pine forest
+  const wx = W * 0.16 - px * 0.35;
+  const wy = H * 0.12;
+  const ww = W * 0.68;
+  const wh = H * 0.44;
+  const wsky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+  wsky.addColorStop(0, crimson ? "#2c0c12" : "#0b1420");
+  wsky.addColorStop(1, crimson ? "#4a121a" : "#1c2c38");
+  ctx.fillStyle = wsky;
+  ctx.fillRect(wx, wy, ww, wh);
+  // Pine silhouettes seen through glass
+  ctx.save();
+  ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
+  for (let i = 0; i < 8; i++) {
+    _drawPineTree(ctx, wx + ww * (0.06 + i * 0.13), wy + wh + 10, wh * 0.85, i, t, "#0b1116");
+  }
+  ctx.restore();
+  ctx.strokeStyle = "#14100d";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(wx, wy, ww, wh);
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(wx + ww * 0.5, wy); ctx.lineTo(wx + ww * 0.5, wy + wh);
+  ctx.stroke();
+
+  // Vintage analog wall clock on right wall (00:18 AM)
+  const cx = W * 0.90 - px * 0.4;
+  const cy = H * 0.24;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 38, 0, Math.PI * 2);
+  ctx.fillStyle = "#d9d4c6";
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#161210";
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 22);
+  ctx.moveTo(cx, cy); ctx.lineTo(cx + 18, cy + 10);
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Hanging warm bulb (or crimson alarm light) swaying gently
+  const lx = W * 0.5 - px * 0.3;
+  const ly = H * 0.08;
+  const flick = crimson ? (0.55 + 0.45 * Math.sin(t * 14)) : (0.9 + 0.1 * Math.sin(t * 8));
+  const glow = ctx.createRadialGradient(lx, ly + 40, 10, lx, ly + 90, W * 0.48);
+  glow.addColorStop(0, crimson ? `rgba(255, 55, 55, ${0.52 * flick})` : `rgba(255, 205, 118, ${0.42 * flick})`);
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#12100e";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(lx, 0); ctx.lineTo(lx, ly + 28);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(lx, ly + 36, 10, 0, Math.PI * 2);
+  ctx.fillStyle = crimson ? "#ff6b6b" : "#ffe09a";
+  ctx.fill();
+}
+
 export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t) {
-  const env = sceneSpec.environment || "graveyard_shack";
-  if (env === "graveyard_shack") _drawGraveyardShack(ctx, W, H, cam, t);
+  const env = sceneSpec.environment || "misty_pine_pass";
+  if (env === "misty_pine_pass") _drawMistyPinePass(ctx, W, H, cam, t);
+  else if (env === "guard_post_interior") _drawGuardPostInterior(ctx, W, H, cam, t, Boolean(sceneSpec.crimson_twist));
+  else if (env === "graveyard_shack") _drawGraveyardShack(ctx, W, H, cam, t);
   else if (env === "interior_beam") _drawInteriorBeam(ctx, W, H, cam, t);
   else if (env === "village_bamboo_road") _drawVillageBambooRoad(ctx, W, H, cam, t);
   else if (env === "foggy_alley") _drawFoggyAlley(ctx, W, H, cam, t);
@@ -559,8 +798,8 @@ export function drawSceneForeground(ctx, W, H, sceneSpec, cam, t) {
     ctx.restore();
   }
 
-  // Foreground out-of-focus dark foliage silhouettes on exterior shots (like Image 3)
-  if (env === "graveyard_shack" || env === "village_bamboo_road" || env === "foggy_alley") {
+  // Foreground out-of-focus dark foliage silhouettes on exterior shots
+  if (env === "misty_pine_pass" || env === "graveyard_shack" || env === "village_bamboo_road" || env === "foggy_alley") {
     ctx.fillStyle = "rgba(10, 14, 12, 0.92)";
     const fx = W * 0.96 - cam.x * 1.15;
     for (const ang of [-1.2, -0.8, -0.45, -0.15]) {
@@ -574,8 +813,9 @@ export function drawSceneForeground(ctx, W, H, sceneSpec, cam, t) {
     }
   }
 
-  // Floating atmospheric particles (dust / fireflies / mist / rain)
-  if (weather === "fireflies") {
+  // Floating atmospheric particles (suppress falling rain drops inside roofed interiors)
+  const isIndoor = env === "guard_post_interior" || env === "interior_beam" || env === "night_bedroom" || env === "boarding_hallway";
+  if (weather === "fireflies" && !isIndoor) {
     for (let i = 0; i < 16; i++) {
       const fx = ((i * 251 + t * 18) % (W + 40)) - 20;
       const fy = H * 0.38 + Math.sin(t * 1.3 + i * 2.1) * H * 0.22;
@@ -585,7 +825,7 @@ export function drawSceneForeground(ctx, W, H, sceneSpec, cam, t) {
       ctx.arc(fx, fy, 2.5, 0, Math.PI * 2);
       ctx.fill();
     }
-  } else if (weather === "rain") {
+  } else if (weather === "rain" && !isIndoor) {
     ctx.strokeStyle = "rgba(175, 205, 230, 0.22)";
     ctx.lineWidth = 1.6;
     for (let i = 0; i < 55; i++) {
