@@ -28,7 +28,8 @@ const FONT = '"Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif';
 
 export const RuleCardOverlay: React.FC<{ rc: RuleCardSpec; W: number; H: number; tSec: number }> = ({ rc, W, H, tSec }) => {
   if (tSec < 0) return null;
-  const sc = W / 1920;
+  const isVertical = H > W;
+  const sc = isVertical ? (W * 0.92) / 1380 : W / 1920;
   const violation = rc.kind === "violation";
   const bigUntil = violation ? RC_BIG_UNTIL - 0.5 : RC_BIG_UNTIL;
 
@@ -42,8 +43,11 @@ export const RuleCardOverlay: React.FC<{ rc: RuleCardSpec; W: number; H: number;
   const appear = clamp01((tSec - RC_SLAM) / 0.2);
   const collapse = easeOut((tSec - bigUntil) / RC_COLLAPSE);
   const slamScale = 2.7 - 1.7 * easeOut(appear);
-  const s = (1 + (0.46 - 1) * collapse) * (collapse > 0 ? 1 : slamScale);
-  const cy = H * 0.4 + (H * 0.105 - H * 0.4) * collapse;
+  const collapsedScale = isVertical ? 0.72 : 0.46;
+  const s = (1 + (collapsedScale - 1) * collapse) * (collapse > 0 ? 1 : slamScale);
+  const bigCy = isVertical ? H * 0.44 : H * 0.4;
+  const topCy = isVertical ? H * 0.10 : H * 0.105;
+  const cy = bigCy + (topCy - bigCy) * collapse;
 
   const title = rc.title || (violation ? `PHÁ QUY TẮC SỐ ${rc.number ?? ""}` : `QUY TẮC SỐ ${rc.number ?? ""}`);
   const full = (rc.text || "").toUpperCase();
@@ -51,11 +55,11 @@ export const RuleCardOverlay: React.FC<{ rc: RuleCardSpec; W: number; H: number;
   const shown = full.slice(0, typed);
 
   const pw = 1380 * sc;
-  const ph = 330 * sc;
+  const ph = (isVertical ? 410 : 330) * sc;
   const pulse = 0.55 + 0.45 * Math.abs(Math.sin(tSec * 3.6));
   const flick = violation && Math.sin(tSec * 40) > 0.55 ? 0.82 : 1;
   const slide = easeOut((tSec - RC_SLAM) / 0.35);
-  const hz = H * 0.05;
+  const hz = isVertical ? H * 0.032 : H * 0.05;
   const hazardBg =
     "repeating-linear-gradient(115deg, #e8b020 0px, #e8b020 26px, #14100a 26px, #14100a 52px)";
 
@@ -84,7 +88,7 @@ export const RuleCardOverlay: React.FC<{ rc: RuleCardSpec; W: number; H: number;
             style={{
               position: "absolute",
               left: (1 - slide) * -W,
-              top: H * 0.4 - 250 * sc - hz,
+              top: bigCy - ph * 0.58 - hz,
               width: W,
               height: hz,
               background: hazardBg,
@@ -95,7 +99,7 @@ export const RuleCardOverlay: React.FC<{ rc: RuleCardSpec; W: number; H: number;
             style={{
               position: "absolute",
               left: (1 - slide) * W,
-              top: H * 0.4 + 250 * sc,
+              top: bigCy + ph * 0.58,
               width: W,
               height: hz,
               background: hazardBg,

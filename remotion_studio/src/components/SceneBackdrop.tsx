@@ -198,9 +198,10 @@ export const SceneBackdropLayer: React.FC<{
   camX: number;
   p: number;
   sceneFrame: number;
+  isVertical?: boolean;
   renderWindowActors?: () => React.ReactNode;
   renderDoorActors?: () => React.ReactNode;
-}> = ({ scene, W, H, camX, p, sceneFrame, renderWindowActors, renderDoorActors }) => {
+}> = ({ scene, W, H, camX, p, sceneFrame, isVertical = false, renderWindowActors, renderDoorActors }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -389,7 +390,7 @@ export const SceneBackdropLayer: React.FC<{
               y={H * 0.31}
               textAnchor="middle"
               fill="#e8bc72"
-              fontSize={Math.round((28 * W) / 1920)}
+              fontSize={Math.round(((isVertical ? 18 : 28) * W) / 1920)}
               fontWeight={700}
               fontFamily='"Segoe UI", "Noto Sans", sans-serif'
             >
@@ -400,19 +401,19 @@ export const SceneBackdropLayer: React.FC<{
               y={H * 0.43}
               textAnchor="middle"
               fill="#f4f1e6"
-              fontSize={Math.round((86 * W) / 1920)}
+              fontSize={Math.round(((isVertical ? 48 : 86) * W) / 1920)}
               fontWeight={900}
               fontFamily='"Segoe UI", "Noto Sans", sans-serif'
             >
               {scene.title_main || "TRẠM GÁC ĐÈO SƯƠNG"}
             </text>
-            <line x1={W * 0.5 - (220 * W * titleSpring) / 1920} y1={H * 0.51} x2={W * 0.5 + (220 * W * titleSpring) / 1920} y2={H * 0.51} stroke="#d95d46" strokeWidth={3} />
+            <line x1={W * 0.5 - ((isVertical ? 160 : 220) * W * titleSpring) / 1920} y1={H * 0.51} x2={W * 0.5 + ((isVertical ? 160 : 220) * W * titleSpring) / 1920} y2={H * 0.51} stroke="#d95d46" strokeWidth={3} />
             <text
               x={W * 0.5}
               y={H * 0.59}
               textAnchor="middle"
               fill="#e68562"
-              fontSize={Math.round((38 * W) / 1920)}
+              fontSize={Math.round(((isVertical ? 20 : 38) * W) / 1920)}
               fontWeight={700}
               fontFamily='"Segoe UI", "Noto Sans", sans-serif'
             >

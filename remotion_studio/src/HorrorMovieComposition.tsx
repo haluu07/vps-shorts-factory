@@ -17,14 +17,18 @@ function smoothstep(x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function computeCameraState(shot: string, p: number, W: number, t: number) {
-  const drift = (p - 0.5) * (W * 0.045);
+function clamp(v: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function computeCameraState(shot: string, p: number, stageW: number, t: number) {
+  const drift = (p - 0.5) * (stageW * 0.045);
   let camX = drift;
   let camY = 0;
   let zoom = 1.0;
 
   if (shot === "wide_establishing") {
-    camX = (p - 0.5) * (W * 0.08);
+    camX = (p - 0.5) * (stageW * 0.08);
     zoom = 1.0 + p * 0.04;
   } else if (shot === "slow_push_in") {
     camX = drift * 0.4;
@@ -75,16 +79,21 @@ const SceneFrameView: React.FC<{
   const t = globalFrame / fps;
   const shot = scene.camera_shot || "medium_left";
 
-  const cam = computeCameraState(shot, p, W, t);
+  // In 9:16 vertical mode, keep all backdrops & characters in undistorted 1920x1080 virtual stage space
+  // and frame them through an undistorted 9:16 dynamic SVG viewBox (zero stretched doors/windows or cut-off actors).
+  const isVertical = H > W;
+  const stageW = isVertical ? 1920 : W;
+  const stageH = isVertical ? 1080 : H;
+
+  const cam = computeCameraState(shot, p, stageW, t);
   if (scene.rule_card) {
     const rs = ruleCardShake(localFrame / fps, scene.rule_card);
     cam.x += rs.x;
     cam.y += rs.y;
   }
-  const layout = getSceneLayoutSpec(scene, W, H, cam.x);
+  const layout = getSceneLayoutSpec(scene, stageW, stageH, cam.x);
   const rimColor = getSceneRimColor(scene);
-  const isVertical = H > W;
-  const baseScale = isVertical ? 1.48 : 1.0;
+  const baseScale = isVertical ? (shot === "closeup_center" ? 0.94 : 1.12) : 1.0;
 
   const rawActors: ActorSpec[] = Array.isArray(scene.actors)
     ? scene.actors
@@ -112,8 +121,8 @@ const SceneFrameView: React.FC<{
             Number(a.x_end_pct) < Number(a.x_start_pct))),
     );
 
-    let x = W * 0.5;
-    let y = H * 0.6;
+    let x = stageW * 0.5;
+    let y = stageH * 0.6;
     let scale = baseScale;
     let facing = a.facing ?? 1;
     let entryProgress = 1;
@@ -136,59 +145,59 @@ const SceneFrameView: React.FC<{
       const walkT = smoothstep(entryProgress);
       const sx = a.x_start_pct !== undefined ? Number(a.x_start_pct) : 0.73;
       const ex = a.x_end_pct !== undefined ? Number(a.x_end_pct) : 0.54;
-      x = W * (sx + (ex - sx) * walkT);
+      x = stageW * (sx + (ex - sx) * walkT);
       scale = baseScale * (0.88 + 0.12 * walkT);
       if (a.facing === undefined) facing = ex < sx ? -1 : 1;
       const totalScale = scale * charScale;
-      const targetFootY = a.foot_y_pct !== undefined ? H * Number(a.foot_y_pct) : layout.footY;
+      const targetFootY = a.foot_y_pct !== undefined ? stageH * Number(a.foot_y_pct) : layout.footY;
       y = targetFootY - CHIBI_FOOT_Y * totalScale;
     } else {
       const si = standIdx++;
       if (shot === "wide_establishing") {
-        x = W * (standCount === 1 ? 0.34 : si === 0 ? 0.28 : 0.68);
-        scale = baseScale * 0.72;
+        x = stageW * (standCount === 1 ? 0.34 : si === 0 ? 0.28 : 0.68);
+        scale = baseScale * (isVertical ? 0.86 : 0.72);
       } else if (shot === "medium_left") {
-        x = W * (standCount === 1 ? 0.38 : si === 0 ? 0.34 : 0.68);
+        x = stageW * (standCount === 1 ? 0.38 : si === 0 ? 0.34 : 0.68);
         scale = baseScale * 0.96;
       } else if (shot === "medium_right") {
-        x = W * (standCount === 1 ? 0.62 : si === 0 ? 0.66 : 0.32);
+        x = stageW * (standCount === 1 ? 0.62 : si === 0 ? 0.66 : 0.32);
         scale = baseScale * 0.96;
         if (a.facing === undefined) facing = -1;
       } else if (shot === "closeup_center") {
-        x = W * 0.5 + (standCount > 1 && si > 0 ? W * 0.28 : 0);
+        x = stageW * 0.5 + (standCount > 1 && si > 0 ? stageW * 0.28 : 0);
         scale = baseScale * 1.44;
       } else if (shot === "two_shot_dialogue" || shot === "over_shoulder") {
         if (standCount >= 2) {
-          x = W * (si === 0 ? (isVertical ? 0.26 : 0.3) : isVertical ? 0.74 : 0.7);
-          const mult = shot === "over_shoulder" && si === 0 ? 1.24 : isVertical ? 0.86 : 1.02;
+          x = stageW * (si === 0 ? 0.3 : 0.7);
+          const mult = shot === "over_shoulder" && si === 0 ? 1.24 : 1.02;
           scale = baseScale * mult;
           if (a.facing === undefined) facing = si === 0 ? 1 : -1;
         } else {
-          x = W * 0.5;
+          x = stageW * 0.5;
           scale = baseScale * 1.04;
         }
       } else {
-        x = W * (standCount === 1 ? 0.5 : si === 0 ? 0.35 : 0.65);
+        x = stageW * (standCount === 1 ? 0.5 : si === 0 ? 0.35 : 0.65);
         scale = baseScale * (shot === "shake_horror" ? 1.14 : 1.04);
       }
 
       if (a.x_start_pct !== undefined && a.x_end_pct !== undefined) {
-        x = W * (Number(a.x_start_pct) + (Number(a.x_end_pct) - Number(a.x_start_pct)) * smoothstep(p));
+        x = stageW * (Number(a.x_start_pct) + (Number(a.x_end_pct) - Number(a.x_start_pct)) * smoothstep(p));
       } else if (a.x_pct !== undefined) {
-        x = W * Number(a.x_pct);
+        x = stageW * Number(a.x_pct);
       }
       if (a.scale !== undefined) scale = baseScale * Number(a.scale);
 
       const totalScale = scale * charScale;
-      if (a.y_pct !== undefined) y = H * Number(a.y_pct);
-      else if (shot === "closeup_center") y = H * 0.5;
-      else if (layout.behindDesk) y = H * (isVertical ? 0.5 : 0.55);
+      if (a.y_pct !== undefined) y = stageH * Number(a.y_pct);
+      else if (shot === "closeup_center") y = stageH * 0.5;
+      else if (layout.behindDesk) y = stageH * 0.55;
       else {
         const targetFootY =
           a.foot_y_pct !== undefined
-            ? H * Number(a.foot_y_pct)
+            ? stageH * Number(a.foot_y_pct)
             : shot === "wide_establishing"
-              ? Math.min(layout.footY, H * 0.82)
+              ? Math.min(layout.footY, stageH * 0.82)
               : layout.footY;
         y = targetFootY - CHIBI_FOOT_Y * totalScale;
       }
@@ -197,9 +206,89 @@ const SceneFrameView: React.FC<{
     return { ...a, x, y, scale, facing, isWindowActor, isDoorEntry, entryProgress, hiddenUntilOpen, entryOpacity };
   });
 
+  // Smart vertical 9:16 camera framing & safe corridor alignment (never clips window, doorway, or standing characters)
+  let vbX = 0;
+  let vbY = 0;
+  let vbW = stageW;
+  let vbH = stageH;
+
+  if (isVertical) {
+    vbW = 980;
+    vbH = Math.round((vbW * H) / W); // 1742 for 1080x1920
+    vbY = -275; // top safe sky/ceiling (-275..0), hero 1:1 stage (0..1080), extended floor + subtitles (1080..1467)
+
+    const winActors = placed.filter((a) => a.isWindowActor);
+    const standing = placed.filter((a) => !a.isWindowActor && !a.isDoorEntry);
+
+    if (layout.isTitleCard) {
+      vbX = (stageW - vbW) * 0.5;
+    } else if (winActors.length > 0 && layout.windowRect) {
+      const wr = layout.windowRect;
+      vbX = clamp(wr.x - 18, 0, stageW - vbW);
+      const rightMin = Math.max(wr.x + wr.w + 26, vbX + vbW * 0.72);
+      const rightMax = vbX + vbW - 148;
+      if (standing.length === 1) {
+        standing[0].x = clamp(standing[0].x, Math.min(rightMin, rightMax), rightMax);
+      } else if (standing.length >= 2) {
+        const ordered = [...standing].sort((a, b) => a.x - b.x);
+        const spanLo = Math.max(vbX + 185, wr.x + wr.w * 0.52);
+        const spanHi = vbX + vbW - 148;
+        ordered.forEach((a, idx) => {
+          const frac = ordered.length === 1 ? 0.5 : idx / (ordered.length - 1);
+          a.x = spanLo + (spanHi - spanLo) * frac;
+        });
+      }
+    } else if (layout.doorRect) {
+      const dr = layout.doorRect;
+      vbX = clamp(dr.x + dr.w - vbW + 58, 0, stageW - vbW);
+      const leftLo = vbX + 145;
+      const leftHi = Math.min(dr.x - 65, vbX + 410);
+      if (standing.length === 1) {
+        standing[0].x = clamp(standing[0].x, leftLo, Math.max(leftLo, leftHi));
+      } else if (standing.length >= 2) {
+        const ordered = [...standing].sort((a, b) => a.x - b.x);
+        ordered.forEach((a, idx) => {
+          const frac = idx / (ordered.length - 1);
+          a.x = leftLo + Math.max(140, leftHi - leftLo) * frac;
+        });
+      }
+    } else {
+      let focusX = stageW * 0.5;
+      if (standing.length > 0) {
+        const avgX = standing.reduce((s, a) => s + a.x, 0) / standing.length;
+        focusX = avgX;
+        const activeActor = standing.find((a) => speakingIds.includes(a.char_id));
+        if (activeActor) focusX = avgX * 0.72 + activeActor.x * 0.28;
+      }
+      if (scene.clue_revealed) {
+        focusX = focusX * 0.72 + stageW * 0.58 * 0.28;
+      }
+      vbX = clamp(focusX - vbW * 0.5, 0, stageW - vbW);
+
+      const safeLo = vbX + 190;
+      const safeHi = vbX + vbW - 190;
+      if (standing.length === 1) {
+        standing[0].x = clamp(standing[0].x, safeLo, safeHi);
+      } else if (standing.length >= 2) {
+        const ordered = [...standing].sort((a, b) => a.x - b.x);
+        const curSpan = ordered[ordered.length - 1].x - ordered[0].x;
+        const maxSpan = safeHi - safeLo; // 600px
+        if (curSpan > maxSpan || ordered[0].x < safeLo || ordered[ordered.length - 1].x > safeHi) {
+          ordered.forEach((a, idx) => {
+            const frac = idx / (ordered.length - 1);
+            a.x = safeLo + maxSpan * frac;
+          });
+        }
+      }
+    }
+  }
+
   const windowActors = placed.filter((a) => a.isWindowActor);
   const doorEntryBehindActors = placed.filter((a) => a.isDoorEntry && !a.hiddenUntilOpen && a.entryProgress < 0.55);
   const mainActors = placed.filter((a) => !a.isWindowActor && !(a.isDoorEntry && (a.hiddenUntilOpen || a.entryProgress < 0.55)));
+
+  const isDawnEnv = Boolean(scene.environment && (scene.environment.endsWith("_dawn") || scene.environment.includes("_dawn_") || scene.environment.startsWith("dawn_")));
+  const topFadeColor = scene.crimson_twist ? "#24080d" : isDawnEnv ? "#182b42" : "#080e16";
 
   // Incoming & outgoing transitions
   let overlayColor = "";
@@ -221,20 +310,40 @@ const SceneFrameView: React.FC<{
       <svg
         width={W}
         height={H}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`${vbX.toFixed(1)} ${vbY} ${vbW} ${vbH}`}
         style={{
-          transform: `scale(${cam.zoom}) translate(${(cam.x * 0.15).toFixed(2)}px, ${cam.y.toFixed(2)}px)`,
+          transform: `scale(${cam.zoom}) translate(${(cam.x * (isVertical ? 0.06 : 0.15)).toFixed(2)}px, ${cam.y.toFixed(2)}px)`,
           transformOrigin: "center center",
           filter: scene.flashback ? "grayscale(0.78) sepia(0.5) contrast(1.12) brightness(0.9)" : undefined,
         }}
       >
+        {isVertical && (
+          <defs>
+            <linearGradient id={`vTopFade-${scene.id}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={topFadeColor} stopOpacity="1" />
+              <stop offset="68%" stopColor={topFadeColor} stopOpacity="0.96" />
+              <stop offset="100%" stopColor={topFadeColor} stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id={`vBotFade-${scene.id}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#080c12" stopOpacity="0" />
+              <stop offset="28%" stopColor="#080c12" stopOpacity="0.94" />
+              <stop offset="100%" stopColor="#06090e" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+        )}
+
+        {isVertical && (
+          <rect x={-300} y={vbY - 80} width={stageW + 600} height={vbH + 160} fill={topFadeColor} />
+        )}
+
         <SceneBackdropLayer
           scene={scene}
-          W={W}
-          H={H}
+          W={stageW}
+          H={stageH}
           camX={cam.x}
           p={p}
           sceneFrame={localFrame}
+          isVertical={isVertical}
           renderWindowActors={() =>
             windowActors.map((actor, idx) => {
               const charDef = timeline.characters[actor.char_id];
@@ -312,8 +421,63 @@ const SceneFrameView: React.FC<{
           );
         })}
 
-        <SceneMidForegroundLayer scene={scene} W={W} H={H} camX={cam.x} />
+        <SceneMidForegroundLayer scene={scene} W={stageW} H={stageH} camX={cam.x} />
+
+        {/* Seamless vertical sky/ceiling & floor atmospheric extensions in 9:16 */}
+        {isVertical && (
+          <g pointerEvents="none">
+            <rect x={-300} y={vbY - 80} width={stageW + 600} height={Math.abs(vbY) + 170} fill={`url(#vTopFade-${scene.id})`} />
+            <rect x={-300} y={stageH - 85} width={stageW + 600} height={vbH - stageH - vbY + 180} fill={`url(#vBotFade-${scene.id})`} />
+          </g>
+        )}
       </svg>
+
+      {isVertical && timeline.short_header && !scene.rule_card && (
+        <div
+          style={{
+            position: "absolute",
+            top: Math.round(H * 0.036),
+            left: Math.round(W * 0.05),
+            right: Math.round(W * 0.05),
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 8,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              padding: "8px 24px",
+              borderRadius: 999,
+              border: "2px solid rgba(235, 186, 102, 0.72)",
+              background: "rgba(12, 16, 24, 0.78)",
+              color: "#f5d08a",
+              fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
+              fontWeight: 900,
+              letterSpacing: 1.5,
+              fontSize: Math.round(W * 0.03),
+              textTransform: "uppercase",
+            }}
+          >
+            {timeline.short_header}
+          </div>
+          {timeline.short_episode && (
+            <div
+              style={{
+                color: "rgba(242, 238, 228, 0.92)",
+                fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
+                fontWeight: 800,
+                fontSize: Math.round(W * 0.036),
+                textAlign: "center",
+                textShadow: "0 3px 10px rgba(0,0,0,0.9)",
+              }}
+            >
+              {timeline.short_episode}
+            </div>
+          )}
+        </div>
+      )}
 
       {scene.flashback && (
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -335,16 +499,16 @@ const SceneFrameView: React.FC<{
           <div
             style={{
               position: "absolute",
-              left: Math.round(W * 0.035),
-              top: Math.round(H * 0.06),
+              left: Math.round(W * 0.04),
+              top: Math.round(H * (isVertical ? (timeline.short_header ? 0.115 : 0.05) : 0.06)),
               padding: "6px 16px",
               border: "2px solid rgba(240,210,150,0.85)",
               color: "rgba(246,222,170,0.95)",
               fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
               fontWeight: 800,
               letterSpacing: 2,
-              fontSize: Math.round((26 * W) / 1920),
-              background: "rgba(20,12,6,0.55)",
+              fontSize: Math.round(isVertical ? W * 0.03 : (26 * W) / 1920),
+              background: "rgba(20,12,6,0.62)",
             }}
           >
             {`● ${scene.flashback_label || "HỒI TƯỞNG"}`}

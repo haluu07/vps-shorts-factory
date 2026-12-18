@@ -22,6 +22,8 @@ ASPECT_RATIO="${ASPECT_RATIO:-16:9}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
 CLEAN_BUILD="${CLEAN_BUILD:-1}"
 FAIL_FAST="${FAIL_FAST:-0}"
+GEN_SHORTS="${GEN_SHORTS:-1}"
+SHORT_MAX_SEC="${SHORT_MAX_SEC:-58}"
 
 if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then
   export HF_HOME="/mnt/hdd2/qtech/hf_cache"
@@ -186,3 +188,10 @@ fi
 echo "  Outputs in $PIPELINE_DIR/output/:"
 ls -lh "$PIPELINE_DIR/output/"*.mp4 2>/dev/null || true
 echo "================================================================="
+
+if [ "$GEN_SHORTS" = "1" ] && [ "$ASPECT_RATIO" = "16:9" ]; then
+  echo ""
+  echo "=== Phase 1 complete -> starting Phase 2 (9:16 YouTube Shorts per movie) ==="
+  GPU_ID="$GPU_ID" REMOTION_CONCURRENCY="$REMOTION_CONCURRENCY" TTS_ENGINE="$TTS_ENGINE" SHORT_MAX_SEC="$SHORT_MAX_SEC" FAIL_FAST="$FAIL_FAST" \
+    bash "$ROOT_DIR/run_overnight_10_shorts_9x16.sh"
+fi

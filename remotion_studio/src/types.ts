@@ -94,4 +94,6 @@ export interface MovieTimeline {
   scenes: SceneSpec[];
   lipsync_segments: LipsyncSegment[];
   audioUrl?: string;
+  short_header?: string;
+  short_episode?: string;
 }

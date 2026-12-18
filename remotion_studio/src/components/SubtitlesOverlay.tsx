@@ -43,9 +43,10 @@ export const SubtitlesOverlay: React.FC<{ scene: SceneSpec; width: number; heigh
   width,
   height,
 }) => {
-  const frame = useCurrentFrame();
+  const localFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const tSec = frame / fps;
+  const globalFrame = localFrame + Math.max(0, (scene.frame_start || 1) - 1);
+  const tSec = globalFrame / fps;
 
   const sceneStartSec = scene.start_sec ?? (scene.frame_start - 1) / fps;
   const speechOrigin = Math.max(0, sceneStartSec + (scene.lead_pause ?? 0.22) - (scene.j_cut_sec ?? 0));
@@ -61,7 +62,7 @@ export const SubtitlesOverlay: React.FC<{ scene: SceneSpec; width: number; heigh
       const ls = speechOrigin + lt.rel_start;
       const le = ls + Math.max(0.25, lt.dur);
       if (tSec >= ls && tSec <= le) {
-        activeColor = SPEAKER_COLORS[lt.speaker] || "#ffffff";
+        activeColor = lt.subtitle_color || SPEAKER_COLORS[lt.speaker] || "#ffffff";
         const beats = splitWordBeats(lt.text, 5);
         const totalW = beats.reduce((acc, b) => acc + b.length, 0);
         if (totalW > 0) {
@@ -93,15 +94,16 @@ export const SubtitlesOverlay: React.FC<{ scene: SceneSpec; width: number; heigh
   activeText = activeWords.join(" ");
   if (!activeText) return null;
 
-  const fontSize = Math.round(height * (height > width ? 0.032 : 0.042));
+  const isVertical = height > width;
+  const fontSize = Math.round(isVertical ? width * 0.052 : height * 0.042);
 
   return (
     <div
       style={{
         position: "absolute",
-        left: width * 0.08,
-        right: width * 0.08,
-        bottom: height * 0.065,
+        left: width * (isVertical ? 0.055 : 0.08),
+        right: width * (isVertical ? 0.055 : 0.08),
+        bottom: height * (isVertical ? 0.165 : 0.065),
         display: "flex",
         justifyContent: "center",
         pointerEvents: "none",

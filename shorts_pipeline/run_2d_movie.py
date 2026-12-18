@@ -115,6 +115,7 @@ def render_2d_movie(
     gpu_id: int = 0,
     engine: str = "canvas2d",
     skip_validate: bool = False,
+    cache_only: bool = False,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -339,6 +340,36 @@ def render_2d_movie(
     master_wav = build_dir / "master_audio.wav"
     mix_master_audio(timeline, total_sec, master_wav)
 
+    # Save compact reusable audio + timeline cache so Phase 2 (9:16 YouTube Shorts)
+    # can render split vertical parts with ZERO redundant TTS synthesis.
+    shorts_cache_dir = out_video.parent / "_shorts_cache" / script_path.stem
+    shorts_cache_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(movie_timeline_path, shorts_cache_dir / "movie_timeline.json")
+    cache_m4a = shorts_cache_dir / "master_audio.m4a"
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(master_wav),
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                str(cache_m4a),
+            ],
+            check=True,
+        )
+    except Exception:
+        shutil.copy2(master_wav, shorts_cache_dir / "master_audio.wav")
+
+    if cache_only:
+        print(f"[{slug}] CACHE DONE -> {shorts_cache_dir}")
+        return shorts_cache_dir
+
     ass_path = build_dir / "subtitles.ass"
     build_shorts_ass_subtitles(
         ass_path,
@@ -411,6 +442,7 @@ def main() -> int:
     parser.add_argument("--dry-preview", action="store_true", help="Render preview PNGs without running TTS")
     parser.add_argument("--engine", choices=["canvas2d", "remotion"], default="canvas2d", help="Render backend: canvas2d | remotion")
     parser.add_argument("--skip-validate", action="store_true", help="Bypass validate_2d_movie.py QA gate")
+    parser.add_argument("--cache-only", action="store_true", help="Build TTS + mixed audio + timeline cache only (skip video render)")
     args = parser.parse_args()
 
     targets: list[Path] = []
@@ -437,6 +469,7 @@ def main() -> int:
             gpu_id=args.gpu,
             engine=args.engine,
             skip_validate=args.skip_validate,
+            cache_only=args.cache_only,
         )
     return 0
 
