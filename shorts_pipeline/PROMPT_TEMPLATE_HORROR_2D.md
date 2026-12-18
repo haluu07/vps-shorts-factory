@@ -9,7 +9,7 @@ Hãy viết kịch bản phim hoạt hình kinh dị 2D Việt Nam dạng JSON h
 
 CHỦ ĐỀ TẬP NÀY:
 - Tiêu đề: [Ví dụ: Ngôi Nhà Trọ Cuối Hẻm Số 13 — Quy Tắc Tầng Thượng]
-- Bối cảnh chính: [Chọn từ danh sách 18 môi trường hợp lệ bên dưới]
+- Bối cảnh chính: [Chọn 1 chủ đề `"story_theme": "watchtower"` hoặc `"railway"` — TUYỆT ĐỐI KHÔNG trộn chéo bối cảnh giữa 2 chủ đề]
 - Nhân vật (3–4 người, phải khác ngoại hình tập trước):
   1. Nhân vật chính (giọng nam trẻ "Hải Đăng", fx "young_male")
   2. Người lớn tuổi nắm bí mật (giọng nam già "Thiền Tâm Đức", fx "elder_male")
@@ -18,14 +18,15 @@ CHỦ ĐỀ TẬP NÀY:
   5. Người dẫn chuyện ("Thiện Minh", fx "narrator") và giọng loa/radio ("fx": "radio_static")
 
 QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
-1. THÔNG SỐ & ĐỘ DÀI:
+1. THÔNG SỐ & CÔ LẬP CHỦ ĐỀ (THEME ISOLATION):
+   - Khai báo `"story_theme": "railway"` (nếu phim tàu/ga) hoặc `"watchtower"` (nếu phim trạm gác đèo). QA Linter sẽ BÁO LỖI ngay nếu tập `"railway"` dùng nhầm bối cảnh nhà gỗ/rừng thông của tập trạm gác (ví dụ `guard_post_*`, `mountain_ravine_storm`).
    - `"fps": 24`, `"aspect_ratio": "16:9"`, `"tts_engine": "vieneu"`, `"tts_tempo": 0.87`.
    - Tổng số lượng khoảng 31–38 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.150 – 2.350 từ** để đạt đúng **9,5 – 11 phút**.
    - Mỗi cảnh dùng `lines` theo cấu trúc `{"speaker": "...", "text": "..."}` với câu văn tự nhiên, giàu kịch tính, có đối thoại qua lại giữa các nhân vật.
 
 2. CẤU TRÚC MỞ ĐẦU CHUẨN ĐIỆN ẢNH:
    - Cảnh 1 (`id: 1`): Cold-Open Hook tóm tắt câu chuyện & 3 quy tắc bí ẩn (`"actors": []`, cảnh toàn rộng + mưa/sấm).
-   - Cảnh 2 (`id: 2`): BẮT BUỘC `"environment": "intro_title_card"`, `"actors": []`, `"sfx": "midnight_chime"`, khai báo rõ `"title_eyebrow"`, `"title_main"`, `"title_sub"`.
+   - Cảnh 2 (`id: 2`): BẮT BUỘC `"environment": "intro_title_card"`, `"actors": []`, `"sfx": "midnight_chime"`, khai báo rõ `"title_eyebrow"`, `"title_main"`, `"title_sub"` (và thêm `"title_theme": "railway"` nếu là phim tàu/ga).
    - Cảnh 3 (`id: 3`): Nhân vật chính TỰ GIỚI THIỆU BẢN THÂN ngôi thứ nhất (`"speaker"` là nhân vật chính, KHÔNG phải `"narrator"`), có chuyển động đi bộ `"action": "walk"`, `"x_start_pct": 0.24`, `"x_end_pct": 0.44`.
 
 3. CHỐNG LẶP CẢNH & ĐA DẠNG BỐI CẢNH:
@@ -40,9 +41,9 @@ QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
    - Mọi cảnh mô tả "tia chớp / sét đánh / sấm nổ": BẮT BUỘC có `"lightning": true` và/hoặc `"sfx": "thunder_crack"`.
    - Cảnh có 2 nhân vật trở lên luôn giữ khoảng cách ngang an toàn (`x_pct: 0.30` và `0.68`).
 
-DANH SÁCH 18 MÔI TRƯỜNG (`environment`):
-- Trạm gác / Đèo núi: `intro_title_card`, `misty_pine_pass`, `exterior_porch_rain`, `window_peek_inside`, `door_opening_entry`, `guard_post_interior`, `guard_post_desk`, `guard_post_bedroom_door`, `guard_post_floor_dry`, `guard_post_clock_wall`, `guard_post_storm_breach`, `mountain_ravine_storm`, `dawn_memorial_pass`.
-- Ga tàu / Tàu đêm: `rainy_station_platform`, `train_carriage_interior`, `train_vestibule_door`, `train_ghost_carriage`, `dawn_coastal_station`.
+DANH SÁCH MÔI TRƯỜNG (`environment`) TÁCH RIÊNG THEO CHỦ ĐỀ:
+- Chủ đề `"watchtower"` (Trạm gác / Đèo núi — 13 cảnh): `intro_title_card`, `misty_pine_pass`, `exterior_porch_rain`, `window_peek_inside`, `door_opening_entry`, `guard_post_interior`, `guard_post_desk`, `guard_post_bedroom_door`, `guard_post_floor_dry`, `guard_post_clock_wall`, `guard_post_storm_breach`, `mountain_ravine_storm`, `dawn_memorial_pass`.
+- Chủ đề `"railway"` (Ga tàu / Tàu đêm — 8 cảnh thuần đường sắt, 0% nhà gỗ/rừng thông): `intro_title_card` (`"title_theme": "railway"`), `station_ticket_hall`, `rainy_station_platform`, `train_carriage_interior`, `train_vestibule_door`, `train_ghost_carriage`, `railway_cliff_storm`, `dawn_coastal_station`.
 - Đô thị / Làng cổ (dự phòng): `graveyard_shack`, `interior_beam`, `village_bamboo_road`, `foggy_alley`, `boarding_hallway`, `night_bedroom`.
 
 DNA NHÂN VẬT HỢP LỆ:

@@ -47,12 +47,41 @@ INTERIOR_ENVS = {
     "guard_post_clock_wall",
     "guard_post_floor_dry",
     "guard_post_storm_breach",
+    "station_ticket_hall",
     "train_carriage_interior",
     "train_vestibule_door",
     "train_ghost_carriage",
     "interior_beam",
     "boarding_hallway",
     "night_bedroom",
+}
+THEME_ALLOWED_ENVS: dict[str, set[str]] = {
+    "watchtower": {
+        "intro_title_card",
+        "misty_pine_pass",
+        "exterior_porch_rain",
+        "window_peek_inside",
+        "guard_post_door_porch",
+        "door_opening_entry",
+        "guard_post_interior",
+        "guard_post_desk",
+        "guard_post_bedroom_door",
+        "guard_post_clock_wall",
+        "guard_post_floor_dry",
+        "guard_post_storm_breach",
+        "mountain_ravine_storm",
+        "dawn_memorial_pass",
+    },
+    "railway": {
+        "intro_title_card",
+        "station_ticket_hall",
+        "rainy_station_platform",
+        "train_carriage_interior",
+        "train_vestibule_door",
+        "train_ghost_carriage",
+        "railway_cliff_storm",
+        "dawn_coastal_station",
+    },
 }
 LIGHTNING_RE = re.compile(r"\b(tia chớp|sét đánh|chớp xanh|chớp lóe|sấm nổ)\b", re.IGNORECASE)
 OUTDOOR_KNOCK_RE = re.compile(
@@ -185,6 +214,16 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
     characters = cfg.get("characters") or {}
     scenes = cfg.get("scenes") or []
     tempo = float(cfg.get("tts_tempo", 1.0))
+    story_theme = (cfg.get("story_theme") or "").strip().lower()
+    if not story_theme:
+        title_l = str(cfg.get("title") or "").lower()
+        if "tàu" in title_l or "ga " in title_l:
+            story_theme = "railway"
+        elif "trạm gác" in title_l or "đèo sương" in title_l:
+            story_theme = "watchtower"
+    if story_theme and story_theme not in THEME_ALLOWED_ENVS:
+        warnings.append(f"Unknown story_theme '{story_theme}' (supported: {sorted(THEME_ALLOWED_ENVS)}).")
+    allowed_theme_envs = THEME_ALLOWED_ENVS.get(story_theme)
 
     if not scenes:
         return ["Script has zero scenes."], warnings
@@ -215,6 +254,10 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
             errors.append(f"Scene 2 must be 'intro_title_card', got '{s2.get('environment')}'.")
         if s2.get("actors"):
             errors.append("Scene 2 ('intro_title_card') must have empty actors [].")
+        if story_theme == "railway" and s2.get("title_theme") != "railway":
+            errors.append(
+                "Scene 2 ('intro_title_card') in a 'railway' story must set title_theme='railway' (no watchtower/pine leakage)."
+            )
         s3_lines = s3.get("lines") or []
         if not any(ln.get("speaker", "narrator") != "narrator" for ln in s3_lines):
             errors.append("Scene 3 (Protagonist Self-Intro) should be spoken by a character, not narrator.")
@@ -232,6 +275,10 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
 
         if catalog["environments"] and env not in catalog["environments"]:
             errors.append(f"Scene {sid}: unknown environment '{env}'.")
+        if allowed_theme_envs and env and env not in allowed_theme_envs:
+            errors.append(
+                f"Scene {sid}: environment '{env}' leaks from another story_theme (not allowed in '{story_theme}')."
+            )
         unique_envs.add(env)
 
         if sfx and sfx not in catalog["sfx"]:

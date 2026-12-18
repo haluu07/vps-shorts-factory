@@ -1,8 +1,8 @@
 # Script Schema & Available 2D Environments Reference
 
-## Available Environments (`18` Studio Scenes)
+## Available Environments (`20` Studio Scenes — Strictly Isolated by `story_theme`)
 
-### Watchtower / Mountain Pass Set (13)
+### Watchtower / Mountain Pass Set (13 — `"story_theme": "watchtower"`)
 - `intro_title_card`: Animated midnight skyline title screen (`title_eyebrow`, `title_main`, `title_sub`).
 - `misty_pine_pass`: Mountain pass asphalt road, moon, KM 47 post, reflector bollards.
 - `exterior_porch_rain`: Exterior watchtower porch, closed right door (`0.62W..0.84W`), shimmering floor puddles (`0.25W..0.58W`).
@@ -17,12 +17,15 @@
 - `mountain_ravine_storm`: Cliff hairpin, broken guardrail, foggy abyss headlights, lightning.
 - `dawn_memorial_pass`: Blue-gold sunrise, pine pass, grounded stone memorial + incense, solar blinker.
 
-### Railway / Night Train Set (5)
-- `rainy_station_platform`: Midnight rainy train platform (`GA ĐÈO CẢ · TÀU SỐ 7`), parked night train carriage, puddles.
-- `train_carriage_interior`: Gently swaying passenger train interior, rushing night pine window (`windowRect` supporting `behind_window: true`), `TOA 07` plaque, sleeper bench.
-- `train_vestibule_door`: Steel vestibule between carriages, `TOA 8 · CẤM QUA` stencil, sliding bulkhead door (`door_open: "opening" | "open"`).
-- `train_ghost_carriage`: Abandoned dim Carriage 8, cracked windows, inspection locker (`clue_revealed: true`).
-- `dawn_coastal_station`: Morning sunrise over coastal rails, stone memorial + departure lamp.
+### Railway / Night Train Set (8 — `"story_theme": "railway"`, 0% pine/cabin leakage)
+- `intro_title_card` (`title_theme: "railway"`): Coastal viaduct steel bridge + illuminated locomotive & 3 coaches with headlight beam.
+- `station_ticket_hall`: Midnight concrete waiting hall, barred amber `PHÒNG VÉ` booth, `TÀU SỐ 7 · 23:50` timetable, tiled floor, grounded bench, glass exit door.
+- `rainy_station_platform`: Concrete Ga Đèo Cả facade + iron canopy pillars + teal-gold docked passenger coach + wet platform puddles.
+- `train_carriage_interior`: Brushed steel/aluminum coach walls, luggage rack, rounded aluminum window with navy curtains & speeding utility poles (`windowRect` supporting `behind_window: true`), `TOA 07 · GHẾ 12`, burgundy aisle carpet.
+- `train_vestibule_door`: Riveted steel vestibule, `TOA 8 · CẤM QUA` placard, sliding bulkhead door revealing receding dark perspective metal corridor (`door_open: "opening" | "open"`).
+- `train_ghost_carriage`: Cold desaturated steel carriage, cracked rounded storm window, broken seat, inspection locker (`clue_revealed: true`).
+- `railway_cliff_storm`: Mountain cliff ballast, twin curved rails emerging from stone tunnel portal `HẦM KHE ĐÁ`, snapped viaduct railing, ravine train lights.
+- `dawn_coastal_station`: Calm coastal ocean & headland sunrise over converging twin steel rails & sleepers, stone memorial + semaphore.
 
 ## Character DNA Catalog
 - `hair_style`: `spiky_wind`, `swept_mature`, `bob_wavy`, `parted_youth`, `bun_pin`, `slick_short`, `long_ghost`, `hoodie_up`, `conical_hat`, `curly_puff`, `buzz_grey`

@@ -1,5 +1,6 @@
 {
   "title": "Trạm Gác Đèo Sương — Ca Trực Đêm Thứ Bảy",
+  "story_theme": "watchtower",
   "title_overlay": "",
   "subtitle_overlay": "",
   "aspect_ratio": "16:9",
@@ -503,7 +504,7 @@
       "weather": "mist",
       "radio_battery_out": true,
       "bgm_mood": "tense",
-      "sfx": "heartbeat",
+      "sfx": "thunder_distant",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -565,7 +566,7 @@
       "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "sfx": "heartbeat",
+      "sfx": "thunder_distant",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -713,7 +714,7 @@
       "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "sfx": "heartbeat",
+      "sfx": "thunder_distant",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -1253,7 +1254,7 @@
       "light_beam": true,
       "radio_battery_out": true,
       "bgm_mood": "tense",
-      "sfx": "heartbeat",
+      "sfx": "thunder_distant",
       "lead_pause": 0.25,
       "tail_pause": 0.45,
       "actors": [

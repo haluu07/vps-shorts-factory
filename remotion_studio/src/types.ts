@@ -60,6 +60,7 @@ export interface SceneSpec {
   title_eyebrow?: string;
   title_main?: string;
   title_sub?: string;
+  title_theme?: string;
   lead_pause?: number;
   j_cut_sec?: number;
   frame_start: number;

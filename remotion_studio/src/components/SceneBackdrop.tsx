@@ -25,6 +25,7 @@ export function isInteriorEnv(env: string): boolean {
     "guard_post_clock_wall",
     "guard_post_floor_dry",
     "guard_post_storm_breach",
+    "station_ticket_hall",
     "train_carriage_interior",
     "train_vestibule_door",
     "train_ghost_carriage",
@@ -63,7 +64,7 @@ export function getSceneLayoutSpec(scene: SceneSpec, W: number, H: number, camX 
   if (env === "guard_post_floor_dry") {
     return { env, footY: H * 0.875, behindDesk: false, windowRect: null, isTitleCard: false };
   }
-  if (env === "mountain_ravine_storm") {
+  if (env === "mountain_ravine_storm" || env === "railway_cliff_storm") {
     return { env, footY: H * 0.86, behindDesk: false, windowRect: null, isTitleCard: false };
   }
   return { env, footY: H * 0.855, behindDesk: false, windowRect: null, isTitleCard: false };
@@ -227,6 +228,35 @@ export const SceneBackdropLayer: React.FC<{
     );
   };
 
+  const renderTrainWindow = (x: number, y: number, w: number, h: number, scrolling = false) => {
+    const scroll = scrolling ? (t * 360) % 190 : 0;
+    return (
+      <svg x={x} y={y} width={w} height={h} viewBox={`${x} ${y} ${w} ${h}`} style={{ overflow: "hidden" }}>
+        <rect x={x} y={y} width={w} height={h} fill={crimson ? "#320c12" : "#07101c"} />
+        <rect x={x} y={y + h * 0.62} width={w} height={h * 0.38} fill={crimson ? "#22080d" : "#0c1926"} />
+        <polygon
+          points={`${x},${y + h * 0.56} ${x + w * 0.25},${y + h * 0.34} ${x + w * 0.56},${y + h * 0.46} ${x + w * 0.84},${y + h * 0.3} ${x + w},${y + h * 0.42} ${x + w},${y + h * 0.64} ${x},${y + h * 0.64}`}
+          fill="#0b131d"
+        />
+        {(scrolling ? [-1, 0, 1, 2, 3, 4] : [0, 1, 2]).map((i) => {
+          const px = scrolling ? x + i * 190 - scroll : x + w * (0.18 + i * 0.34) - camX * 0.08;
+          return (
+            <g key={i}>
+              <rect x={px} y={y + h * 0.14} width={6} height={h * 0.86} fill="#141c24" />
+              <line x1={px - 12} y1={y + h * 0.22} x2={px + 18} y2={y + h * 0.22} stroke="#1a2430" strokeWidth={3} />
+            </g>
+          );
+        })}
+        <path
+          d={`M ${x} ${y + h * 0.26} Q ${x + w * 0.5} ${y + h * 0.31 + (scrolling ? Math.sin(t * 9) * 3 : 0)} ${x + w} ${y + h * 0.26}`}
+          fill="none"
+          stroke="rgba(120, 155, 190, 0.22)"
+          strokeWidth={1.6}
+        />
+      </svg>
+    );
+  };
+
   return (
     <g style={{ filter: blurDof }}>
       <defs>
@@ -245,7 +275,13 @@ export const SceneBackdropLayer: React.FC<{
         </linearGradient>
         {layout.windowRect && (
           <clipPath id={`winClip-${scene.id}`}>
-            <rect x={layout.windowRect.x} y={layout.windowRect.y} width={layout.windowRect.w} height={layout.windowRect.h} />
+            <rect
+              x={layout.windowRect.x}
+              y={layout.windowRect.y}
+              width={layout.windowRect.w}
+              height={layout.windowRect.h}
+              rx={env === "train_carriage_interior" ? 14 : 0}
+            />
           </clipPath>
         )}
       </defs>
@@ -254,15 +290,72 @@ export const SceneBackdropLayer: React.FC<{
         <g>
           <rect x={-140} y={-40} width={W + 280} height={H + 80} fill="url(#skyNight)" />
           <circle cx={W * 0.78 - camX * 0.1} cy={H * 0.2} r={140} fill="rgba(210, 232, 250, 0.18)" />
-          <polygon
-            points={`0,${H * 0.66} ${W * 0.22},${H * 0.44} ${W * 0.48},${H * 0.56} ${W * 0.74},${H * 0.4} ${W},${H * 0.54} ${W},${H} 0,${H}`}
-            fill="#0e1720"
-          />
-          {Array.from({ length: 14 }).map((_, i) => (
-            <PineTree key={i} x={W * (-0.02 + i * 0.085) - camX * 0.24} baseY={H * 0.69} h={H * (0.24 + (i % 3) * 0.05)} swaySeed={i} t={t} color="#090f13" />
-          ))}
-          <rect x={W * 0.12} y={H * 0.64} width={W * 0.06} height={42} fill="#181410" />
-          <rect x={W * 0.138} y={H * 0.65} width={W * 0.022} height={16} fill="#f2b857" />
+          {scene.title_theme === "railway" ? (
+            <g>
+              <rect x={-140} y={H * 0.74} width={W + 280} height={H * 0.34} fill="#0a1622" />
+              <polygon
+                points={`-40,${H * 0.74} ${W * 0.18},${H * 0.54} ${W * 0.34},${H * 0.66} ${W * 0.74},${H * 0.66} ${W * 0.88},${H * 0.52} ${W + 40},${H * 0.66} ${W + 40},${H * 0.74} -40,${H * 0.74}`}
+                fill="#0d1721"
+              />
+              {/* Steel truss viaduct bridge & night passenger train (positioned clearly below title card text) */}
+              <rect x={-40} y={H * 0.725} width={W + 80} height={14} fill="#161f29" />
+              {[0.12, 0.32, 0.52, 0.72, 0.9].map((xr, idx) => (
+                <rect key={idx} x={W * xr - 14} y={H * 0.735} width={28} height={H * 0.3} fill="#101821" />
+              ))}
+              <line x1={-40} y1={H * 0.695} x2={W + 40} y2={H * 0.695} stroke="#1d2834" strokeWidth={4} />
+              {Array.from({ length: 16 }).map((_, idx) => {
+                const bx = W * (idx / 15);
+                return (
+                  <g key={idx} stroke="#18222e" strokeWidth={2.4}>
+                    <line x1={bx} y1={H * 0.695} x2={bx} y2={H * 0.73} />
+                    <line x1={bx} y1={H * 0.695} x2={bx + W / 15} y2={H * 0.73} />
+                  </g>
+                );
+              })}
+              {/* Headlight beam piercing right fog */}
+              <polygon
+                points={`${W * 0.715},${H * 0.682} ${W + 60},${H * 0.58} ${W + 60},${H * 0.77} ${W * 0.715},${H * 0.704}`}
+                fill="rgba(255, 224, 148, 0.17)"
+              />
+              {/* 3 lit passenger coaches + locomotive silhouette */}
+              {[0.14, 0.31, 0.48].map((cxr, cIdx) => (
+                <g key={cIdx}>
+                  <rect x={W * cxr} y={H * 0.668} width={W * 0.155} height={H * 0.056} rx={4} fill="#141d26" stroke="#090e14" strokeWidth={2.5} />
+                  {[0, 1, 2, 3, 4].map((wIdx) => (
+                    <rect
+                      key={wIdx}
+                      x={W * cxr + 18 + wIdx * (W * 0.026)}
+                      y={H * 0.682}
+                      width={W * 0.018}
+                      height={H * 0.022}
+                      rx={2}
+                      fill={cIdx === 2 && wIdx === 4 ? "#59b59a" : "#e8b458"}
+                    />
+                  ))}
+                </g>
+              ))}
+              {/* Locomotive */}
+              <path
+                d={`M ${W * 0.65} ${H * 0.724} L ${W * 0.65} ${H * 0.664} L ${W * 0.706} ${H * 0.664} L ${W * 0.722} ${H * 0.692} L ${W * 0.722} ${H * 0.724} Z`}
+                fill="#18222c"
+                stroke="#090e14"
+                strokeWidth={2.5}
+              />
+              <circle cx={W * 0.716} cy={H * 0.692} r={7} fill="#ffe49e" />
+            </g>
+          ) : (
+            <g>
+              <polygon
+                points={`0,${H * 0.66} ${W * 0.22},${H * 0.44} ${W * 0.48},${H * 0.56} ${W * 0.74},${H * 0.4} ${W},${H * 0.54} ${W},${H} 0,${H}`}
+                fill="#0e1720"
+              />
+              {Array.from({ length: 14 }).map((_, i) => (
+                <PineTree key={i} x={W * (-0.02 + i * 0.085) - camX * 0.24} baseY={H * 0.69} h={H * (0.24 + (i % 3) * 0.05)} swaySeed={i} t={t} color="#090f13" />
+              ))}
+              <rect x={W * 0.12} y={H * 0.64} width={W * 0.06} height={42} fill="#181410" />
+              <rect x={W * 0.138} y={H * 0.65} width={W * 0.022} height={16} fill="#f2b857" />
+            </g>
+          )}
           <g opacity={titleSpring} transform={`translate(0, ${(1 - titleSpring) * 18})`}>
             <text
               x={W * 0.5}
@@ -524,71 +617,175 @@ export const SceneBackdropLayer: React.FC<{
         </g>
       )}
 
+      {env === "station_ticket_hall" && (
+        <g>
+          <rect x={-160} y={-40} width={W + 320} height={H * 0.76} fill={crimson ? "#220c10" : "#1a2128"} />
+          <rect x={-160} y={H * 0.55} width={W + 320} height={H * 0.18} fill={crimson ? "#18080b" : "#12181f"} />
+          <rect x={-160} y={H * 0.55} width={W + 320} height={10} fill="#0e1318" />
+          <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill="#212830" />
+          {[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((i) => (
+            <line
+              key={i}
+              x1={W * 0.5 + i * W * 0.09 - camX * 0.35}
+              y1={H * 0.72}
+              x2={W * 0.5 + i * W * 0.2 - camX * 0.65}
+              y2={H + 40}
+              stroke="rgba(10, 14, 18, 0.55)"
+              strokeWidth={2.2}
+            />
+          ))}
+          <line x1={-160} y1={H * 0.8} x2={W + 160} y2={H * 0.8} stroke="rgba(10, 14, 18, 0.42)" strokeWidth={2} />
+          <line x1={-160} y1={H * 0.9} x2={W + 160} y2={H * 0.9} stroke="rgba(10, 14, 18, 0.42)" strokeWidth={2} />
+          {/* Ticket booth */}
+          <rect x={W * 0.08 - camX * 0.35} y={H * 0.22} width={W * 0.25} height={H * 0.5} fill="#141a21" stroke="#0b0e12" strokeWidth={5} />
+          <rect x={W * 0.105 - camX * 0.35} y={H * 0.27} width={W * 0.2} height={H * 0.21} fill="#dca84e" stroke="#0e1216" strokeWidth={4} />
+          {[0.145, 0.185, 0.225, 0.265].map((bxr, k) => (
+            <line key={k} x1={W * bxr - camX * 0.35} y1={H * 0.27} x2={W * bxr - camX * 0.35} y2={H * 0.48} stroke="#232830" strokeWidth={3.5} />
+          ))}
+          <rect x={W * 0.095 - camX * 0.35} y={H * 0.48} width={W * 0.22} height={18} fill="#2e353d" stroke="#0b0e12" strokeWidth={3} />
+          <rect x={W * 0.14 - camX * 0.35} y={H * 0.16} width={W * 0.13} height={34} fill="#8a2c24" stroke="#0e1014" strokeWidth={3} />
+          <text x={W * 0.205 - camX * 0.35} y={H * 0.16 + 23} textAnchor="middle" fill="#f2e6cf" fontSize={16} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            PHÒNG VÉ
+          </text>
+          {/* Timetable board + wall clock */}
+          <rect x={W * 0.39 - camX * 0.35} y={H * 0.23} width={W * 0.24} height={H * 0.24} fill="#10151b" stroke="#2c353f" strokeWidth={5} />
+          <text x={W * 0.51 - camX * 0.35} y={H * 0.29} textAnchor="middle" fill="#f0c164" fontSize={17} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            TÀU SỐ 7 · 23:50
+          </text>
+          <text x={W * 0.51 - camX * 0.35} y={H * 0.35} textAnchor="middle" fill="#77d6ab" fontSize={14} fontWeight={700} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            GA ĐÈO CẢ → SÂN GA 1
+          </text>
+          <text x={W * 0.51 - camX * 0.35} y={H * 0.41} textAnchor="middle" fill="#d97564" fontSize={13} fontWeight={700} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            TOA 08: NIÊM PHONG
+          </text>
+          <circle cx={W * 0.51 - camX * 0.35} cy={H * 0.13} r={34} fill="#dfd7c8" stroke="#181e24" strokeWidth={5} />
+          <line x1={W * 0.51 - camX * 0.35} y1={H * 0.13} x2={W * 0.51 - camX * 0.35} y2={H * 0.13 - 20} stroke="#14181e" strokeWidth={3.5} />
+          <line x1={W * 0.51 - camX * 0.35} y1={H * 0.13} x2={W * 0.51 - camX * 0.35 + 14} y2={H * 0.13 - 6} stroke="#14181e" strokeWidth={3} />
+          {/* Station bench grounded at y=0.72 */}
+          <rect x={W * 0.41 - camX * 0.4} y={H * 0.59} width={W * 0.2} height={H * 0.08} rx={4} fill="#362c24" stroke="#0f1216" strokeWidth={3.5} />
+          <rect x={W * 0.43 - camX * 0.4} y={H * 0.67} width={14} height={H * 0.055} fill="#181c22" />
+          <rect x={W * 0.575 - camX * 0.4} y={H * 0.67} width={14} height={H * 0.055} fill="#181c22" />
+          {/* Glass exit doors to rainy platform */}
+          <rect x={W * 0.72 - camX * 0.38} y={H * 0.16} width={W * 0.17} height={H * 0.56} fill="#0c1520" stroke="#101418" strokeWidth={6} />
+          <line x1={W * 0.805 - camX * 0.38} y1={H * 0.16} x2={W * 0.805 - camX * 0.38} y2={H * 0.72} stroke="#101418" strokeWidth={5} />
+          <rect x={W * 0.735 - camX * 0.38} y={H * 0.21} width={W * 0.058} height={H * 0.28} fill="rgba(110, 155, 195, 0.18)" />
+          <rect x={W * 0.818 - camX * 0.38} y={H * 0.21} width={W * 0.058} height={H * 0.28} fill="rgba(110, 155, 195, 0.18)" />
+        </g>
+      )}
+
       {env === "rainy_station_platform" && (
         <g>
           <rect x={-160} y={-40} width={W + 320} height={H * 0.74} fill="url(#skyNight)" />
-          {Array.from({ length: 6 }).map((_, i) => (
-            <PineTree key={i} x={W * (-0.02 + i * 0.11) - camX * 0.22} baseY={H * 0.64} h={H * 0.3} swaySeed={i} t={t} color="#0b1318" />
+          {/* Distant coastal headland (zero pine woods) */}
+          <polygon
+            points={`-160,${H * 0.56} ${W * 0.22},${H * 0.46} ${W * 0.54},${H * 0.58} ${W + 160},${H * 0.5} ${W + 160},${H * 0.74} -160,${H * 0.74}`}
+            fill="#0d151e"
+          />
+          {/* Ga Đèo Cả concrete station facade on the left */}
+          <rect x={-120 - camX * 0.35} y={H * 0.14} width={W * 0.52} height={H * 0.58} fill="#1b222a" stroke="#0b0e12" strokeWidth={5} />
+          {[0, 1].map((i) => (
+            <rect key={i} x={W * (0.04 + i * 0.15) - camX * 0.35} y={H * 0.27} width={W * 0.1} height={H * 0.17} fill="#dca950" stroke="#0b0e12" strokeWidth={4} />
           ))}
-          <rect x={W * 0.56 - camX * 0.4} y={H * 0.22} width={W * 0.52} height={H * 0.5} rx={20} fill="#192623" stroke="#0a0e10" strokeWidth={4} />
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x={W * 0.56 - camX * 0.4 + 44 + i * W * 0.11} y={H * 0.31} width={W * 0.08} height={H * 0.14} fill={i === 3 ? "#131c1e" : "#ecc169"} stroke="#0a0e10" strokeWidth={3} />
+          <rect x={W * 0.31 - camX * 0.35} y={H * 0.24} width={W * 0.08} height={H * 0.48} fill="#121820" stroke="#0b0e12" strokeWidth={4} />
+          {/* Steel station canopy + iron support columns */}
+          <rect x={-160} y={0} width={W + 320} height={H * 0.14} fill="#192028" stroke="#0a0d12" strokeWidth={4} />
+          {[0.14, 0.44].map((cxr, idx) => (
+            <rect key={idx} x={W * cxr - camX * 0.38} y={H * 0.14} width={16} height={H * 0.58} fill="#141920" stroke="#090c10" strokeWidth={3} />
           ))}
-          <rect x={-160} y={0} width={W + 320} height={H * 0.14} fill="#1b2129" stroke="#0d1015" strokeWidth={4} />
-          <rect x={W * 0.26 - camX * 0.35 - 135} y={H * 0.16} width={270} height={44} fill="#d9a94e" stroke="#121418" strokeWidth={4} />
-          <text x={W * 0.26 - camX * 0.35} y={H * 0.16 + 28} textAnchor="middle" fill="#161412" fontSize={18} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
-            GA ĐÈO CẢ · TÀU SỐ 7
+          <rect x={W * 0.24 - camX * 0.35 - 150} y={H * 0.155} width={300} height={44} fill="#d9a94e" stroke="#121418" strokeWidth={4} />
+          <text x={W * 0.24 - camX * 0.35} y={H * 0.155 + 29} textAnchor="middle" fill="#161412" fontSize={18} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            GA ĐÈO CẢ · SÂN GA 1
           </text>
+          {/* Teal & gold steel train coach docked on the right */}
+          <rect x={W * 0.5 - camX * 0.4} y={H * 0.2} width={W * 0.58} height={H * 0.48} rx={18} fill="#172824" stroke="#0a0e10" strokeWidth={5} />
+          <rect x={W * 0.5 - camX * 0.4} y={H * 0.49} width={W * 0.58} height={12} fill="#cfa14c" />
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={W * 0.5 - camX * 0.4 + 48 + i * W * 0.12} y={H * 0.28} width={W * 0.085} height={H * 0.15} rx={6} fill={i === 3 ? "#111a1d" : "#ecc169"} stroke="#0a0e10" strokeWidth={3.5} />
+          ))}
+          <rect x={W * 0.53 - camX * 0.4} y={H * 0.68} width={W * 0.52} height={H * 0.05} fill="#0e1318" />
+          {/* Concrete wet platform floor & yellow tactile edge line */}
           <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill="#1e242b" />
-          <rect x={-160} y={H * 0.72 + 26} width={W + 320} height={12} fill="rgba(218, 178, 56, 0.72)" />
-          <RainPuddle cx={W * 0.36 - camX * 0.5} cy={H * 0.86} rx={120} ry={22} t={t} warm />
-          <RainPuddle cx={W * 0.68 - camX * 0.5} cy={H * 0.89} rx={95} ry={18} t={t + 0.5} warm />
+          <rect x={-160} y={H * 0.72 + 24} width={W + 320} height={12} fill="rgba(218, 178, 56, 0.75)" />
+          <RainPuddle cx={W * 0.34 - camX * 0.5} cy={H * 0.86} rx={120} ry={22} t={t} warm />
+          <RainPuddle cx={W * 0.7 - camX * 0.5} cy={H * 0.89} rx={95} ry={18} t={t + 0.5} warm />
         </g>
       )}
 
       {env === "train_carriage_interior" && layout.windowRect && (
         <g transform={`translate(0, ${Math.sin(t * 5.2) * 1.4})`}>
-          <WoodWallAndFloor W={W} H={H} camX={camX} crimson={crimson} wallBotPct={0.72} />
+          {/* Brushed aluminum/steel coach walls + lower dado (ZERO wooden planks) */}
+          <rect x={-160} y={-40} width={W + 320} height={H * 0.76} fill={crimson ? "#260b10" : "#28323c"} />
+          <rect x={-160} y={H * 0.56} width={W + 320} height={H * 0.18} fill={crimson ? "#1c080c" : "#1c242b"} />
+          <rect x={-160} y={H * 0.56} width={W + 320} height={8} fill="#11161c" />
+          {[-1, 0, 1, 2, 3, 4].map((i) => (
+            <line key={i} x1={W * (i * 0.24) - camX * 0.32} y1={-40} x2={W * (i * 0.24) - camX * 0.32} y2={H * 0.72} stroke="rgba(12, 16, 22, 0.55)" strokeWidth={3} />
+          ))}
+          {/* Overhead chrome luggage rack + suitcase */}
+          <rect x={layout.windowRect.x - 16} y={H * 0.105} width={layout.windowRect.w + 32} height={9} rx={4} fill="#8a96a3" stroke="#14181e" strokeWidth={2.5} />
+          <rect x={layout.windowRect.x + 28} y={H * 0.045} width={96} height={54} rx={6} fill="#5e3e28" stroke="#120e0b" strokeWidth={3} />
+          <rect x={layout.windowRect.x + 150} y={H * 0.055} width={64} height={44} rx={10} fill="#2d3c47" stroke="#10151b" strokeWidth={3} />
+          {/* Ribbed steel floor + burgundy aisle carpet runner */}
+          <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill="#1d2329" />
+          <polygon
+            points={`${W * 0.42 - camX * 0.35},${H * 0.72} ${W * 0.58 - camX * 0.35},${H * 0.72} ${W * 0.74 - camX * 0.65},${H} ${W * 0.26 - camX * 0.65},${H}`}
+            fill={crimson ? "#4f151b" : "#5e2228"}
+            stroke="#c29547"
+            strokeWidth={3}
+          />
+          {/* Rounded train window showing fast-scrolling coastal night & utility poles */}
           <g clipPath={`url(#winClip-${scene.id})`}>
-            {renderWindowPines(layout.windowRect.x, layout.windowRect.y, layout.windowRect.w, layout.windowRect.h, true)}
+            {renderTrainWindow(layout.windowRect.x, layout.windowRect.y, layout.windowRect.w, layout.windowRect.h, true)}
             {renderWindowActors && renderWindowActors()}
-            <rect x={layout.windowRect.x} y={layout.windowRect.y} width={layout.windowRect.w} height={layout.windowRect.h} fill="rgba(16, 28, 40, 0.18)" />
+            <rect x={layout.windowRect.x} y={layout.windowRect.y} width={layout.windowRect.w} height={layout.windowRect.h} fill="rgba(16, 28, 40, 0.16)" />
           </g>
-          <rect x={layout.windowRect.x} y={layout.windowRect.y} width={layout.windowRect.w} height={layout.windowRect.h} rx={12} fill="none" stroke="#161a20" strokeWidth={9} />
-          <rect x={W * 0.78 - camX * 0.35} y={H * 0.18} width={92} height={34} fill="#b83630" stroke="#12100e" strokeWidth={3} />
-          <text x={W * 0.78 - camX * 0.35 + 46} y={H * 0.18 + 23} textAnchor="middle" fill="#f2ede2" fontSize={16} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
-            TOA 07
+          {/* Navy window curtains */}
+          <rect x={layout.windowRect.x} y={layout.windowRect.y} width={34} height={layout.windowRect.h} fill="#1b2638" stroke="#0c1018" strokeWidth={2.5} />
+          <rect x={layout.windowRect.x + layout.windowRect.w - 34} y={layout.windowRect.y} width={34} height={layout.windowRect.h} fill="#1b2638" stroke="#0c1018" strokeWidth={2.5} />
+          <rect x={layout.windowRect.x} y={layout.windowRect.y} width={layout.windowRect.w} height={layout.windowRect.h} rx={14} fill="none" stroke="#161a20" strokeWidth={9} />
+          {/* TOA 07 · GHẾ 12 plaque & teal passenger sleeper bench */}
+          <rect x={W * 0.72 - camX * 0.35} y={H * 0.16} width={156} height={36} fill="#a8302a" stroke="#12100e" strokeWidth={3} />
+          <text x={W * 0.72 - camX * 0.35 + 78} y={H * 0.16 + 24} textAnchor="middle" fill="#f2ede2" fontSize={15} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            TOA 07 · GHẾ 12
           </text>
-          <rect x={W * 0.54 - camX * 0.38} y={H * 0.44} width={W * 0.36} height={H * 0.28} fill="#1f3830" stroke="#0e1210" strokeWidth={4} />
+          <rect x={W * 0.56 - camX * 0.38} y={H * 0.43} width={W * 0.32} height={H * 0.29} rx={8} fill="#1d3b37" stroke="#0e1210" strokeWidth={4} />
+          <rect x={W * 0.56 - camX * 0.38} y={H * 0.57} width={W * 0.32} height={H * 0.11} rx={6} fill="#152b28" stroke="#0e1210" strokeWidth={3} />
         </g>
       )}
 
       {env === "train_vestibule_door" && (
         <g>
-          <rect x={-160} y={-40} width={W + 320} height={H * 0.76} fill={crimson ? "#230c10" : "#1c2228"} />
-          <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill="#20262d" />
-          <rect x={W * 0.14 - camX * 0.35} y={H * 0.28} width={W * 0.18} height={52} fill="#8a2222" stroke="#0e1014" strokeWidth={4} />
-          <text x={W * 0.14 - camX * 0.35 + W * 0.09} y={H * 0.28 + 32} textAnchor="middle" fill="#f2eae0" fontSize={17} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+          <rect x={-160} y={-40} width={W + 320} height={H * 0.76} fill={crimson ? "#230c10" : "#1e252c"} />
+          <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill="#191f26" />
+          <rect x={W * 0.12 - camX * 0.35} y={H * 0.26} width={W * 0.2} height={54} fill="#8a2222" stroke="#0e1014" strokeWidth={4} />
+          <text x={W * 0.12 - camX * 0.35 + W * 0.1} y={H * 0.26 + 34} textAnchor="middle" fill="#f2eae0" fontSize={17} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
             TOA 8 · CẤM QUA
           </text>
           {(() => {
-            const dx = W * 0.56 - camX * 0.4;
+            const dx = W * 0.54 - camX * 0.4;
             const dy = H * 0.14;
-            const dw = W * 0.26;
+            const dw = W * 0.28;
             const dh = H * 0.58;
             const openAmt = scene.door_open === "open" ? 1 : scene.door_open === "opening" ? Math.min(1, p * 2.2) : 0;
             const slideX = dx + dw * 0.84 * openAmt;
             const leafW = Math.max(26, dw * (1 - openAmt * 0.84));
+            const pulse = Math.sin(t * 9) > 0.2 ? 0.9 : 0.45;
             return (
               <g>
-                {renderWindowPines(dx, dy, dw, dh, false)}
+                {/* Perspective Coach 8 metal corridor revealed inside sliding bulkhead door */}
+                <rect x={dx} y={dy} width={dw} height={dh} fill="#0c1215" />
+                <polygon points={`${dx},${dy} ${dx + dw * 0.26},${dy + dh * 0.18} ${dx + dw * 0.26},${dy + dh * 0.82} ${dx},${dy + dh}`} fill="#141d21" />
+                <polygon points={`${dx + dw},${dy} ${dx + dw * 0.74},${dy + dh * 0.18} ${dx + dw * 0.74},${dy + dh * 0.82} ${dx + dw},${dy + dh}`} fill="#141d21" />
+                <polygon points={`${dx},${dy + dh} ${dx + dw * 0.26},${dy + dh * 0.82} ${dx + dw * 0.74},${dy + dh * 0.82} ${dx + dw},${dy + dh}`} fill="#10181c" />
+                <rect x={dx + dw * 0.34} y={dy + dh * 0.24} width={dw * 0.32} height={dh * 0.58} fill="#070b0d" stroke="#1e2a2e" strokeWidth={2.5} />
+                <rect x={dx + dw * 0.36} y={dy + dh * 0.06} width={dw * 0.28} height={8} fill={`rgba(130, 232, 195, ${pulse})`} />
                 {openAmt > 0.05 && (
                   <polygon
                     points={`${dx},${H * 0.72} ${dx + dw * Math.max(0.25, openAmt)},${H * 0.72} ${dx + dw + W * 0.08},${H} ${dx - W * 0.18 * openAmt},${H}`}
-                    fill={`rgba(140, 220, 210, ${(0.28 * openAmt).toFixed(2)})`}
+                    fill={`rgba(140, 220, 200, ${(0.26 * openAmt).toFixed(2)})`}
                   />
                 )}
                 <rect x={slideX} y={dy} width={leafW} height={dh} fill="#313a44" stroke="#0e1216" strokeWidth={4} />
+                <rect x={slideX + Math.min(18, leafW * 0.18)} y={dy + 42} width={Math.max(8, leafW * 0.52)} height={dh * 0.3} fill="#101a22" stroke="#161d24" strokeWidth={2} />
                 <rect x={dx} y={dy} width={dw} height={dh} fill="none" stroke="#0b0e12" strokeWidth={8} />
               </g>
             );
@@ -598,18 +795,25 @@ export const SceneBackdropLayer: React.FC<{
 
       {env === "train_ghost_carriage" && (
         <g>
-          <rect x={-160} y={-40} width={W + 320} height={H * 0.76} fill={crimson ? "#260b10" : "#182124"} />
-          <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill={crimson ? "#2a0e12" : "#1b2426"} />
-          {renderWindowPines(W * 0.14 - camX * 0.35, H * 0.16, W * 0.46, H * 0.34, true)}
-          <rect x={W * 0.14 - camX * 0.35} y={H * 0.16} width={W * 0.46} height={H * 0.34} fill="none" stroke="#0e1214" strokeWidth={8} />
-          <rect x={W * 0.72 - camX * 0.4} y={H * 0.18} width={148} height={220} fill="#262f33" stroke="#0c1012" strokeWidth={5} />
+          <rect x={-160} y={-40} width={W + 320} height={H * 0.76} fill={crimson ? "#260b10" : "#161f22"} />
+          <rect x={-160} y={H * 0.72} width={W + 320} height={H * 0.34} fill={crimson ? "#2a0e12" : "#182124"} />
+          <g clipPath={`url(#ghostWinClip-${scene.id})`}>
+            {renderTrainWindow(W * 0.14 - camX * 0.35, H * 0.16, W * 0.46, H * 0.34, true)}
+          </g>
+          <clipPath id={`ghostWinClip-${scene.id}`}>
+            <rect x={W * 0.14 - camX * 0.35} y={H * 0.16} width={W * 0.46} height={H * 0.34} rx={14} />
+          </clipPath>
+          <rect x={W * 0.14 - camX * 0.35} y={H * 0.16} width={W * 0.46} height={H * 0.34} rx={14} fill="none" stroke="#0e1214" strokeWidth={8} />
+          {/* Broken vintage seat + locker silhouette */}
+          <rect x={W * 0.18 - camX * 0.38} y={H * 0.55} width={W * 0.28} height={H * 0.17} rx={6} fill="#1b2626" stroke="#0b1010" strokeWidth={3.5} />
+          <rect x={W * 0.72 - camX * 0.4} y={H * 0.18} width={152} height={224} fill="#232c30" stroke="#0c1012" strokeWidth={5} />
           {scene.clue_revealed && (
             <g>
-              <rect x={W * 0.72 - camX * 0.4 - 18} y={H * 0.24} width={184} height={86} fill="#1d1414" stroke="#e06c48" strokeWidth={2.8} />
-              <text x={W * 0.72 - camX * 0.4 + 74} y={H * 0.24 + 34} textAnchor="middle" fill="#f2c278" fontSize={14} fontWeight={700} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+              <rect x={W * 0.72 - camX * 0.4 - 18} y={H * 0.24} width={188} height={86} fill="#1d1414" stroke="#e06c48" strokeWidth={2.8} />
+              <text x={W * 0.72 - camX * 0.4 + 76} y={H * 0.24 + 34} textAnchor="middle" fill="#f2c278" fontSize={14} fontWeight={700} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
                 HỒ SƠ PHANH 12/08
               </text>
-              <text x={W * 0.72 - camX * 0.4 + 74} y={H * 0.24 + 62} textAnchor="middle" fill="#ff7868" fontSize={14} fontWeight={700} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+              <text x={W * 0.72 - camX * 0.4 + 76} y={H * 0.24 + 62} textAnchor="middle" fill="#ff7868" fontSize={14} fontWeight={700} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
                 TRƯỞNG TOA: TƯ
               </text>
             </g>
@@ -618,15 +822,53 @@ export const SceneBackdropLayer: React.FC<{
         </g>
       )}
 
+      {env === "railway_cliff_storm" && (
+        <g>
+          <rect x={-160} y={-40} width={W + 320} height={H * 0.68} fill="url(#skyNight)" />
+          {/* Rocky coastal mountain ridge + Khe Đá stone tunnel portal */}
+          <polygon
+            points={`-160,${H * 0.64} ${W * 0.18 - camX * 0.2},${H * 0.24} ${W * 0.46 - camX * 0.2},${H * 0.34} ${W * 0.72 - camX * 0.2},${H * 0.58} ${W + 160},${H * 0.44} ${W + 160},${H + 60} -160,${H + 60}`}
+            fill="#0f1720"
+          />
+          {/* Stone railway tunnel */}
+          <path
+            d={`M ${W * 0.12 - camX * 0.35} ${H * 0.65} L ${W * 0.12 - camX * 0.35} ${H * 0.46} A ${W * 0.11} ${H * 0.13} 0 0 1 ${W * 0.34 - camX * 0.35} ${H * 0.46} L ${W * 0.34 - camX * 0.35} ${H * 0.65} Z`}
+            fill="#080c10"
+            stroke="#323b45"
+            strokeWidth={10}
+          />
+          <rect x={W * 0.17 - camX * 0.35} y={H * 0.315} width={W * 0.12} height={26} fill="#362c22" stroke="#101318" strokeWidth={2.5} />
+          <text x={W * 0.23 - camX * 0.35} y={H * 0.315 + 18} textAnchor="middle" fill="#e6cf9c" fontSize={13} fontWeight={800} fontFamily='"Segoe UI", "Noto Sans", sans-serif'>
+            HẦM KHE ĐÁ
+          </text>
+          {/* Ballast track bed & curving twin steel rails */}
+          <path d={`M -80 ${H * 0.64} Q ${W * 0.4} ${H * 0.65} ${W * 0.64 - camX * 0.5} ${H} L -80 ${H} Z`} fill="#192027" />
+          {[0.18, 0.24, 0.31, 0.39, 0.48].map((tr, k) => (
+            <line key={k} x1={W * tr - 56 - camX * 0.4} y1={H * (0.64 + k * 0.065)} x2={W * tr + 68 - camX * 0.4} y2={H * (0.66 + k * 0.065)} stroke="#2d241c" strokeWidth={8} />
+          ))}
+          <path d={`M ${W * 0.17 - camX * 0.35} ${H * 0.64} Q ${W * 0.29} ${H * 0.74} ${W * 0.32 - camX * 0.5} ${H}`} fill="none" stroke="#9aa6b4" strokeWidth={5} />
+          <path d={`M ${W * 0.29 - camX * 0.35} ${H * 0.64} Q ${W * 0.44} ${H * 0.75} ${W * 0.52 - camX * 0.5} ${H}`} fill="none" stroke="#9aa6b4" strokeWidth={5} />
+          {/* Broken iron cliff railing (outside right of tunnel mouth) + faint train lights down in ravine */}
+          <path d={`M ${W * 0.38} ${H * 0.64} L ${W * 0.53} ${H * 0.675} L ${W * 0.61} ${H * 0.76}`} fill="none" stroke="#6f7b87" strokeWidth={6} />
+          <circle cx={W * 0.76 - camX * 0.35} cy={H * 0.76} r={34} fill="rgba(255, 226, 150, 0.28)" />
+        </g>
+      )}
+
       {env === "dawn_coastal_station" && (
         <g>
           <rect x={-160} y={-40} width={W + 320} height={H * 0.62} fill="url(#skyDawn)" />
-          {Array.from({ length: 6 }).map((_, i) => (
-            <PineTree key={i} x={W * (0.04 + i * 0.09) - camX * 0.25} baseY={H * 0.57} h={H * 0.26} swaySeed={i} t={t} color="#142022" />
-          ))}
+          {/* Calm coastal sea & distant headland (ZERO pine woods) */}
+          <rect x={-160} y={H * 0.46} width={W + 320} height={H * 0.11} fill="#264054" />
+          <polygon points={`-160,${H * 0.46} ${W * 0.18},${H * 0.36} ${W * 0.38},${H * 0.46} ${W * 0.42},${H * 0.46} -160,${H * 0.46}`} fill="#1a2a36" />
           <rect x={-160} y={H * 0.56} width={W + 320} height={H * 0.5} fill="#22292e" />
-          <line x1={W * 0.56 - camX * 0.35} y1={H * 0.56} x2={W * 0.55 - camX * 0.65} y2={H} stroke="#8a949e" strokeWidth={4} />
-          <line x1={W * 0.6 - camX * 0.35} y1={H * 0.56} x2={W * 0.73 - camX * 0.65} y2={H} stroke="#8a949e" strokeWidth={4} />
+          {/* Railway wooden sleepers + converging twin steel tracks */}
+          {[0.6, 0.66, 0.73, 0.81, 0.9].map((yr, idx) => {
+            const cxTrack = W * (0.58 + (yr - 0.56) * 0.14) - camX * (0.35 + idx * 0.05);
+            const hw = 28 + idx * 24;
+            return <line key={idx} x1={cxTrack - hw} y1={H * yr} x2={cxTrack + hw} y2={H * yr} stroke="#362b21" strokeWidth={7} />;
+          })}
+          <line x1={W * 0.56 - camX * 0.35} y1={H * 0.56} x2={W * 0.55 - camX * 0.65} y2={H} stroke="#9ca6b0" strokeWidth={4.5} />
+          <line x1={W * 0.6 - camX * 0.35} y1={H * 0.56} x2={W * 0.73 - camX * 0.65} y2={H} stroke="#9ca6b0" strokeWidth={4.5} />
           <rect x={W * 0.2 - camX * 0.55 - 40} y={H * 0.74} width={80} height={18} fill="#3d4248" stroke="#14181e" strokeWidth={3} />
           <rect x={W * 0.2 - camX * 0.55 - 28} y={H * 0.67} width={56} height={76} rx={10} fill="#626a73" stroke="#14181e" strokeWidth={3} />
           <line x1={W * 0.84 - camX * 0.5} y1={H * 0.78} x2={W * 0.84 - camX * 0.5} y2={H * 0.4} stroke="#2b323c" strokeWidth={7} />
