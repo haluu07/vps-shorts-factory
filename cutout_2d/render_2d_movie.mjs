@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * Streaming 2D/2.5D Vector Cutout Movie Renderer (@napi-rs/canvas -> FFmpeg raw RGBA pipe).
- * Supports --preview-dir for instant visual QA stills or full MP4 streaming with ASS subtitles.
+ * Streaming 2D/2.5D Hybrid Cutout Movie Renderer (v7 Studio Engine).
+ * Supports per-scene AI-painted background PNGs (bg_image) with smooth 2.5D camera pan/zoom,
+ * automatic Canvas2D background fallback, smooth transitions (cut, crossfade, dip_black, flash_white),
+ * Character DNA acting, RMS lip-sync, and direct RGBA streaming into FFmpeg.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { createCanvas } from "@napi-rs/canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { drawCharacter } from "./character_2d.mjs";
 import { drawSceneBackground, drawSceneForeground, getSceneRimColor } from "./scenes_2d.mjs";
 
@@ -23,8 +25,12 @@ function parseArgs(argv) {
   return args;
 }
 
+function smoothstep(x) {
+  const t = Math.max(0, Math.min(1, x));
+  return t * t * (3 - 2 * t);
+}
+
 function buildLipsyncLookup(lipsyncSegments) {
-  // Map frame -> { char_id -> rms }
   const map = new Map();
   for (const seg of lipsyncSegments || []) {
     const charId = seg.char_id || seg.rig_role;
@@ -42,6 +48,22 @@ function buildLipsyncLookup(lipsyncSegments) {
     }
   }
   return map;
+}
+
+async function preloadSceneBackgrounds(scenes) {
+  const cache = new Map();
+  for (const sc of scenes || []) {
+    const bgPath = sc.bg_image;
+    if (!bgPath || cache.has(bgPath) || !fs.existsSync(bgPath)) continue;
+    try {
+      const img = await loadImage(bgPath);
+      cache.set(bgPath, img);
+    } catch (err) {
+      console.warn(`[2d-render] WARNING: Failed to load bg_image ${bgPath}: ${err.message}`);
+    }
+  }
+  console.log(`[2d-render] Preloaded ${cache.size} AI scene backgrounds.`);
+  return cache;
 }
 
 function computeCameraState(shot, p, W, H, t) {
@@ -124,7 +146,32 @@ function resolveActorPlacements(actorsList, shot, W, H) {
   return placements;
 }
 
-function renderFrame(ctx, W, H, timeline, scene, frameIdx, lipsyncLookup) {
+function drawPaintedBackground(ctx, W, H, img, cam, sceneSpec) {
+  // Cover-fit with 1.12x overscan so camera pan/zoom never exposes borders
+  const imgRatio = img.width / Math.max(1, img.height);
+  const frameRatio = W / Math.max(1, H);
+  let drawW, drawH;
+  if (imgRatio >= frameRatio) {
+    drawH = H * 1.12;
+    drawW = drawH * imgRatio;
+  } else {
+    drawW = W * 1.12;
+    drawH = drawW / Math.max(0.01, imgRatio);
+  }
+  const dx = (W - drawW) * 0.5 - cam.x * 0.45;
+  const dy = (H - drawH) * 0.5 - cam.y * 0.35;
+  ctx.drawImage(img, dx, dy, drawW, drawH);
+
+  // Darken background slightly when characters are present so foreground stands out crisply
+  const hasActors = (sceneSpec.actors && sceneSpec.actors.length > 0) ||
+    Object.values(sceneSpec.actor_actions || {}).some((a) => a && a.action !== "hidden");
+  if (hasActors) {
+    ctx.fillStyle = "rgba(6, 10, 16, 0.24)";
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLookup, bgCache) {
   const fStart = Number(scene.frame_start);
   const fEnd = Number(scene.frame_end);
   const fps = Number(timeline.fps || 24);
@@ -140,12 +187,16 @@ function renderFrame(ctx, W, H, timeline, scene, frameIdx, lipsyncLookup) {
 
   ctx.save();
   ctx.clearRect(0, 0, W, H);
-  // Camera zoom around center
   ctx.translate(W * 0.5, H * 0.5);
   ctx.scale(cam.zoom, cam.zoom);
   ctx.translate(-W * 0.5 + cam.x * 0.15, -H * 0.5 + cam.y);
 
-  drawSceneBackground(ctx, W, H, scene, cam, t);
+  const bgImg = scene.bg_image ? bgCache.get(scene.bg_image) : null;
+  if (bgImg) {
+    drawPaintedBackground(ctx, W, H, bgImg, cam, scene);
+  } else {
+    drawSceneBackground(ctx, W, H, scene, cam, t);
+  }
 
   const characters = timeline.characters || {};
   const rawActors = Array.isArray(scene.actors)
@@ -185,29 +236,89 @@ function renderFrame(ctx, W, H, timeline, scene, frameIdx, lipsyncLookup) {
   ctx.restore();
 }
 
+function applyOutgoingTransitionOverlay(ctx, W, H, nextScene, framesToEnd) {
+  if (!nextScene) return;
+  if (nextScene.transition === "dip_black" && framesToEnd >= 0 && framesToEnd < 8) {
+    const alpha = smoothstep(1 - framesToEnd / 8);
+    ctx.fillStyle = `rgba(0, 0, 0, ${alpha.toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+function compositeIncomingTransition(outCtx, W, H, scCanvas, prevCanvas, hasPrev, scene, framesInScene) {
+  const trans = scene.transition || "cut";
+  outCtx.clearRect(0, 0, W, H);
+
+  if (trans === "crossfade" && hasPrev && framesInScene < 12) {
+    const alpha = smoothstep(framesInScene / 12);
+    outCtx.drawImage(prevCanvas, 0, 0);
+    outCtx.save();
+    outCtx.globalAlpha = alpha;
+    outCtx.drawImage(scCanvas, 0, 0);
+    outCtx.restore();
+    return;
+  }
+
+  outCtx.drawImage(scCanvas, 0, 0);
+
+  if (trans === "dip_black" && framesInScene < 8) {
+    const alpha = smoothstep(1 - framesInScene / 8);
+    outCtx.fillStyle = `rgba(0, 0, 0, ${alpha.toFixed(3)})`;
+    outCtx.fillRect(0, 0, W, H);
+  } else if (trans === "flash_white" && framesInScene < 6) {
+    const alpha = (1 - framesInScene / 6) * 0.85;
+    outCtx.fillStyle = `rgba(235, 245, 255, ${alpha.toFixed(3)})`;
+    outCtx.fillRect(0, 0, W, H);
+  }
+}
+
 async function runPreview(timeline, W, H, previewDir) {
   fs.mkdirSync(previewDir, { recursive: true });
-  const canvas = createCanvas(W, H);
-  const ctx = canvas.getContext("2d");
+  const scCanvas = createCanvas(W, H);
+  const scCtx = scCanvas.getContext("2d");
+  const outCanvas = createCanvas(W, H);
+  const outCtx = outCanvas.getContext("2d");
+  const prevCanvas = createCanvas(W, H);
+  const prevCtx = prevCanvas.getContext("2d");
+
   const scenes = timeline.scenes || [];
   const lipsyncLookup = buildLipsyncLookup(timeline.lipsync_segments);
+  const bgCache = await preloadSceneBackgrounds(scenes);
 
-  // Pick up to 6 diverse scenes (or all if <= 6)
   const indices = new Set([0]);
   const shotWanted = ["wide_establishing", "medium_left", "closeup_center", "two_shot_dialogue", "shake_horror"];
   for (const sw of shotWanted) {
     const found = scenes.findIndex((s) => s.camera_shot === sw);
     if (found >= 0) indices.add(found);
   }
+  const customBgIdx = scenes.findIndex((s) => s.bg_image && bgCache.has(s.bg_image));
+  if (customBgIdx >= 0) indices.add(customBgIdx);
   if (scenes.length > 1) indices.add(scenes.length - 1);
 
   for (const idx of Array.from(indices).slice(0, 6)) {
     const sc = scenes[idx];
     const midFrame = Math.round((Number(sc.frame_start) + Number(sc.frame_end)) * 0.5);
-    renderFrame(ctx, W, H, timeline, sc, midFrame, lipsyncLookup);
+    if (idx > 0) {
+      const prevSc = scenes[idx - 1];
+      renderSceneToContext(prevCtx, W, H, timeline, prevSc, Number(prevSc.frame_end), lipsyncLookup, bgCache);
+    }
+    renderSceneToContext(scCtx, W, H, timeline, sc, midFrame, lipsyncLookup, bgCache);
+    compositeIncomingTransition(outCtx, W, H, scCanvas, prevCanvas, idx > 0, sc, 999);
     const outPng = path.join(previewDir, `preview_s${String(idx + 1).padStart(2, "0")}_${sc.environment || "scene"}_${sc.camera_shot || "shot"}.png`);
-    fs.writeFileSync(outPng, canvas.toBuffer("image/png"));
+    fs.writeFileSync(outPng, outCanvas.toBuffer("image/png"));
     console.log(`[2d-preview] Wrote ${outPng}`);
+  }
+
+  // Exercise transition compositing path when >= 2 scenes exist
+  if (scenes.length >= 2) {
+    const scPrev = scenes[0];
+    const scNext = { ...scenes[1], transition: "crossfade" };
+    renderSceneToContext(prevCtx, W, H, timeline, scPrev, Number(scPrev.frame_end), lipsyncLookup, bgCache);
+    renderSceneToContext(scCtx, W, H, timeline, scNext, Number(scNext.frame_start) + 4, lipsyncLookup, bgCache);
+    compositeIncomingTransition(outCtx, W, H, scCanvas, prevCanvas, true, scNext, 4);
+    const transPng = path.join(previewDir, "preview_transition_crossfade.png");
+    fs.writeFileSync(transPng, outCanvas.toBuffer("image/png"));
+    console.log(`[2d-preview] Wrote ${transPng}`);
   }
 }
 
@@ -216,9 +327,14 @@ async function runStreamRender(timeline, W, H, audioPath, assPath, outVideo) {
   const totalFrames = Number(timeline.total_frames);
   const scenes = timeline.scenes || [];
   const lipsyncLookup = buildLipsyncLookup(timeline.lipsync_segments);
+  const bgCache = await preloadSceneBackgrounds(scenes);
 
-  const canvas = createCanvas(W, H);
-  const ctx = canvas.getContext("2d");
+  const scCanvas = createCanvas(W, H);
+  const scCtx = scCanvas.getContext("2d");
+  const outCanvas = createCanvas(W, H);
+  const outCtx = outCanvas.getContext("2d");
+  const prevCanvas = createCanvas(W, H);
+  const prevCtx = prevCanvas.getContext("2d");
 
   const assDir = path.dirname(path.resolve(assPath));
   const assName = path.basename(assPath);
@@ -249,17 +365,28 @@ async function runStreamRender(timeline, W, H, audioPath, assPath, outVideo) {
   const exitPromise = once(ff, "close");
 
   let sPtr = 0;
+  let hasPrev = false;
   const startMs = Date.now();
   let lastLogMs = startMs;
 
   for (let f = 1; f <= totalFrames; f++) {
     if (ffError) throw ffError;
     while (sPtr < scenes.length - 1 && f > Number(scenes[sPtr].frame_end)) {
+      prevCtx.clearRect(0, 0, W, H);
+      prevCtx.drawImage(outCanvas, 0, 0);
+      hasPrev = true;
       sPtr++;
     }
     const sc = scenes[sPtr];
-    renderFrame(ctx, W, H, timeline, sc, f, lipsyncLookup);
-    const rawData = canvas.data();
+    const nextSc = sPtr + 1 < scenes.length ? scenes[sPtr + 1] : null;
+    const framesInScene = f - Number(sc.frame_start);
+    const framesToEnd = Number(sc.frame_end) - f;
+
+    renderSceneToContext(scCtx, W, H, timeline, sc, f, lipsyncLookup, bgCache);
+    compositeIncomingTransition(outCtx, W, H, scCanvas, prevCanvas, hasPrev, sc, framesInScene);
+    applyOutgoingTransitionOverlay(outCtx, W, H, nextSc, framesToEnd);
+
+    const rawData = outCanvas.data();
     const rawBuf = Buffer.isBuffer(rawData)
       ? rawData
       : Buffer.from(rawData.buffer, rawData.byteOffset, rawData.byteLength);

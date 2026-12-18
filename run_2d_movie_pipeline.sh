@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-command v6 2D/2.5D Vector Cutout Horror Movie Engine (@truyenkydi style)
+# One-command v7 Hybrid 2D/2.5D Graphic-Novel Horror Studio (RTX A4000 AI BGs + 2D Cutout Characters + VieNeu-TTS)
 # Usage:
-#   ./run_2d_movie_pipeline.sh                                            # 6-7 min 16:9 folk horror movie
+#   ./run_2d_movie_pipeline.sh                                            # 9-11 min 16:9 horror movie (GPU 0 A4000)
 #   ASPECT_RATIO=9:16 ./run_2d_movie_pipeline.sh                          # Vertical 9:16 for TikTok / Shorts / FB Reels
-#   ./run_2d_movie_pipeline.sh scripts/movie_phong_tro_cuoi_ngo_2d_movie.json
+#   AI_BG=0 ./run_2d_movie_pipeline.sh                                    # Disable AI backgrounds (pure Canvas2D)
 #   ./run_2d_movie_pipeline.sh --batch scripts/
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
-GPU_ID="${GPU_ID:-1}"
+GPU_ID="${GPU_ID:-0}"
+AI_BG="${AI_BG:-1}"
+BG_MODEL="${BG_MODEL:-Lykon/dreamshaper-8}"
 ASPECT_RATIO="${ASPECT_RATIO:-}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
 REF_AUDIO="${REF_AUDIO:-}"
@@ -35,6 +37,15 @@ if [ ! -x "$ROOT_DIR/venvs/shorts/bin/python" ] || [ ! -x "$ROOT_DIR/venvs/viene
   bash "$ROOT_DIR/bootstrap_vps.sh" --minimal
 fi
 
+BG_FLAGS=()
+if [ "$AI_BG" = "1" ]; then
+  if [ -x "$ROOT_DIR/venvs/wangp/bin/python" ]; then
+    BG_FLAGS=(--generate-bg --bg-model "$BG_MODEL" --bg-python "$ROOT_DIR/venvs/wangp/bin/python")
+  else
+    echo "=== Note: venvs/wangp missing; falling back to built-in Canvas2D backgrounds ==="
+  fi
+fi
+
 TARGET_ARGS=("scripts/movie_tram_gac_deo_suong_10min_2d_movie.json")
 if [ "$#" -gt 0 ]; then
   TARGET_ARGS=("$@")
@@ -45,7 +56,7 @@ if [ -z "$REF_AUDIO" ] && [ -f "$PIPELINE_DIR/voices/narrator.wav" ]; then
   REF_AUDIO="$PIPELINE_DIR/voices/narrator.wav"
 fi
 
-"$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py   "${TARGET_ARGS[@]}"   --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python"   --tts-engine "$TTS_ENGINE"   --gpu "$GPU_ID"   ${ASPECT_RATIO:+--aspect "$ASPECT_RATIO"}   ${REF_AUDIO:+--ref-audio "$REF_AUDIO"}
+"$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py   "${TARGET_ARGS[@]}"   --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python"   --tts-engine "$TTS_ENGINE"   --gpu "$GPU_ID"   "${BG_FLAGS[@]}"   ${ASPECT_RATIO:+--aspect "$ASPECT_RATIO"}   ${REF_AUDIO:+--ref-audio "$REF_AUDIO"}
 
 echo "=== 2D Movie Output ==="
 ls -lh "$PIPELINE_DIR/output/"*.mp4 2>/dev/null || true

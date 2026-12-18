@@ -38,7 +38,35 @@ ASPECT_PRESETS: dict[str, tuple[int, int]] = {
 OVERSCAN = 1.12
 
 VOICE_FX_FILTERS: dict[str, str] = {
+    "none": "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120",
     "clean": "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120",
+    "narrator": (
+        "highpass=f=65,equalizer=f=115:t=q:w=1.2:g=3.2,equalizer=f=3400:t=q:w=1.5:g=-1.5,"
+        "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120"
+    ),
+    "elder_male": (
+        "aresample=48000,asetrate=43008,aresample=48000,atempo=1.08,"
+        "highpass=f=68,lowpass=f=4800,equalizer=f=130:t=q:w=1.1:g=4.0,"
+        "acompressor=threshold=-18dB:ratio=2.6:attack=10:release=120"
+    ),
+    "young_male": (
+        "highpass=f=85,equalizer=f=2400:t=q:w=1.5:g=1.4,"
+        "acompressor=threshold=-18dB:ratio=2.4:attack=10:release=120"
+    ),
+    "female": (
+        "highpass=f=100,equalizer=f=3000:t=q:w=1.5:g=1.2,"
+        "acompressor=threshold=-18dB:ratio=2.4:attack=10:release=120"
+    ),
+    "radio_static": (
+        "highpass=f=420,lowpass=f=2400,"
+        "acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,"
+        "acompressor=threshold=-22dB:ratio=5.0:attack=4:release=60,volume=0.95"
+    ),
+    "ghost": (
+        "aresample=48000,asetrate=44640,aresample=48000,atempo=1.04,"
+        "highpass=f=150,lowpass=f=4200,aecho=0.8:0.72:65|140:0.42|0.24,"
+        "acompressor=threshold=-19dB:ratio=3.0:attack=8:release=100"
+    ),
     "distant_echo": (
         "highpass=f=240,lowpass=f=3600,"
         "aecho=0.7:0.65:95|190:0.38|0.22,"

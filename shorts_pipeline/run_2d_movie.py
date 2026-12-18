@@ -107,6 +107,11 @@ def render_2d_movie(
     ref_audio_override: str | None = None,
     preview_only: bool = False,
     dry_preview: bool = False,
+    bg_dir_override: str | None = None,
+    generate_bg: bool = False,
+    bg_python: str | None = None,
+    bg_model: str = "Lykon/dreamshaper-8",
+    gpu_id: int = 0,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -131,13 +136,48 @@ def render_2d_movie(
 
     build_dir = root_dir / "build" / slug
     tts_dir = build_dir / "tts"
+    bg_dir = Path(bg_dir_override).resolve() if bg_dir_override else (build_dir / "bg")
     preview_dir = build_dir / "preview"
     build_dir.mkdir(parents=True, exist_ok=True)
+
+    if generate_bg:
+        bg_script = Path(__file__).resolve().parent / "generate_bg_a4000.py"
+        py_bg = bg_python
+        if not py_bg:
+            cand_wangp = repo_root / "venvs" / "wangp" / "bin" / "python"
+            py_bg = str(cand_wangp) if cand_wangp.exists() else None
+        if py_bg and Path(py_bg).exists():
+            print(f"[{slug}] 0/4 Painting unique 2D backgrounds on GPU {gpu_id} ({bg_model})...")
+            subprocess.run(
+                [
+                    py_bg,
+                    "-u",
+                    str(bg_script),
+                    "--script",
+                    str(script_path),
+                    "--out-dir",
+                    str(bg_dir),
+                    "--aspect",
+                    aspect,
+                    "--gpu",
+                    str(gpu_id),
+                    "--model",
+                    bg_model,
+                ],
+                check=True,
+            )
+        else:
+            print(f"[{slug}] 0/4 Note: diffusers venv missing -> using built-in Canvas2D scenes.")
 
     movie_timeline_path = build_dir / "movie_timeline.json"
 
     if dry_preview:
         tl = _build_dry_preview_timeline(cfg, out_w, out_h)
+        for idx, sc in enumerate(tl["scenes"], start=1):
+            sid = int(sc.get("id", idx))
+            bgp = bg_dir / f"bg_s{sid:02d}.png"
+            if bgp.exists() and bgp.stat().st_size > 10_000:
+                sc["bg_image"] = str(bgp.resolve())
         movie_timeline_path.write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
         subprocess.run(
             [
@@ -220,9 +260,12 @@ def render_2d_movie(
                 {"char_id": char_id, "frame_start": l_start_frame, "rms_curve": curve}
             )
 
+        bgp = bg_dir / f"bg_s{int(sid):02d}.png"
+        bg_entry = {"bg_image": str(bgp.resolve())} if (bgp.exists() and bgp.stat().st_size > 10_000) else {}
         timeline.append(
             {
                 **sc,
+                **bg_entry,
                 "tts_path": str(sp_res["scene_mp3"]),
                 "line_timings": sp_res["line_timings"],
                 "speech_dur": speech_dur,
@@ -324,7 +367,11 @@ def main() -> int:
     parser.add_argument("--tts-engine", help="vieneu | edge_tts | auto")
     parser.add_argument("--vieneu-python", help="Path to vieneu virtualenv python")
     parser.add_argument("--ref-audio", help="Optional reference voice wav for cloning")
-    parser.add_argument("--gpu", type=int, default=1, help="GPU index metadata (logged)")
+    parser.add_argument("--gpu", type=int, default=0, help="GPU index for AI background generation")
+    parser.add_argument("--bg-dir", help="Optional folder containing bg_sXX.png scene illustrations")
+    parser.add_argument("--generate-bg", action="store_true", help="Generate per-scene AI 2D backgrounds on GPU before rendering")
+    parser.add_argument("--bg-python", help="Path to diffusers virtualenv python for generate_bg_a4000.py")
+    parser.add_argument("--bg-model", default="Lykon/dreamshaper-8", help="HuggingFace diffusers model ID")
     parser.add_argument("--preview-only", action="store_true", help="Render preview PNGs only after TTS")
     parser.add_argument("--dry-preview", action="store_true", help="Render preview PNGs without running TTS")
     args = parser.parse_args()
@@ -346,6 +393,11 @@ def main() -> int:
             ref_audio_override=args.ref_audio,
             preview_only=args.preview_only,
             dry_preview=args.dry_preview,
+            bg_dir_override=args.bg_dir,
+            generate_bg=args.generate_bg,
+            bg_python=args.bg_python,
+            bg_model=args.bg_model,
+            gpu_id=args.gpu,
         )
     return 0
 
