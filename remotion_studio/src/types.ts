@@ -1,0 +1,91 @@
+export interface CharacterDef {
+  name?: string;
+  skin?: string;
+  eye_color?: string;
+  hair_color?: string;
+  hair_style?: string;
+  outfit_style?: string;
+  outfit_color?: string;
+  inner_color?: string;
+  accent_color?: string;
+  pants_color?: string;
+  shoe_color?: string;
+  face_features?: string[];
+  prop?: string | null;
+  scale?: number;
+  rive_src?: string;
+}
+
+export interface ActorSpec {
+  char_id: string;
+  action?: string;
+  expression?: string;
+  facing?: number;
+  wet?: boolean;
+  behind_window?: boolean;
+  x_pct?: number;
+  x_start_pct?: number;
+  x_end_pct?: number;
+  y_pct?: number;
+  foot_y_pct?: number;
+  win_x_pct?: number;
+  win_foot_pct?: number;
+  scale?: number;
+}
+
+export interface LineTiming {
+  speaker: string;
+  text: string;
+  rel_start: number;
+  dur: number;
+  label?: string;
+  subtitle_color?: string;
+}
+
+export interface SceneSpec {
+  id: number;
+  environment: string;
+  camera_shot?: string;
+  transition?: string;
+  weather?: string;
+  lightning?: boolean;
+  light_beam?: boolean;
+  crimson_twist?: boolean;
+  door_open?: string;
+  bulb_broken?: boolean;
+  clock_revealed?: boolean;
+  clue_revealed?: boolean;
+  radio_static_fx?: boolean;
+  radio_battery_out?: boolean;
+  title_eyebrow?: string;
+  title_main?: string;
+  title_sub?: string;
+  lead_pause?: number;
+  j_cut_sec?: number;
+  frame_start: number;
+  frame_end: number;
+  start_sec?: number;
+  end_sec?: number;
+  actors?: ActorSpec[];
+  actor_actions?: Record<string, Omit<ActorSpec, "char_id">>;
+  line_timings?: LineTiming[];
+  lines?: Array<{ speaker?: string; text: string }>;
+}
+
+export interface LipsyncSegment {
+  char_id?: string;
+  rig_role?: string;
+  frame_start: number;
+  rms_curve: number[];
+}
+
+export interface MovieTimeline {
+  fps: number;
+  total_frames: number;
+  width: number;
+  height: number;
+  characters: Record<string, CharacterDef>;
+  scenes: SceneSpec[];
+  lipsync_segments: LipsyncSegment[];
+  audioUrl?: string;
+}

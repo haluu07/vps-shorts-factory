@@ -24,6 +24,11 @@ export const VALID_ENVIRONMENTS = new Set([
   "guard_post_storm_breach",
   "mountain_ravine_storm",
   "dawn_memorial_pass",
+  "rainy_station_platform",
+  "train_carriage_interior",
+  "train_vestibule_door",
+  "train_ghost_carriage",
+  "dawn_coastal_station",
   "guard_post_door_porch",
   "graveyard_shack",
   "interior_beam",
@@ -57,6 +62,9 @@ function _isInteriorEnv(env) {
     e === "guard_post_clock_wall" ||
     e === "guard_post_floor_dry" ||
     e === "guard_post_storm_breach" ||
+    e === "train_carriage_interior" ||
+    e === "train_vestibule_door" ||
+    e === "train_ghost_carriage" ||
     e === "interior_beam" ||
     e === "boarding_hallway" ||
     e === "night_bedroom"
@@ -78,6 +86,15 @@ export function getSceneLayoutSpec(sceneSpec, W, H, cam = { x: 0, y: 0 }) {
       isTitleCard: false,
     };
   }
+  if (env === "train_carriage_interior") {
+    return {
+      env,
+      footY: H * 0.855,
+      behindDesk: false,
+      windowRect: { x: W * 0.08 - px * 0.32, y: H * 0.18, w: W * 0.36, h: H * 0.36 },
+      isTitleCard: false,
+    };
+  }
   if (env === "guard_post_desk") {
     return { env, footY: H * 0.86, behindDesk: true, deskY: H * 0.72, windowRect: null, isTitleCard: false };
   }
@@ -95,13 +112,16 @@ export function getSceneRimColor(sceneSpec) {
     return "rgba(255, 78, 78, 0.58)";
   }
   const env = _normalizeEnv(sceneSpec && sceneSpec.environment);
-  if (env === "exterior_porch_rain") {
+  if (env === "exterior_porch_rain" || env === "rainy_station_platform") {
     return "rgba(182, 214, 246, 0.48)";
   }
-  if (_isInteriorEnv(env) && env !== "boarding_hallway" && env !== "night_bedroom") {
+  if (_isInteriorEnv(env) && env !== "boarding_hallway" && env !== "night_bedroom" && env !== "train_ghost_carriage") {
     return "rgba(255, 212, 138, 0.48)";
   }
-  if (env === "dawn_memorial_pass") {
+  if (env === "train_ghost_carriage") {
+    return "rgba(155, 224, 200, 0.44)";
+  }
+  if (env === "dawn_memorial_pass" || env === "dawn_coastal_station") {
     return "rgba(255, 218, 175, 0.46)";
   }
   if (env === "foggy_alley") {
@@ -1103,6 +1123,30 @@ export function drawSceneExteriorBehindWindow(ctx, W, H, sceneSpec, cam, t) {
   if (!layout.windowRect) return;
   const { x, y, w, h } = layout.windowRect;
   const crimson = Boolean(sceneSpec.crimson_twist);
+  if (layout.env === "train_carriage_interior") {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    const sky = ctx.createLinearGradient(0, y, 0, y + h);
+    sky.addColorStop(0, crimson ? "#2c0c12" : "#070f1a");
+    sky.addColorStop(1, crimson ? "#4a121a" : "#152534");
+    ctx.fillStyle = sky; ctx.fillRect(x, y, w, h);
+    // Rushing dark mountain pine silhouettes moving swiftly outside carriage window
+    const scroll = (t * 260) % 140;
+    for (let i = -1; i < 8; i++) {
+      _drawPineTree(ctx, x + i * 110 - scroll, y + h * 0.94, h * 0.72, i * 0.9, t * 2.0, "#0a1015");
+    }
+    ctx.fillStyle = "#12181f";
+    ctx.fillRect(x, y + h * 0.84, w, h * 0.16);
+    ctx.strokeStyle = "rgba(182, 214, 240, 0.34)";
+    ctx.lineWidth = 1.7;
+    for (let i = 0; i < 18; i++) {
+      const sx = x + ((i * 61 + t * 180) % (w + 20)) - 10;
+      const sy = y + ((i * 83 + t * 340) % (h + 20)) - 10;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 12, sy + 20); ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
   _drawExteriorNightRegion(ctx, x, y, w, h, t, cam, crimson, true);
   // Porch railing & warm puddle visible near bottom of glass pane
   ctx.save();
@@ -1700,6 +1744,315 @@ function _drawDawnMemorialPass(ctx, W, H, cam, t) {
   ctx.fillStyle = "#ffb84d"; ctx.beginPath(); ctx.arc(px2, H * 0.44, 7, 0, Math.PI * 2); ctx.fill();
 }
 
+function _drawRainyStationPlatform(ctx, W, H, cam, t, crimson) {
+  const px = cam.x;
+  const platY = H * 0.72;
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.65);
+  sky.addColorStop(0, crimson ? "#240a0e" : "#08111c");
+  sky.addColorStop(1, crimson ? "#44121a" : "#1b2c3b");
+  ctx.fillStyle = sky;
+  ctx.fillRect(-140, -40, W + 280, H * 0.72);
+  _drawSoftClouds(ctx, W, H, t, px);
+
+  for (let i = 0; i < 6; i++) {
+    _drawPineTree(ctx, W * (-0.02 + i * 0.11) - px * 0.22, H * 0.64, H * 0.30, i, t, "#0b1318");
+  }
+
+  // Parked vintage dark-green train carriage silhouette on right track (x=0.56W..1.05W)
+  const tx = W * 0.56 - px * 0.40;
+  const ty = H * 0.22;
+  const tw = W * 0.52;
+  const th = platY - ty;
+  ctx.fillStyle = "#192623"; ctx.strokeStyle = "#0a0e10"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, [24, 0, 0, 0]); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#c98b32"; ctx.fillRect(tx, ty + th * 0.52, tw, 10);
+  // Warm amber train carriage windows
+  for (let i = 0; i < 4; i++) {
+    const wx = tx + 44 + i * W * 0.11;
+    const wy = ty + th * 0.18;
+    ctx.fillStyle = i === 3 ? "#131c1e" : "#ecc169";
+    ctx.fillRect(wx, wy, W * 0.08, th * 0.28);
+    ctx.strokeRect(wx, wy, W * 0.08, th * 0.28);
+  }
+
+  // Steel canopy overhang roof + glowing station sign "GA ĐÈO CẢ · TÀU SỐ 7" + station clock
+  ctx.fillStyle = "#1b2129";
+  ctx.fillRect(-140, 0, W + 280, H * 0.14);
+  ctx.strokeStyle = "#0d1015"; ctx.lineWidth = 5;
+  ctx.strokeRect(-140, 0, W + 280, H * 0.14);
+
+  const sx = W * 0.26 - px * 0.35;
+  ctx.fillStyle = "#d9a94e"; ctx.strokeStyle = "#121418"; ctx.lineWidth = 4;
+  ctx.fillRect(sx - 135, H * 0.16, 270, 44); ctx.strokeRect(sx - 135, H * 0.16, 270, 44);
+  ctx.fillStyle = "#161412";
+  ctx.font = 'bold 18px "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif';
+  ctx.textAlign = "center";
+  ctx.fillText("GA ĐÈO CẢ · TÀU SỐ 7", sx, H * 0.16 + 28);
+
+  const cx = W * 0.48 - px * 0.35;
+  const cy = H * 0.22;
+  ctx.beginPath(); ctx.arc(cx, cy, 32, 0, Math.PI * 2);
+  ctx.fillStyle = "#e3ddd0"; ctx.fill(); ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 20); ctx.moveTo(cx, cy); ctx.lineTo(cx + 14, cy + 8); ctx.stroke();
+
+  // Wet concrete platform floor (0.72H..1.00H) + yellow safety tactile line + puddles
+  const fg = ctx.createLinearGradient(0, platY, 0, H);
+  fg.addColorStop(0, "#242b33");
+  fg.addColorStop(1, "#14181e");
+  ctx.fillStyle = fg;
+  ctx.fillRect(-140, platY, W + 280, H - platY + 40);
+  ctx.fillStyle = "rgba(218, 178, 56, 0.72)";
+  ctx.fillRect(-140, platY + 26, W + 280, 12);
+
+  _drawRainPuddle(ctx, W * 0.36 - px * 0.5, H * 0.86, 120, 22, t, true);
+  _drawRainPuddle(ctx, W * 0.68 - px * 0.5, H * 0.89, 95, 18, t + 0.5, true);
+}
+
+function _drawTrainCarriageInterior(ctx, W, H, cam, t, crimson, sceneSpec) {
+  const px = cam.x;
+  const swayY = Math.sin(t * 5.2) * 1.4;
+  const layout = getSceneLayoutSpec(sceneSpec, W, H, cam);
+  const wr = layout.windowRect;
+  const wallBot = H * 0.72;
+
+  ctx.save();
+  ctx.translate(0, swayY);
+
+  // Rain streaks & subtle glass glint OVER windowRect (keeping behind_window actors visible!)
+  ctx.save();
+  ctx.beginPath(); ctx.rect(wr.x, wr.y, wr.w, wr.h); ctx.clip();
+  ctx.fillStyle = "rgba(16, 28, 40, 0.18)";
+  ctx.fillRect(wr.x, wr.y, wr.w, wr.h);
+  ctx.strokeStyle = "rgba(195, 224, 248, 0.34)"; ctx.lineWidth = 2;
+  for (let i = 0; i < 12; i++) {
+    const rx = wr.x + ((i * 59 + t * 140) % wr.w);
+    const ry = wr.y + ((i * 77 + t * 280) % (wr.h - 15));
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 10, ry + 18); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Carriage wooden-metal wall cleanly around window cutout
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-120, -40, W + 240, wallBot + 40);
+  ctx.rect(wr.x, wr.y, wr.w, wr.h);
+  ctx.clip("evenodd");
+  ctx.fillStyle = crimson ? "#260b10" : "#241d17";
+  ctx.fillRect(-120, -40, W + 240, wallBot + 40);
+  ctx.strokeStyle = "rgba(10, 8, 6, 0.5)"; ctx.lineWidth = 3;
+  for (let x = 0; x < W; x += 180) {
+    ctx.beginPath(); ctx.moveTo(x - px * 0.3, 0); ctx.lineTo(x - px * 0.3, wallBot); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Window aluminum frame
+  ctx.strokeStyle = "#161a20"; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.roundRect(wr.x, wr.y, wr.w, wr.h, 12); ctx.stroke();
+
+  // Overhead luggage rack + carriage plate TOA 7
+  ctx.strokeStyle = "#48525e"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(W * 0.06, H * 0.11); ctx.lineTo(W * 0.94, H * 0.11); ctx.stroke();
+  const px2 = W * 0.78 - px * 0.35;
+  ctx.fillStyle = "#b83630"; ctx.strokeStyle = "#12100e"; ctx.lineWidth = 3;
+  ctx.fillRect(px2, H * 0.18, 92, 34); ctx.strokeRect(px2, H * 0.18, 92, 34);
+  ctx.fillStyle = "#f2ede2";
+  ctx.font = 'bold 16px "Segoe UI", "Noto Sans", sans-serif'; ctx.textAlign = "center";
+  ctx.fillText("TOA 07", px2 + 46, H * 0.18 + 23);
+
+  // Padded green train sleeper bench on right against wall
+  const bx = W * 0.54 - px * 0.38;
+  ctx.fillStyle = "#1f3830"; ctx.strokeStyle = "#0e1210"; ctx.lineWidth = 4;
+  ctx.fillRect(bx, H * 0.44, W * 0.36, wallBot - H * 0.44);
+  ctx.strokeRect(bx, H * 0.44, W * 0.36, wallBot - H * 0.44);
+  ctx.fillStyle = "#182b24"; ctx.fillRect(bx - 6, H * 0.58, W * 0.38, wallBot - H * 0.58);
+  ctx.strokeRect(bx - 6, H * 0.58, W * 0.38, wallBot - H * 0.58);
+
+  // Perspective train aisle floor
+  ctx.fillStyle = "#15100c";
+  ctx.fillRect(-120, wallBot - 12, W + 240, 14);
+  const fg = ctx.createLinearGradient(0, wallBot, 0, H);
+  fg.addColorStop(0, crimson ? "#2e1215" : "#2f241c");
+  fg.addColorStop(1, "#18120d");
+  ctx.fillStyle = fg;
+  ctx.fillRect(-120, wallBot + 2, W + 240, H - wallBot + 40);
+  // Central runner strip on aisle floor
+  ctx.fillStyle = crimson ? "#4a171d" : "#442121";
+  ctx.beginPath();
+  ctx.moveTo(W * 0.34, wallBot + 2); ctx.lineTo(W * 0.66, wallBot + 2);
+  ctx.lineTo(W * 0.84, H + 40); ctx.lineTo(W * 0.16, H + 40);
+  ctx.closePath(); ctx.fill();
+
+  _drawHangingLamp(ctx, W * 0.50 - px * 0.25, 0, H * 0.08, t, crimson, Boolean(sceneSpec && sceneSpec.bulb_broken));
+  ctx.restore();
+}
+
+function _drawTrainVestibuleDoor(ctx, W, H, cam, t, p, crimson, sceneSpec) {
+  const px = cam.x;
+  const wallBot = H * 0.72;
+
+  // Corrugated dark steel vestibule walls + diamond plate floor
+  ctx.fillStyle = crimson ? "#230c10" : "#1c2228";
+  ctx.fillRect(-120, -40, W + 240, wallBot + 40);
+  ctx.strokeStyle = "rgba(8, 10, 14, 0.55)"; ctx.lineWidth = 4;
+  for (let x = -40; x < W + 80; x += 48) {
+    ctx.beginPath(); ctx.moveTo(x - px * 0.3, 0); ctx.lineTo(x - px * 0.3, wallBot); ctx.stroke();
+  }
+  ctx.fillStyle = "#12161b";
+  ctx.fillRect(-120, wallBot - 12, W + 240, 14);
+  const fg = ctx.createLinearGradient(0, wallBot, 0, H);
+  fg.addColorStop(0, "#262c34"); fg.addColorStop(1, "#15191e");
+  ctx.fillStyle = fg; ctx.fillRect(-120, wallBot + 2, W + 240, H - wallBot + 40);
+  ctx.strokeStyle = "rgba(10, 12, 16, 0.6)"; ctx.lineWidth = 2.6;
+  for (let i = -5; i <= 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 + i * W * 0.09, wallBot + 2);
+    ctx.lineTo(W * 0.5 + i * W * 0.22, H);
+    ctx.stroke();
+  }
+
+  // Red stencil plate "TOA 8 · CẤM QUA" on left wall
+  const sx = W * 0.14 - px * 0.35;
+  ctx.fillStyle = "#8a2222"; ctx.strokeStyle = "#0e1014"; ctx.lineWidth = 4;
+  ctx.fillRect(sx, H * 0.28, W * 0.18, 52); ctx.strokeRect(sx, H * 0.28, W * 0.18, 52);
+  ctx.fillStyle = "#f2eae0";
+  ctx.font = 'bold 17px "Segoe UI", "Noto Sans", sans-serif'; ctx.textAlign = "center";
+  ctx.fillText("TOA 8 · CẤM QUA", sx + W * 0.09, H * 0.28 + 32);
+
+  // Heavy sliding steel bulkhead door (0.56W..0.82W, 0.14H..wallBot)
+  const dx = W * 0.56 - px * 0.40;
+  const dy = H * 0.14;
+  const dw = W * 0.26;
+  const dh = wallBot - dy;
+  const openMode = sceneSpec.door_open || "opening";
+  const openAmt = openMode === "open" ? 1.0 : (openMode === "opening" ? _smoothstep(_clamp01(p * 2.2)) : 0.0);
+
+  _drawExteriorNightRegion(ctx, dx, dy, dw, dh, t, cam, crimson, false);
+  // Cold ghostly green-blue light wedge spilling across steel floor as door slides open
+  if (openAmt > 0.05) {
+    const spill = ctx.createLinearGradient(dx, wallBot, dx, H);
+    spill.addColorStop(0, `rgba(140, 220, 210, ${(0.32 * openAmt).toFixed(2)})`);
+    spill.addColorStop(1, "rgba(120, 195, 190, 0)");
+    ctx.fillStyle = spill;
+    ctx.beginPath();
+    ctx.moveTo(dx, wallBot); ctx.lineTo(dx + dw * Math.max(0.25, openAmt), wallBot);
+    ctx.lineTo(dx + dw + W * 0.08, H); ctx.lineTo(dx - W * 0.18 * openAmt, H);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Sliding door leaf shifting smoothly right
+  const slideX = dx + dw * 0.84 * openAmt;
+  const leafW = Math.max(26, dw * (1.0 - openAmt * 0.84));
+  ctx.fillStyle = "#313a44"; ctx.strokeStyle = "#0e1216"; ctx.lineWidth = 4;
+  ctx.fillRect(slideX, dy, leafW, dh); ctx.strokeRect(slideX, dy, leafW, dh);
+  if (leafW > 80) {
+    ctx.fillStyle = "#16242c";
+    ctx.fillRect(slideX + leafW * 0.28, dy + 36, leafW * 0.44, dh * 0.26);
+    ctx.strokeRect(slideX + leafW * 0.28, dy + 36, leafW * 0.44, dh * 0.26);
+  }
+  ctx.strokeStyle = "#0b0e12"; ctx.lineWidth = 8; ctx.strokeRect(dx, dy, dw, dh);
+}
+
+function _drawTrainGhostCarriage(ctx, W, H, cam, t, crimson, sceneSpec) {
+  const px = cam.x;
+  const wallBot = H * 0.72;
+  // Cold eerie slate walls + floorboards
+  ctx.fillStyle = crimson ? "#260b10" : "#182124";
+  ctx.fillRect(-120, -40, W + 240, wallBot + 40);
+  ctx.strokeStyle = "rgba(8, 12, 14, 0.55)"; ctx.lineWidth = 3;
+  for (let x = 0; x < W; x += 190) {
+    ctx.beginPath(); ctx.moveTo(x - px * 0.3, 0); ctx.lineTo(x - px * 0.3, wallBot); ctx.stroke();
+  }
+
+  // Panoramic dark storm windows with jagged cracks
+  const wx = W * 0.14 - px * 0.35;
+  const wy = H * 0.16;
+  const ww = W * 0.46;
+  const wh = H * 0.34;
+  _drawExteriorNightRegion(ctx, wx, wy, ww, wh, t, cam, crimson, true);
+  ctx.strokeStyle = "#0e1214"; ctx.lineWidth = 8; ctx.strokeRect(wx, wy, ww, wh);
+  ctx.strokeStyle = "rgba(210, 232, 245, 0.42)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(wx + ww * 0.28, wy); ctx.lineTo(wx + ww * 0.34, wy + wh * 0.55); ctx.lineTo(wx + ww * 0.24, wy + wh); ctx.stroke();
+
+  // Floor
+  ctx.fillStyle = "#0e1315"; ctx.fillRect(-120, wallBot - 12, W + 240, 14);
+  const fg = ctx.createLinearGradient(0, wallBot, 0, H);
+  fg.addColorStop(0, crimson ? "#2a0e12" : "#1e2729"); fg.addColorStop(1, "#0e1314");
+  ctx.fillStyle = fg; ctx.fillRect(-120, wallBot + 2, W + 240, H - wallBot + 40);
+
+  // Scratched plate GHẾ 00 + Open inspection locker on right wall
+  const lx = W * 0.72 - px * 0.40;
+  ctx.fillStyle = "#262f33"; ctx.strokeStyle = "#0c1012"; ctx.lineWidth = 5;
+  ctx.fillRect(lx, H * 0.18, 148, 220); ctx.strokeRect(lx, H * 0.18, 148, 220);
+
+  if (sceneSpec && sceneSpec.clue_revealed) {
+    ctx.save();
+    ctx.fillStyle = "#1d1414"; ctx.strokeStyle = "#e06c48"; ctx.lineWidth = 2.8;
+    ctx.fillRect(lx - 18, H * 0.24, 184, 86); ctx.strokeRect(lx - 18, H * 0.24, 184, 86);
+    ctx.fillStyle = "#f2c278";
+    ctx.font = 'bold 14px "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("HỒ SƠ PHANH 12/08", lx + 74, H * 0.24 + 34);
+    ctx.fillStyle = "#ff7868";
+    ctx.fillText("TRƯỞNG TOA: TƯ", lx + 74, H * 0.24 + 62);
+    ctx.restore();
+  }
+
+  // Flickering cold green overhead tube light
+  const flick = crimson ? (0.55 + 0.45 * Math.sin(t * 16)) : (Math.sin(t * 21) > -0.78 ? 0.9 : 0.22);
+  ctx.fillStyle = crimson ? "#ff8888" : "#bfe8da";
+  ctx.fillRect(W * 0.44 - px * 0.25, H * 0.04, 130, 10);
+  const glow = ctx.createRadialGradient(W * 0.5, H * 0.06, 12, W * 0.5, H * 0.28, W * 0.46);
+  glow.addColorStop(0, crimson ? `rgba(255, 55, 55, ${0.42 * flick})` : `rgba(160, 235, 208, ${0.28 * flick})`);
+  glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+}
+
+function _drawDawnCoastalStation(ctx, W, H, cam, t) {
+  const px = cam.x;
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+  sky.addColorStop(0, "#172a42"); sky.addColorStop(0.6, "#4c6c84"); sky.addColorStop(1, "#d89c6a");
+  ctx.fillStyle = sky; ctx.fillRect(-140, -40, W + 280, H * 0.65);
+
+  // Soft coastal horizon & hills
+  const horY = H * 0.56;
+  ctx.fillStyle = "#192d3d"; ctx.fillRect(-140, horY - 24, W + 280, 30);
+  for (let i = 0; i < 6; i++) {
+    _drawPineTree(ctx, W * (0.04 + i * 0.09) - px * 0.25, horY + 12, H * 0.26, i, t, "#142022");
+  }
+
+  // Concrete station ground & steel tracks curving toward sunrise
+  ctx.fillStyle = "#22292e"; ctx.fillRect(-140, horY, W + 280, H - horY + 40);
+  // Twin rails on right half
+  ctx.strokeStyle = "#8a949e"; ctx.lineWidth = 4;
+  for (const off of [-0.04, 0.04]) {
+    ctx.beginPath();
+    ctx.moveTo(W * (0.58 + off * 0.4) - px * 0.35, horY);
+    ctx.lineTo(W * (0.64 + off * 2.2) - px * 0.65, H);
+    ctx.stroke();
+  }
+
+  // Roadside railway memorial with plinth & incense on left
+  const sx = W * 0.20 - px * 0.55;
+  ctx.fillStyle = "#3d4248"; ctx.strokeStyle = "#14181e"; ctx.lineWidth = 3;
+  ctx.fillRect(sx - 40, H * 0.74, 80, 18); ctx.strokeRect(sx - 40, H * 0.74, 80, 18);
+  ctx.fillStyle = "#626a73";
+  ctx.beginPath(); ctx.roundRect(sx - 28, H * 0.67, 56, 76, [10, 10, 2, 2]); ctx.fill(); ctx.stroke();
+  for (const dx of [-7, 0, 7]) {
+    ctx.strokeStyle = "#6e5138"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx + dx, H * 0.74); ctx.lineTo(sx + dx, H * 0.70); ctx.stroke();
+    ctx.fillStyle = "#ff5b28"; ctx.beginPath(); ctx.arc(sx + dx, H * 0.70, 2.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Warm amber railway departure semaphore lamp on right
+  const lx = W * 0.84 - px * 0.5;
+  ctx.strokeStyle = "#2b323c"; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(lx, H * 0.78); ctx.lineTo(lx, H * 0.40); ctx.stroke();
+  const glow = ctx.createRadialGradient(lx, H * 0.40, 4, lx, H * 0.40, 65);
+  glow.addColorStop(0, "rgba(255, 190, 72, 0.8)"); glow.addColorStop(1, "rgba(255, 190, 72, 0)");
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(lx, H * 0.40, 65, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffca62"; ctx.beginPath(); ctx.arc(lx, H * 0.40, 8, 0, Math.PI * 2); ctx.fill();
+}
+
 export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t, p = 0.5) {
   const env = _normalizeEnv(sceneSpec.environment);
   const crimson = Boolean(sceneSpec.crimson_twist);
@@ -1716,6 +2069,11 @@ export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t, p = 0.5) {
   else if (env === "guard_post_storm_breach") _drawGuardPostStormBreach(ctx, W, H, cam, t);
   else if (env === "mountain_ravine_storm") _drawMountainRavineStorm(ctx, W, H, cam, t, crimson);
   else if (env === "dawn_memorial_pass") _drawDawnMemorialPass(ctx, W, H, cam, t);
+  else if (env === "rainy_station_platform") _drawRainyStationPlatform(ctx, W, H, cam, t, crimson);
+  else if (env === "train_carriage_interior") _drawTrainCarriageInterior(ctx, W, H, cam, t, crimson, sceneSpec);
+  else if (env === "train_vestibule_door") _drawTrainVestibuleDoor(ctx, W, H, cam, t, p, crimson, sceneSpec);
+  else if (env === "train_ghost_carriage") _drawTrainGhostCarriage(ctx, W, H, cam, t, crimson, sceneSpec);
+  else if (env === "dawn_coastal_station") _drawDawnCoastalStation(ctx, W, H, cam, t);
   else if (env === "graveyard_shack") _drawGraveyardShack(ctx, W, H, cam, t);
   else if (env === "interior_beam") _drawInteriorBeam(ctx, W, H, cam, t);
   else if (env === "village_bamboo_road") _drawVillageBambooRoad(ctx, W, H, cam, t);

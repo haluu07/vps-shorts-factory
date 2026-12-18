@@ -1,0 +1,165 @@
+#!/usr/bin/env node
+/**
+ * Headless Remotion 2D Studio Renderer & 1080p Still Preview Exporter.
+ * Supports --timeline <json> [--preview-dir DIR | --audio WAV --out MP4].
+ */
+
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { ensureBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+function parseArgs(argv) {
+  const args = {};
+  for (let i = 2; i < argv.length; i++) {
+    const k = argv[i];
+    if (k.startsWith("--") && i + 1 < argv.length) {
+      args[k.slice(2)] = argv[++i];
+    }
+  }
+  return args;
+}
+
+function startAudioServer(audioPath) {
+  const abs = path.resolve(audioPath);
+  const stat = fs.statSync(abs);
+  const ext = path.extname(abs).toLowerCase();
+  const mime = ext === ".mp3" ? "audio/mpeg" : "audio/wav";
+
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const range = req.headers.range;
+      if (range) {
+        const parts = range.replace(/bytes=/, "").split("-");
+        const start = parseInt(parts[0], 10);
+        const end = parts[1] ? parseInt(parts[1], 10) : stat.size - 1;
+        res.writeHead(206, {
+          "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+          "Accept-Ranges": "bytes",
+          "Content-Length": end - start + 1,
+          "Content-Type": mime,
+        });
+        fs.createReadStream(abs, { start, end }).pipe(res);
+      } else {
+        res.writeHead(200, {
+          "Accept-Ranges": "bytes",
+          "Content-Length": stat.size,
+          "Content-Type": mime,
+        });
+        fs.createReadStream(abs).pipe(res);
+      }
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, url: `http://127.0.0.1:${addr.port}/master_audio${ext}` });
+    });
+  });
+}
+
+async function main() {
+  const args = parseArgs(process.argv);
+  if (!args.timeline) {
+    console.error("Usage: render_remotion.mjs --timeline <json> [--width W --height H] [--preview-dir DIR | --audio WAV --out MP4]");
+    process.exit(2);
+  }
+
+  const timeline = JSON.parse(fs.readFileSync(args.timeline, "utf-8"));
+  if (args.width) timeline.width = Number(args.width);
+  if (args.height) timeline.height = Number(args.height);
+
+  console.log("[remotion] Ensuring Chrome Headless Shell & bundling Remotion Studio...");
+  await ensureBrowser();
+  const serveUrl = await bundle({
+    entryPoint: path.join(__dirname, "src", "index.ts"),
+  });
+
+  if (args["preview-dir"]) {
+    const previewDir = path.resolve(args["preview-dir"]);
+    fs.mkdirSync(previewDir, { recursive: true });
+    const composition = await selectComposition({
+      serveUrl,
+      id: "HorrorMovie2D",
+      inputProps: { timeline },
+    });
+
+    const scenes = timeline.scenes || [];
+    const wantedIndices = new Set([0]);
+    const seenEnvs = new Set();
+    for (let idx = 0; idx < scenes.length; idx++) {
+      const s = scenes[idx];
+      const env = s.environment || "scene";
+      if (!seenEnvs.has(env)) {
+        seenEnvs.add(env);
+        wantedIndices.add(idx);
+      }
+      if ((s.actors || []).some((a) => a.behind_window || a.wet) || s.door_open || s.clock_revealed || s.clue_revealed) {
+        wantedIndices.add(idx);
+      }
+    }
+    if (scenes.length > 1) wantedIndices.add(scenes.length - 1);
+
+    for (const idx of Array.from(wantedIndices).sort((a, b) => a - b).slice(0, 14)) {
+      const sc = scenes[idx];
+      const fStart = Number(sc.frame_start || 1) - 1;
+      const fEnd = Number(sc.frame_end || fStart + 96) - 1;
+      const targetFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * 0.65)));
+      const outPng = path.join(
+        previewDir,
+        `remotion_s${String(idx + 1).padStart(2, "0")}_${sc.environment || "scene"}.png`,
+      );
+      await renderStill({
+        composition,
+        serveUrl,
+        output: outPng,
+        frame: targetFrame,
+        inputProps: { timeline },
+      });
+      console.log(`[remotion-preview] Wrote ${outPng}`);
+    }
+    return;
+  }
+
+  if (!args.out) {
+    console.error("Missing --out MP4 path.");
+    process.exit(2);
+  }
+
+  let audioSrv = null;
+  if (args.audio && fs.existsSync(args.audio)) {
+    audioSrv = await startAudioServer(args.audio);
+    timeline.audioUrl = audioSrv.url;
+  }
+
+  try {
+    const composition = await selectComposition({
+      serveUrl,
+      id: "HorrorMovie2D",
+      inputProps: { timeline },
+    });
+
+    await renderMedia({
+      composition,
+      serveUrl,
+      codec: "h264",
+      outputLocation: path.resolve(args.out),
+      inputProps: { timeline },
+      crf: 18,
+      onProgress: ({ progress, renderedFrames }) => {
+        if (renderedFrames % 120 === 0 || progress >= 0.999) {
+          console.log(`[remotion-render] ${(progress * 100).toFixed(1)}% (${renderedFrames}/${timeline.total_frames})`);
+        }
+      },
+    });
+  } finally {
+    if (audioSrv) audioSrv.server.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

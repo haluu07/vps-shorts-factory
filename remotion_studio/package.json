@@ -1,0 +1,25 @@
+{
+  "name": "remotion-horror-studio-2d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion 2D Studio Engine for Horror Storytelling with SVG Bone-Rigged Chibi & Rive Adapter",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "node render_remotion.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.240",
+    "@remotion/cli": "^4.0.240",
+    "@remotion/renderer": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.0"
+  }
+}

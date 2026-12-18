@@ -25,6 +25,7 @@ from generate_shorts import (
     synthesize_dialogue_scenes,
 )
 from sound_design import SAMPLE_RATE, decode_audio_to_stereo_f32, mix_master_audio
+from validate_2d_movie import audit_tts_loudness, validate_movie_script
 
 ASPECT_SIZES: dict[str, tuple[int, int]] = {
     "16:9": (1920, 1080),
@@ -112,12 +113,25 @@ def render_2d_movie(
     bg_python: str | None = None,
     bg_model: str = "Lykon/dreamshaper-8",
     gpu_id: int = 0,
+    engine: str = "canvas2d",
+    skip_validate: bool = False,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
+
+    if not skip_validate:
+        qa_errors, qa_warnings = validate_movie_script(cfg, strict=True)
+        for w in qa_warnings:
+            print(f"[QA WARNING] {w}")
+        if qa_errors:
+            for e in qa_errors:
+                print(f"[QA ERROR]   {e}", file=sys.stderr)
+            raise ValueError(f"QA Linter blocked render with {len(qa_errors)} error(s). Fix script or pass --skip-validate.")
+
     root_dir = Path.cwd()
     repo_root = Path(__file__).resolve().parent.parent
     render_mjs = repo_root / "cutout_2d" / "render_2d_movie.mjs"
+    remotion_mjs = repo_root / "remotion_studio" / "render_remotion.mjs"
     node_exe = _discover_node_bin()
 
     aspect = aspect_override or cfg.get("aspect_ratio", "16:9")
@@ -180,10 +194,11 @@ def render_2d_movie(
                 if bgp.exists() and bgp.stat().st_size > 10_000:
                     sc["bg_image"] = str(bgp.resolve())
         movie_timeline_path.write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
+        target_renderer = remotion_mjs if engine == "remotion" else render_mjs
         subprocess.run(
             [
                 node_exe,
-                str(render_mjs),
+                str(target_renderer),
                 "--timeline",
                 str(movie_timeline_path),
                 "--width",
@@ -305,10 +320,11 @@ def render_2d_movie(
     )
 
     if preview_only:
+        target_renderer = remotion_mjs if engine == "remotion" else render_mjs
         subprocess.run(
             [
                 node_exe,
-                str(render_mjs),
+                str(target_renderer),
                 "--timeline",
                 str(movie_timeline_path),
                 "--width",
@@ -322,7 +338,8 @@ def render_2d_movie(
         )
         return preview_dir
 
-    print(f"[{slug}] 3/4 Mixing horror BGM + SFX + multi-voice dialogue...")
+    print(f"[{slug}] 3/4 Auditing TTS parity & mixing horror BGM + SFX + dialogue...")
+    audit_tts_loudness(tts_dir, timeline)
     master_wav = build_dir / "master_audio.wav"
     mix_master_audio(timeline, total_sec, master_wav)
 
@@ -337,26 +354,46 @@ def render_2d_movie(
         subtitle_overlay=cfg.get("subtitle_overlay", ""),
     )
 
-    print(f"[{slug}] 4/4 Streaming 2D/2.5D Vector Cutout Movie ({out_w}x{out_h}) to FFmpeg...")
-    subprocess.run(
-        [
-            node_exe,
-            str(render_mjs),
-            "--timeline",
-            str(movie_timeline_path),
-            "--width",
-            str(out_w),
-            "--height",
-            str(out_h),
-            "--audio",
-            str(master_wav),
-            "--ass",
-            str(ass_path),
-            "--out",
-            str(out_video),
-        ],
-        check=True,
-    )
+    if engine == "remotion":
+        print(f"[{slug}] 4/4 Rendering Remotion 2D Studio ({out_w}x{out_h})...")
+        subprocess.run(
+            [
+                node_exe,
+                str(remotion_mjs),
+                "--timeline",
+                str(movie_timeline_path),
+                "--width",
+                str(out_w),
+                "--height",
+                str(out_h),
+                "--audio",
+                str(master_wav),
+                "--out",
+                str(out_video),
+            ],
+            check=True,
+        )
+    else:
+        print(f"[{slug}] 4/4 Streaming 2D/2.5D Vector Cutout Movie ({out_w}x{out_h}) to FFmpeg...")
+        subprocess.run(
+            [
+                node_exe,
+                str(render_mjs),
+                "--timeline",
+                str(movie_timeline_path),
+                "--width",
+                str(out_w),
+                "--height",
+                str(out_h),
+                "--audio",
+                str(master_wav),
+                "--ass",
+                str(ass_path),
+                "--out",
+                str(out_video),
+            ],
+            check=True,
+        )
     print(f"[{slug}] DONE -> {out_video}")
     return out_video
 
@@ -376,6 +413,8 @@ def main() -> int:
     parser.add_argument("--bg-model", default="Lykon/dreamshaper-8", help="HuggingFace diffusers model ID")
     parser.add_argument("--preview-only", action="store_true", help="Render preview PNGs only after TTS")
     parser.add_argument("--dry-preview", action="store_true", help="Render preview PNGs without running TTS")
+    parser.add_argument("--engine", choices=["canvas2d", "remotion"], default="canvas2d", help="Render backend: canvas2d | remotion")
+    parser.add_argument("--skip-validate", action="store_true", help="Bypass validate_2d_movie.py QA gate")
     args = parser.parse_args()
 
     targets: list[Path] = []
@@ -400,6 +439,8 @@ def main() -> int:
             bg_python=args.bg_python,
             bg_model=args.bg_model,
             gpu_id=args.gpu,
+            engine=args.engine,
+            skip_validate=args.skip_validate,
         )
     return 0
 

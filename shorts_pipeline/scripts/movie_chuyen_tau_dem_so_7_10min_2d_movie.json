@@ -1,0 +1,1067 @@
+{
+  "title": "Chuyến Tàu Đêm Số 7 — Toa Cuối Không Số Ghế",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.87,
+  "voice": "Thiện Minh",
+  "output_file": "output/movie_chuyen_tau_dem_so_7_v8_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "ong_tu": {
+      "voice": "Thiền Tâm Đức",
+      "fx": "elder_male",
+      "char_id": "ong_tu"
+    },
+    "minh": {
+      "voice": "Hải Đăng",
+      "fx": "young_male",
+      "char_id": "minh"
+    },
+    "co_lan": {
+      "voice": "Ngọc Linh",
+      "fx": "female",
+      "char_id": "co_lan"
+    },
+    "bong_den": {
+      "voice": "Trúc Ly",
+      "fx": "ghost",
+      "char_id": "bong_den"
+    },
+    "loa_tau": {
+      "voice": "Thiện Minh",
+      "fx": "radio_static"
+    }
+  },
+  "characters": {
+    "minh": {
+      "name": "Minh",
+      "skin": "#d1aa92",
+      "eye_color": "#261c16",
+      "hair_color": "#1a1721",
+      "hair_style": "parted_youth",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#2a3544",
+      "inner_color": "#d6cfc2",
+      "accent_color": "#161d26",
+      "face_features": [
+        "glasses"
+      ],
+      "prop": "notebook",
+      "scale": 1.0
+    },
+    "ong_tu": {
+      "name": "Ông Tư",
+      "skin": "#b0876f",
+      "eye_color": "#241b16",
+      "hair_color": "#646972",
+      "hair_style": "buzz_grey",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#1e2a38",
+      "inner_color": "#121922",
+      "accent_color": "#b89648",
+      "face_features": [
+        "mustache_goatee",
+        "wrinkles"
+      ],
+      "prop": "flashlight",
+      "scale": 1.03
+    },
+    "co_lan": {
+      "name": "Cô Lan",
+      "skin": "#d6b09b",
+      "eye_color": "#2c201b",
+      "hair_color": "#19151c",
+      "hair_style": "bun_pin",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#4a1f2b",
+      "inner_color": "#241218",
+      "accent_color": "#d4c3b2",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "umbrella",
+      "scale": 0.96
+    },
+    "bong_den": {
+      "name": "Hành Khách Toa 8",
+      "skin": "#9aa4af",
+      "eye_color": "#c8e4ff",
+      "hair_color": "#0d0f14",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#151920",
+      "inner_color": "#0b0d12",
+      "accent_color": "#2d151b",
+      "face_features": [],
+      "prop": "lantern",
+      "scale": 1.06
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "rainy_station_platform",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trên tuyến đường sắt ven sườn núi miền Trung, chuyến tàu đêm số bảy luôn khóa chặt cánh cửa sắt dẫn xuống toa số tám ở cuối đoàn. Ai lên nhầm chuyến tàu mưa lúc nửa đêm đều phải thuộc nằm lòng ba điều cấm kỵ của người trưởng toa già: không nhặt vé rơi dưới sàn, không đáp lời phát thanh khi chui hầm, và tuyệt đối không mở chốt nối sang toa cuối."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  GA ĐÈO CẢ",
+      "title_main": "CHUYẾN TÀU ĐÊM SỐ 7",
+      "title_sub": "TOA CUỐI KHÔNG SỐ GHẾ",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chuyến Tàu Đêm Số Bảy — Toa Cuối Không Số Ghế. Ký ức kinh hoàng trích từ cuốn sổ ký họa của một họa sĩ trẻ may mắn sống sót."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "rainy_station_platform",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "walk",
+          "expression": "neutral",
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh",
+          "text": "Chào mọi người, tôi là Minh, hai mươi bốn tuổi, làm nghề vẽ minh họa tự do. Đêm tháng Tám mưa tầm tã năm ngoái, vì lỡ mất chuyến xe khách cuối ngày nên tôi đành mua vé vớt lên chuyến tàu đêm số bảy tại ga Đèo Cả để kịp sáng hôm sau về tới phố biển."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "rainy_station_platform",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_tu",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tu",
+          "text": "Cậu thanh niên lên toa bảy ngồi ghế số mười hai nhé! Giờ này tàu chuẩn bị chuyển bánh rồi, đứng dầm mưa ngoài sân ga lâu quá coi chừng cảm lạnh đấy."
+        },
+        {
+          "speaker": "minh",
+          "text": "Dạ cháu cảm ơn chú ạ! Tàu đêm nay vắng khách quá chú nhỉ, cháu nhìn dọc sân ga nãy giờ mới thấy lác đác vài người lên thôi."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "skeptical",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ông Tư là trưởng toa già ngoài sáu mươi tuổi, ánh đèn pin trên tay ông quét dọc hàng ghế nỉ vắng tanh. Cả toa số bảy rộng thênh thang mà đêm nay chỉ có mình tôi là hành khách duy nhất."
+        },
+        {
+          "speaker": "ong_tu",
+          "text": "Tháng bảy mưa bão người ta ít đi tàu đêm qua cung đường đèo này lắm. Cậu ngồi yên đây nghe tôi dặn kỹ ba quy tắc trước khi tàu chui qua hầm đá."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "train_vestibule_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tu",
+          "text": "Quy tắc thứ nhất: cánh cửa thép nối sang toa số tám phía cuối kia luôn khóa xích từ lâu. Sau mười hai giờ đêm, dù nghe tiếng ai đập kính nhờ mở chốt đi vệ sinh hay tìm chỗ ngồi, tuyệt đối không được chạm tay vào tay nắm cửa!"
+        },
+        {
+          "speaker": "minh",
+          "text": "Ủa chú ơi, toa số tám bị hỏng phanh hay đang niêm phong chở hàng sao mà phải dán chữ cấm qua đỏ chót thế kia ạ?"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "train_ghost_carriage",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "ong_tu",
+          "text": "Toa đó bị cắt khỏi danh sách chở khách cách đây năm năm sau một vụ trật bánh kinh hoàng trên sườn núi. Bên trong toa bây giờ không có số ghế, chỉ còn toàn sắt gỉ và lạnh lẽo. Cứ để yên cánh cửa ấy đóng chặt đến sáng!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "train_carriage_interior",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.36,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tu",
+          "text": "Quy tắc thứ hai: dọc hành lang toa bảy nếu thấy tờ vé giấy cũ rơi dưới gầm ghế thì đừng bao giờ cúi nhặt lên. Và quy tắc thứ ba: lúc tàu chui qua đường hầm Khe Đá, nếu loa trần tự dưng xướng tên ga dừng lạ thì bịt chặt hai tai lại, tuyệt đối đừng nghe hết câu thông báo!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "train_carriage_interior",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi gật đầu cho chú trưởng toa yên tâm nhưng trong bụng vẫn bật cười thầm. Chắc mấy chú nhân viên đường sắt đi tàu đêm buồn chán hay bày chuyện dọa khách mới cho đỡ buồn ngủ thôi."
+        },
+        {
+          "speaker": "minh",
+          "text": "Dạ cháu nhớ rồi chú Tư! Cháu ngồi ngay hàng ghế giữa vẽ vài bức ký họa rồi ngủ một giấc tới bến luôn ạ."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "mountain_ravine_storm",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.3,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng mười một giờ bốn mươi lăm phút, đoàn tàu rúc hồi còi dài rồi bò chậm qua dãy núi đá dựng đứng giữa trời mưa sấm chớp đùng đoàng. Ông Tư đi kiểm tra đầu tàu, bỏ lại một mình tôi trong toa số bảy đèn vàng chập chờn."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "train_carriage_interior",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đoàn tàu vừa lao sầm vào đường hầm đá tối đen như mực, tiếng bánh sắt rền vang như sấm dội. Đúng lúc ấy, chiếc loa cũ gắn trên trần toa bỗng xẹt lên tiếng nhiễu sóng chói tai làm tôi giật thót người."
+        },
+        {
+          "speaker": "loa_tau",
+          "text": "Kính báo... đoàn tàu sắp dừng tại ga Khe Đá... Ngày mười hai tháng Tám... mời toàn bộ hành khách toa cuối chuẩn bị xuống tàu..."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "train_vestibule_door",
+      "camera_shot": "medium_left",
+      "transition": "flash_white",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "knock_3",
+      "lead_pause": 0.3,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.34,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tàu vừa ra khỏi miệng hầm, giọng phát thanh quái lạ tắt ngấm. Nhưng ngay lập tức từ phía cửa nối toa số tám vang lên ba tiếng đập cửa kính dồn dập khiến tôi giật bắn mình."
+        },
+        {
+          "speaker": "co_lan",
+          "text": "Có ai ở trong toa bảy không? Làm ơn mở chốt giúp tôi với! Mái toa sau bị dột nước mưa lạnh buốt hết cả người rồi!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_lan",
+          "behind_window": true,
+          "action": "knock",
+          "expression": "worried",
+          "wet": true,
+          "win_x_pct": 0.50,
+          "win_foot_pct": 0.90,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.58,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tim tôi đập thình thịch. Nhìn qua ô cửa kính mờ hơi nước ở lối nối toa, tôi thấy một người phụ nữ mặc áo khoác đỏ thẫm ướt sũng, đầu tóc rối bời đang ôm chặt cây dù đứng run lẩy bẩy dưới ánh đèn mờ."
+        },
+        {
+          "speaker": "minh",
+          "text": "Chị ơi sao chị lại đi lạc sang tận toa khóa xích phía sau thế? Để cháu thử đẩy cánh cửa lùa ra giúp chị nhé!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "train_vestibule_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "door_open": "opening",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "co_lan",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nghĩ rằng người ta đi nhầm toa trong đêm mưa bão thật tội nghiệp, tôi gạt vội thanh chốt lỏng lẻo rồi kéo cánh cửa thép trượt sang một bên cho chị bước vào hành lang toa bảy."
+        },
+        {
+          "speaker": "co_lan",
+          "text": "May quá có cậu mở giúp... Tôi tên Lan, giáo viên tiểu học, lên tàu từ ga trước mà chẳng hiểu sao lại lạc tuốt xuống toa cuối lạnh lẽo thế này."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_lan",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh",
+          "text": "Chị Lan ngồi tạm xuống băng ghế nỉ bên này cho đỡ mệt đi ạ. Chị giữ kỹ cuống vé chưa để lát chú Tư soát vé lại tưởng hành khách trốn vé đấy."
+        },
+        {
+          "speaker": "co_lan",
+          "text": "Có chứ cậu, vé của tôi ngồi toa cuối... ngày mười hai tháng Tám năm hai nghìn không trăm hai mươi mốt đây này."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "train_carriage_interior",
+      "camera_shot": "closeup_center",
+      "transition": "flash_white",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "stinger",
+      "lead_pause": 0.3,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "tremble",
+          "expression": "shocked",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cây bút chì trên tay tôi rơi cạch xuống sàn gỗ. Ngày mười hai tháng Tám năm hai nghìn không trăm hai mươi mốt... chính là năm năm trước, và cũng trùng khớp từng chữ với giọng loa thông báo ga ma trong hầm đá!"
+        },
+        {
+          "speaker": "minh",
+          "text": "Chị... chị vừa đọc ngày in trên vé tàu là năm năm trước cơ ạ? Chắc vé cũ in nhầm ngày chứ sao..."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_lan",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "tremble",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tôi nuốt khan, lén cúi mắt xuống tấm thảm hành lang nơi cô Lan vừa đứng. Chiếc áo khoác đỏ thẫm của cô vẫn ướt sũng nhỏ nước mưa lộp độp từng giọt nặng nề, vậy mà mặt thảm bên dưới đôi giày cao gót lại khô rang không hề có lấy một giọt ẩm ướt nào!"
+        },
+        {
+          "speaker": "co_lan",
+          "text": "Cậu họa sĩ ơi... sao cậu lại run dữ vậy? Hay cậu vẽ tặng tôi một bức chân dung cho tôi khỏi buồn nhé?"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "train_vestibule_door",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "door_open": "open",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "walk",
+          "expression": "stern",
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đúng lúc da đầu tôi tê rần chưa kịp trả lời, ông Tư từ đầu toa cầm đèn pin đi tới. Ánh đèn quét trúng cánh cửa nối toa số tám đang mở toang làm mặt ông tái mét đi ngay tức khắc."
+        },
+        {
+          "speaker": "ong_tu",
+          "text": "Cậu Minh! Tôi đã dặn sống dặn chết là không được đụng tới chốt cửa toa cuối mà! Cậu... cậu đã mở cửa cho ai bước qua đây rồi?"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_tu",
+          "action": "point",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh",
+          "text": "Chú Tư ơi, lúc nãy cô Lan đập cửa bảo toa tám bị dột mưa lạnh quá nên cháu thương tình kéo cửa cho cô ấy vào trú! Vé của cô ấy ghi ngày mười hai tháng Tám năm hai nghìn không trăm hai mươi mốt..."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "mountain_ravine_storm",
+      "camera_shot": "wide_establishing",
+      "transition": "flash_white",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "ong_tu",
+          "text": "Trời ơi là trời! Đêm mười hai tháng Tám năm năm trước, toa số tám đứt móc nối lao thẳng khỏi đường ray xuống vực Khe Đá ngay khúc cua tử thần này! Toàn bộ bảy hành khách ngồi trên toa ấy chẳng còn một ai sống sót!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "train_carriage_interior",
+      "camera_shot": "closeup_center",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "heartbeat",
+      "lead_pause": 0.3,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "co_lan",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cả toa tàu như đông cứng giữa tiếng bánh sắt nghiến trên đường ray kẽo kẹt kéo dài. Cô Lan từ tốn đứng thẳng người dậy khỏi băng ghế nỉ xanh, đôi mắt thâm quầng nhìn chằm chằm vào ông Tư, nụ cười nhợt nhạt kéo dài đến rợn gáy."
+        },
+        {
+          "speaker": "co_lan",
+          "text": "Ông trưởng toa vẫn nhớ rõ ngày đó nhỉ... Vậy mà năm năm qua ông cứ khóa chặt cửa thép, mặc kệ chúng tôi đứng rét cóng ngoài toa cuối."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "bulb_broken": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bong_den",
+          "behind_window": true,
+          "action": "lean_in",
+          "expression": "ghost_stare",
+          "wet": true,
+          "win_x_pct": 0.50,
+          "win_foot_pct": 0.90,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.58,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bóng đèn trần chớp đỏ rồi tắt phụt. Ngoài khung cửa kính toa tàu đang lao vun vút trong đêm mưa, tôi kinh hoàng nhìn thấy một bóng người áo liệm trắng toát bám chặt bên ngoài thành kính nhìn chằm chằm vào mình!"
+        },
+        {
+          "speaker": "minh",
+          "text": "Chú Tư ơi! Ngoài cửa sổ kính toa tàu... tàu đang chạy nhanh thế mà có người bám bên ngoài nhìn thẳng vào cháu!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "train_ghost_carriage",
+      "camera_shot": "slow_push_in",
+      "transition": "flash_white",
+      "weather": "mist",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bong_den",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Từ bên trong toa tám tối om tràn ra làn sương lạnh mang mùi rỉ sắt và bùn đất. Bóng áo trắng lướt nhẹ qua khoảng không, giọng nói âm vang dội thẳng vào óc chúng tôi."
+        },
+        {
+          "speaker": "bong_den",
+          "text": "Tàu sắp tới ga Khe Đá rồi... Hôm nay toa bảy có người mở cửa mời rồi, ai sẽ xuống giữ chỗ thay cho tôi?"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "train_vestibule_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "door_open": "open",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.70,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tu",
+          "text": "Minh, nghe kỹ chú dặn! Lúc nãy cháu chưa hề vẽ nét nào của cô ta vào sổ đúng không? Và cháu cũng chưa nhặt tờ vé rơi nào dưới sàn chứ?"
+        },
+        {
+          "speaker": "minh",
+          "text": "Dạ chưa ạ! Sổ vẽ cháu vẫn kẹp chặt dưới nách chưa mở ra! Bây giờ hai chú cháu mình phải chạy đi đâu hả chú Tư?"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "train_ghost_carriage",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "lightning": true,
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_start_pct": 0.50,
+          "x_end_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bong_den",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Gió lốc hất tung cánh cửa tủ sắt cuối toa tám, kính cửa sổ nứt toác dưới tia chớp lóe sáng. Trong lúc lùi lại né bàn tay lạnh buốt của bóng ma, tôi va mạnh vào hộc hồ sơ rơi ra một tập giấy đóng dấu đỏ rực!"
+        },
+        {
+          "speaker": "minh",
+          "text": "Cái gì đây... Hồ sơ kiểm tra phanh ngày mười hai tháng Tám... Người ký tên bỏ qua lỗi kẹt móc nối: Trưởng toa Tư?! Chú Tư ơi, chuyện này là sao ạ?!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "train_carriage_interior",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "bulb_broken": true,
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_lan",
+          "action": "point",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_tu",
+          "action": "tremble",
+          "expression": "worried",
+          "x_pct": 0.70,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_lan",
+          "text": "Cậu họa sĩ hiểu ra toàn bộ sự thật rồi đấy! Đêm mưa năm xưa chính ông Tư đã ký giấy cho đoàn tàu chạy tiếp bất chấp chốt thép nối toa tám bị rơ lỏng, chỉ vì sợ tàu trễ giờ bị trừ lương cuối tháng! Đến khi toa đứt lìa rơi xuống vực, ông ta giấu nhẹm tờ biên bản trong hộc sắt suốt năm năm trời!"
+        },
+        {
+          "speaker": "ong_tu",
+          "text": "Tôi... tôi thật sự không ngờ chốt thép lại gãy nhanh đến thế trong cơn bão! Đêm đó vợ tôi nằm viện cấp cứu, tôi sợ bị kỷ luật mất việc làm nên mới nhắm mắt ký bừa... Suốt năm năm qua, đêm nào tàu chạy qua Khe Đá tôi cũng run rẩy không dám ngoái đầu nhìn xuống toa cuối..."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "train_ghost_carriage",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "silence",
+      "lead_pause": 0.3,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_lan",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_lan",
+          "text": "Chúng tôi chưa từng muốn kéo người vô tội xuống khe núi. Thứ chúng tôi chờ suốt năm năm nay chỉ là một bản thú nhận công bằng gửi lại cho gia đình bảy nạn nhân."
+        },
+        {
+          "speaker": "ong_tu",
+          "text": "Tôi hứa... Sáng mai tàu cập bến phố biển, tôi sẽ mang toàn bộ biên bản gốc này ra cơ quan công an trình báo đầy đủ, không trốn tránh thêm một ngày nào nữa."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "dawn_coastal_station",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_tu",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Rạng sáng hôm sau, khi ánh mặt trời vàng nhạt nhuộm sáng đường ray ven biển, ông Tư tự nguyện giao nộp tập hồ sơ phanh rỉ sét rồi bình thản đi về phía đồn trực ga trước ánh mắt chứng kiến của tôi."
+        },
+        {
+          "speaker": "ong_tu",
+          "text": "Cậu Minh về bình an là chú nhẹ lòng rồi. Đừng bao giờ quên câu chuyện đêm nay trên chuyến tàu số bảy nhé."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "dawn_coastal_station",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "walk",
+          "expression": "neutral",
+          "x_start_pct": 0.34,
+          "x_end_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vài tuần sau, ngành đường sắt cho dựng tấm bia tưởng niệm bảy hành khách bên cạnh đường ray ga cuối và tháo bỏ vĩnh viễn toa số tám khỏi đoàn tàu đêm. Chuyện lạ từ đó cũng lắng xuống."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "train_carriage_interior",
+      "camera_shot": "closeup_center",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.45,
+      "actors": [
+        {
+          "char_id": "minh",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nhưng mãi đến tận chiều hôm qua, khi dọn bàn làm việc và mở cuốn sổ ký họa trắng tinh lúc lên tàu ra xem lại, sống lưng tôi bỗng lạnh buốt đến đứng tim khi thấy ở trang cuối cùng tự bao giờ đã in hằn một bức vẽ bằng nét than đen đặc quánh."
+        },
+        {
+          "speaker": "minh",
+          "text": "Cái gì thế này... Rõ ràng cả đêm đó tôi chưa hề chạm bút vẽ nét nào cơ mà? Trong bức tranh than là cảnh tôi đang đứng một mình giữa hành lang toa bảy... còn ngay phía sau lưng tôi qua khung kính tối đen có tới bảy bóng người tóc tai rũ rượi đang mỉm cười vẫy tay gọi tên tôi..."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "dawn_coastal_station",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "fireflies",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.25,
+      "tail_pause": 0.7,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu một đêm mưa nào đó bạn đi chuyến tàu khuya qua núi, hãy nhớ đừng bao giờ nhặt vé rơi dưới gầm ghế và tuyệt đối đừng mở cửa nối sang toa cuối không số. Hãy nhấn đăng ký kênh để đón xem những tập truyện kỳ dị tiếp theo."
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-0}"
 AI_BG="${AI_BG:-0}"
+ENGINE="${ENGINE:-canvas2d}"
 BG_MODEL="${BG_MODEL:-Lykon/dreamshaper-8}"
 ASPECT_RATIO="${ASPECT_RATIO:-}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
@@ -27,7 +28,13 @@ export TMPDIR="$ROOT_DIR/tools/.tmp"
 mkdir -p "$TMPDIR"
 export PATH="$ROOT_DIR/tools/node/bin:$PATH"
 
-if [ ! -d "$ROOT_DIR/cutout_2d/node_modules/@napi-rs/canvas" ] || ! command -v node >/dev/null 2>&1; then
+if [ "$ENGINE" = "remotion" ]; then
+  if [ ! -d "$ROOT_DIR/remotion_studio/node_modules/remotion" ]; then
+    echo "=== [0/2] Remotion Studio missing -> running setup_remotion_vps.sh ==="
+    bash "$ROOT_DIR/setup_remotion_vps.sh"
+  fi
+  export REMOTION_CACHE="$ROOT_DIR/tools/.remotion_cache"
+elif [ ! -d "$ROOT_DIR/cutout_2d/node_modules/@napi-rs/canvas" ] || ! command -v node >/dev/null 2>&1; then
   echo "=== [0/2] Node / 2D canvas missing -> running setup_2d_vps.sh ==="
   bash "$ROOT_DIR/setup_2d_vps.sh"
 fi
@@ -56,7 +63,15 @@ if [ -z "$REF_AUDIO" ] && [ -f "$PIPELINE_DIR/voices/narrator.wav" ]; then
   REF_AUDIO="$PIPELINE_DIR/voices/narrator.wav"
 fi
 
-"$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py   "${TARGET_ARGS[@]}"   --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python"   --tts-engine "$TTS_ENGINE"   --gpu "$GPU_ID"   "${BG_FLAGS[@]}"   ${ASPECT_RATIO:+--aspect "$ASPECT_RATIO"}   ${REF_AUDIO:+--ref-audio "$REF_AUDIO"}
+"$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
+  "${TARGET_ARGS[@]}" \
+  --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
+  --tts-engine "$TTS_ENGINE" \
+  --engine "$ENGINE" \
+  --gpu "$GPU_ID" \
+  "${BG_FLAGS[@]}" \
+  ${ASPECT_RATIO:+--aspect "$ASPECT_RATIO"} \
+  ${REF_AUDIO:+--ref-audio "$REF_AUDIO"}
 
 echo "=== 2D Movie Output ==="
 ls -lh "$PIPELINE_DIR/output/"*.mp4 2>/dev/null || true
