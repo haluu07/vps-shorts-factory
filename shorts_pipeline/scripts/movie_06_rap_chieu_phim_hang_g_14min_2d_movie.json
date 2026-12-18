@@ -1,0 +1,1489 @@
+{
+  "title": "Rạp Chiếu Phim Suất 0 Giờ — Hàng Ghế G Có Khán Giả Không Mua Vé",
+  "story_theme": "midnight_cinema",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thanh Bình",
+  "output_file": "output/movie_06_rap_chieu_phim_hang_g_14min_2d_movie.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thanh Bình",
+      "fx": "narrator",
+      "char_id": "minh_vu"
+    },
+    "minh_vu": {
+      "voice": "Adam bựa",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "minh_vu"
+    },
+    "ong_hiep_rap": {
+      "voice": "Thái Sơn",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "ong_hiep_rap"
+    },
+    "co_gai_hang_g": {
+      "voice": "Thục Đoan",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "co_gai_hang_g"
+    },
+    "may_chieu_35mm": {
+      "voice": "Mai Anh",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "minh_vu"
+    }
+  },
+  "characters": {
+    "minh_vu": {
+      "name": "Minh Vũ",
+      "skin": "#d6b09a",
+      "eye_color": "#261d17",
+      "hair_color": "#1a151b",
+      "hair_style": "curly_puff",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#381c24",
+      "inner_color": "#e0d6cf",
+      "accent_color": "#1f0e13",
+      "face_features": [
+        "glasses",
+        "eyebags"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "ong_hiep_rap": {
+      "name": "Ông Hiệp",
+      "skin": "#b88e76",
+      "eye_color": "#241b16",
+      "hair_color": "#6c717a",
+      "hair_style": "swept_mature",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#4a2a24",
+      "inner_color": "#221412",
+      "accent_color": "#c9a068",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "cane",
+      "scale": 1.02
+    },
+    "co_gai_hang_g": {
+      "name": "Cô Gái Hàng G",
+      "skin": "#9aa4ae",
+      "eye_color": "#ffd2d8",
+      "hair_color": "#140e12",
+      "hair_style": "bob_wavy",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#a8444c",
+      "inner_color": "#361217",
+      "accent_color": "#5e2228",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": null,
+      "scale": 0.96
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "cinema_rainy_marquee",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Rạp chiếu phim một màn hình cũ kỹ Đại Nam chỉ còn giữ đúng một suất kiểm tra cuộn phim kín lúc không giờ đêm... Qua ô kính phòng máy chiếu, hàng ghế G luôn trống trơn dưới ánh đèn khán phòng. Nhưng hễ luồng sáng máy chiếu ba mươi lăm ly chuyển sang màu đỏ máu, mười bốn cái đầu ở hàng ghế G liền ngửa cổ nhìn chằm chằm lên buồng máy, và một bóng người trên màn ảnh bắt đầu bước thẳng về phía mặt kính! Người trực đêm buộc phải thuộc nằm lòng ba điều cấm kỵ: đừng vặn đèn khán phòng xuống dưới hai mươi phần trăm... đừng tua ngược cuộn phim có đầu băng đóng dấu G-13... và tuyệt đối không mở cửa khán đài trong lúc màn hình đen kịt không khung hình!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "midnight_cinema",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  RẠP ĐẠI NAM 1996",
+      "title_main": "RẠP CHIẾU PHIM SUẤT 0 GIỜ",
+      "title_sub": "HÀNG GHẾ G CÓ KHÁN GIẢ KHÔNG MUA VÉ",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Rạp Chiếu Phim Suất Không Giờ — Hàng Ghế G Có Khán Giả Không Mua Vé. Lời kể rợn người của kỹ thuật viên trẻ từng trực phòng máy suốt một đêm mưa bão."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "conversational",
+          "text": "Xin chào mọi người, tôi là Minh Vũ, hai mươi hai tuổi, thợ kỹ thuật máy chiếu phim nhựa. Tháng Mười năm ngoái, vì rạp Đại Nam trả lương ca đêm gấp đôi để kiểm tra lại kho phim cổ trước khi thanh lý, tôi nhận việc ngay bất chấp cơn mưa lớn ngoài phố làm vai áo ướt sũng ngay từ lúc bước vào sảnh chính."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "cinema_auditorium_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "stern",
+          "text": "Cậu Vũ lên nhận ca rồi đấy à? Tôi là Hiệp, giữ quầy vé ở đây từ trước vụ cháy phòng máy năm chín sáu. Suất cuối đã tan lúc mười một giờ, cổng sắt ngoài sảnh tôi gài then kỹ lưỡng rồi. Đi theo tôi kiểm tra cánh cửa khán đài hàng G trước khi lên buồng chiếu kiểm băng."
+        },
+        {
+          "speaker": "minh_vu",
+          "delivery": "conversational",
+          "text": "Dạ chú Hiệp. Cháu thấy rạp mình cũ mà vẫn giữ máy chiếu ba mươi lăm ly xịn thật, mỗi tội mùi trong sảnh hơi ngai ngái khét với mùi bắp rang cũ pha lẫn mùi ẩm mốc quá chú ạ."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "cinema_projector_room",
+      "camera_shot": "over_shoulder",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "stern",
+          "text": "Nghe kỹ ba quy tắc ca không giờ của rạp Đại Nam! Thứ nhất, tuyệt đối không vặn chiết áp đèn khán phòng xuống dưới hai mươi phần trăm kẻo ánh sáng đỏ nuốt trọn dãy ghế. Thứ hai, nếu thấy cuộn phim nào đầu băng đóng dấu mực đỏ G-13 thì cấm được tua ngược dù chỉ một vòng! Và thứ ba, khi màn hình rơi vào khung hình đen kịt, đừng bao giờ mở cửa khán đài dù nghe tiếng gõ hay tiếng gọi tên mình bên ngoài!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "cinema_red_seats",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông Hiệp rọi đèn pin lướt dọc hàng ghế nhung đỏ chữ G gồm mười bốn chỗ ngồi thẳng tắp giữa khán đài. Tất cả đều trống không, thế nhưng ông già đứng khựng lại trước ghế số mười ba, giọng chùng xuống."
+        },
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "whisper_eerie",
+          "text": "Đêm nào gần không giờ, nệm nhung ở hàng ghế G cũng tự ấm lên ba mươi sáu độ tám, nhất là cái ghế mười ba này... giống hệt như có người mặc áo mưa ướt vừa ngồi sẵn chờ chiếu phim vậy. Hễ thấy nệm nóng bất thường thì đừng ngồi thử lên đó nghe chưa."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "conversational",
+          "text": "Hai mươi ba giờ năm mươi, chú Hiệp khóa cửa sảnh ra về. Tôi khóa trái cửa phòng máy, vặn đèn khán phòng ở mức ba mươi phần trăm cho đúng quy định rồi đứng tựa ô kính quan sát xuống khán đài. Mười bốn chiếc ghế đỏ vẫn im lìm trong bóng tối mờ, chỉ có bụi phấn bay lơ lửng trước cửa sổ máy chiếu."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "cinema_projector_room",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai mươi ba giờ năm mươi tám phút, chiếc loa nội bộ gắn trên vách buồng máy chiếu bỗng tự bật lạch tạch."
+        },
+        {
+          "speaker": "may_chieu_35mm",
+          "delivery": "radio_static",
+          "text": "Thông báo suất chiếu không giờ... mời quý khách kiểm tra lại cuống vé hàng ghế G... mười bốn chỗ ngồi đã đủ người..."
+        },
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Ủa cái loa này tắt cầu dao rồi mà? Rạp có bán vé suất nửa đêm đâu chứ!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "cinema_auditorium_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.32,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Minh Vũ cầm đèn pin chạy xuống hé mở cánh cửa khán đài để kiểm tra lần cuối xem có khách nào ngủ quên trong rạp hay không. Dưới ánh đèn ba mươi phần trăm, lối đi hoàn toàn vắng lặng... chỉ có mùi nước mưa lạnh ngắt tỏa ra từ dãy ghế giữa kèm tiếng lách tách nhỏ như ai đang nhai hạt bắp rang."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "cinema_red_seats",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "whisper_eerie",
+          "text": "Tôi sờ tay lên mặt nệm ghế G-13 và giật nảy mình rụt tay lại! Lớp vải nhung nóng ran như thân nhiệt người đang sốt cao, ở giữa còn đọng một vũng nước lạnh tanh như nước mưa mới nhỏ xuống... Dưới khe ghế rớt ra một cuống vé giấy ố vàng đóng mộc ngày tháng năm chín sáu!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "cinema_projector_room",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "point",
+          "expression": "terrified",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Đúng không giờ! Minh Vũ vừa chạy trở lên buồng máy thì chết sững tại chỗ: hai cuộn phim lớn trên máy chiếu ba mươi lăm ly đã tự xỏ sẵn qua bánh răng và quay tít... dù bảng điện chính vẫn ngắt, đèn báo hiện rõ dòng chữ CUỘN PHIM MỘT CHÍN CHÍN SÁU — KHÔNG CÓ NGUỒN ĐIỆN! Tiếng bánh răng lạch cạch vang lên đều đặn như nhịp tim."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.24,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "shocked",
+          "x_pct": 0.34,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "whisper_eerie",
+          "text": "Tôi cúi nhìn xuống tấm màn bạc phía xa... Góc quay trên cuộn phim này quái đản vô cùng! Nó không quay cảnh phim truyện nào hết, mà đặt máy quay từ đằng sau màn chiếu nhìn ngược lại toàn bộ khán đài tối om... hướng thẳng ống kính lên đúng ô cửa kính buồng máy nơi tôi đang đứng nhìn xuống!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "slow_push_in",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Tách! Luồng sáng từ ống kính máy chiếu đột ngột chuyển sang màu đỏ rực như máu! Nhìn qua ô kính phòng máy, hàng ghế G vốn trống không bỗng hiện ra đủ mười bốn cái đầu xám ngoét... và cùng một giây, cả mười bốn cái cổ đều từ từ ngửa gập hẳn ra sau, ngước trừng trừng lên nhìn Minh Vũ không chớp mắt!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "point",
+          "expression": "terrified",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Không thể nào! Trong màn ảnh đỏ quạch kia, cô gái ngồi ở vị trí số mười ba vừa đứng bật dậy... Cô ta không nhìn màn chiếu mà đi ngược thẳng về phía ống kính máy quay, mỗi bước chân lại phóng to khuôn mặt trắng bệch gần sát rạt ô kính phòng máy như sắp chui ra ngoài!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "cinema_rainy_marquee",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "look_around",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.34,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sấm nổ rền ngoài mái hiên biển hiệu rạp Đại Nam kèm theo một tia chớp sáng lòa! Minh Vũ chạy xuống ngó cửa sảnh xem chú Hiệp còn ngoài phố không, nhưng trên thềm gạch ướt sũng chỉ có mười bốn cặp dấu giày cũ kỹ đi thẳng từ ngoài mưa xuyên qua khe cửa kính đã khóa trái!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "knock_2_silence",
+      "lead_pause": 0.24,
+      "tail_pause": 0.42,
+      "actors": [
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Minh Vũ chạy vội trở lên phòng máy chiếu... thì CỐP! CỐP! Tiếng gõ vang lên ngay sát mặt kính phía bên ngoài ô cửa nhìn xuống khán đài! Một cô gái mặc áo liệm đỏ thẫm ướt đẫm nước mưa và muội than đen đang bám lơ lửng ngay ngoài mặt kính, đôi mắt thâm quầng dán chặt vào cậu."
+        },
+        {
+          "speaker": "co_gai_hang_g",
+          "delivery": "ghost",
+          "text": "Anh thợ chiếu phim ơi... đèn khán phòng chói mắt quá... vặn xuống dưới hai mươi phần trăm giúp hàng ghế G tụi tôi đi..."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "whisper_eerie",
+          "text": "Tôi đứng chết trân, tay ghì chặt lấy bàn điều khiển không dám nhích núm chỉnh đèn xuống một li nào! Một tia chớp lóe qua cửa thông gió trên mái làm bừng sáng lớp kính ngoài... hơi lạnh ẩm ướt thấm qua khe kính khiến tóc gáy tôi dựng đứng, còn đầu ngón tay cô ta để lại năm vết bồ hóng đen kịt trên mặt kính."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "cinema_projector_room",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "reach",
+          "expression": "shocked",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "may_chieu_35mm",
+          "delivery": "radio_static",
+          "text": "Cảnh báo đầu băng... cuộn phim đóng dấu G-13 sắp chạm đoạn cháy khung hình... cấm tua ngược... nhắc lại, tuyệt đối không tua ngược!"
+        },
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Chết tiệt! Cuộn phim này bị ai đóng dấu G-13 ở đầu băng mà nãy giờ máy cứ tự cuốn tới vậy trời? Mùi khét của nhựa nóng bắt đầu bốc lên nồng nặc khắp buồng chiếu rồi!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "cinema_red_seats",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "walk",
+          "expression": "stern",
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "urgent",
+          "text": "Vũ! Sao trên lầu sáng đèn đỏ vậy? Tôi đứng bên quán trà đối diện thấy bảng hiệu rạp chớp tắt nên đội mưa ướt sũng chạy vội quay lại. Cậu không vặn tối khán phòng xuống chứ?"
+        },
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Cháu giữ đúng ba mươi phần trăm chú Hiệp ơi! Nhưng cuộn phim G-13 tự chạy không cần điện, trên màn ảnh có người đi ra sát mặt kính và gõ đòi cháu vặn tối đèn xuống rồi!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "cinema_auditorium_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "reach",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng lúc cả hai đi ngang cửa khán đài, cánh cửa gỗ bọc nỉ bỗng rung lên bần bật! Phía bên kia khe cửa vang lên tiếng móng tay cào sột soạt kèm tiếng thì thào rít qua kẽ hở đòi mở khóa."
+        },
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "stern",
+          "text": "Khung hình sắp đen kịt rồi! Kéo ngay chốt ngang lại, đừng mở cửa ra dù nghe giọng ai gọi!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Màn ảnh đột ngột tắt phụt vào những khung hình đen kịt, rồi bùng lên sắc đỏ rực như than hồng! Khuôn mặt cô gái hàng G choán kín toàn bộ tấm phông bạc, hai bàn tay cháy sém giơ sát lên mặt vải một tấm thẻ ghế bằng đồng chảy xém khắc số G-13 đang nhỏ từng giọt nhựa đen!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "cinema_projector_room",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "minh_vu",
+          "action": "point",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Chú Hiệp! Rốt cuộc đêm năm chín sáu ở đây đã xảy ra chuyện gì mà họ cứ đòi tìm đúng ghế G-13?"
+        },
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "stern",
+          "text": "Đêm đó phim nhựa nitrat bén lửa trên máy chiếu... Khói độc tràn xuống rạp, tôi hoảng quá chạy ra chốt nhầm thanh gài cửa khán đài từ bên ngoài để chặn lửa lan ra quầy vé... Cả mười bốn khán giả ngồi hàng ghế G không đẩy cửa ra được, chết ngạt hết ngay tại chỗ giữa làn khói đặc!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "cinema_red_seats",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_gai_hang_g",
+          "delivery": "ghost",
+          "text": "Cánh cửa khóa chặt rồi... khói nóng quá... Tại sao đèn ở đây vẫn sáng ba mươi phần trăm hoài vậy? Hàng ghế G mười bốn người tụi tôi đợi từ năm chín sáu tới giờ chỉ thiếu mỗi người soát vé đứng ở ô kính trên kia thôi..."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Tia lửa điện xẹt ra từ bảng chiết áp khiến đèn khán phòng sụt thẳng xuống gần tối om! Mặt kính buồng máy chiếu rạn nứt đánh choang một đường dài khi hai bàn tay ướt đẫm của cô gái hàng G đập mạnh từ bên ngoài, thúc giục Minh Vũ tua ngược cuộn phim!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "cinema_projector_room",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bulb_broken": true,
+      "radio_battery_out": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "reach",
+          "expression": "terrified",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bóng đèn trần trong buồng máy nổ cái tách rơi mảnh thủy tinh xuống sàn, loa nội bộ cũng tắt ngúm sau tiếng rè cuối cùng."
+        },
+        {
+          "speaker": "may_chieu_35mm",
+          "delivery": "radio_static",
+          "text": "Cảnh báo... mười giây nữa hết cuộn phim G-13... tay quay đang bị kéo ngược..."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "cinema_auditorium_door",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "reach",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "urgent",
+          "text": "Khoan đã! Cái chốt cửa khán đài tự trượt ra mất rồi! Đúng lúc màn ảnh đang đen kịt khung hình thế này mà cánh cửa bật mở thì không giữ nổi tụi nó ở lại hàng ghế G đâu! Cậu giữ chặt lối lên buồng máy đi Vũ!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "cinema_red_seats",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.24,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "point",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông Hiệp vấp gậy ngã khuỵu xuống lối đi giữa hàng ghế đỏ rực ánh đèn máy chiếu. Trước mặt ông, cô gái hàng G bước ra khỏi dãy ghế số mười ba, giọng nói vang vọng lạnh xương sống."
+        },
+        {
+          "speaker": "co_gai_hang_g",
+          "delivery": "ghost",
+          "text": "Ông Hiệp... năm chín sáu chính tay ông chốt cửa ngoài rồi bỏ chạy... Sao giờ không xuống ngồi thử ghế G-13 một suất với tụi tôi?"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "reach",
+          "expression": "terrified",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "walk",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Minh Vũ lao xuống dìu ông Hiệp lùi lại phía cửa, nhưng bức màn nhung hai bên sân khấu bỗng phồng lên dữ dội như có bão thổi! Bóng cô gái trên tấm phông bạc bước hẳn ra khỏi luồng sáng máy chiếu, sải bước trên bục thảm sân khấu tiến thẳng về phía cậu!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "lean_in",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_gai_hang_g",
+          "delivery": "ghost",
+          "text": "Chỉ cần một người quay ngược tay quay cuộn G-13 thôi... cả phòng chiếu sẽ tua lại đúng khoảnh khắc ngọn lửa chưa kịp bùng lên... Lên tua ngược giúp tôi đi anh thợ chiếu phim... tụi tôi ngồi dưới này lạnh và tối lắm rồi..."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "cinema_red_seats",
+      "camera_shot": "over_shoulder",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "shocked",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Khoan đã! Nếu mình tua ngược cuộn G-13, không phải dập được lửa năm chín sáu... mà chính mình sẽ bị cuốn ngược vào vòng lặp của hàng ghế G làm khán giả thứ mười lăm kẹt lại vĩnh viễn trong suất chiếu không giờ này!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "cinema_projector_room",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "reach",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "point",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Chú Hiệp! Chạy xuống cầu dao tổng bên cạnh cửa khán đài gạt hết đèn trần lên một trăm phần trăm đi! Cháu ở trên này chặn bánh răng cuộn phim không cho nó quay ngược về khung hình đen nữa!"
+        },
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "stern",
+          "text": "Được! Cậu giữ chặt bánh răng đó cho tới khi hết băng!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "cinema_projection_glass",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.22,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "minh_vu",
+          "action": "tremble",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Một tia chớp dữ dội giáng xuống mái rạp kèm tiếng sấm nổ rung chuyển cả buồng chiếu! Bên ngoài ô kính rạn nứt, cô gái hàng G đập tay dồn dập làm mảnh kính rung lên bần bật như sắp vỡ tung vào mặt Minh Vũ, miệng liên tục rít lên đòi tắt hết đèn khán phòng!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "cinema_projector_room",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "reach",
+          "expression": "stern",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "urgent",
+          "text": "Tôi không quay ngược... mà gạt mạnh khóa trục xuôi hết cỡ để đẩy phần đuôi cuộn phim G-13 chạy thẳng qua lưỡi dao cắt đầu cuộn! Đoạn băng nhựa khét lẹt đứt phựt làm đôi ngay trong tay tôi, kéo theo tiếng rít chói tai tắt ngấm từ bánh răng máy chiếu!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "cinema_auditorium_door",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "climax",
+      "sfx": "bell",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "reach",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "stern",
+          "text": "Đèn sáng hết lên đi! Sáng rực lên đi!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông Hiệp dồn hết sức đấm sập cầu dao tổng gắn ngay cạnh khung cửa khán đài! Toàn bộ dãy đèn chùm và đèn hắt tường bừng sáng trắng xóa cả rạp."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "wide_establishing",
+      "transition": "flash_white",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.22,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_gai_hang_g",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bóng đèn xenon trong buồng máy vỡ đánh choang trước xung điện! Luồng sáng đỏ máu tắt ngóm, màn bạc lập tức trắng xóa trở lại, còn bóng cô gái hàng G tan thành từng làn bụi phấn và mùi khói nhang thoảng qua rồi biến mất hoàn toàn giữa ánh sáng trắng."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "cinema_red_seats",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông Hiệp khuỵu xuống bên cạnh ghế G-13, bàn tay run rẩy chạm vào mặt nệm nhung đỏ vừa nguội lạnh dần. Nước mắt ông già lăn dài trên hai gò má nhăn nheo trong căn rạp yên ắng đến nghẹt thở, xung quanh chỉ còn mùi sáp nến và bụi phấn."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "cinema_auditorium_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "normal",
+      "lead_pause": 0.24,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "idle",
+          "expression": "relieved",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_hiep_rap",
+          "delivery": "conversational",
+          "text": "Cảm ơn cậu Vũ... Suốt gần ba mươi năm qua tôi cứ bám trụ lại cái rạp rách nát này canh suất không giờ chỉ vì đêm cháy năm đó... em gái tôi cũng mua vé ngồi đúng ghế G-13 mà tôi lại là người gài thanh sắt bên ngoài cửa."
+        },
+        {
+          "speaker": "minh_vu",
+          "delivery": "conversational",
+          "text": "Bây giờ hết cuộn phim rồi chú ạ... mình ra sảnh chờ trời sáng rồi báo chủ rạp đóng hẳn phòng máy này đi thôi."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "cinema_projector_room",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trước khi rời buồng máy, Minh Vũ nhặt đoạn đầu băng G-13 đã bị cắt rời lên soi thử dưới ánh đèn pin. Lạ lùng thay, dọc mép phim nhựa lạnh buốt có khắc li ti đủ mười bốn cái tên nạn nhân trong danh sách khán giả năm một chín chín sáu, ở cuối dòng còn ghi chú một ghế dự khuyết chưa điền tên."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "cinema_rainy_marquee",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "normal",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.24,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cơn mưa đêm dần tạnh bên ngoài tấm biển đèn cũ của rạp Đại Nam, tiếng sấm xa cũng lùi dần khỏi khu phố cổ. Hai người khóa cổng ngoài chờ nắng lên để bàn giao toàn bộ hồ sơ phòng chiếu và báo cơ quan chức năng niêm phong kho phim cổ."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "cinema_dawn_lobby",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "fireflies",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_hiep_rap",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tia nắng bình minh đầu tiên rọi qua cửa kính sảnh chính, phủ lên quầy bán vé cũ một màu vàng ấm áp. Sáng hôm ấy, ông Hiệp cuối cùng cũng chấp nhận xin nghỉ hưu sau ba mươi năm gác rạp để về thắp hương cho cô em gái năm xưa."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "cinema_dawn_lobby",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_vu",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.56,
+          "x_end_pct": 0.72,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_vu",
+          "delivery": "conversational",
+          "text": "Tôi cũng trả chìa khóa và nghỉ việc ngay sáng hôm đó. Hai tháng sau, người ta cho rào tôn phá dỡ toàn bộ rạp Đại Nam để xây trung tâm thương mại mới. Nhưng chuyện kỳ quái nhất lại xảy ra ngay trước ngày xe ủi tới san bằng khu khán đài cũ kỹ ấy..."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "cinema_red_seats",
+      "camera_shot": "closeup_center",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.26,
+      "tail_pause": 0.4,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Khi đội khảo sát vào chụp ảnh hiện trạng trước lúc tháo dỡ, toàn bộ rạp đã cắt điện hơn một tháng... Vậy mà trong tấm ảnh chụp hàng ghế G, cả mười bốn chiếc nệm nhung đỏ vẫn hằn rõ vết lún ẩm ướt như vừa có mười bốn người ngồi xem suốt một bộ phim!"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "cinema_cursed_screen",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.26,
+      "tail_pause": 0.42,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Và dù chiếc máy chiếu ba mươi lăm ly đã được tháo dỡ bán phế liệu từ lâu... trên tấm màn bạc phủ bụi tối om vẫn hắt lên mờ mờ bóng một dãy số cuống vé: G-13, như lời mời gọi cho suất chiếu không giờ kế tiếp."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "cinema_dawn_lobby",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "fireflies",
+      "bgm_mood": "outro",
+      "lead_pause": 0.3,
+      "tail_pause": 0.85,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Vì thế nếu một đêm mưa nào đó bạn đi xem suất chiếu muộn trong một rạp phim cũ... hãy kiểm tra kỹ hàng ghế của mình. Nếu thấy nệm ghế G bỗng ấm nóng lạ thường trong phòng điều hòa lạnh ngắt, hoặc nghe tiếng lách tách trên mặt kính phòng chiếu... đừng đợi hết chữ chạy cuối phim, hãy đứng dậy bước ra khỏi cửa khán đài ngay lập tức."
+        }
+      ]
+    }
+  ]
+}

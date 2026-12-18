@@ -1,0 +1,1492 @@
+{
+  "title": "Hầm Gửi Xe Chung Cư Cũ — Chiếc Thang Máy Tự Xuống Tầng B5 Không Tồn Tại",
+  "story_theme": "basement_b4",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thanh Bình",
+  "output_file": "output/movie_03_ham_gui_xe_tang_b5_14min_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thanh Bình",
+      "fx": "narrator",
+      "char_id": "tuan_anh"
+    },
+    "tuan_anh": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "tuan_anh"
+    },
+    "chu_bay_bao_ve": {
+      "voice": "Quốc Tuấn",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "chu_bay_bao_ve"
+    },
+    "co_thuy_b5": {
+      "voice": "Mỹ Duyên",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "co_thuy_b5"
+    },
+    "bo_dam_ham": {
+      "voice": "Minh Đức",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "tuan_anh"
+    }
+  },
+  "characters": {
+    "tuan_anh": {
+      "name": "Tuấn Anh",
+      "skin": "#d4ad96",
+      "eye_color": "#261c16",
+      "hair_color": "#1a1820",
+      "hair_style": "parted_youth",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#22313f",
+      "inner_color": "#cfd6dc",
+      "accent_color": "#d6a449",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "chu_bay_bao_ve": {
+      "name": "Chú Bảy",
+      "skin": "#b58b72",
+      "eye_color": "#231b17",
+      "hair_color": "#5f656e",
+      "hair_style": "swept_mature",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#2f333b",
+      "inner_color": "#1a1f26",
+      "accent_color": "#b8964c",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "cane",
+      "scale": 1.03
+    },
+    "co_thuy_b5": {
+      "name": "Cô Thủy",
+      "skin": "#b8c2c7",
+      "eye_color": "#1e272e",
+      "hair_color": "#101318",
+      "hair_style": "long_ghost",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#6b7882",
+      "inner_color": "#3d464d",
+      "accent_color": "#8ea2ad",
+      "face_features": [
+        "eyebags",
+        "freckles"
+      ],
+      "prop": "umbrella",
+      "scale": 0.96
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "b4_ramp_entrance",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Khu chung cư cũ Hoàng Mai ở vùng ven thành phố vốn chỉ có đúng bốn tầng hầm... từ B1 xuống tới B4 là chạm đáy móng bê tông! Thế nhưng cứ mỗi đêm mưa bão lớn làm nước đục tràn ngập con dốc bê tông... nút bấm thang máy chở hàng lại tự phát sáng chữ B5 đỏ quạch như máu, và hộp máy phát vé bỗng nhả ra những cuống vé giấy lạnh ngắt in ngày từ bốn năm về trước!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "basement_b4",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  CHUNG CƯ HOÀNG MAI",
+      "title_main": "HẦM GỬI XE TẦNG B5",
+      "title_sub": "CHIẾC THANG MÁY TỰ XUỐNG NƠI KHÔNG TỒN TẠI",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hầm Gửi Xe Chung Cư Cũ — Chiếc Thang Máy Tự Xuống Tầng B5 Không Tồn Tại. Ghi chép có thật từ cuốn sổ trực ca đêm của một bảo vệ trẻ."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "conversational",
+          "text": "Chào mọi người, tôi là Tuấn Anh, hai mươi ba tuổi. Mới tốt nghiệp đại học chưa tìm được việc đúng chuyên ngành nên tôi nhận làm bảo vệ ca đêm tại tầng hầm B4 khu chung cư cũ Hoàng Mai để kiếm tiền trả tiền trọ. Đêm đầu tiên nhận ca rơi đúng vào lúc trời đổ cơn mưa rào đầu mùa nặng hạt, áo khoác đồng phục của tôi ướt sũng nước mưa khi vừa dắt xe chạy vội từ cổng lớn xuống chốt trực."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "stern",
+          "text": "Chú là Bảy, tổ trưởng bảo vệ sắp nghỉ hưu cuối tuần này. Ca đêm dưới tầng B4 nhìn thì yên ắng nhưng nhiều hơi ẩm với mùi bùn cống lắm, cháu nhớ kiểm tra kỹ đồng hồ bơm nước tự động mỗi tiếng một lần, tuyệt đối đừng để mực nước dâng qua mép rãnh thoát."
+        },
+        {
+          "speaker": "tuan_anh",
+          "delivery": "conversational",
+          "text": "Dạ cháu ghi nhớ kỹ rồi ạ! Mà chú Bảy ơi, cháu đi từ dốc trên xuống thấy B1 với B2 chật kín xe máy ô tô, sao dưới tầng B4 rộng mênh mông thế này mà hầu như chẳng có chiếc ô tô nào đậu qua đêm vậy chú? Không khí dưới đây cứ lạnh buốt sống lưng thế nào ấy."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "b4_pillar_corridor",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chú Bảy chống gậy dẫn tôi đi một vòng dọc hành lang bê tông xám xịt. Những hàng cột sơn sọc vàng đen ghi mã B4-07 đứng san sát trong ánh đèn tuýp xanh xao."
+        },
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "stern",
+          "text": "Từ sau trận ngập lịch sử hồi tháng Tám năm hai nghìn hai mươi hai, cư dân người ta sợ hú vía, chuyển hết xe lên gửi ở tầng B1 với B2 rồi! Cả tầng hầm sâu này ban đêm chỉ có một mình bảo vệ trực chốt thôi. Chú giao trước cho cháu đúng ba nguyên tắc sống còn khi trực ca đêm, tuyệt đối không được sai nửa ly nghe chưa!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "stern",
+          "text": "Quy tắc thứ nhất... thanh chắn barie dưới chân dốc này sau mười một giờ đêm phải hạ khóa kín hoàn toàn! Nếu cháu thấy có một chiếc sedan màu trắng bạc từ từ trôi xuống dốc mà tắt hoàn toàn hai đèn pha... tuyệt đối không được bấm nút nâng cần chắn cho nó đi qua!"
+        },
+        {
+          "speaker": "tuan_anh",
+          "delivery": "conversational",
+          "text": "Xe tắt đèn thì chắc là khách quên bật chứ sao lại không mở hả chú?"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "b4_elevator_lobby",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "urgent",
+          "text": "Đừng có hỏi vặn vẹo làm gì, cứ nhớ mà làm theo cho lành! Quy tắc thứ hai... khi dàn đèn cảm biến ngập bắt đầu nhấp nháy dọc hành lang cột, nếu thấy chiếc thang máy chở hàng gỉ sét này tự động mở cửa hoặc bảng số nhảy lên chữ B5 thì cũng cấm tiệt không được đặt chân bước vào trong!"
+        },
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "whisper_eerie",
+          "text": "Và quy tắc thứ ba... điều quan trọng nhất cháu phải khắc cốt ghi tâm... nếu đang ngồi trong chốt trực mà nghe có tiếng gõ vào mặt kính từ phía làn xe ngập nước... tuyệt đối không được quay đầu nhìn ra ngoài, càng không được mở miệng đáp lời!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "b4_ramp_entrance",
+      "camera_shot": "medium_right",
+      "transition": "dip_black",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.45,
+          "x_end_pct": 0.74,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chú Bảy dặn xong liền vội vã chống gậy đi ngược lên con dốc ra về trước khi mưa nặng hạt hơn. Ngoài cửa hầm, tia chớp lóe sáng rạch ngang bầu trời đen đặc, báo hiệu một cơn giông dữ sắp đổ xuống."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "skeptical",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "conversational",
+          "text": "Nói thật lòng là lúc đó tôi cứ nghĩ chú Bảy lớn tuổi rồi trực đêm lâu năm nên hơi yếu bóng vía và mê tín. Tôi lật từng trang bản vẽ sơ đồ thoát hiểm dán trên vách chốt bảo vệ ra xem: cả tòa chung cư Hoàng Mai trên hồ sơ chỉ đào sâu tới sàn tầng B4 làm đài móng, làm gì có tầng B5 nào tồn tại để mà thang máy chạy xuống được chứ?"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "b4_ramp_entrance",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng mười một giờ bốn mươi phút đêm... cơn mưa giông ngoài trời trút xuống như thác đổ. Nước mưa đục ngầu xối xả tràn qua miệng cống, chảy thành từng dòng sủi bọt dọc theo con dốc xi măng dẫn thẳng xuống hầm B4. Một tiếng sấm nổ rền vang ngay trên đỉnh tòa nhà khiến cả vòm bê tông rung lên bần bật, bóng đèn huỳnh quang trong chốt trực chớp tắt liên hồi!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đột nhiên, chiếc bộ đàm cố định đặt cạnh bệ kính chốt bảo vệ bật sáng đèn đỏ rồi rít lên từng tràng nhiễu sóng chói tai!"
+        },
+        {
+          "speaker": "bo_dam_ham",
+          "delivery": "radio_static",
+          "text": "Rè... rè... Bốn tầng trên hết chỗ rồi... chuyển ngay xe hai chín A... không không bốn chấm không chín... xuống đỗ tại hầm B5... nước dâng tới gầm rồi..."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "b4_pillar_corridor",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.52,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "urgent",
+          "text": "Ai đang bày trò đùa ác trên tần số bộ đàm nội bộ thế này? Cả tầng B4 tối om giờ còn ai lái ô tô xuống đây đậu đâu mà chuyển với chả dời! Khoan đã... sao mùi nước cống dưới sàn hầm tự dưng bốc lên tanh nồng mùi bùn ao với rong rêu thế này?"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.34,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi cầm đèn pin rọi ra phía cổng barie chắn ngang lối vào khu hầm cụt. Đúng lúc đồng hồ điện tử trên tường điểm không giờ mười lăm phút, hộp máy phát vé tự động đứng bên cạnh thanh chắn bỗng phát ra tiếng bánh răng quay rẹt rẹt... rồi thò ra một cuống vé giấy trắng bệch dù chẳng hề có chiếc xe nào bấm nút!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "lean_in",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "whisper_eerie",
+          "text": "Trời ơi... cái quái gì thế này? Tờ vé gửi xe in mực tím nhòe nhoẹt ghi rõ ngày mười bốn tháng tám năm hai nghìn hai mươi hai... biển số hai chín A không không bốn chấm không chín... vị trí đỗ ghi tầng B5! Tờ giấy mỏng dính này ướt sũng và lạnh toát như vừa có ai vớt thẳng từ dưới đáy bể nước ngầm lên đặt vào máy!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "b4_ramp_entrance",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chưa kịp định thần, từ trên đỉnh con dốc tối om bỗng vang lên tiếng bốn bánh lốp xe lướt qua vũng nước... xào xạc... nặng nề và ì ạch. Tôi ngẩng phắt lên nhìn màn hình camera lẫn ngoài thực địa: trên màn hình camera lối dốc hoàn toàn trống trơn, thế nhưng ngoài đời thực, một chiếc sedan màu trắng bạc đang từ từ trôi dốc xuống... hai hốc đèn pha tối đen ngòm như hai hốc mắt rỗng!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.42,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_ham",
+          "delivery": "radio_static",
+          "text": "Bảo vệ ơi... mở thanh chắn đi... nước dâng ngập hết nắp ca pô rồi... tôi không thở nổi nữa..."
+        },
+        {
+          "speaker": "tuan_anh",
+          "delivery": "urgent",
+          "text": "Không được! Chú Bảy đã dặn không được mở barie cho xe trắng tắt đèn! Tôi tuyệt đối không bấm nút!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "door_open": "closed",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "terrified",
+          "wet": true,
+          "x_start_pct": 0.36,
+          "x_end_pct": 0.62,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Chiếc xe trắng lướt sát tới cách thanh chắn đúng nửa mét rồi bỗng... biến mất không một tiếng động! Chỉ còn lại vệt nước đục loang lổ trên mặt sàn bê tông lạnh ngắt. Tôi cắm đầu chạy ngược về phía chốt bảo vệ!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "knock_2_silence",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "tremble",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.66,
+          "facing": 1
+        },
+        {
+          "char_id": "co_thuy_b5",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.25,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi vừa sập cánh cửa kính chốt bảo vệ ngồi phịch xuống ghế để lấy lại bình tĩnh thì ngay phía sau gáy bỗng vang lên hai tiếng... cộc... cộc... gõ thẳng lên mặt kính cường lực lạnh buốt! Ngoài làn xe ngập nước tối om bên kia ô kính, một bóng người phụ nữ mặc áo choàng xám ướt đẫm, tay cầm chiếc dù gãy nan đang áp sát gò má xanh xao vào mặt kính nhìn trân trân vào tôi!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "knock_3",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.66,
+          "facing": 1
+        },
+        {
+          "char_id": "co_thuy_b5",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.26,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_thuy_b5",
+          "delivery": "ghost",
+          "text": "Chú bảo vệ ơi... mở cửa giúp cô với... xe cô biển hai chín A không không bốn chấm không chín vừa bị trôi xuống tầng B5 rồi..."
+        },
+        {
+          "speaker": "tuan_anh",
+          "delivery": "whisper_eerie",
+          "text": "Quy tắc thứ ba... tuyệt đối không được quay đầu lại khi có tiếng gõ từ làn xe ngập nước! Mình phải nhìn thẳng về phía trước, giả vờ như không nghe thấy gì hết!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": 1
+        },
+        {
+          "char_id": "co_thuy_b5",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.26,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bàn tay xanh tái đầy vết nhăn ngâm nước của người phụ nữ kia không gõ nữa... mà miết chậm rãi trên mặt kính, kéo theo từng vệt nước đục nhỏ dòng dòng như bùn loãng. Trên lớp sương lạnh ngoài ô kính bỗng tự động hiện dần lên hai ký tự nguệch ngoạc viết ngược như từ bên trong viết ra: B... 5!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "b4_pillar_corridor",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bulb_broken": true,
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.36,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bỗng một tiếng nổ tách khô khốc vang lên ngoài hành lang trụ cột! Bóng đèn tuýp trên đầu cột B4-07 vỡ toang, mảnh thủy tinh rơi lả tả xuống vũng nước. Đèn cảm biến mực nước đồng loạt nhấp nháy đỏ rực khắp tầng hầm!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "b4_elevator_lobby",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Và ngay cuối dãy hành lang tối mịt... tiếng chuông chiếc thang máy chở hàng gỉ sét ngân lên một hồi lanh lảnh đến rợn gáy... Ting! Bảng đèn điện tử phía trên khung cửa thép không hề hiện tầng B4... mà sáng rực ba chữ đỏ chói như than hồng: TẦNG B5! Hai cánh cửa sắt từ từ hé mở một khe tối đen hút hồn."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "urgent",
+          "text": "Alo chú Bảy ơi! Cháu là Tuấn Anh đây! Thang máy chở hàng dưới B4 tự nhiên sáng đèn tầng B5 rồi, lại còn có người đàn bà tìm xe hai chín A không không bốn chấm không chín nữa!"
+        },
+        {
+          "speaker": "bo_dam_ham",
+          "delivery": "radio_static",
+          "text": "Tuấn Anh... chạy lên dốc ngay... đừng lại gần sảnh thang máy... chú đang chạy xuống..."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "b4_pillar_corridor",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.56,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi vớ lấy cây đèn pin lao khỏi chốt bảo vệ định chạy ngược lên dốc thoát thân. Thế nhưng khi rọi đèn ngang qua dãy cột B4-07, tim tôi chợt thắt lại... tiếng bước chân lội nước lõm bõm vừa vọng lại từ phía sảnh thang máy!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "b4_elevator_lobby",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "co_thuy_b5",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "urgent",
+          "text": "Khoan đã... chị làm gì đứng trước cửa thang máy thế? Hầm B4 đang ngập nước rồi, khu này không có tầng B5 đâu, chị đi lên lối dốc với tôi ngay đi!"
+        },
+        {
+          "speaker": "co_thuy_b5",
+          "delivery": "ghost",
+          "text": "Chú không thấy cửa thang máy đang mở chờ sao... xe tôi đậu ở ngay ô số bốn dưới B5... nước ngập qua bánh rồi..."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "b4_elevator_lobby",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "reach",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_thuy_b5",
+          "action": "walk",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.78,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi hoảng hốt bước tới định kéo tay người phụ nữ ấy ra khỏi khoang thang máy chở hàng. Nhưng ngay khoảnh khắc bàn tay tôi vừa chạm vào tay áo khoác ướt sũng của bà ta... lạnh đến thấu xương! Bà ta xoay cổ lại, mỉm cười một nụ cười trắng bệch rồi kéo tụt tôi ngã nhào vào trong khoang sắt!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "b4_elevator_lobby",
+      "camera_shot": "shake_horror",
+      "transition": "dip_black",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "urgent",
+          "text": "Ối! Mở cửa ra! Nút B4 bị liệt rồi! Dây cáp đang tụt xuống nhanh quá... trời ơi, dưới nền móng này làm gì có tầng nào nữa!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "look_around",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.34,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Kịch! Hai cánh cửa sắt nặng nề rít lên một tiếng chói tai rồi mở toang ra. Thứ hiện ra trước mắt tôi không phải là một bãi đậu xe sáng đèn có vạch sơn trắng... mà là một khoảng hầm cụt thô sơ ngập nước đục ngang mắt cá chân, tường bê tông phủ đầy rong rêu ẩm nhớt, mùi bùn non và xác côn trùng chết ngạt xộc thẳng vào mũi khiến tôi suýt nôn thốc!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.26,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "whisper_eerie",
+          "text": "Đây... đây chẳng phải là tầng hầm nào cả! Cửa ram dốc lối lên đã bị đổ bê tông bịt kín mít từ bao giờ rồi... những bức tường xung quanh đều còn trơ ván khuôn thô ráp!"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "point",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Luồng sáng đèn pin run rẩy của tôi quét ngang qua góc hố trũng sâu nhất... và bỗng chết sững tại chỗ! Nằm chìm nửa thân xe dưới làn nước đen kịt đặc quánh là một chiếc sedan màu trắng bạc bám đầy rong rêu xanh rì! Kính chắn gió đóng chặt kín bít bùn đất, và tấm biển số trước mũi xe hiện rõ mồn một dưới ánh đèn: HAI CHÍN A... KHÔNG KHÔNG BỐN CHẤM KHÔNG CHÍN!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_thuy_b5",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_thuy_b5",
+          "delivery": "ghost",
+          "text": "Thấy chưa... xe cô đây rồi... kính lái kẹt cứng mất rồi... nước ngập kín kính... không ai nghe thấy tiếng cô đập cửa cả..."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_thuy_b5",
+          "action": "reach",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Mực nước trong hố hầm bỗng dâng vọt lên ngang đầu gối! Từ bên trong khung kính xe bị ngập kín, có những bàn tay trắng bệch khác đang đập thình thịch đòi thoát ra, còn cô Thủy thì từ từ đưa tay níu lấy cổ áo tôi!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "walk",
+          "expression": "stern",
+          "wet": true,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.48,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "urgent",
+          "text": "Tuấn Anh! Cố lên cháu! Chú đang phá khóa cửa thoát hiểm lối kỹ thuật dưới dốc đây rồi!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "clue_revealed": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "reach",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "terrified",
+          "wet": true,
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Đúng lúc nước đã ngập tới ngực và hai chân tôi cứng đờ vì lạnh, cánh cửa thép lối cầu thang kỹ thuật bật tung! Chú Bảy lao xuống, vung chiếc gậy gỗ móc mạnh vào tay áo tôi rồi kéo giật lên bậc thang cao!"
+        },
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "urgent",
+          "text": "Buông cái vé xe trong túi ra! Đừng ngoái đầu nhìn lại, chạy thẳng lên trên!"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "b4_elevator_lobby",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "tremble",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai chú cháu tôi lê lết qua cầu thang thoát hiểm lên lại sảnh tầng B4 vừa kịp lúc chữ B5 trên bảng điện tử tắt phụt như chưa từng sáng. Tiếng buồng thang máy ầm ầm rơi tuột xuống giếng hố sâu bên dưới rồi im bặt, chỉ còn tiếng nước chảy róc rách trong bóng tối."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "b4_pillar_corridor",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "urgent",
+          "text": "Chú Bảy ơi... rốt cuộc cái hố ngập nước bên dưới kia là thế nào? Sao lại có chiếc xe trắng nằm chìm dưới đó mà không ai trục vớt lên?"
+        },
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "stern",
+          "text": "Ngồi xuống đây thở cho đều rồi chú kể cho nghe. Chuyện này ban quản lý cũ giấu kín suốt bốn năm nay rồi..."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "storyteller",
+          "text": "Lúc mới khởi công xây dựng chung cư này, chủ đầu tư có đào thêm một khoang hầm kỹ thuật sâu dưới đáy B4 gọi tạm là hố B5 để chứa bể tách mỡ và hệ thống máy bơm chìm. Nhưng sau đó vì thi công sai phép vượt cốt cao độ nên họ rút khỏi hồ sơ, chỉ ghi trong giấy tờ hoàn công tới tầng B4 mà thôi."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "b4_phantom_level_b5",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_thuy_b5",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.48,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "storyteller",
+          "text": "Đêm mười bốn tháng tám năm hai nghìn hai mươi hai, trận lũ quét bất ngờ đổ nước tràn xuống ngập trắng tầng hầm. Cô Thủy ở căn hộ tám lẻ hai lái chiếc sedan trắng đi làm về khuya, thấy hệ thống đèn hầm tắt hết nên chạy nhầm xuống con dốc thi công chưa kịp lắp rào chắn... lao thẳng xuống khoang hố B5 tối om rồi mắc kẹt cửa xe bên trong."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "b4_barrier_gate",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "stern",
+          "text": "Sau vụ tai nạn thảm khốc đó, chủ đầu tư sợ liên đới trách nhiệm hình sự nên vội vàng cho thợ đổ bê tông dày bịt kín lối dốc xuống B5, báo cáo ra ngoài là cô Thủy bỏ nhà đi biệt tích không rõ tung tích. Chỉ có chiếc thang máy chở hàng là vẫn còn nối đường dây cáp xuống cái giếng nước ngầm ấy... và hễ trời mưa lớn làm ngập hố, cô ấy lại hiện lên đi tìm người mở barie cứu xe!"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "b4_guard_booth_window",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "conversational",
+          "text": "Tôi ngồi thu mình trong chốt bảo vệ suốt mấy tiếng còn lại cho tới khi trời hửng sáng, chẳng dám chợp mắt lấy một giây. Chú Bảy viết vội lá đơn báo cáo công an khu vực về cái hố B5 bị bít cửa năm nào."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "b4_dawn_courtyard",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "crickets_night",
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.26,
+          "x_end_pct": 0.44,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Năm giờ rưỡi sáng, ánh nắng đầu ngày hắt xuống khoảng sân trước lối lên hầm B4. Cơn bão đêm qua đã tan, chỉ còn lại mặt đường ướt át phản chiếu bầu trời xám bạc."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "b4_dawn_courtyard",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay_bao_ve",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan_anh",
+          "delivery": "conversational",
+          "text": "Cháu xin phép gửi lại bộ đàm và thẻ trực ca đêm nay luôn chú Bảy ạ... Chắc cháu không trụ nổi thêm đêm mưa nào dưới hầm B4 nữa đâu."
+        },
+        {
+          "speaker": "chu_bay_bao_ve",
+          "delivery": "stern",
+          "text": "Ừ, cháu nghỉ đi. Chú cũng sẽ giao toàn bộ hồ sơ này cho công an để mở lại cái hố bê tông kia... trả cô ấy về với gia đình cho trọn vẹn."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "b4_ramp_entrance",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tuan_anh",
+          "action": "lean_in",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Thế nhưng khi bước ra tới cổng sân chung cư, tôi thò tay vào túi áo khoác bảo vệ định lấy chiếc chìa khóa xe máy... đầu ngón tay bỗng chạm phải một mẩu giấy cứng ướt sũng lạnh ngắt đến tê buốt!"
+        },
+        {
+          "speaker": "tuan_anh",
+          "delivery": "whisper_eerie",
+          "text": "Gì thế này... rõ ràng đêm qua tôi vứt tờ vé cũ đi rồi cơ mà? Sao trên tờ vé mới tinh này lại in dòng chữ: Tầng B5... ghế lái vẫn còn trống..."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "b4_dawn_courtyard",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.25,
+      "tail_pause": 0.6,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Một tuần sau ngày kinh hoàng đó, đội cứu hộ và cơ quan điều tra đã tiến hành đục mở lớp bê tông bịt miệng hố sâu dưới tầng hầm B4 và trục vớt được chiếc sedan trắng biển số hai chín A không không bốn chấm không chín cùng thi thể cô Thủy ngồi nguyên sau vô lăng. Kỳ lạ và rùng mình thay... khi kiểm tra kỹ khung xe ngập nước, cảnh sát phát hiện băng ghế phụ bên cạnh vẫn còn hằn rõ dấu bàn tay người vừa kéo cửa thoát ra... cùng một tấm vé giữ xe mới tinh in ngày hôm đó. Vậy đêm nay, nếu bạn có đi gửi xe ở một tầng hầm chung cư cũ vào lúc trời mưa bão lớn... nhớ nhìn thật kỹ bảng nút bấm thang máy trước khi hai cánh cửa thép khép lại nhé!"
+        }
+      ]
+    }
+  ]
+}

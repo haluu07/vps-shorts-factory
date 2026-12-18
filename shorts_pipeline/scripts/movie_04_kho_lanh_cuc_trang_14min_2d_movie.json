@@ -1,0 +1,1548 @@
+{
+  "title": "Kho Lạnh Hoa Tươi -4°C — Bông Cúc Trắng Nở Ngược Trong Thùng Hàng Đá",
+  "story_theme": "cold_flower_vault",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiền Tâm Đức",
+  "output_file": "output/movie_04_kho_lanh_cuc_trang_14min_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiền Tâm Đức",
+      "fx": "narrator",
+      "char_id": "mai_chi"
+    },
+    "mai_chi": {
+      "voice": "Quỳnh Anh",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "mai_chi"
+    },
+    "bac_chin_kho": {
+      "voice": "Xuân Vĩnh",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "bac_chin_kho"
+    },
+    "linh_hoa_cuc": {
+      "voice": "Đoan Trang",
+      "fx": "ghost",
+      "delivery": "whisper_eerie",
+      "char_id": "linh_hoa_cuc"
+    },
+    "cam_bien_nhiet": {
+      "voice": "Mai Anh",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "mai_chi"
+    }
+  },
+  "characters": {
+    "mai_chi": {
+      "name": "Mai Chi",
+      "skin": "#dbb49e",
+      "eye_color": "#261c17",
+      "hair_color": "#1a151c",
+      "hair_style": "bun_pin",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#1e3a4c",
+      "inner_color": "#e4ecef",
+      "accent_color": "#82c8db",
+      "face_features": [
+        "glasses"
+      ],
+      "prop": "notebook",
+      "scale": 0.98
+    },
+    "bac_chin_kho": {
+      "name": "Bác Chín",
+      "skin": "#b38970",
+      "eye_color": "#241c17",
+      "hair_color": "#60656d",
+      "hair_style": "conical_hat",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#433a2c",
+      "inner_color": "#221e18",
+      "accent_color": "#b8964c",
+      "face_features": [
+        "wrinkles",
+        "stubble"
+      ],
+      "prop": "lantern",
+      "scale": 1.02
+    },
+    "linh_hoa_cuc": {
+      "name": "Linh Cúc Trắng",
+      "skin": "#c2cdd1",
+      "eye_color": "#1d272c",
+      "hair_color": "#11151b",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#c8d8dc",
+      "inner_color": "#8a9ea4",
+      "accent_color": "#dbe6e8",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "incense",
+      "scale": 0.97
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "flower_market_rain",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Đêm trước rằm Vu Lan, chợ hoa đầu mối chìm trong màn mưa giông tầm tã. Thế nhưng bên trong kho lạnh bảo quản hoa tươi đang chạy hết công suất ở mức âm bốn độ C... đồng hồ cảm biến của thùng hàng số không bốn gạch không bảy lại báo nhiệt độ tăng vọt lên tận dương ba mươi tám độ như cơn sốt cao! Và kỳ dị hơn nữa... hàng trăm bông cúc trắng trong thùng đá đang từng cánh từng cánh khép ngược lại theo chiều kim đồng hồ chạy lùi thành những chiếc nụ trắng bệch như đốt xương người!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "cold_flower_vault",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  CHỢ HOA ĐẦU MỐI",
+      "title_main": "KHO LẠNH HOA TƯƠI -4°C",
+      "title_sub": "BÔNG CÚC TRẮNG NỞ NGƯỢC TRONG THÙNG HÀNG ĐÁ",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Kho Lạnh Hoa Tươi Âm Bốn Độ C — Bông Cúc Trắng Nở Ngược Trong Thùng Hàng Đá. Câu chuyện rùng rợn được chép lại trong cuốn sổ kiểm kê đêm của một cô thủ kho trẻ."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "flower_market_rain",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Xin chào mọi người, mình tên là Mai Chi, năm nay hai mươi lăm tuổi. Đợt cao điểm trước lễ Vu Lan tháng Bảy vừa rồi, hợp tác xã hoa tươi thiếu người trực sổ sách nên mình nhận tăng ca đêm làm nhân viên kiểm kê kho lạnh để kiếm thêm thu nhập trang trải học phí cao học. Lúc mình vừa chạy xe máy tới cổng chợ hoa đầu mối thì trời đổ cơn mưa rào nặng hạt, vai áo khoác ướt sũng cả mảng vì sương gió lạnh buốt."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Cháu là Mai Chi phải không? Bác là Chín, thợ kỹ thuật giữ kho lạnh này gần hai mươi năm nay rồi. Kho đêm nay chất kín hơn ba trăm kiện cúc trắng chuẩn bị xuất đi các sạp chợ lúc rạng sáng, cháu nhớ cài kín khóa áo ấm kẻo hơi lạnh làm cứng khớp tay và cảm lạnh đấy nhé."
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Dạ cháu chào bác Chín ạ! Cháu mang theo cả sổ tay lẫn bút kiểm kê rồi đây bác. Ủa mà sao trước bậu cửa thép kho đông bác lại vẽ một đường phấn trắng dài ngoằng thế kia ạ?"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Nét phấn này không phải vẽ chơi đâu cháu ạ! Nghe bác dặn kỹ ba quy tắc sắt trước khi bước qua cánh cửa kho đông âm bốn độ này... thiếu một bước là rắc rối to đấy!"
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "urgent",
+          "text": "Quy tắc thứ nhất... tuyệt đối không bao giờ được bước chân vào bên trong cửa kho đông khi chưa lấy viên phấn trắng vạch một nét liền ngang bậu cửa!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Chín rọi chiếc đèn măng sông vàng đục bước dọc theo hai hàng kệ thép cao ngất chất đầy thùng xốp trắng phủ băng tuyết mỏng. Hơi lạnh âm bốn độ tỏa ra nghi ngút dưới nền gạch nhẵn bóng khiến từng hơi thở và câu nói của hai bác cháu đều hóa thành làn khói trắng mờ ảo."
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Quy tắc thứ hai... khi kiểm tra chất lượng hoa cúc trắng, thấy cành nào ở phần cuống có rỉ thứ nhựa ấm nóng khác thường... tuyệt đối không được cúi xuống ngửi mùi hoa!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "skeptical",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "whisper_eerie",
+          "text": "Và quy tắc thứ ba... quan trọng nhất... tuyệt đối không được tự ý mở bất kỳ thùng hàng nào chuyển tới kho sau không giờ ba mươi phút mà trên nắp không có dấu niêm phong hóa đơn đỏ của hợp tác xã!"
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Dạ cháu nhớ hết rồi bác Chín! Nghe cứ như truyền thuyết nghề giữ kho ấy bác nhỉ?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "coldroom_viewport",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Chín gật đầu rồi sang phòng máy bên cạnh kiểm tra áp suất máy nén khí định kỳ. Còn lại một mình bên ngoài hành lang quan sát có ô kính tròn dày cộp đóng băng trắng xóa, tôi nhẩm đếm lại số lô hàng ghi trên bảng kiểm kê và nhìn màn hình điện tử hiển thị nhiệt độ buồng đông vẫn ổn định ở mức âm bốn độ C."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "flower_market_rain",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nửa đêm, cơn giông lớn ập xuống khu chợ hoa đầu mối! Một tia chớp lóe xanh xé toạc bầu trời đen đặc, kéo theo tiếng sấm nổ đinh tai nhức óc làm rung chuyển cả mái tôn nhà kho. Toàn bộ dãy đèn chợ bên ngoài chớp nháy liên hồi rồi vụt tắt, chỉ còn lại hệ thống máy phát dự phòng của kho lạnh ì ầm chạy tiếp trong bóng tối."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng không giờ ba mươi tám phút... chiếc loa cảm biến nhiệt độ đặt trên bàn đóng gói bỗng rú lên một hồi rè rè chói tai!"
+        },
+        {
+          "speaker": "cam_bien_nhiet",
+          "delivery": "radio_static",
+          "text": "Cảnh báo bất thường... kho lạnh âm bốn độ C... cảm biến thùng hàng số không bốn gạch không bảy... nhiệt độ lõi ba mươi tám phẩy hai độ C!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "look_around",
+          "expression": "worried",
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "urgent",
+          "text": "Ôi trời... sao lại có chuyện vô lý thế này? Phòng lạnh đang chạy âm bốn độ C mà bên trong một thùng hoa lại báo nóng tới ba mươi tám độ như người đang lên cơn sốt cao là sao? Khoan đã... phiếu xuất không bốn gạch không bảy này mới in lúc không giờ ba mươi tám phút mà không hề có dấu mộc đỏ!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "coldroom_viewport",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "knock_2_silence",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "shocked",
+          "x_pct": 0.66,
+          "facing": -1
+        },
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "x_pct": 0.24,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi chạy vội ra ô kính quan sát phòng lạnh để soi đèn vào bên trong kiểm tra. Thế nhưng ngay khi ánh đèn vừa chiếu qua lớp kính mờ sương... cộc... cộc! Một bàn tay trắng bệch từ bên kia mặt kính bỗng giơ lên gõ nhẹ hai tiếng, hơi ấm tỏa ra làm cả lớp băng trên kính tan chảy thành dòng!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "coldroom_viewport",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.66,
+          "facing": -1
+        },
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "behind_window": true,
+          "x_pct": 0.25,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "whisper_eerie",
+          "text": "Cái... cái gì bên trong kho thế kia? Ai lại mặc bộ áo vải trắng toát ngồi trong phòng âm bốn độ? Không... không phải người sống! Đôi mắt người đó không hề chớp lấy một cái!"
+        },
+        {
+          "speaker": "linh_hoa_cuc",
+          "delivery": "ghost",
+          "text": "Lạnh quá... ngoài kia mưa gió lạnh quá... mở cửa cho tôi sưởi nhờ một chút được không..."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "walk",
+          "expression": "terrified",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "urgent",
+          "text": "Bác Chín ơi! Nguy rồi bác ơi! Trong kho lạnh vừa báo thùng không bốn gạch không bảy nóng ba mươi tám độ, mà cháu còn thấy một bóng áo trắng đứng áp mặt sau ô kính quan sát nữa!"
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "urgent",
+          "text": "Cái gì? Thùng hàng không bốn gạch không bảy á? Đêm nay làm gì có lô nào mã số đó nhập kho! Đứng yên đây để bác lấy phấn vạch lại ngưỡng cửa trước!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "point",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai bác cháu lật tung cuốn sổ giao nhận trên bàn đóng gói lên kiểm tra lại một lượt. Dưới ánh đèn tuýp xanh lạnh lẽo, trang cuối cùng bỗng hiện ra dòng chữ viết bằng thứ nước nhờn nhợt ướt đẫm: Trả lại cho người hái hoa muộn!"
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "whisper_eerie",
+          "text": "Bác Chín nhìn tay cháu kìa... trang giấy này vừa nãy còn khô cong mà giờ ướt đẫm mùi bùn suối với mùi hương cúc héo!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cam_bien_nhiet",
+          "delivery": "radio_static",
+          "text": "Báo động! Buồng lạnh số bốn mất cân bằng áp suất... cửa kho đông đã mở chốt phụ!"
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "urgent",
+          "text": "Hỏng rồi! Giàn lạnh số bốn mà tắt máy thì cả trăm thùng hoa sẽ thối rữa mất, nhưng quái lạ... sao cửa kho tự bật chốt được chứ?"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "walk",
+          "expression": "stern",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.44,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa thép dày nặng hàng trăm ký của buồng lạnh hé mở một khe tối om. Kỳ lạ thay, thứ phả ra từ bên trong không phải là luồng khí lạnh buốt giá... mà là một làn hơi nóng ẩm ngột ngạt như hơi thở người sốt cao!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.36,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "whisper_eerie",
+          "text": "Bác Chín ơi... bác nhìn những bó hoa cúc trắng trên kệ kìa! Tại sao cánh hoa không hề rụng xuống... mà đang từ từ cuộn ngược vào trong nhụy theo chiều ngược kim đồng hồ thế kia?"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "reach",
+          "expression": "terrified",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Theo phản xạ kiểm kê, tôi đưa tay chạm nhẹ vào một cành hoa cúc trắng thò ra khỏi mép thùng đá. Ngay lập tức, tôi giật bắn người rụt tay lại... từ vết cắt ngang cuống hoa đang rỉ ra từng giọt nhựa lỏng ấm nóng hổi như máu người!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "bulb_broken": true,
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Choang! Bóng đèn tuýp trên trần kệ hàng bỗng nổ tung thành trăm mảnh thủy tinh rơi lả tả xuống nền gạch đóng băng! Cả lối đi dài chìm vào bóng tối xanh xám đặc quánh, chỉ còn le lói ánh đèn măng sông trên tay bác Chín!"
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "urgent",
+          "text": "Mai Chi! Tuyệt đối không được cúi mặt lại gần ngửi mùi cúc rỉ nhựa! Che mũi lại ngay!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "mist",
+      "bulb_broken": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "linh_hoa_cuc",
+          "delivery": "whisper_eerie",
+          "text": "Thơm lắm phải không... hoa cúc năm ngoái tôi nhặt dưới suối cạn vẫn còn tươi lắm... sao các người lại nhốt tôi vào buồng đá lạnh thế này..."
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "urgent",
+          "text": "Bác Chín ơi... có ai đó đang đứng ngay cuối dãy kệ số bốn!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "walk",
+          "expression": "shocked",
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.58,
+          "facing": -1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.24,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Rầm! Cánh cửa kho đông nặng nề phía sau lưng bỗng tự động sập mạnh đóng kín bít! Hơi nước nóng ẩm từ đâu cuộn tới làm nhòa sạch nét phấn trắng mà bác Chín vừa vạch dưới bậu cửa!"
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "urgent",
+          "text": "Chết rồi! Mất dấu phấn trắng niêm phong rồi! Chốt mở từ bên trong bị băng đóng kẹt cứng mất rồi!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "look_around",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Không còn đường lùi, hai bác cháu đành dò dẫm tiến sâu vào khoang trữ đông sâu nhất ở cuối hành lang... nơi có cầu dao tổng và lối thoát hiểm khẩn cấp. Ngay chính giữa nền sàn đóng băng, một chiếc thùng đá lớn mang mã số không bốn gạch không bảy đang phập phồng... như có lồng ngực người đang thở bên trong!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cam_bien_nhiet",
+          "delivery": "radio_static",
+          "text": "Cảnh báo mức đỏ... nhiệt độ lõi thùng hàng không bốn gạch không bảy đạt ba mươi chín độ C... sinh vật sống đang tỉnh giấc!"
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "urgent",
+          "text": "Bác Chín ơi... cái nắp thùng hàng kia tự động bật băng keo lên rồi kìa!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "lean_in",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.30,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Phụt! Nắp thùng xốp văng tung ra giữa làn sương đỏ quạch! Từ đống đá vụn và hàng trăm nụ cúc trắng nở ngược, một bóng người phụ nữ mặc áo liệm trắng ướt sũng nước suối từ từ ngồi dậy... giữa kho lạnh âm bốn độ mà da thịt bà ta bốc hơi nóng hầm hập như đang sốt phát ban!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "reach",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "linh_hoa_cuc",
+          "delivery": "ghost",
+          "text": "Ba mươi tám độ... tôi vẫn còn ấm mà... đừng vứt bó cúc của tôi đi... đêm Vu Lan năm ngoái xe chở hoa đổ xuống suối... tôi chỉ muốn nhặt cho đủ giỏ hoa đem về thôi..."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "urgent",
+          "text": "Mai Chi! Cầm lấy viên phấn trắng trong túi áo bác, chạy nhanh lên bậu cửa kho vẽ lại đường ranh giới! Còn trong tay bác vẫn giữ ba nén nhang trầm chưa thắp đây!"
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "urgent",
+          "text": "Nhưng cái bóng áo trắng ấy đang giơ tay chắn ngang lối ra rồi bác Chín ơi!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "walk",
+          "expression": "terrified",
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.36,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi siết chặt viên phấn trắng trong lòng bàn tay đẫm mồ hôi, lao dọc theo dãy kệ hàng tối mịt về phía cửa kho đông. Sau lưng tôi, từng thùng hoa cúc trắng đồng loạt rùng mình lắc lư, cánh hoa bay lả tả cuộn tròn lại thành từng nụ trắng rơi lộp bộp xuống sàn băng!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "reach",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "idle",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Chị gái ơi! Lô hoa năm ngoái người ta đã cúng tế cho chị ngoài đầu suối rồi, đừng về kho lạnh hành hạ mấy đứa nhỏ làm thuê nữa! Cầm lấy nén nhang này mà yên nghỉ đi!"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "door_open": "opening",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "reach",
+          "expression": "shocked",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Tôi cúi rạp xuống sàn, nghiến răng vạch một đường phấn trắng dày cộm ngang qua khe cửa thép đúng khoảnh khắc bác Chín lao người thoát ra ngoài! Một tiếng rít sắc lạnh vang lên từ phía sau rồi im bặt, cánh cửa nặng nề sập khóa kín mít!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "coldroom_viewport",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cam_bien_nhiet",
+          "delivery": "radio_static",
+          "text": "Nhiệt độ buồng lạnh số bốn đang hạ xuống... mười độ... không độ... âm bốn độ C. Hệ thống ổn định."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lớp băng tuyết trắng xóa lập tức kết dày đặc trở lại trên ô kính quan sát, che phủ hoàn toàn bóng dáng người phụ nữ áo trắng bên trong."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Bác Chín ơi... vừa nãy bác nói xe chở hoa đổ xuống suối đêm Vu Lan năm ngoái là chuyện gì thế ạ? Sao bà ấy lại chui ra từ thùng hàng không bốn gạch không bảy?"
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "storyteller",
+          "text": "Cháu ngồi xuống bàn nghỉ cho hoàn hồn đi rồi bác kể đầu đuôi cho nghe. Chuyện đó xảy ra đúng rằm tháng Bảy năm ngoái ở khúc đèo dẫn về chợ đầu mối này..."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "flower_market_rain",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "storyteller",
+          "text": "Đêm đó trời cũng mưa giông sấm chớp đùng đoàng như hôm nay. Chiếc xe tải thùng đông lạnh chở đầy cúc trắng của hợp tác xã bị trượt bánh lao xuống khe suối cạn bên đường. Tài xế thoát được ra ngoài, nhưng một cô buôn hoa lẻ đi nhờ xe bị đống thùng đá đè kẹt lại dưới dòng nước..."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "storyteller",
+          "text": "Sáng hôm sau người ta vội vàng vớt mấy chục thùng hoa còn nguyên vẹn chuyển thẳng về nhập kho lạnh số bốn để kịp bán lễ Vu Lan, mà không hay biết thi thể cô ấy vẫn còn kẹt dưới đám thùng đá vỡ tận ba ngày sau mới tìm thấy. Người ta kể lúc vớt lên, trên tay cô ấy vẫn nắm chặt một bó cúc trắng rỉ nhựa ấm hổi..."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Từ dạo đó trở đi, hễ gần tới đêm rằm tháng Bảy trời mưa bão là kho lạnh lại tự nhiên phát hiện ra thùng hàng mã số không bốn gạch không bảy... ngày cô ấy mất! Chỉ có đường phấn trắng mới ngăn không cho hơi lạnh kéo theo oan hồn bước ra ngoài sưởi ấm..."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "coldroom_heavy_door",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Cả quãng thời gian còn lại từ hai giờ sáng tới lúc bình minh, hai bác cháu tôi ngồi thu mình ngoài hành lang canh chừng vạch phấn trắng trước cửa kho đông. Tiếng quạt gió chạy đều đều nhưng lòng tôi vẫn nặng trĩu nỗi ám ảnh lạnh toát."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "flower_market_dawn",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "crickets_night",
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.26,
+          "x_end_pct": 0.44,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Năm giờ rưỡi sáng, bầu trời phía đông chợ hoa đầu mối dần hửng sáng trong làn sương sớm mỏng manh. Tiếng xe tải chở hoa của thương lái bắt đầu lục đục lăn bánh vào sân chợ."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "coldroom_aisle_shelves",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Khi ánh nắng đầu tiên rọi vào sân chợ, bác Chín mở cửa buồng lạnh số bốn để kiểm tra lại hàng hóa. Cảnh tượng trước mắt khiến cả hai bác cháu sững sờ... toàn bộ mấy chục thùng hoa cúc trắng ở dãy kệ số bốn đều đã tự héo rũ hóa thành thứ tro xám mịn như vừa trải qua một trận hỏa hoạn!"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "coldroom_deep_freezer",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bac_chin_kho",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Thùng hàng không bốn gạch không bảy biến mất tăm tích rồi... chỉ còn lại ba nén nhang cháy dở thành tàn trắng nằm ngay ngắn trên nền băng đá. Coi như năm nay bà ấy đã nhận được chút hơi ấm rồi..."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "flower_market_dawn",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_chin_kho",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Cháu xin phép bàn giao lại sổ kiểm kê và chìa khóa cho ca sáng bác Chín nhé. Chắc sau đêm nay cháu xin chuyển sang làm sổ sách ban ngày thôi, chứ ở trong kho lạnh âm bốn độ nữa chắc cháu không chịu nổi đâu bác ạ."
+        },
+        {
+          "speaker": "bac_chin_kho",
+          "delivery": "stern",
+          "text": "Ừ, cháu về nghỉ ngơi cho lại sức đi. Bác cũng đã đề xuất ban quản lý khóa niêm phong vĩnh viễn buồng lạnh số bốn và lập một bàn thờ nhỏ ngoài góc chợ cho cô ấy rồi."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "coldroom_packing_desk",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Thế nhưng khi vừa quay lại bàn đóng gói lấy chiếc cặp xách ra về, tôi mở cuốn sổ kiểm kê cá nhân để ký chốt tên ca trực... và bỗng lạnh toát cả sống lưng khi thấy trang giấy cuối ấm nóng lạ thường!"
+        },
+        {
+          "speaker": "mai_chi",
+          "delivery": "whisper_eerie",
+          "text": "Khoan đã... trang cuối cùng của sổ tay mình sao lại nóng ấm thế này? Trên dòng chữ cuối trang vừa hiện ra một con số mới tinh bằng nét mực nước nhòe: Ba mươi bảy phẩy tám độ C!"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "coldroom_viewport",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "knock_2_silence",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "look_around",
+          "expression": "terrified",
+          "x_pct": 0.66,
+          "facing": -1
+        },
+        {
+          "char_id": "linh_hoa_cuc",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "x_pct": 0.24,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nghe tiếng cộc cộc rất khẽ, tôi ngẩng lên nhìn sang ô kính quan sát phòng lạnh đã tắt máy. Giữa lớp sương tan chảy thành giọt nước trong suốt, một cánh hoa cúc trắng tinh vừa khép ngược thành nụ lại áp sát vào mặt kính!"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "flower_market_dawn",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_chi",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.42,
+          "x_end_pct": 0.72,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai_chi",
+          "delivery": "conversational",
+          "text": "Tôi vội vã ôm cuốn sổ kiểm kê chạy thẳng ra cổng chợ hoa dưới ánh nắng mai ấm áp đang xua tan màn sương đêm, lòng tự nhủ từ nay về sau sẽ không bao giờ nhận thêm một ca trực đêm nào ở kho lạnh bảo quản hoa nữa."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "flower_market_dawn",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.25,
+      "tail_pause": 0.6,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Một tháng sau ngày kinh hoàng đó, ban quản lý hợp tác xã hoa tươi đã quyết định tháo dỡ hoàn toàn buồng lạnh số bốn và tổ chức lễ cầu siêu chu đáo tại khúc suối nơi chiếc xe tải gặp nạn năm xưa. Từ đó về sau không còn ai nhìn thấy thùng hàng số không bốn gạch không bảy xuất hiện trong kho nữa. Thế nhưng đêm nay, nếu bạn có vô tình ghé chợ hoa mua một bó cúc trắng vào lúc tối muộn... trước khi đưa lên mũi ngửi hương hoa, hãy thử chạm nhẹ đầu ngón tay xuống phần cuống xem nó có đang ấm nóng tới ba mươi tám độ hay không nhé!"
+        }
+      ]
+    }
+  ]
+}

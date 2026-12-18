@@ -54,6 +54,16 @@ INTERIOR_ENVS = {
     "interior_beam",
     "boarding_hallway",
     "night_bedroom",
+    "weigh_booth_window", "weigh_booth_entry", "weigh_control_console", "weigh_truck_cargo",
+    "laundry_glass_front", "laundry_door_entry", "laundry_washer_row", "laundry_folding_counter", "laundry_back_boiler",
+    "b4_ramp_entrance", "b4_guard_booth_window", "b4_barrier_gate", "b4_pillar_corridor", "b4_elevator_lobby", "b4_phantom_level_b5",
+    "coldroom_viewport", "coldroom_heavy_door", "coldroom_aisle_shelves", "coldroom_packing_desk", "coldroom_deep_freezer",
+    "pool_office_window", "pool_locker_door", "pool_lane_six", "pool_pump_console", "pool_deep_drain",
+    "cinema_projection_glass", "cinema_auditorium_door", "cinema_red_seats", "cinema_projector_room", "cinema_cursed_screen",
+    "workshop_glass_partition", "workshop_roller_door", "workshop_mannequin_floor", "workshop_sculpt_table", "workshop_storage_attic",
+    "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave",
+    "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom",
+    "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_engine_desk", "ferry_lower_hull",
 }
 THEME_ALLOWED_ENVS: dict[str, set[str]] = {
     "watchtower": {
@@ -82,7 +92,108 @@ THEME_ALLOWED_ENVS: dict[str, set[str]] = {
         "railway_cliff_storm",
         "dawn_coastal_station",
     },
+    "weigh_station": {
+        "intro_title_card",
+        "weigh_highway_night",
+        "weigh_scale_pad",
+        "weigh_booth_window",
+        "weigh_booth_entry",
+        "weigh_control_console",
+        "weigh_truck_cargo",
+        "weigh_dawn_highway",
+    },
+    "laundromat_24h": {
+        "intro_title_card",
+        "laundry_rainy_street",
+        "laundry_glass_front",
+        "laundry_door_entry",
+        "laundry_washer_row",
+        "laundry_folding_counter",
+        "laundry_back_boiler",
+        "laundry_dawn_street",
+    },
+    "basement_b4": {
+        "intro_title_card",
+        "b4_ramp_entrance",
+        "b4_guard_booth_window",
+        "b4_barrier_gate",
+        "b4_pillar_corridor",
+        "b4_elevator_lobby",
+        "b4_phantom_level_b5",
+        "b4_dawn_courtyard",
+    },
+    "cold_flower_vault": {
+        "intro_title_card",
+        "flower_market_rain",
+        "coldroom_viewport",
+        "coldroom_heavy_door",
+        "coldroom_aisle_shelves",
+        "coldroom_packing_desk",
+        "coldroom_deep_freezer",
+        "flower_market_dawn",
+    },
+    "night_swimming_pool": {
+        "intro_title_card",
+        "pool_rainy_entrance",
+        "pool_office_window",
+        "pool_locker_door",
+        "pool_lane_six",
+        "pool_pump_console",
+        "pool_deep_drain",
+        "pool_dawn_deck",
+    },
+    "midnight_cinema": {
+        "intro_title_card",
+        "cinema_rainy_marquee",
+        "cinema_projection_glass",
+        "cinema_auditorium_door",
+        "cinema_red_seats",
+        "cinema_projector_room",
+        "cinema_cursed_screen",
+        "cinema_dawn_lobby",
+    },
+    "mannequin_workshop": {
+        "intro_title_card",
+        "workshop_alley_rain",
+        "workshop_glass_partition",
+        "workshop_roller_door",
+        "workshop_mannequin_floor",
+        "workshop_sculpt_table",
+        "workshop_storage_attic",
+        "workshop_dawn_yard",
+    },
+    "black_rock_lighthouse": {
+        "intro_title_card",
+        "lighthouse_cliff_sea",
+        "lighthouse_porthole_view",
+        "lighthouse_iron_hatch",
+        "lighthouse_lantern_room",
+        "lighthouse_spiral_desk",
+        "lighthouse_sea_cave",
+        "lighthouse_dawn_ocean",
+    },
+    "midnight_barbershop": {
+        "intro_title_card",
+        "barber_foggy_alley",
+        "barber_shop_window",
+        "barber_glass_door",
+        "barber_mirror_chairs",
+        "barber_counter_drawer",
+        "barber_dark_backroom",
+        "barber_dawn_alley",
+    },
+    "foggy_river_ferry": {
+        "intro_title_card",
+        "ferry_muddy_pier",
+        "ferry_wheelhouse_window",
+        "ferry_cabin_door",
+        "ferry_open_deck",
+        "ferry_engine_desk",
+        "ferry_lower_hull",
+        "ferry_dawn_riverbank",
+    },
 }
+DISALLOWED_VOICES = {"Quang Sơn", "Ngọc Trân"}
 LIGHTNING_RE = re.compile(r"\b(tia chớp|sét đánh|chớp xanh|chớp lóe|sấm nổ)\b", re.IGNORECASE)
 OUTDOOR_KNOCK_RE = re.compile(
     r"(ngoài hiên|ngoài bậc thềm|đập cửa ngoài|gõ cửa ngoài|ngoài trời mưa|ngoài sân ga)",
@@ -255,6 +366,9 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
         cid = sdef.get("char_id")
         if cid and cid not in characters:
             errors.append(f"Cast '{spk}': references missing character '{cid}'.")
+        voice = (sdef.get("voice") or "").strip()
+        if voice in DISALLOWED_VOICES:
+            errors.append(f"Cast '{spk}': voice '{voice}' is disallowed (no Central Vietnamese voices).")
         dlv = sdef.get("delivery")
         if dlv and dlv not in VALID_DELIVERIES:
             errors.append(f"Cast '{spk}': invalid delivery '{dlv}' (valid: {sorted(VALID_DELIVERIES)}).")
@@ -268,9 +382,9 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
             errors.append(f"Scene 2 must be 'intro_title_card', got '{s2.get('environment')}'.")
         if s2.get("actors"):
             errors.append("Scene 2 ('intro_title_card') must have empty actors [].")
-        if story_theme == "railway" and s2.get("title_theme") != "railway":
+        if story_theme and story_theme != "watchtower" and s2.get("title_theme") != story_theme:
             errors.append(
-                "Scene 2 ('intro_title_card') in a 'railway' story must set title_theme='railway' (no watchtower/pine leakage)."
+                f"Scene 2 ('intro_title_card') in a '{story_theme}' story must set title_theme='{story_theme}'."
             )
         s3_lines = s3.get("lines") or []
         if not any(ln.get("speaker", "narrator") != "narrator" for ln in s3_lines):
@@ -390,8 +504,8 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
     if len(scenes) >= 20:
         if len(unique_envs) < 7:
             errors.append(f"Long movie uses only {len(unique_envs)} environments (minimum 7 required).")
-        if est_min < 8.5 or est_min > 12.0:
-            msg = f"Estimated runtime {est_min:.2f} min ({total_words} words) outside 8.5–12.0 min target."
+        if est_min < 8.5 or est_min > 16.5:
+            msg = f"Estimated runtime {est_min:.2f} min ({total_words} words) outside 8.5–16.5 min target."
             if strict:
                 warnings.append(msg)
             else:

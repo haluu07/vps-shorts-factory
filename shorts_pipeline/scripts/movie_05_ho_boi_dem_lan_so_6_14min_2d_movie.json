@@ -1,0 +1,1536 @@
+{
+  "title": "Hồ Bơi Trong Nhà Đóng Cửa Sau 23H — Làn Bơi Số 6 Có Người Đang Thở Dưới Đáy",
+  "story_theme": "night_swimming_pool",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiện Minh",
+  "output_file": "output/movie_05_ho_boi_dem_lan_so_6_14min_2d_movie.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator",
+      "char_id": "long"
+    },
+    "long": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "long"
+    },
+    "chu_bay": {
+      "voice": "Quốc Tuấn",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "chu_bay"
+    },
+    "co_tam": {
+      "voice": "Ngọc Huyền",
+      "fx": "none",
+      "delivery": "whisper_eerie",
+      "char_id": "co_tam"
+    },
+    "bong_lan_6": {
+      "voice": "Đức Trí",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "bong_lan_6"
+    },
+    "loa_ho_boi": {
+      "voice": "Minh Đức",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "long"
+    }
+  },
+  "characters": {
+    "long": {
+      "name": "Long",
+      "skin": "#d4ad94",
+      "eye_color": "#241b16",
+      "hair_color": "#181920",
+      "hair_style": "slick_short",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#1b4454",
+      "inner_color": "#d8dee2",
+      "accent_color": "#102833",
+      "face_features": [
+        "eyebags",
+        "stubble"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "chu_bay": {
+      "name": "Chú Bảy",
+      "skin": "#b68e74",
+      "eye_color": "#251c17",
+      "hair_color": "#747c85",
+      "hair_style": "buzz_grey",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#33424a",
+      "inner_color": "#1a2228",
+      "accent_color": "#89a3b0",
+      "face_features": [
+        "wrinkles"
+      ],
+      "prop": "radio",
+      "scale": 1.02
+    },
+    "co_tam": {
+      "name": "Cô Tám",
+      "skin": "#cfb09c",
+      "eye_color": "#2a201b",
+      "hair_color": "#1b191e",
+      "hair_style": "bun_pin",
+      "outfit_style": "raincoat",
+      "outfit_color": "#2b4d52",
+      "inner_color": "#172c30",
+      "accent_color": "#c9dce0",
+      "face_features": [
+        "eyebags",
+        "glasses"
+      ],
+      "prop": "notebook",
+      "scale": 0.96
+    },
+    "bong_lan_6": {
+      "name": "Bóng Làn Số 6",
+      "skin": "#92a4b0",
+      "eye_color": "#c4f2ff",
+      "hair_color": "#0e1318",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#8aaab8",
+      "inner_color": "#243742",
+      "accent_color": "#4f6d7a",
+      "face_features": [
+        "scar"
+      ],
+      "prop": null,
+      "scale": 1.04
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "pool_rainy_entrance",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Hồ bơi trong nhà của trung tâm quận đóng cửa đúng hai mươi ba giờ mỗi đêm... nhưng cứ đến hai mươi ba giờ bốn mươi lăm, đèn âm dưới làn bơi số sáu lại tự bật sáng màu xanh lơ, và từ nắp cống đáy sâu ba mét nổi lên từng chuỗi bọt khí thở đều như phổi người. Bất cứ ai trực đêm ở đây đều phải nhớ ba điều cấm kỵ: đừng bao giờ đi chân trần qua làn số sáu khi dây phao tự dập dềnh giữa phòng lặng gió... đừng bao giờ tắt Máy Bơm Số Hai khi đang sục xả... và tuyệt đối đừng trả lời nếu có người ướt đẫm nước clo gõ lên ô kính phòng trực!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "night_swimming_pool",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  HỒ BƠI THÀNH PHỐ",
+      "title_main": "HỒ BƠI ĐÓNG CỬA SAU 23H",
+      "title_sub": "LÀN BƠI SỐ 6 CÓ NGƯỜI ĐANG THỞ DƯỚI ĐÁY",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hồ Bơi Trong Nhà Đóng Cửa Sau Hai Mươi Ba Giờ — Làn Bơi Số Sáu Có Người Đang Thở Dưới Đáy. Câu chuyện được chép lại từ nhật ký ca trực của một bảo vệ trẻ suýt bỏ mạng bên mép bể."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "pool_office_window",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "conversational",
+          "text": "Chào mọi người, tôi là Long, hai mươi ba tuổi. Tháng Bảy năm ngoái, vì cần tiền đóng học phí trả nợ, tôi nhận làm bảo vệ ca đêm cho hồ bơi trong nhà cũ ở cuối đường Lý Thái Tổ. Đêm đầu tiên nhận việc, mưa dầm tạt ướt sũng vai áo khiến tôi chỉ mong chui vội vào phòng trực cho ấm."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "pool_locker_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay",
+          "delivery": "stern",
+          "text": "Cậu là Long mới tới thay ca phải không? Khách cuối cùng đã ra về lúc mười giờ rưỡi, cửa cuốn ngoài sảnh khóa rồi. Tôi là Bảy, thợ bảo trì máy bơm ở đây. Trước khi về, tôi dẫn cậu đi một vòng kiểm tra van lọc kẻo nửa đêm lại luống cuống."
+        },
+        {
+          "speaker": "long",
+          "delivery": "conversational",
+          "text": "Dạ, cháu chào chú Bảy. Hồi nãy cháu đi ngang qua cửa phòng thay đồ mà nghe mùi clo nồng quá, cứ như nước dưới bể mới được sục lại vậy chú?"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "pool_pump_console",
+      "camera_shot": "over_shoulder",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay",
+          "delivery": "stern",
+          "text": "Nghe kỹ đây cậu Long! Tủ điều khiển này có hai bơm tuần hoàn. Bơm Một nghỉ, nhưng Máy Bơm Số Hai đang chạy chế độ sục xả đáy tuyệt đối không được tắt trước một giờ sáng! Còn điều nữa... đừng bao giờ đi chân trần qua làn số sáu nếu thấy dây phao tự động đung đưa khi phòng lặng gió, và có ai gõ kính phòng trực thì cứ làm ngơ đi!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "pool_lane_six",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.24,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_tam",
+          "action": "lean_in",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Khi chú Bảy dắt Long bước ra khu bể chính, dưới ánh đèn tuýp xanh tái có một bà cụ mặc áo mưa mỏng đang còng lưng lau gạch sát mép làn bơi số sáu. Gấu áo mưa của bà nhỏ nước tong tỏng xuống nền đá."
+        },
+        {
+          "speaker": "co_tam",
+          "delivery": "whisper_eerie",
+          "text": "Cậu mới tới hả? Tôi là Tám, lao công tăng cường ca tối. Đừng đứng sát vạch số sáu quá... đêm nào đúng hai mươi ba giờ bốn mươi lăm, mực nước bể này cũng tự dâng thêm đúng sáu mươi tám lít dù van cấp đã khóa chặt rồi..."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "pool_office_window",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "conversational",
+          "text": "Lúc đó tôi chỉ nghĩ chú Bảy muốn dọa lính mới cho bớt lơ là, còn cô Tám chắc lớn tuổi nên hay nói chuyện lẩn thẩn. Hai mươi ba giờ mười phút, chú Bảy khóa cổng chính ra về, cô Tám cũng xách xô biến mất cuối hành lang. Cả hồ bơi rộng mênh mông chỉ còn lại mình tôi ngồi sau ô kính phòng trực."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "pool_pump_console",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai mươi ba giờ ba mươi, chiếc loa cảm biến treo trên bảng điều khiển phòng bơm bỗng rè lên một tràng nhiễu sóng khô khốc."
+        },
+        {
+          "speaker": "loa_ho_boi",
+          "delivery": "radio_static",
+          "text": "Cảnh báo cảm biến đáy... van cấp nước đã đóng... lưu lượng hồi về ống hút làn số sáu tăng bất thường... trọng lượng đo tại lưới lọc đáy: bảy mươi hai ki-lô-gam!"
+        },
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Cái gì vậy trời? Bể trống trơn không còn một bóng người, lấy đâu ra bảy mươi hai cân đè lên lưới lọc đáy chứ?"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "pool_locker_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.32,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Long cầm đèn pin đẩy cánh cửa sắt từ phòng thay đồ bước trở ra khu bể chính. Không khí ẩm đặc mùi clo xộc thẳng vào mũi, nhưng kỳ quặc hơn... xen lẫn trong mùi thuốc tẩy còn thoang thoảng vị ngọt lợ như trà bí đao nguội ngắt."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "pool_lane_six",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.32,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Đúng hai mươi ba giờ bốn mươi lăm phút! Toàn bộ dãy đèn tuýp trên trần nhà đồng loạt rít lên một tiếng điện giật rồi phụt tắt ngóm. Ngay giây sau đó, chỉ duy nhất hàng đèn pha chìm dưới đáy làn bơi số sáu tự động bừng sáng, nhuộm cả khu bể vào thứ ánh sáng xanh lơ lạnh lẽo như băng."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "pool_deep_drain",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "lean_in",
+          "expression": "terrified",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "whisper_eerie",
+          "text": "Tôi rọi đèn pin xuống vùng nước sâu ba mét... Tim tôi thót lại! Từ khe lưới inox của nắp cống đáy, bọt khí không hề sủi hỗn loạn như máy sục... Mà nó nín im đúng bốn giây... rồi phụt lên đúng hai mươi hai hạt bọt tròn xoe, đều đặn từng nhịp hít thở của một buồng phổi!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "pool_lane_six",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "worried",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cửa sổ kính thông gió đều đóng kín mít, không hề có một ngọn gió lùa nào... Vậy mà sợi dây phao trắng đỏ ngăn làn số sáu bỗng tự uốn lượn dập dềnh theo từng đợt sóng nhỏ, kéo theo âm thanh lách tách va vào thành bể giống hệt có ai đang bám ngón tay trượt dọc dưới mặt nước."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "pool_office_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "knock_2",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "co_tam",
+          "action": "lean_in",
+          "expression": "worried",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Long giật mình rút vội về phòng trực chốt cửa lại. Vài phút sau, từ bên ngoài ô kính ngăn giữa phòng bảo vệ và hành lang bể bơi, có tiếng gõ nhẹ hai cái. Long ngẩng lên thì thấy cô Tám trong bộ áo mưa ướt sũng nước đang giơ cuốn sổ tay áp sát mặt kính."
+        },
+        {
+          "speaker": "co_tam",
+          "delivery": "whisper_eerie",
+          "text": "Mở khe cửa nhỏ thôi cậu... Tôi chưa về đâu, tôi kẹt lại bên hành lang sau... Đừng tháo giày! Cậu thấy dây phao làn sáu rung chưa?"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "pool_locker_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_tam",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Cô Tám! Sao giờ này cô còn ở đây? Với lại cái chuyện bọt khí dưới làn số sáu là sao hả cô?"
+        },
+        {
+          "speaker": "co_tam",
+          "delivery": "whisper_eerie",
+          "text": "Năm chín tám, lúc xây sửa đường ống đáy, có một thợ lặn thử áp suất xuống làn số sáu lúc nửa đêm. Ai đó đã tắt nhầm Máy Bơm Số Hai giữa lúc đang sục xả... Áp lực hút ngược ghì chặt lồng ngực anh ta vào lưới inox, đến khi kéo lên thì cả hai lá phổi đã nát bấy. Từ đó, hễ đêm về... cái ống cống lại tự thở thay cho người chết!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "pool_pump_console",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "point",
+          "expression": "shocked",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Long chạy ù sang phòng máy bơm kiểm tra bảng mạch. Trên màn hình báo lỗi vừa bật sáng dòng chữ đỏ chót: MÁY BƠM ĐÁY HAI MƯƠI BA GIỜ BỐN MƯƠI LĂM — NẮP CỐNG ĐÃ MỞ! Mà dụng cụ tháo bulông nắp cống lại được cất khóa kỹ trong tủ sắt của kỹ thuật!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "pool_rainy_entrance",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "look_around",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.34,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Một tia chớp lóe xanh rờn ngoài mái hiên kính làm cả sảnh trước sáng bừng. Tôi chạy vội ra soi thử cửa cuốn xem có kẻ gian đột nhập lấy chìa khóa không... Cửa vẫn khóa trong! Nhưng trên bậc thềm ướt mưa lại in rõ hai dấu chân trần nhỏ nước đi ngược từ cửa thoát hiểm vào thẳng phía làn số sáu!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "pool_office_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "knock_2_silence",
+      "lead_pause": 0.24,
+      "tail_pause": 0.42,
+      "actors": [
+        {
+          "char_id": "bong_lan_6",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Long vừa lùi vào phòng trực định bấm máy gọi cho chú Bảy thì... CỐP! CỐP! Tiếng gõ vang lên ngay mặt kính ngoài hiên phòng trực nhìn sang khu bể. Một bóng người phủ tấm vải trắng bệch nhỏ nước tong tỏng đang áp sát mặt kính, cổ họng khò khè phát ra âm thanh sục nước đặc quánh mùi clo."
+        },
+        {
+          "speaker": "bong_lan_6",
+          "delivery": "ghost",
+          "text": "Này bảo vệ... máy bơm ồn quá... tắt hộ tôi cái Bơm Số Hai một chút được không... tôi ngạt thở lắm..."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "pool_office_window",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "whisper_eerie",
+          "text": "Tôi nín thở, bịt chặt miệng không dám đáp lại nửa lời. Một tia chớp từ cửa sổ cao phía sau hắt tới... qua lớp kính ướt sũng, tôi nhìn rõ bàn tay áp lên mặt kính kia có năm ngón nhăn nheo trắng bệch như ngâm nước nhiều ngày, và dọc cổ tay hằn một vết sẹo dài tím tái."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "pool_pump_console",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "reach",
+          "expression": "shocked",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "loa_ho_boi",
+          "delivery": "radio_static",
+          "text": "Báo động khẩn... van bướm Máy Bơm Số Hai vừa bị gạt xuống năm mươi phần trăm... áp suất ống đáy làn sáu đang sụt giảm nhanh!"
+        },
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Chết tiệt! Mình đứng ngay đây không hề đụng vào tủ điện... vậy ai đang ở dưới cầu thang phòng lọc vặn van xả thế này?"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "pool_locker_door",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.30,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Long siết chặt cây đèn pin, mở he hé cánh cửa phòng thay đồ bước ra khu bể. Ngay trước bậu cửa, một đôi dép tổ ong xanh đã mòn đế nằm ngay ngắn trên nền gạch khô... như thể có ai vừa tháo dép ra để bước chân trần đi thẳng về phía làn bơi số sáu."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "pool_lane_six",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay",
+          "action": "walk",
+          "expression": "stern",
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay",
+          "delivery": "urgent",
+          "text": "Long! Đứng yên tại chỗ, đừng bước qua vạch số năm! Điện thoại tôi vừa nhận được tin nhắn báo tụt áp từ tủ bơm nên tôi phóng xe quay lại ngay. Hồi nãy cậu có tắt nhầm cái cần gạt nào không?"
+        },
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Không hề chú Bảy ơi! Cháu còn chưa kịp chạm vào tủ điện mà van đã tự xoay rồi, ngoài kính hồi nãy còn có bóng người ướt sũng gõ đòi tắt bơm nữa!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "pool_pump_console",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "lean_in",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "long",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai chú cháu rọi đèn vào hộc van bướm của Máy Bơm Số Hai. Trên tay nắm kim loại dính đầy rong rêu nhớt nhát và năm vệt nước clo loang lổ... hướng bàn tay nắm ngược hẳn từ phía miệng cống tràn bò ra chứ không phải từ lối cửa người đi vào."
+        },
+        {
+          "speaker": "chu_bay",
+          "delivery": "stern",
+          "text": "Trời đất ơi... Không phải người ngoài lẻn vào... Nó đang chui ngược theo đường ống thoát tràn để tự khóa máy bơm!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "pool_deep_drain",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "lean_in",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Chú Bảy chạy lại mép khu vực sâu ba mét soi thẳng chùm sáng xuống đáy. Lần này, nắp lưới cống bằng thép không còn nằm phẳng nữa... Một góc nắp đã bị bẩy kênh lên gần một gang tay, và từ khe tối ngòm bên dưới có một gương mặt trắng dã đang ngửa cổ nhìn thẳng lên mặt nước, hai lỗ mũi phun từng chuỗi bọt đều đặn!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "pool_lane_six",
+      "camera_shot": "shake_horror",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay",
+          "action": "tremble",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "ĐÚNG KHOẢNH KHẮC ĐÓ, toàn bộ dàn đèn âm dưới đáy làn số sáu chuyển phụt sang màu đỏ máu chói lòa! Sợi dây phao ngăn làn quật mạnh xuống mặt nước đánh chát một tiếng giữa căn phòng không một ngọn gió, còn tiếng máy bơm dưới hầm bỗng khựng lại rồi tắt lịm!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "pool_pump_console",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bulb_broken": true,
+      "radio_battery_out": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "reach",
+          "expression": "terrified",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Long lao vào phòng điều khiển định kéo cầu dao khởi động lại Máy Bơm Số Hai. Bóng đèn trần nổ tách một tiếng rơi thủy tinh lả tả, bộ đàm trên tay chú Bảy cũng cạn pin tắt ngúm, chỉ còn cái loa hành lang rít lên giọng đếm nhịp kinh dị."
+        },
+        {
+          "speaker": "loa_ho_boi",
+          "delivery": "radio_static",
+          "text": "Máy Bơm Số Hai đã ngừng... Một... hai... ba... bốn... hai mươi hai bọt khí... mực nước đã vượt vạch trần... có vật thể rời khỏi ống đáy!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "pool_office_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.24,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "bong_lan_6",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Cửa phòng máy khóa không kịp... Tôi lùi vội vào phòng trực, và qua ô kính đẫm sắc đỏ máu, thứ dưới làn sáu đã trèo hẳn lên bờ! Tấm vải liệm ướt đẫm nhỏ nước xuống sàn gạch, hơi thở lạnh buốt từ miệng nó phả mờ cả một mảng kính dày!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "pool_locker_door",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "co_tam",
+          "action": "point",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_tam",
+          "delivery": "urgent",
+          "text": "Long ơi! Chú Bảy bị trượt ngã sát mép làn sáu rồi! Tuyệt đối đừng tháo giày, đừng để da chân trần chạm vào vũng nước tràn làn sáu nếu không nó sẽ nhận nhầm nhịp thở của cậu đó!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "pool_lane_six",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "reach",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bong_lan_6",
+          "action": "walk",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Long lao ra kéo chú Bảy dậy khỏi rãnh thoát tràn. Nhưng nền gạch láng nước clo quá trơn, một chiếc giày vải của Long tuột phăng khỏi gót... đúng lúc gót chân trần của cậu vừa chạm nhẹ xuống vũng nước làn số sáu thì mặt nước dựng sóng tách làm đôi, bóng trắng lướt thẳng tới trước mặt!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "pool_deep_drain",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.24,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "bong_lan_6",
+          "action": "lean_in",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bong_lan_6",
+          "delivery": "ghost",
+          "text": "Bốn giây hít vào... hai mươi hai hạt bọt thở ra... Trong đường ống năm chín tám tối lắm, lạnh lắm... Nãy giờ chỉ có mình tôi giữ nhịp dưới đáy. Cậu đứng chân trần trên làn sáu rồi... cho tôi mượn hai lá phổi nóng của cậu một đêm đi..."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "pool_lane_six",
+      "camera_shot": "over_shoulder",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bong_lan_6",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Khoan đã! Thì ra quy luật sục xả của Máy Bơm Số Hai chính là thứ giữ áp suất ép kín nắp cống lại! Mỗi lần bơm dừng, nắp cống bung lên... và ông ta bám vào hơi ấm da chân trần để tìm người thế chỗ trong cái ống cống ngầm đó!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "pool_pump_console",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "reach",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_tam",
+          "action": "point",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay",
+          "delivery": "urgent",
+          "text": "Cô Tám! Giữ chặt đèn pin chiếu vào bảng mạch phụ cho tôi! Cái cần gạt tự động cháy cầu chì rồi, tôi phải đóng thẳng tiếp điểm cơ của Máy Bơm Số Hai!"
+        },
+        {
+          "speaker": "co_tam",
+          "delivery": "urgent",
+          "text": "Nhanh lên chú Bảy! Ngoài kia nó sắp kéo thằng Long xuống vùng sâu ba mét rồi kìa!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "pool_deep_drain",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.22,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bong_lan_6",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Sấm nổ rền trên mái tôn hồ bơi cùng một tia chớp rạch ngang cửa kính trên cao! Bàn tay lạnh ngắt của bóng ma quặp chặt lấy cổ chân trần của Long, giật mạnh cậu ngã nhào sát xuống mép nước sâu ba mét!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "pool_lane_six",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "point",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "urgent",
+          "text": "Tôi co chân còn lại đang đi giày đạp thẳng vào móc thép neo dây phao, dùng hết sức bình sinh giật bung dây phao quấn ngang cổ tay ướt sũng kia rồi gào lên hết cỡ: Chú Bảy ơi! Bật Bơm Số Hai ngay đi!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "pool_pump_console",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "reach",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay",
+          "delivery": "stern",
+          "text": "Có ngay đây! Lên dòng ba pha rồi!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Chú Bảy dập mạnh cầu dao đồng! Cả khối động cơ Máy Bơm Số Hai gầm lên rung chuyển sàn bê tông, tạo thành một lực hút xoáy khủng khiếp dội ngược xuống đường ống đáy làn số sáu."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "pool_deep_drain",
+      "camera_shot": "wide_establishing",
+      "transition": "flash_white",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.22,
+      "tail_pause": 0.36,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "tremble",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "bong_lan_6",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Mặt kính chóa đèn dưới đáy bể nứt vỡ đánh choang trước áp suất nước dội về! Ánh sáng đỏ máu tắt phụt nhường chỗ cho sắc xanh lơ chập chờn. Cái bóng trắng rít lên một tiếng òng ọc như nước rút cống rồi bị vòng xoáy hút ngược tuột qua khe nắp cống thép!"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "pool_lane_six",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "conversational",
+          "text": "Tôi lê vội người lên bậc gạch khô bên thành bể, ho sặc sụa từng ngụm hơi clo. Dưới đáy sâu ba mét, tấm lưới inox sập xuống nghe cạch một tiếng nặng nề... Sợi dây phao ngừng hẳn chuyển động, trả lại mặt nước phẳng lặng đến rợn người."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "pool_locker_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_tam",
+          "action": "lean_in",
+          "expression": "relieved",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_tam",
+          "delivery": "conversational",
+          "text": "May mà lúc nãy cậu chỉ sẩy chân chạm nhẹ chưa kịp đứng hẳn hai bàn chân trần xuống làn sáu. Cầm lấy khăn khô lau cổ đi, nhìn sắc mặt cậu trắng bệch hết cả rồi kìa."
+        },
+        {
+          "speaker": "long",
+          "delivery": "conversational",
+          "text": "Cháu cảm ơn cô Tám... Nếu không có cô hét lên nhắc, chắc giờ cháu cũng nằm trong cái đường ống cống đó rồi."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "pool_office_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_bay",
+          "delivery": "stern",
+          "text": "Cậu Long à... thú thật với cậu, năm chín tám tôi chính là thợ phụ nghe lệnh cai thầu tắt Máy Bơm Số Hai để vớt dụng cụ, quên mất người thợ lặn vẫn đang kiểm tra van dưới ống đáy. Hồ sơ ghi là đột quỵ dưới nước... Nhưng cái ống nhánh cụt bên dưới làn sáu suốt gần ba mươi năm qua chưa bao giờ được tháo ra kiểm tra lại một lần nào."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "pool_pump_console",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chu_bay",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chú Bảy mở cuốn sổ kỹ thuật ố vàng trên mặt bàn điều khiển. Trang nào cũng ghi cùng một con số kỳ quặc sau mỗi lần kiểm tra lúc nửa đêm: lượng nước tăng thêm đúng sáu mươi tám lít — tương đương thể tích một thân xác người trưởng thành chìm trong ống."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "pool_rainy_entrance",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "normal",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.24,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "chu_bay",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Gần sáng, cơn bão dần tan khi chú Bảy chủ động gọi báo ban quản lý cùng đội kỹ thuật thành phố xuống rút cạn toàn bộ bể bơi để đục mở đoạn ống nhánh bị bịt kín từ năm chín tám. Tiếng sấm xa cuối chân trời cũng lùi dần khỏi mái hiên."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "pool_dawn_deck",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "fireflies",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_tam",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh bình minh vàng dịu tràn qua khung cửa kính lớn xuống mặt hồ. Sau nhiều năm lạnh lẽo, buổi sáng hôm ấy mặt nước trong nhà bỗng phẳng lặng và nhẹ nhõm đến lạ thường."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "pool_dawn_deck",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "long",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.56,
+          "x_end_pct": 0.72,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "long",
+          "delivery": "conversational",
+          "text": "Tôi trả lại áo đồng phục bảo vệ ngay sáng hôm đó và xin nghỉ việc. Dù sau này ban quản lý thông báo họ chỉ tìm thấy một chiếc mặt nạ lặn cũ kẹt trong ống cống chứ không thấy hài cốt nào... nhưng cả đời này, tôi không bao giờ dám bước chân xuống bất kỳ hồ bơi nào sau khi mặt trời lặn nữa."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "pool_deep_drain",
+      "camera_shot": "closeup_center",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.3,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Một tuần sau, hồ bơi mở cửa trở lại với tấm biển bảo trì hoàn tất. Thế nhưng trên đoạn băng camera cuối cùng trước lúc tắt đèn đêm hôm đó... đúng hai mươi ba giờ bốn mươi lăm, từ khe lưới inox dưới làn bơi số sáu lại lặng lẽ nổi lên đúng hai mươi hai hạt bọt khí tròn xoe..."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "pool_dawn_deck",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "fireflies",
+      "bgm_mood": "outro",
+      "lead_pause": 0.3,
+      "tail_pause": 0.85,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nếu một đêm nào đó bạn đi bơi về muộn và thấy sợi dây phao làn số sáu tự dập dềnh giữa căn phòng lặng gió... đừng tháo giày đi chân trần, đừng cúi xuống đếm số bọt khí dưới đáy, và hãy bước thẳng ra khỏi cổng trước khi hai mươi hai hạt bọt tiếp theo kịp trồi lên mặt nước."
+        }
+      ]
+    }
+  ]
+}

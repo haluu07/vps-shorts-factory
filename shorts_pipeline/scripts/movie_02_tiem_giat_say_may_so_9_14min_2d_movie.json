@@ -1,0 +1,1520 @@
+{
+  "title": "Tiệm Giặt Sấy Tự Động 24H — Chiếc Áo Mưa Tự Vắt Máu Lúc 2 Giờ Sáng",
+  "story_theme": "laundromat_24h",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Đức Trí",
+  "output_file": "output/movie_02_tiem_giat_say_may_so_9_14min_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Đức Trí",
+      "fx": "narrator",
+      "char_id": "vy"
+    },
+    "vy": {
+      "voice": "Ngọc Linh",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "vy"
+    },
+    "ba_sau_giat": {
+      "voice": "Kim Thanh",
+      "fx": "none",
+      "delivery": "whisper_eerie",
+      "char_id": "ba_sau_giat"
+    },
+    "khach_ao_vang": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "delivery": "urgent",
+      "char_id": "khach_ao_vang"
+    },
+    "loa_tiem": {
+      "voice": "Mai Anh",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "vy"
+    }
+  },
+  "characters": {
+    "vy": {
+      "name": "Vy",
+      "skin": "#d6b29c",
+      "eye_color": "#261b16",
+      "hair_color": "#1a161c",
+      "hair_style": "bob_wavy",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#2a4c4b",
+      "inner_color": "#d8d4cc",
+      "accent_color": "#162928",
+      "face_features": [
+        "glasses",
+        "eyebags"
+      ],
+      "prop": "flashlight",
+      "scale": 0.97
+    },
+    "ba_sau_giat": {
+      "name": "Bà Sáu Giặt",
+      "skin": "#b68f78",
+      "eye_color": "#261d17",
+      "hair_color": "#585c64",
+      "hair_style": "bun_pin",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#4d3830",
+      "inner_color": "#2b1e19",
+      "accent_color": "#947a63",
+      "face_features": [
+        "wrinkles"
+      ],
+      "prop": "umbrella",
+      "scale": 0.95
+    },
+    "khach_ao_vang": {
+      "name": "Khách Áo Mưa Vàng",
+      "skin": "#a5968b",
+      "eye_color": "#1d222b",
+      "hair_color": "#15171d",
+      "hair_style": "hoodie_up",
+      "outfit_style": "raincoat",
+      "outfit_color": "#a88b28",
+      "inner_color": "#2c2818",
+      "accent_color": "#5c4d14",
+      "face_features": [
+        "scar"
+      ],
+      "prop": null,
+      "scale": 1.03
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "laundry_rainy_street",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Cuối con hẻm ngập nước giữa lòng thành phố... tiệm giặt sấy tự động hai mươi bốn giờ luôn hắt ánh đèn xanh lạnh lẽo suốt đêm mưa bão. Bất kỳ nhân viên trực đêm nào ở đây đều phải thuộc nằm lòng ba điều cấm kỵ: không lôi đồ khỏi máy số chín trước khi chuông ngừng reo đủ ba hồi... không quét đống xơ vải đỏ gần miệng cống... và tuyệt đối không mở cửa kính cho khách nếu đôi giày ngoài trời mưa không để lại vũng nước!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "laundromat_24h",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  TIỆM GIẶT SẤY 24H",
+      "title_main": "TIỆM GIẶT SẤY TỰ ĐỘNG 24H",
+      "title_sub": "CHIẾC ÁO MƯA TỰ VẮT MÁU LÚC 2 GIỜ SÁNG",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiệm Giặt Sấy Tự Động Hai Mươi Bốn Giờ — Chiếc Áo Mưa Tự Vắt Máu Lúc Hai Giờ Sáng. Lời kể kinh hoàng của một nữ sinh viên trực đêm suýt mất mạng bên lồng giặt."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "walk",
+          "expression": "neutral",
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "vy",
+          "delivery": "conversational",
+          "text": "Chào mọi người, mình là Vy, hai mươi hai tuổi, đang học năm cuối đại học. Mùa mưa tháng Chín năm ngoái, vì muốn kiếm thêm tiền đóng học phí nên mình xin làm ca đêm từ mười một giờ khuya đến năm giờ sáng tại tiệm giặt sấy tự động này."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ban đầu tôi nghĩ việc trực đêm ở tiệm tự động rất nhàn, chỉ việc ngồi quầy gấp đồ, châm nước xả và trông chừng khách vãng lai."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "laundry_washer_row",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Thế nhưng ngay ca trực đầu tiên, tôi đã để ý thấy chiếc máy giặt sấy số chín nằm cuối dãy được dán kín băng keo đỏ. Qua ô kính tròn, bên trong lồng sắt chỉ có duy nhất một chiếc áo mưa cao su dày cộp màu vàng sẫm."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "conversational",
+          "text": "Kỳ ghê... Chiếc áo mưa này của khách nào bỏ quên từ chiều mà chủ tiệm bấm sấy nóng suốt bốn mươi phút rồi vẫn thấy dính bết vào mặt kính thế nhỉ?"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "radio_static_fx": true,
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng mười hai giờ khuya, chiếc loa thông báo gắn trên trần tiệm bỗng xẹt tiếng nhiễu điện chói tai, phát lại đoạn ghi âm dặn dò của quản lý ca trước."
+        },
+        {
+          "speaker": "loa_tiem",
+          "delivery": "radio_static",
+          "text": "Lưu ý nhân viên trực đêm... Không tự ý mở máy số chín trước khi chuông báo ngừng reo đủ ba hồi... Không quét đống xơ vải đỏ gần miệng cống phòng lò hơi... Và không mở cửa kính nếu giày của khách đứng ngoài mưa không để lại vũng nước!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "laundry_glass_front",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_sau_giat",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chưa kịp hiểu hết ba lời dặn kỳ quái ấy, cánh cửa kính bật mở lạch cạch. Bà Sáu Giặt, cụ bà hàng xóm hay đi gom quần áo bỏ quên ban đêm, thu chiếc ô ướt sũng bước vào tránh mưa."
+        },
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "whisper_eerie",
+          "text": "Cháu mới trực ca đêm phải không? Đêm nay mưa lớn lắm, đúng hai giờ sáng dù cái máy số chín kia có tự quay ầm ầm thì cháu cũng mặc kệ nó nghe chưa!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "laundry_washer_row",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_sau_giat",
+          "action": "point",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "skeptical",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "vy",
+          "delivery": "conversational",
+          "text": "Dạ sao vậy bà Sáu? Chiếc áo mưa vàng bên trong kia là của ai bỏ quên mà quản lý không cho lấy ra ạ?"
+        },
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "whisper_eerie",
+          "text": "Áo mưa cao su đó sấy nhiệt suốt bốn mươi phút cũng không bao giờ khô nổi đâu... Cứ hễ quay thêm một vòng vắt là dưới nền phòng lò hơi lại mọc thêm một dấu chân ướt bước ra ngoài này đấy!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bà Sáu nói xong liền lặng lẽ quay gót ra về, bỏ lại tôi đứng tần ngần giữa mùi nước tẩy nồng nặc. Tò mò thôi thúc, tôi cầm đèn pin đi vòng ra phòng lò hơi tối om phía sau dãy máy giặt."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nền xi măng quanh miệng cống thoát nước ẩm ướt nhớp nháp, xung quanh vương vãi những nắm xơ vải màu đỏ sậm trông rợn mắt y hệt tóc rối nhuộm máu."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Quay lại quầy gấp đồ, tôi chợt nhìn thấy một tờ hóa đơn nhàu nát kẹp dưới mặt kính bàn. Trên giấy in mờ dòng chữ: Hóa đơn số không chín... lúc không giờ mười bốn phút... chủ đồ: không tên."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "whisper_eerie",
+          "text": "Chủ đồ không tên... Không lẽ cái tiệm này ban đêm mở cửa cho ai vào giặt đồ mà không ghi lại nổi một cái tên sao?"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "laundry_rainy_street",
+      "camera_shot": "wide_establishing",
+      "transition": "flash_white",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.3,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Kim đồng hồ treo tường nhích đúng sang hai giờ sáng. Ngoài con hẻm vắng, sấm nổ rền vang kèm tia chớp xanh rọi sáng bảng hiệu tiệm giặt sấy đang chập chờn giữa màn mưa."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "laundry_washer_row",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.36,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bất thình lình, chiếc máy số chín ở cuối dãy rung lên bần bật rồi tự động chuyển sang chế độ vắt cực mạnh dù chẳng có đồng xu nào được thả vào khe! Qua mặt kính tròn, chiếc áo mưa cao su vàng quăng quật dữ dội, văng tung tóe thứ nước đục đỏ bầm như gỉ sắt."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "urgent",
+          "text": "Trời ơi, chập mạch điện rồi hay sao mà máy tự chạy thế này! Nước đỏ lòm trào cả ra ron cao su rồi!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "laundry_washer_row",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "point",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chuông báo kết thúc chu trình mới chỉ reo được đúng một hồi... Sợ nước tràn hỏng bo mạch phải đền tiền, tôi bấm nút dừng khẩn cấp rồi giật phăng nắp kính kéo chiếc áo mưa nặng trịch ra ngoài!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngay khoảnh khắc chạm tay vào lớp cao su lạnh buốt, nước đục ướt đẫm từ hai ống tay áo chảy ròng ròng xuống tay tôi, tanh nồng như mùi nước cống pha máu tươi!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cùng lúc đó, từ phòng lò hơi tối đen vang lên một tiếng lộp bộp rất rõ... như bước chân trần ướt nước vừa dẫm mạnh lên sàn xi măng."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "whisper_eerie",
+          "text": "Ai ở trong phòng lò hơi đấy... Rõ ràng nãy mình kiểm tra kỹ lắm rồi mà? Sao ngay cạnh miệng cống lại có thêm một dấu chân ướt nước to đùng thế kia!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi vội ôm chiếc áo mưa vứt tạm lên quầy gấp đồ để lau tay bằng khăn giấy. Kỳ dị làm sao: dù đã trải qua bốn mươi phút sấy nhiệt độ cao lẫn vòng vắt tốc độ lớn, lớp cao su nặng trịch vẫn ướt sũng và nhỏ nước từng giọt đỏ sẫm xuống mặt bàn phẳng lì."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "laundry_glass_front",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "knock_3",
+      "lead_pause": 0.28,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        },
+        {
+          "char_id": "khach_ao_vang",
+          "action": "knock",
+          "expression": "stern",
+          "behind_window": true,
+          "win_x_pct": 0.50,
+          "win_foot_pct": 0.90,
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cộc... cộc... cộc! Ba tiếng gõ cửa kính dồn dập làm tôi giật bắn người quay phắt ra mặt tiền. Đứng ngoài trời mưa ướt sũng là một người đàn ông mặc chiếc áo mưa vàng hệt như chiếc áo trên quầy, bên má có vết sẹo dài thâm tím."
+        },
+        {
+          "speaker": "khach_ao_vang",
+          "delivery": "urgent",
+          "text": "Em ơi mở cửa cho anh vào lấy lại cái áo mưa gửi trong máy số chín lúc nãy đi! Ngoài này mưa rét quá, anh để quên đồ rồi!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "laundry_glass_front",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "silence",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi định bước ra đẩy cửa thì lời dặn của chiếc loa trần bỗng vang vọng trong đầu. Tôi hạ thấp ánh đèn pin rọi xuyên qua tấm kính xuống dưới bậc thềm..."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "whisper_eerie",
+          "text": "Khoan đã... Mưa trút như thác đổ thế kia mà bên dưới đôi giày của ông ta... hoàn toàn khô ráo, không hề đọng lấy một vũng nước nào trên nền gạch!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "laundry_door_entry",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "khach_ao_vang",
+          "action": "walk",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Dù tôi chưa hề chạm tay vào tay nắm, chốt khóa cửa kính tự động bật lách tách rồi mở toang ra trước làn gió rít! Người khách mặc áo mưa vàng ướt đẫm lừ lừ bước vào trong tiệm."
+        },
+        {
+          "speaker": "khach_ao_vang",
+          "delivery": "urgent",
+          "text": "Sao em lại tự ý kéo áo mưa của anh ra trước khi chuông báo ngừng reo đủ ba hồi vậy? Nó chưa vắt sạch đâu... em ngửi kỹ xem!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "khach_ao_vang",
+          "action": "point",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông ta chỉ thẳng ngón tay tái nhợt vào chiếc áo mưa trên quầy gấp đồ. Một mùi tanh hôi nồng nặc pha mùi bùn cống bốc lên nghẹt thở khiến tôi lùi sát vào góc tường."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "urgent",
+          "text": "Chú ơi... nếu chú muốn lấy áo thì cầm về giùm cháu đi, đừng đứng sát quầy thế này!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "laundry_washer_row",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "radio_static_fx": true,
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "look_around",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đột nhiên, lồng máy giặt số chín trống rỗng lại tự động xoay tít vòng vắt thứ hai kèm tiếng rít kim loại chói tai! Loa trần lại rè lên tiếng cảnh báo méo mó."
+        },
+        {
+          "speaker": "loa_tiem",
+          "delivery": "radio_static",
+          "text": "Cảnh báo... Chu kỳ vắt số hai đang chạy... Dấu chân ướt thứ hai vừa rời khỏi phòng lò hơi tiến ra hành lang máy giặt..."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "look_around",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.36,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hoảng loạn chạy vào phòng lò hơi kiểm tra đường ống cầu dao để ngắt điện, tôi chết sững nhìn xuống nền gạch ẩm ướt. Từ miệng cống lúc này đã nối dài thành một hàng dấu chân ướt bước thẳng ra phía cửa thông lên dãy máy giặt!"
+        },
+        {
+          "speaker": "vy",
+          "delivery": "urgent",
+          "text": "Cái gì thế này... Mới mấy phút trước chỉ có một dấu chân thôi mà giờ đã đi gần hết hành lang rồi!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trong cơn hoảng hốt quên sạch lời dặn, tôi vớ lấy cây chổi nhựa quét phăng đống xơ vải đỏ vón cục bên cạnh miệng cống cho khuất mắt. Ngay lập tức, ống cống sủi bọt đỏ thẫm ùng ục, kéo theo một nắm tóc đen dài nghẽn chặt nắp lưới sắt!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "laundry_door_entry",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_sau_giat",
+          "action": "walk",
+          "expression": "stern",
+          "wet": true,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng lúc đó, cánh cửa kính lối vào lại bật mở mạnh. Bà Sáu Giặt tay cầm chiếc ô ướt sũng vội vã lao vào tiệm, gương mặt nhăn nheo hốt hoảng tột độ."
+        },
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "urgent",
+          "text": "Con bé ngốc này! Bà đã dặn đừng động vào máy số chín mà sao cháu phá sạch cả ba điều cấm rồi? Đứng yên đó, tuyệt đối không được giẫm lên vệt dấu chân ướt kia!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "ba_sau_giat",
+          "action": "point",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bà Sáu kéo tôi đứng dạt về phía quầy gấp đồ. Dưới chân quầy, tờ hóa đơn số không chín giờ không giờ mười bốn phút rung nhẹ bên cạnh vệt nước đỏ vừa bò dài ra khỏi cửa phòng lò hơi."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "urgent",
+          "text": "Bà Sáu ơi... người đàn ông mặc áo mưa vàng đứng đằng kia là ai vậy bà? Sao nước từ cái áo mưa của ông ta chảy ra toàn màu đỏ thế?"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "laundry_washer_row",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "ba_sau_giat",
+          "action": "point",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "khach_ao_vang",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đèn tuýp trên trần tiệm bỗng nhấp nháy liên hồi rồi đổi sang sắc đỏ quạch rùng rợn! Bà Sáu chỉ thẳng chiếc ô về phía gã khách áo vàng đang đứng sừng sững trước dãy máy giặt."
+        },
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "whisper_eerie",
+          "text": "Nó không phải khách đi đường đâu cháu ơi! Hai năm trước chính ông chủ cũ của tiệm này đã sát hại anh giao hàng áo vàng ở phòng lò hơi để cướp tiền, rồi nhét chiếc áo mưa đẫm máu vào máy số chín vắt suốt đêm hòng phi tang!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "khach_ao_vang",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trong khoảnh khắc rợn người ấy, cảnh tượng phía sau phòng lò hơi hiện lên đỏ rực dưới mắt tôi. Gã khách mặc áo mưa vàng ướt sũng cất giọng khàn đặc như có nước tràn trong phổi."
+        },
+        {
+          "speaker": "khach_ao_vang",
+          "delivery": "ghost",
+          "text": "Hắn giấu xác tôi dưới nắp cống phòng lò hơi rồi trốn biệt sang tỉnh khác... Chiếc áo mưa này vắt hai năm trời vẫn không bao giờ khô nổi vì máu tôi còn kẹt dưới miệng cống kia kìa!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "laundry_washer_row",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "khach_ao_vang",
+          "action": "walk",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lồng máy số chín đột ngột chuyển sang vòng vắt thứ ba rung chuyển cả sàn nhà! Bóng áo mưa vàng tiến sát lại gần hơn sau mỗi nhịp xoay chát chúa."
+        },
+        {
+          "speaker": "loa_tiem",
+          "delivery": "radio_static",
+          "text": "Chu kỳ vắt số ba bắt đầu... Vệt dấu chân ướt cuối cùng đã chạm tới mép quầy gấp đồ!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "ba_sau_giat",
+          "action": "point",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "urgent",
+          "text": "Nhanh lên Vy! Cháu ném trả ngay chiếc áo mưa kia vào lại máy số chín rồi đóng nắp kính cho nó hoàn thành đủ ba hồi chuông đi! Đừng quên hứa với anh ta sáng mai sẽ gọi công an tới mở nắp cống phòng lò hơi!"
+        },
+        {
+          "speaker": "vy",
+          "delivery": "urgent",
+          "text": "Dạ... cháu làm ngay đây ạ! Xin anh hãy đợi đến sáng mai, nhất định cháu sẽ báo công an tới đưa anh lên khỏi cái cống lạnh lẽo đó!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "laundry_washer_row",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.30,
+          "x_end_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi ôm chiếc áo mưa cao su nặng trịch tống thẳng vào lồng giặt máy số chín, sập chặt cửa kính và ấn nút tiếp tục. Tiếng chuông điện tử vang lên chậm rãi từng hồi một giữa căn phòng đỏ sẫm..."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một hồi... hai hồi... rồi đến tiếng tinh thứ ba kéo dài thanh thoát."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "laundry_glass_front",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "silence",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "relieved",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        },
+        {
+          "char_id": "khach_ao_vang",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "behind_window": true,
+          "win_x_pct": 0.50,
+          "win_foot_pct": 0.90,
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngay tiếng chuông thứ ba vừa dứt, một tia chớp sáng lòa rọi xuống mặt tiền tiệm kèm tiếng sấm nổ vang trời! Qua ô kính ướt mưa, bóng người mặc áo mưa vàng đứng ngoài thềm khẽ cúi đầu chào rồi tan biến vào màn mưa đêm."
+        },
+        {
+          "speaker": "khach_ao_vang",
+          "delivery": "ghost",
+          "text": "Nhớ giữ lời hứa sáng mai báo người mở nắp cống phòng lò hơi nhé..."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_sau_giat",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh đèn đỏ quạch vụt tắt, trả lại màu trắng lạnh của bóng tuýp thường ngày. Trong phòng lò hơi, hàng dấu chân ướt trên nền xi măng cũng tự động khô ráo dần chỉ trong chớp mắt."
+        },
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "whisper_eerie",
+          "text": "Qua được đêm nay rồi đấy cháu... Cứ giữ nguyên hiện trường phòng lò hơi thế này, đợi trời sáng hẳn rồi gọi công an phường xuống giải quyết cho người ta siêu thoát."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Từ ba giờ rưỡi sáng đến lúc trời hửng nắng ngoài đầu hẻm, tôi và bà Sáu ngồi lặng lẽ cạnh quầy gấp đồ chờ sáng, không ai dám chợp mắt lấy một giây nào."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "laundry_door_entry",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sáu giờ sáng, ánh nắng dịu nhẹ chiếu xuống con hẻm sau cơn bão. Tôi đẩy cửa kính tiệm giặt bước ra ngoài đón lực lượng chức năng đến tiếp nhận trình báo."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "laundry_dawn_street",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_sau_giat",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trưa hôm ấy, sau khi đục lớp bê tông dưới miệng cống phòng lò hơi, cơ quan điều tra đã tìm thấy hài cốt của nam nhân viên giao hàng mất tích cách đây hai năm cùng chiếc ví giấy tờ cũ."
+        },
+        {
+          "speaker": "ba_sau_giat",
+          "delivery": "conversational",
+          "text": "Vậy là anh ta cuối cùng cũng được về với gia đình rồi cháu ạ. Cháu nghỉ ngơi đi, tiệm này chắc cũng phải đóng cửa niêm phong để phục vụ điều tra thôi."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "laundry_washer_row",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cảnh sát cũng mang chiếc áo mưa cao su vàng trong lồng máy số chín đi giám định hình sự. Lạ lùng thay, ngay lúc họ mở cửa máy ra giữa ban ngày nắng ráo, chiếc áo mưa lại khô cong bình thường như chưa từng thấm giọt nước bẩn nào bao giờ."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "laundry_dawn_street",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "walk",
+          "expression": "neutral",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một tháng sau, tiệm giặt sấy đổi sang chủ mới, sơn sửa lại toàn bộ phòng lò hơi phía sau và tháo dỡ bỏ luôn chiếc máy số chín cũ kỹ. Mọi chuyện kinh hoàng đêm đó tưởng chừng đã khép lại êm đẹp."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi chuyển sang làm thu ngân ban ngày ở một siêu thị tiện lợi cách đó hai con phố, thề không bao giờ nhận bất kỳ ca làm đêm nào nữa."
+        },
+        {
+          "speaker": "vy",
+          "delivery": "conversational",
+          "text": "Cứ nghĩ lại đêm trực đầu tiên bên cái máy giặt số chín là mình vẫn nổi hết da gà... May mà hôm ấy có bà Sáu chạy sang nhắc kịp."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "laundry_rainy_street",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.26,
+          "x_end_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nhưng tối qua, khi đi ngang qua con hẻm cũ lúc gần hai giờ sáng sau buổi tăng ca muộn dưới trời mưa lất phất, bước chân tôi bỗng khựng lại trước bảng hiệu tiệm giặt."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "laundry_glass_front",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "look_around",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Rõ ràng chủ mới đã tháo bỏ máy số chín từ tháng trước rồi... Vậy mà đứng từ vỉa hè nhìn xuyên qua lớp kính mặt tiền ướt mưa, tôi vẫn nghe rõ tiếng chuông điện tử reo lên lanh lảnh từ góc cuối dãy máy!"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "laundry_washer_row",
+      "camera_shot": "closeup_center",
+      "transition": "flash_white",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.42,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bên trong tiệm vắng tanh, vị trí cuối dãy lại xuất hiện lồng máy số chín sơn đỏ đang quay tít mù! Và đứng ngay sau ô cửa kính phòng lò hơi là chiếc áo mưa vàng không người mặc tự vắt ròng ròng từng giọt nước đỏ xuống nền gạch!"
+        },
+        {
+          "speaker": "vy",
+          "delivery": "urgent",
+          "text": "Khoan đã... Nếu anh giao hàng đã được đưa về với gia đình rồi... vậy thứ vẫn đang mắc kẹt trong chiếc máy số chín kia rốt cuộc là của ai?"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "laundry_folding_counter",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.42,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "terrified",
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sáng nay tôi vội chạy tới hỏi bà Sáu hàng xóm thì chết lặng khi nghe người trong hẻm kể lại: bà Sáu Giặt vốn đã qua đời vì tai biến trong chính căn nhà cạnh tiệm giặt từ mùa mưa năm ngoái rồi!"
+        },
+        {
+          "speaker": "loa_tiem",
+          "delivery": "radio_static",
+          "text": "Hóa đơn số không chín... lúc không giờ mười bốn phút... Chủ đồ mới... Vy!"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "laundry_back_boiler",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đêm đó chính bà Sáu là người đứng canh trước miệng cống phòng lò hơi suốt bao năm qua, chỉ để giữ chân thứ gì đó không kịp bước ra khỏi tiệm trước lúc trời sáng."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "laundry_door_entry",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.62,
+          "x_end_pct": 0.42,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Từ hôm ấy, mỗi lần trời đổ mưa lớn vào khoảng hai giờ sáng, tôi lại nghe tiếng chuông máy giặt reo đủ ba hồi văng vẳng từ phía đầu hẻm dù cửa phòng trọ đã khóa kín mít."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "laundry_dawn_street",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "vy",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.60,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sau này nghe hàng xóm kể lại, người chủ mới của tiệm giặt cũng dọn đi vội vã chỉ sau hai tuần khai trương vì không có nhân viên nào dám đứng trực ca khuya nữa."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "laundry_dawn_street",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "fireflies",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.25,
+      "tail_pause": 0.7,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nếu một đêm mưa nào đó bạn ghé vào tiệm giặt sấy tự động hai mươi bốn giờ... hãy nhớ đừng mở máy số chín trước khi chuông ngừng reo đủ ba hồi và đừng mở cửa cho người đứng ngoài mưa có đôi giày khô ráo. Hãy nhấn đăng ký kênh để đón xem những tập truyện kinh dị tiếp theo."
+        }
+      ]
+    }
+  ]
+}

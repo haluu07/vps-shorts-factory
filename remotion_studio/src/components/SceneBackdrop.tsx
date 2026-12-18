@@ -1,6 +1,14 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SceneSpec } from "../types";
+import {
+  THEMED_ENV_SET,
+  THEMED_INTERIOR_SET,
+  getThemedLayoutSpec,
+  getThemedRimColor,
+  ThemedTitleSkyline,
+  ThemedBackdropLayer,
+} from "./ThemedBackdrops";
 
 export interface SceneLayout {
   env: string;
@@ -16,6 +24,7 @@ export function normalizeEnv(env?: string): string {
 
 export function isInteriorEnv(env: string): boolean {
   const e = normalizeEnv(env);
+  if (THEMED_INTERIOR_SET.has(e)) return true;
   return [
     "window_peek_inside",
     "door_opening_entry",
@@ -37,6 +46,7 @@ export function isInteriorEnv(env: string): boolean {
 
 export function getSceneLayoutSpec(scene: SceneSpec, W: number, H: number, camX = 0): SceneLayout {
   const env = normalizeEnv(scene.environment);
+  if (THEMED_ENV_SET.has(env)) return getThemedLayoutSpec(env, W, H, camX);
   if (env === "intro_title_card") {
     return { env, footY: H * 0.86, behindDesk: false, windowRect: null, isTitleCard: true };
   }
@@ -73,6 +83,7 @@ export function getSceneLayoutSpec(scene: SceneSpec, W: number, H: number, camX 
 export function getSceneRimColor(scene: SceneSpec): string {
   if (scene.crimson_twist) return "rgba(255, 78, 78, 0.58)";
   const env = normalizeEnv(scene.environment);
+  if (THEMED_ENV_SET.has(env)) return getThemedRimColor(env, Boolean(scene.crimson_twist));
   if (env === "exterior_porch_rain" || env === "rainy_station_platform") return "rgba(182, 214, 246, 0.48)";
   if (env === "train_ghost_carriage") return "rgba(155, 224, 200, 0.44)";
   if (isInteriorEnv(env)) return "rgba(255, 212, 138, 0.48)";
@@ -343,6 +354,8 @@ export const SceneBackdropLayer: React.FC<{
               />
               <circle cx={W * 0.716} cy={H * 0.692} r={7} fill="#ffe49e" />
             </g>
+          ) : scene.title_theme && scene.title_theme !== "watchtower" ? (
+            <ThemedTitleSkyline titleTheme={scene.title_theme} W={W} H={H} />
           ) : (
             <g>
               <polygon
@@ -874,6 +887,18 @@ export const SceneBackdropLayer: React.FC<{
           <line x1={W * 0.84 - camX * 0.5} y1={H * 0.78} x2={W * 0.84 - camX * 0.5} y2={H * 0.4} stroke="#2b323c" strokeWidth={7} />
           <circle cx={W * 0.84 - camX * 0.5} cy={H * 0.4} r={8} fill="#ffca62" />
         </g>
+      )}
+
+      {THEMED_ENV_SET.has(env) && (
+        <ThemedBackdropLayer
+          scene={scene}
+          W={W}
+          H={H}
+          camX={camX}
+          p={p}
+          windowRect={layout.windowRect}
+          renderWindowActors={renderWindowActors}
+        />
       )}
     </g>
   );

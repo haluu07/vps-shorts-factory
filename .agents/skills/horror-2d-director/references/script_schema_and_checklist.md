@@ -1,6 +1,6 @@
 # Script Schema & Available 2D Environments Reference
 
-## Available Environments (`20` Studio Scenes — Strictly Isolated by `story_theme`)
+## Available Environments (`90` Studio Scenes — Strictly Isolated by `story_theme`)
 
 ### Watchtower / Mountain Pass Set (13 — `"story_theme": "watchtower"`)
 - `intro_title_card`: Animated midnight skyline title screen (`title_eyebrow`, `title_main`, `title_sub`).
@@ -26,6 +26,18 @@
 - `train_ghost_carriage`: Cold desaturated steel carriage, cracked rounded storm window, broken seat, inspection locker (`clue_revealed: true`).
 - `railway_cliff_storm`: Mountain cliff ballast, twin curved rails emerging from stone tunnel portal `HẦM KHE ĐÁ`, snapped viaduct railing, ravine train lights.
 - `dawn_coastal_station`: Calm coastal ocean & headland sunrise over converging twin steel rails & sleepers, stone memorial + semaphore.
+
+### 10 Overnight Isolated Horror Sets (70 New Envs — ZERO Watchtower/Railway Overlap)
+- `"weigh_station"` (Trạm cân xe tải KM 18): `intro_title_card` (`title_theme: "weigh_station"`), `weigh_highway_night`, `weigh_scale_pad`, `weigh_booth_window`, `weigh_booth_entry`, `weigh_control_console`, `weigh_truck_cargo`, `weigh_dawn_highway`.
+- `"laundromat_24h"` (Tiệm giặt sấy tự động 24h): `intro_title_card` (`title_theme: "laundromat_24h"`), `laundry_rainy_street`, `laundry_glass_front`, `laundry_door_entry`, `laundry_washer_row`, `laundry_folding_counter`, `laundry_back_boiler`, `laundry_dawn_street`.
+- `"basement_b4"` (Hầm gửi xe chung cư cũ): `intro_title_card` (`title_theme: "basement_b4"`), `b4_ramp_entrance`, `b4_guard_booth_window`, `b4_barrier_gate`, `b4_pillar_corridor`, `b4_elevator_lobby`, `b4_phantom_level_b5`, `b4_dawn_courtyard`.
+- `"cold_flower_vault"` (Kho lạnh hoa tươi -4°C): `intro_title_card` (`title_theme: "cold_flower_vault"`), `flower_market_rain`, `coldroom_viewport`, `coldroom_heavy_door`, `coldroom_aisle_shelves`, `coldroom_packing_desk`, `coldroom_deep_freezer`, `flower_market_dawn`.
+- `"night_swimming_pool"` (Hồ bơi trong nhà đóng cửa sau 23h — Làn 6): `intro_title_card` (`title_theme: "night_swimming_pool"`), `pool_rainy_entrance`, `pool_office_window`, `pool_locker_door`, `pool_lane_six`, `pool_pump_console`, `pool_deep_drain`, `pool_dawn_deck`.
+- `"midnight_cinema"` (Rạp chiếu phim suất 0h): `intro_title_card` (`title_theme: "midnight_cinema"`), `cinema_rainy_marquee`, `cinema_projection_glass`, `cinema_auditorium_door`, `cinema_red_seats`, `cinema_projector_room`, `cinema_cursed_screen`, `cinema_dawn_lobby`.
+- `"mannequin_workshop"` (Xưởng đúc ma-nơ-canh đêm): `intro_title_card` (`title_theme: "mannequin_workshop"`), `workshop_alley_rain`, `workshop_glass_partition`, `workshop_roller_door`, `workshop_mannequin_floor`, `workshop_sculpt_table`, `workshop_storage_attic`, `workshop_dawn_yard`.
+- `"black_rock_lighthouse"` (Hải đăng Đảo Đá Đen): `intro_title_card` (`title_theme: "black_rock_lighthouse"`), `lighthouse_cliff_sea`, `lighthouse_porthole_view`, `lighthouse_iron_hatch`, `lighthouse_lantern_room`, `lighthouse_spiral_desk`, `lighthouse_sea_cave`, `lighthouse_dawn_ocean`.
+- `"midnight_barbershop"` (Tiệm cắt tóc gội đầu sau 0 giờ): `intro_title_card` (`title_theme: "midnight_barbershop"`), `barber_foggy_alley`, `barber_shop_window`, `barber_glass_door`, `barber_mirror_chairs`, `barber_counter_drawer`, `barber_dark_backroom`, `barber_dawn_alley`.
+- `"foggy_river_ferry"` (Bến phà sông đục sương mù): `intro_title_card` (`title_theme: "foggy_river_ferry"`), `ferry_muddy_pier`, `ferry_wheelhouse_window`, `ferry_cabin_door`, `ferry_open_deck`, `ferry_engine_desk`, `ferry_lower_hull`, `ferry_dawn_riverbank`.
 
 ## Character DNA Catalog
 - `hair_style`: `spiky_wind`, `swept_mature`, `bob_wavy`, `parted_youth`, `bun_pin`, `slick_short`, `long_ghost`, `hoodie_up`, `conical_hat`, `curly_puff`, `buzz_grey`

@@ -1,0 +1,1543 @@
+{
+  "title": "Bến Phà Sông Đục Sương Mù — Chuyến Phà 1 Giờ Sáng Chở 7 Người Nhưng Đếm Chỉ 6 Bóng",
+  "story_theme": "foggy_river_ferry",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiền Tâm Đức",
+  "output_file": "output/movie_10_ben_pha_dem_song_duc_14min_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiền Tâm Đức",
+      "fx": "narrator",
+      "char_id": "loc"
+    },
+    "loc": {
+      "voice": "Adam bựa",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "loc"
+    },
+    "bac_tu_lai_pha": {
+      "voice": "Thái Sơn",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "bac_tu_lai_pha"
+    },
+    "ba_nam_ben_pha": {
+      "voice": "Kim Thanh",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "ba_nam_ben_pha"
+    },
+    "bo_dam_song": {
+      "voice": "Mai Anh",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "loc"
+    }
+  },
+  "characters": {
+    "loc": {
+      "name": "Lộc",
+      "skin": "#cca38b",
+      "eye_color": "#241b16",
+      "hair_color": "#1a1820",
+      "hair_style": "hoodie_up",
+      "outfit_style": "raincoat",
+      "outfit_color": "#2b4238",
+      "inner_color": "#1c2a24",
+      "accent_color": "#b89f5d",
+      "face_features": [
+        "eyebags",
+        "scar"
+      ],
+      "prop": "lantern",
+      "scale": 1.0
+    },
+    "bac_tu_lai_pha": {
+      "name": "Bác Tư",
+      "skin": "#b08971",
+      "eye_color": "#231a15",
+      "hair_color": "#646972",
+      "hair_style": "swept_mature",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#283640",
+      "inner_color": "#172028",
+      "accent_color": "#c9a554",
+      "face_features": [
+        "wrinkles",
+        "stubble"
+      ],
+      "prop": "radio",
+      "scale": 1.03
+    },
+    "ba_nam_ben_pha": {
+      "name": "Bà Năm",
+      "skin": "#9da5ae",
+      "eye_color": "#1c222a",
+      "hair_color": "#26282e",
+      "hair_style": "conical_hat",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#4a4236",
+      "inner_color": "#24201a",
+      "accent_color": "#b89b6e",
+      "face_features": [
+        "wrinkles",
+        "eyebags"
+      ],
+      "prop": "incense",
+      "scale": 0.96
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "ferry_muddy_pier",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Ở khúc sông Sông Đục quanh năm cuồn cuộn phù sa... chuyến phà sắt cuối cùng lúc 1 giờ sáng chỉ chở xe máy và vài tiểu thương chợ đêm qua sông. Nhưng hễ sương vàng phủ kín mặt nước, thủy thủ gác boong nào cũng phải thuộc nằm lòng ba điều cấm kỵ sống còn: không giật chuông đồng boong phà hai lần giữa sương mù... không mở chốt cửa hầm máy khi nước đáy gõ từ dưới lên... và tuyệt đối không đưa áo phao cho người khách để lại dấu bùn sông thay vì nước lã!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "foggy_river_ferry",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  BẾN PHÀ SÔNG ĐỤC",
+      "title_main": "CHUYẾN PHÀ 1 GIỜ SÁNG",
+      "title_sub": "CHỞ 7 NGƯỜI NHƯNG ĐẾM CHỈ 6 BÓNG",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bến Phà Sông Đục Sương Mù — Chuyến Phà 1 Giờ Sáng Chở Bảy Người Nhưng Đếm Chỉ Sáu Bóng. Ký ức kinh hoàng của cậu phụ phà trẻ tuổi trong đêm mưa dâng nước."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "ferry_muddy_pier",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "loc",
+          "delivery": "conversational",
+          "text": "Tôi tên Lộc, hai mươi bốn tuổi, vừa xin vào làm phụ phà ca đêm ở bến Sông Đục được hai tuần. Công việc ban ngày nhàn tênh... nhưng cứ bước sang ca 1 giờ sáng là sương vàng từ thượng nguồn tràn xuống đặc quánh như cháo loãng. Áo mưa lúc nào cũng ướt đẫm hơi sông lạnh buốt, lại thêm mấy lời dặn quái lạ của bác Tư lái phà."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trước giờ nhổ neo mười lăm phút, Lộc bước vào buồng lái phà đêm lau vội lớp hơi nước bám trên kính. Bác Tư — người thuyền trưởng già có gương mặt sạm nắng gió — đang siết chặt vô-lăng đồng cũ kỹ."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Lộc nghe cho kỹ đây cháu. Sắp tới giờ chạy chuyến chót 1 giờ sáng rồi... Trời đang trở sương mù vàng. Cháu xuống boong thu vé nhớ đếm đủ đầu người lẫn cái bóng đổ dưới sàn sắt cho bác!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "ferry_open_deck",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "loc",
+          "delivery": "conversational",
+          "text": "Ủa bác Tư... đếm đầu người thì cháu biết rồi, chứ việc gì phải đếm cả bóng dưới boong phà ạ? Chuyến 1 giờ khuya chỉ có mấy bà bán rau với hai chiếc xe máy thôi mà."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Đừng hỏi nhiều! Cháu cứ nhớ ba điều này: một là giữa sương mù tuyệt đối không giật chuông đồng trên boong hai tiếng liền... chỉ giật đúng một tiếng khi thấy bờ. Hai là nếu nghe tiếng gõ từ dưới hầm máy... cấm mở chốt cửa sắt xuống!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "ferry_cabin_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Tư chỉ cây đèn pin về phía cánh cửa sắt gỉ sét mang biển cảnh báo HẦM MÁY · KHÓA. Thanh sắt gài chốt bên ngoài lạnh ngắt và nặng trịch, bên dưới vọng lên tiếng nước sông vỗ ì oạp."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Còn điều thứ ba: khi phát áo phao dự phòng cho khách ngồi boong... cháu phải rọi đèn xuống chân họ trước! Ai đi giày dép mà để lại dấu bùn sông đặc quánh thay vì nước lã... tuyệt đối không được đưa áo phao!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "ferry_engine_desk",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "radio_static_fx": true,
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.54,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chưa kịp để Lộc hỏi thêm, chiếc bộ đàm VHF đặt trên bàn kỹ thuật phòng máy bỗng xẹt lửa nhẹ rồi phát ra tiếng nhiễu sóng từ đầu bến bên kia."
+        },
+        {
+          "speaker": "bo_dam_song",
+          "delivery": "radio_static",
+          "text": "...Rẹt... Trạm bờ Bắc gọi phà Sông Đục... Lưu ý sương mù đặc giữa dòng lúc 1 giờ sáng... Kênh mười sáu vừa bắt được tín hiệu cấp cứu lạ từ dưới đáy luồng... nhắc lại... không dừng máy giữa sông..."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "ferry_muddy_pier",
+      "camera_shot": "medium_right",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.3,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "walk",
+          "expression": "neutral",
+          "wet": true,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.5,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng 1 giờ sáng, còi phà rúc lên một hồi trầm đục. Lộc cầm đèn bão đứng đón khách lên cầu phà bùn lầy. Lần lượt sáu người bán hàng đêm dắt xe máy và gánh thúng bước qua mạn tàu. Đến phút cuối cùng, một bà cụ đội nón lá rách lặng lẽ bước theo sau... nâng tổng số hành khách lên bảy người."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "ferry_open_deck",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "look_around",
+          "expression": "skeptical",
+          "wet": true,
+          "x_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Con phà sắt tách bến, lầm lũi rẽ lớp nước đục tiến ra giữa sông. Lộc xách đèn bão đi thu tiền vé dọc băng ghế. Sáu vị khách đầu trả tiền lẻ rồi cúi đầu tránh gió. Riêng người thứ bảy — bà cụ mặc áo bà ba sẫm màu ngồi cuối băng ghế — vẫn giữ nguyên vành nón che khuất nửa mặt, quần áo ướt sũng nước."
+        },
+        {
+          "speaker": "loc",
+          "delivery": "conversational",
+          "text": "Bà ơi... cho con thu vé qua phà ạ... Mà sao đêm nay gió sông không mưa lớn mà người bà ướt đẫm thế này?"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "ferry_open_deck",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "tremble",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Bà cụ không trả lời... chỉ khẽ nghiêng đầu. Đúng lúc bóng đèn cao áp vàng vọt trên cột boong phà chiếu thẳng xuống mặt sàn sắt ướt... Lộc bất giác cúi xuống đếm lại từng cái bóng đen dài ngoẵng trải dưới chân hành khách."
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Một... hai... ba... bốn... năm... sáu?! Khoan đã... trên băng ghế rõ ràng có bảy người ngồi... tại sao dưới sàn boong phà chỉ có đúng sáu cái bóng?!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lộc chạy vội lên cầu thang sắt chui vào buồng lái báo cho bác Tư, tim đập thình thịch trong lồng ngực."
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Bác Tư ơi! Cháu đếm kỹ hai lần rồi! Bảy người ngồi trên boong nhưng chỉ có sáu cái bóng... Bà cụ ngồi cuối băng không hề có bóng dưới đèn!"
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Chết tiệt... Sương mù vàng kéo tới nhanh quá rồi! Cháu giữ bình tĩnh, đừng quay đầu nhìn thẳng mặt bà ta, để bác tăng ga lướt qua xoáy nước giữa sông!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "knock_2",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "win_x_pct": 0.5,
+          "win_foot_pct": 0.9,
+          "scale": 0.56,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Cốp... cốp! Ngay khoảnh khắc bác Tư vừa dứt lời, một bàn tay nhăn nheo tái xám đã gõ cửa ngoài khung kính buồng lái! Qua lớp kính mờ hơi nước, bà cụ đội nón lá rách ướt sũng đang áp sát mặt vào ô kính, tay cầm ba nén nhang tắt ngấm."
+        },
+        {
+          "speaker": "ba_nam_ben_pha",
+          "delivery": "ghost",
+          "text": "Chú... phụ... phà... ơi... cho... tôi... xin... một... chiếc... áo... phao... nước... lạnh... quá..."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "knock",
+          "expression": "eerie_smile",
+          "behind_window": true,
+          "wet": true,
+          "win_x_pct": 0.5,
+          "win_foot_pct": 0.9,
+          "scale": 0.58,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiếng gõ cửa ngoài hành lang lại vang lên ba nhịp nặng nề hơn. Lộc liếc xuống mũi dép của bà cụ bên ngoài ô cửa kính... Một vệt bùn sông đặc quánh màu xám ngoét đang rỉ ra từ gót chân bà ta, dính bết lên sàn thép!"
+        },
+        {
+          "speaker": "loc",
+          "delivery": "whisper_eerie",
+          "text": "Bác Tư... dấu bùn sông! Bà ta không nhỏ nước lã... đôi dép đó kéo toàn bùn đáy sông lên sàn tàu rồi!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "ferry_open_deck",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "reach",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.4,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Động cơ phà bỗng khựng lại một nhịp giữa dòng xoáy, sợi dây giật chuông đồng trên boong lắc lư kêu leng keng. Lộc bước ra boong kiểm tra sáu vị khách còn lại... nhưng tất cả họ dường như đều cúi gằm mặt bất động trước lớp sương vàng dày đặc. Khi anh rọi đèn vào tủ đựng áo phao màu cam sát lan can, cánh tủ đã bị ai cạy mở từ lúc nào... và trên nền thép ngay trước tủ in hằn một hàng dấu dép đầy bùn sông đặc quánh."
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Không được chạm vào chuông... Tuyệt đối không giật chuông đồng hai tiếng giữa sương mù! Mà sao máy phà tự nhiên yếu hẳn thế này?! Ai đó vừa tới gần tủ áo phao sao?!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "ferry_open_deck",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "point",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Đột ngột bà Năm xuất hiện ngay cạnh tủ áo phao ướt nước, đôi tay xanh xao giơ thẳng về phía chiếc áo phao gần nhất. Mùi bùn thối nồng nặc bốc lên khiến Lộc buồn nôn... Anh sững sờ nhận ra dưới ánh đèn cao áp, ngay cả khi bà ta giơ tay tới sát mặt anh, sàn thép vẫn trống trơn không hề có lấy một vệt bóng!"
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Xin lỗi bà... Cháu không thể đưa áo phao cho bà được! Chân bà toàn bùn đáy sông... Bà không phải người trên bến hôm nay!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "ferry_cabin_door",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "none",
+      "door_open": "closed",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "tremble",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "RẦM! RẦM! RẦM! Từ bên dưới cánh cửa sắt gài chốt dẫn xuống hầm máy, tiếng đập cửa dội lên liên hồi cùng tiếng nước đáy xối ào ạt như có ai bị nhốt dưới khoang đang cuống cuồng cào cấu đòi trèo lên!"
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Có... có người kẹt dưới hầm máy sao?! Không... bác Tư dặn nước đáy gõ lên thì không được mở chốt cửa hầm!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "ferry_engine_desk",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "none",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Tư lao xuống phòng điều khiển máy chính để chỉnh van nhiên liệu. Đúng lúc ấy, bộ đàm trên bàn kỹ thuật lại rít lên một đoạn băng ghi âm rè rè như phát từ hai mươi tám năm trước."
+        },
+        {
+          "speaker": "bo_dam_song",
+          "delivery": "radio_static",
+          "text": "...Rẹt... Tin khẩn tháng mười một năm một nghìn chín trăm chín mươi tám... Phà Sông Đục số hai lật nghiêng trong sương mù 1 giờ sáng... vớt được sáu thi thể... còn một hành khách kẹt dưới hầm đáy chưa tìm thấy..."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "ferry_engine_desk",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "none",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "reach",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Lộc giật tung ngăn kéo bàn máy. Bên dưới lớp dầu mỡ là cuốn Sổ Bến Năm 1998 đã sờn mép, ghi dòng mực đỏ nhòe: BẢY NGƯỜI LÊN PHÀ · CHỈ SÁU BÓNG TRỞ VỀ! Và tên thuyền trưởng ký bên dưới trang sổ chính là bác Tư!"
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Bác Tư! Năm chín tám chính bác là người lái chuyến phà chìm đó phải không?! Tại sao người thứ bảy lại bị nhốt chết dưới hầm máy?!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "ferry_engine_desk",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "none",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Phải... là bác! Đêm sương năm chín tám, nước tràn nhanh quá... khi sáu người khác đã nhảy lên bờ, chỉ còn bà Năm bán hương xuống khoang lấy hàng bị kẹt bên dưới. Bác hoảng loạn tưởng hầm sắp nổ nên gạt thanh sắt khóa chặt cửa hầm để cứu thân phà!"
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Vậy suốt bao nhiêu năm qua... bà ấy vẫn đi theo chuyến phà 1 giờ sáng để đòi lại cái bóng thứ bảy bị bỏ quên dưới đáy sông?!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "ferry_cabin_door",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "none",
+      "door_open": "opening",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "point",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chưa dứt câu, một luồng ánh sáng đỏ rực bùng lên dọc hành lang sắt! Thanh chốt cửa hầm máy tự bật tung trước áp lực nước lạnh từ bên dưới, cánh cửa thép nặng trịch từ từ hé mở dẫn thẳng xuống cầu thang tối đen!"
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "urgent",
+          "text": "Chết rồi! Chốt cửa bung ra mất rồi! Lộc ơi lùi lại, đừng nhìn xuống cầu thang hầm máy!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "ferry_lower_hull",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "bulb_broken": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Nước sông đục ngầu tràn lên ngập mắt cá chân trong khoang hầm dưới tối om. Bóng đèn trần nổ tách rồi tắt lịm. Giữa màn nước lênh láng, bà Năm đứng im lìm bên vách thép đầy bùn, trên tay cầm ba nén nhang ướt nước nhưng đầu nhang lại đỏ rực như than!"
+        },
+        {
+          "speaker": "ba_nam_ben_pha",
+          "delivery": "ghost",
+          "text": "Tư... ơi... Bảy... người... lên... phà... Sao... ông... chỉ... trả... sáu... bóng... Còn... một... bóng... phải... ở... lại... dưới... hầm... với... tôi..."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "ferry_lower_hull",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "walk",
+          "expression": "stern",
+          "wet": true,
+          "x_start_pct": 0.44,
+          "x_end_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "reach",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Tư đẩy Lộc lùi ngược lên bậc thang, một mình bước xuống làn nước lạnh ngập ống chân để đối diện với hồn ma năm cũ."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Bà Năm ơi... thằng Lộc nó vô tội! Năm đó là tôi sai, tôi khóa nhầm cửa hầm khiến bà không kịp thoát ra... Nếu cần một người ở lại nghe lời xin lỗi, tôi chịu trách nhiệm với bà!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "ferry_open_deck",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "point",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trên boong phà ngoài trời, tia chớp xanh rạch ngang màn sương vàng kèm tiếng sấm nổ rền chuyển cả mặt sông! Con phà nghiêng hẳn sang mạn trái, nước đục tạt ướt sũng lên mặt boong thép trơn trượt. Sáu vị khách kia đồng loạt ngẩng đầu dậy trong im lặng, mắt ai nấy dại đi vì kinh hãi trước xoáy nước đen ngòm sát mạn tàu."
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Không được đâu bác Tư ơi! Sắp đâm vào bãi cạn giữa sông rồi! Lên giữ lái đi bác!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "look_around",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Lộc chạy vọt lên buồng lái nắm chặt bánh lái đang tự xoay lắc dữ dội giữa cơn giông, mắt trừng trừng nhìn xuyên màn mưa mờ mịt ngoài khung kính. Trong ánh chớp lóe xanh lét phản chiếu mặt sông đục, anh thấy vô số bong bóng bùn sủi lên quanh thân phà... nhưng con tàu vẫn cứ chòng chành không chịu tiến tới!"
+        },
+        {
+          "speaker": "loc",
+          "delivery": "urgent",
+          "text": "Bác Tư ơi... bánh lái nặng như có cả trăm bàn tay níu lại dưới đáy sông! Cháu không xoay nổi nữa rồi!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "ferry_lower_hull",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.5,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Bà Năm bỗng hạ ba nén nhang xuống, đôi mắt đục ngầu nhìn vào bức vách sắt nơi khắc một dòng tên mờ nhòe bằng móng tay năm xưa. Bà ta không hề muốn kéo bác Tư chết chìm... mà chỉ cần người còn sống đưa hài cốt bà rời khỏi lớp bùn dưới hầm đáy này!"
+        },
+        {
+          "speaker": "ba_nam_ben_pha",
+          "delivery": "whisper_eerie",
+          "text": "Tôi... không... cần... mạng... ông... Chỉ... xin... đưa... tôi... lên... bờ... đừng... bỏ... mặc... dưới... bùn... nữa..."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "ferry_cabin_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "none",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.44,
+          "x_end_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "reach",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Tư bàng hoàng hiểu ra tất cả. Năm đó trục vớt phà cũ xong, người ta đem phần thân máy dưới sửa lại làm con phà sắt mới này mà không ai hay bên trong khoang kín đáy tàu vẫn còn di vật của người xấu số."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "stern",
+          "text": "Lộc! Giúp bác cài chặt cửa hầm lại một lát... Đợi phà cập bờ bên kia an toàn, bác sẽ đích thân gọi đội trục vớt mở đáy khoang đưa bà Năm lên hương khói đàng hoàng!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "reach",
+          "expression": "stern",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Tư lao trở lại buồng lái, gạt cần đẩy hết công suất chân vịt. Khi mũi đèn pha xuyên qua lớp sương vàng chiếu thấy cọc tiêu bến bờ Bắc... bác Tư chỉ giật sợi dây chuông đồng đúng một tiếng vang rền, tuyệt đối không giật thêm tiếng thứ hai!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "ferry_engine_desk",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "none",
+      "clue_revealed": true,
+      "radio_battery_out": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.54,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trên bàn điều khiển, đèn báo pin của máy bộ đàm nhấp nháy đỏ rồi tắt phụt hoàn toàn. Lộc ôm chặt cuốn sổ bến năm 1998 vào ngực, nghe tiếng máy nổ rền vang đưa con phà thoát khỏi dòng nước xoáy."
+        },
+        {
+          "speaker": "loc",
+          "delivery": "conversational",
+          "text": "Qua được khúc xoáy rồi... Sắp chạm bến bờ Bắc rồi bà Năm ơi... Cháu hứa sáng mai sẽ thắp nhang đưa bà lên bờ sạch sẽ!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "ferry_open_deck",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "look_around",
+          "expression": "relieved",
+          "wet": true,
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_nam_ben_pha",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Mười phút sau, mũi sắt của con phà chạm êm vào cầu dốc bờ Bắc. Sáu vị khách đi chợ đêm lặng lẽ dắt xe xuống bến như vừa tỉnh dậy sau cơn mê dài. Riêng trên băng ghế cuối cùng, bóng dáng bà cụ đội nón lá vẫn ngồi yên lặng."
+        },
+        {
+          "speaker": "ba_nam_ben_pha",
+          "delivery": "whisper_eerie",
+          "text": "Nhớ... lời... hứa... nhé... hai... chú... cháu..."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "ferry_muddy_pier",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        },
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Khi Lộc chớp mắt nhìn lại băng ghế lần nữa, bà Năm đã tan vào làn sương sớm, chỉ còn lại chiếc nón lá cũ sũng bùn sông và ba nén nhang chưa kịp tàn nằm ngay ngắn trên mặt thép."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "conversational",
+          "text": "Xong đêm nay rồi Lộc ạ. Sáng mai trời vừa hửng, hai bác cháu mình giữ đúng lời hứa mở khoang đáy ra kiểm tra."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "ferry_lower_hull",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "look_around",
+          "expression": "sigh_closed",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sáu giờ sáng, đội kỹ thuật bến phà cùng công an địa phương đã tháo dỡ tấm vách ngăn khoang đáy cũ kỹ dưới hầm máy. Bên dưới lớp bùn lắng lâu năm... họ thực sự tìm thấy một chiếc vòng tay bạc, mảnh vải áo bà ba mục nát và bộ hài cốt bị kẹt suốt từ năm một nghìn chín trăm chín mươi tám."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "ferry_dawn_riverbank",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh bình minh hồng nhạt trải dài trên triền đê Sông Đục, xua tan thứ sương vàng âm u ám ảnh suốt đêm qua. Sau khi hoàn tất thủ tục bàn giao để gia đình đưa nạn nhân về an táng đàng hoàng, bác Tư cũng nộp đơn xin nghỉ hưu."
+        },
+        {
+          "speaker": "bac_tu_lai_pha",
+          "delivery": "conversational",
+          "text": "Nợ lòng gần ba chục năm coi như trả xong rồi cháu ạ. Từ nay bến phà chỉ chạy đến mười giờ tối thôi... đừng bao giờ mở lại chuyến 1 giờ sáng nữa."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "ferry_engine_desk",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "clue_revealed": false,
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "loc",
+          "delivery": "conversational",
+          "text": "Ngày thu dọn ba lô rời khỏi phòng máy... tôi vẫn giữ lại bức ảnh chụp trang sổ bến năm chín tám làm lời nhắc nhở cho chính mình. Đừng bao giờ xem thường những quy tắc truyền miệng của người đi sông lâu năm."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "look_around",
+          "expression": "neutral",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nhìn qua ô cửa kính buồng lái lần cuối, mặt sông buổi sáng lặng sóng đến lạ thường. Không còn tiếng gõ kính, không còn dấu bùn sông vương vãi trên sàn thép."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "ferry_cabin_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "door_open": "closed",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.42,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa sắt hầm máy giờ đã được hàn kín thay mới hoàn toàn. Lộc gật đầu chào con tàu sắt cũ kỹ rồi bước dần lên cầu thang ra boong ngoài."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "ferry_open_deck",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.44,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "loc",
+          "delivery": "conversational",
+          "text": "Đứng trên boong phà ngập nắng sớm, tôi mới thấy rõ tất cả bóng của lan can và trụ đèn đổ dài ngay ngắn trên mặt sàn... không thiếu một cái bóng nào."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "ferry_muddy_pier",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "walk",
+          "expression": "neutral",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tạm biệt bến phà Sông Đục, Lộc rảo bước lên con đường đất đỏ ven sông để về lại thành phố tìm một công việc mới trên đất liền."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "ferry_dawn_riverbank",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_tu_lai_pha",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.42,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bác Tư vẫn nán lại bên bờ sông thắp thêm tuần nhang nhỏ ngay chỗ cọc neo bến cũ. Dù con tàu thép sắp bị đưa đi tháo dỡ, ký ức về đêm sương vàng năm ấy chắc chắn sẽ theo hai bác cháu suốt cả cuộc đời."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "ferry_open_deck",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Ấy vậy mà cánh lái xe đường dài chạy ngang bến Sông Đục vào những đêm mưa mù vẫn kể rằng... thi thoảng đúng 1 giờ sáng, họ vẫn thấy thấp thoáng một con phà sắt không đèn pha lặng lẽ tách bến ra giữa dòng nước đục."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "ferry_wheelhouse_window",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nếu một đêm khuya nào đó bạn phải qua phà sông lớn khi sương vàng giăng kín mặt nước... hãy nhớ đừng bao giờ ngồi yên mà không nhìn xuống mặt sàn dưới chân mình."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "ferry_lower_hull",
+      "camera_shot": "closeup_center",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Nếu nghe tiếng nước đáy gõ cộp cộp dưới hầm máy... hay thấy đôi dép của người bên cạnh kéo theo vệt bùn sông đặc quánh không tan trong mưa..."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "ferry_dawn_riverbank",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "loc",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.54,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "loc",
+          "delivery": "whisper_eerie",
+          "text": "Hãy thử đếm lại số người đang ngồi trên boong và số cái bóng đổ dưới ánh đèn vàng... Nếu có bảy người mà chỉ thấy sáu cái bóng... xin đừng bao giờ quay đầu hỏi người ngồi ghế cuối xem họ có lạnh không!"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "ferry_muddy_pier",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bởi vì dòng sông đục kia vẫn luôn ghi nhớ từng cái tên đã từng bước lên chuyến phà cuối đêm... và đôi khi, chuyến phà cũ chỉ đang chờ đủ người để nhổ neo sang bờ bên kia."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "ferry_dawn_riverbank",
+      "camera_shot": "closeup_center",
+      "transition": "dip_black",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.3,
+      "tail_pause": 0.7,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Cảm ơn bạn đã đồng hành cùng câu chuyện đêm nay tại Bến Phà Sông Đục. Hãy cẩn thận trong những chuyến đi khuya qua sông vắng... và hẹn gặp lại bạn trong tập tiếp theo!"
+        }
+      ]
+    }
+  ]
+}

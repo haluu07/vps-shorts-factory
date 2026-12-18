@@ -1,14 +1,17 @@
 /**
- * Multi-layer 2.5D Parallax Vietnamese Horror Environments (@truyenkydi Style)
- * 6 distinct environments: graveyard_shack, interior_beam, village_bamboo_road,
- * foggy_alley, boarding_hallway, night_bedroom.
+ * Multi-layer 2D/2.5D Flat-Vector Vietnamese Horror Environments (v9 Studio Engine)
+ * Delegates 10 bespoke story themes (70 envs) cleanly to ./themed_scenes_2d.mjs.
  */
 
-/**
- * Multi-layer 2D/2.5D Flat-Vector Vietnamese Horror Environments (v8 Studio Engine)
- * 13 rich watchtower & mountain pass scenes with strict floor grounding,
- * animated weather (rain, puddles, lightning), window clipping, opening doors, and desk occlusion.
- */
+import {
+  THEMED_ENVIRONMENTS,
+  THEMED_INTERIOR_ENVS,
+  getThemedLayoutSpec,
+  getThemedRimColor,
+  drawThemedTitleSkyline,
+  drawThemedExteriorBehindWindow,
+  drawThemedBackground,
+} from "./themed_scenes_2d.mjs";
 
 export const VALID_ENVIRONMENTS = new Set([
   "intro_title_card",
@@ -38,6 +41,17 @@ export const VALID_ENVIRONMENTS = new Set([
   "foggy_alley",
   "boarding_hallway",
   "night_bedroom",
+  // 10 bespoke isolated themes (70 additional envs)
+  "weigh_highway_night", "weigh_scale_pad", "weigh_booth_window", "weigh_booth_entry", "weigh_control_console", "weigh_truck_cargo", "weigh_dawn_highway",
+  "laundry_rainy_street", "laundry_glass_front", "laundry_door_entry", "laundry_washer_row", "laundry_folding_counter", "laundry_back_boiler", "laundry_dawn_street",
+  "b4_ramp_entrance", "b4_guard_booth_window", "b4_barrier_gate", "b4_pillar_corridor", "b4_elevator_lobby", "b4_phantom_level_b5", "b4_dawn_courtyard",
+  "flower_market_rain", "coldroom_viewport", "coldroom_heavy_door", "coldroom_aisle_shelves", "coldroom_packing_desk", "coldroom_deep_freezer", "flower_market_dawn",
+  "pool_rainy_entrance", "pool_office_window", "pool_locker_door", "pool_lane_six", "pool_pump_console", "pool_deep_drain", "pool_dawn_deck",
+  "cinema_rainy_marquee", "cinema_projection_glass", "cinema_auditorium_door", "cinema_red_seats", "cinema_projector_room", "cinema_cursed_screen", "cinema_dawn_lobby",
+  "workshop_alley_rain", "workshop_glass_partition", "workshop_roller_door", "workshop_mannequin_floor", "workshop_sculpt_table", "workshop_storage_attic", "workshop_dawn_yard",
+  "lighthouse_cliff_sea", "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave", "lighthouse_dawn_ocean",
+  "barber_foggy_alley", "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom", "barber_dawn_alley",
+  "ferry_muddy_pier", "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_open_deck", "ferry_engine_desk", "ferry_lower_hull", "ferry_dawn_riverbank",
 ]);
 
 function _clamp01(x) {
@@ -55,6 +69,7 @@ function _normalizeEnv(env) {
 
 function _isInteriorEnv(env) {
   const e = _normalizeEnv(env);
+  if (THEMED_INTERIOR_ENVS.has(e)) return true;
   return (
     e === "window_peek_inside" ||
     e === "door_opening_entry" ||
@@ -76,6 +91,7 @@ function _isInteriorEnv(env) {
 
 export function getSceneLayoutSpec(sceneSpec, W, H, cam = { x: 0, y: 0 }) {
   const env = _normalizeEnv(sceneSpec && sceneSpec.environment);
+  if (THEMED_ENVIRONMENTS.has(env)) return getThemedLayoutSpec(env, W, H, cam);
   const px = cam ? cam.x : 0;
   if (env === "intro_title_card") {
     return { env, footY: H * 0.86, behindDesk: false, windowRect: null, isTitleCard: true };
@@ -115,6 +131,7 @@ export function getSceneRimColor(sceneSpec) {
     return "rgba(255, 78, 78, 0.58)";
   }
   const env = _normalizeEnv(sceneSpec && sceneSpec.environment);
+  if (THEMED_ENVIRONMENTS.has(env)) return getThemedRimColor(env, Boolean(sceneSpec && sceneSpec.crimson_twist));
   if (env === "exterior_porch_rain" || env === "rainy_station_platform" || env === "station_ticket_hall") {
     return "rgba(182, 214, 246, 0.48)";
   }
@@ -877,6 +894,8 @@ function _drawIntroTitleCard(ctx, W, H, sceneSpec, cam, t, p) {
     hb.addColorStop(0, "rgba(255, 228, 150, 0.55)"); hb.addColorStop(1, "rgba(255, 228, 150, 0)");
     ctx.fillStyle = hb;
     ctx.beginPath(); ctx.moveTo(lx, by - 16); ctx.lineTo(lx - 260, by - 54); ctx.lineTo(lx - 260, by + 24); ctx.closePath(); ctx.fill();
+  } else if (sceneSpec && sceneSpec.title_theme && sceneSpec.title_theme !== "watchtower") {
+    drawThemedTitleSkyline(ctx, W, H, sceneSpec.title_theme, cam, t);
   } else {
     // Watchtower mountain ridges & pine skyline
     ctx.fillStyle = "#0e1720";
@@ -1163,6 +1182,10 @@ export function drawSceneExteriorBehindWindow(ctx, W, H, sceneSpec, cam, t) {
   if (!layout.windowRect) return;
   const { x, y, w, h } = layout.windowRect;
   const crimson = Boolean(sceneSpec.crimson_twist);
+  if (THEMED_ENVIRONMENTS.has(layout.env)) {
+    drawThemedExteriorBehindWindow(ctx, W, H, layout.env, layout.windowRect, cam, t, crimson);
+    return;
+  }
   if (layout.env === "train_carriage_interior") {
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
@@ -2328,6 +2351,10 @@ function _drawDawnCoastalStation(ctx, W, H, cam, t) {
 export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t, p = 0.5) {
   const env = _normalizeEnv(sceneSpec.environment);
   const crimson = Boolean(sceneSpec.crimson_twist);
+  if (THEMED_ENVIRONMENTS.has(env)) {
+    drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p);
+    return;
+  }
   if (env === "intro_title_card") _drawIntroTitleCard(ctx, W, H, sceneSpec, cam, t, p);
   else if (env === "misty_pine_pass") _drawMistyPinePass(ctx, W, H, cam, t, sceneSpec);
   else if (env === "exterior_porch_rain") _drawExteriorPorchRain(ctx, W, H, cam, t, crimson);

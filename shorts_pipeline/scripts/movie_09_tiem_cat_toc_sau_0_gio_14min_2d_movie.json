@@ -1,0 +1,1573 @@
+{
+  "title": "Tiệm Cắt Tóc Gội Đầu Sau 0 Giờ — Người Khách Ngồi Ghế Số 1 Không Có Gáy",
+  "story_theme": "midnight_barbershop",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiện Minh",
+  "output_file": "output/movie_09_tiem_cat_toc_sau_0_gio_14min_2d.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator",
+      "char_id": "cuong"
+    },
+    "cuong": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "cuong"
+    },
+    "ong_sang_tho": {
+      "voice": "Quốc Tuấn",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "ong_sang_tho"
+    },
+    "co_nhan_khach": {
+      "voice": "Quỳnh Anh",
+      "fx": "ghost",
+      "delivery": "whisper_eerie",
+      "char_id": "co_nhan_khach"
+    },
+    "radio_tiem_toc": {
+      "voice": "Minh Đức",
+      "fx": "radio_static",
+      "delivery": "radio_static",
+      "char_id": "cuong"
+    }
+  },
+  "characters": {
+    "cuong": {
+      "name": "Cường",
+      "skin": "#d1aa92",
+      "eye_color": "#261c16",
+      "hair_color": "#181820",
+      "hair_style": "slick_short",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#22262e",
+      "inner_color": "#d4cfc6",
+      "accent_color": "#15181e",
+      "face_features": [
+        "stubble",
+        "glasses"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "ong_sang_tho": {
+      "name": "Ông Sáng",
+      "skin": "#b38c74",
+      "eye_color": "#241b16",
+      "hair_color": "#6f747d",
+      "hair_style": "buzz_grey",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#4a3228",
+      "inner_color": "#261a15",
+      "accent_color": "#b89648",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "cane",
+      "scale": 1.03
+    },
+    "co_nhan_khach": {
+      "name": "Cô Nhàn",
+      "skin": "#a3abb4",
+      "eye_color": "#1c222a",
+      "hair_color": "#101218",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#6e2a30",
+      "inner_color": "#291418",
+      "accent_color": "#c9bdb5",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "umbrella",
+      "scale": 0.96
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "barber_foggy_alley",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Trong con hẻm cụt ẩm mốc giữa phố cũ... có một tiệm cắt tóc gội đầu nhỏ xíu chỉ sáng đèn sau đúng 0 giờ 15 phút đêm! Dù cầu dao tổng đã ngắt... trụ đèn ba màu đỏ trắng xanh ngoài cửa vẫn tự quay tít trong mưa gió. Người thợ đêm nào nhận tiệm cũng phải nhớ ba điều cấm kỵ: không kéo ngăn dưới cùng tủ tông-đơ sau nửa đêm... không quét mớ tóc đen tự cuộn về lỗ thoát nước phòng gội... và tuyệt đối không chạm vào dao cạo khi trụ đèn xoay ngược chiều!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "midnight_barbershop",
+      "title_eyebrow": "CHUYỆN KINH DỊ ĐÊM KHUYA  ·  HẺM CỤT PHỐ CŨ",
+      "title_main": "TIỆM CẮT TÓC SAU 0 GIỜ",
+      "title_sub": "NGƯỜI KHÁCH NGỒI GHẾ SỐ 1 KHÔNG CÓ GÁY",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiệm Cắt Tóc Gội Đầu Sau 0 Giờ — Người Khách Ngồi Ghế Số Một Không Có Gáy. Lời kể rùng rợn của anh thợ trẻ sống ngay trên căn gác xép phía sau tấm gương cũ."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "barber_foggy_alley",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "walk",
+          "expression": "tired",
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cuong",
+          "delivery": "conversational",
+          "text": "Tôi tên Cường, hai mươi sáu tuổi, làm nghề cắt tóc vỉa hè suốt bốn năm mới gom đủ tiền thuê lại mặt bằng rẻ bèo cuối con hẻm này. Chủ nhà cho ở luôn căn gác xép phía trên tiệm... tiền thuê chỉ bằng một phần ba giá thị trường. Lúc đầu tôi mừng húm... đâu có ngờ bảng hiệu Tiệm Tóc Sau 0 Giờ lại gắn chặt với một lời nguyền không bao giờ tắt điện!"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "barber_glass_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_sang_tho",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đêm đầu tiên nhận chìa khóa, cửa kính ra hẻm rít lên một tiếng khô khốc như có cát kẹt dưới bản lề. Ông Sáng — người thợ già làm ở đây suốt ba chục năm — đứng đợi sẵn bên trong với cây ba-toong gỗ đen bóng."
+        },
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Cậu Cường nghe kỹ đây. Tiệm này ban ngày cắt cho bà con lối xóm... nhưng đúng mười một giờ rưỡi đêm phải khóa cửa kính lại, kéo rèm, đi ngủ trên gác. Tuyệt đối đừng có ngứa tay tháo cầu dao trụ đèn ngoài cửa!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "over_shoulder",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "skeptical",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_sang_tho",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cuong",
+          "delivery": "conversational",
+          "text": "Ủa chú Sáng... sao ghế số một bọc da đỏ sờn hết rồi mà chú vẫn kê thẳng chính diện gương lớn thế? Không quay lệch ra hướng cửa cho thoáng à chú?"
+        },
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Đừng động vào vị trí ghế số một! Gương này soi thẳng lưng người ngồi... để thợ nhìn rõ gáy khách mà đưa tông-đơ. Nếu thấy ai ngồi sẵn ở đó sau 0 giờ mà trong gương không thấy gáy... cậu phải cúi mặt xuống ngay lập tức!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "point",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        },
+        {
+          "char_id": "cuong",
+          "action": "lean_in",
+          "expression": "skeptical",
+          "x_pct": 0.30,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông Sáng chống gậy gõ nhẹ lên mặt tủ gỗ chứa tông-đơ và lược chải. Ngăn kéo trên cùng sạch bóng, nhưng ngăn dưới cùng được chốt bằng một ổ khóa đồng nhỏ xỉn màu."
+        },
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Nghe ba điều cấm kỵ này mà giữ mạng... Một là sau 0 giờ tuyệt đối không kéo ngăn dưới cùng tủ tông-đơ. Hai là thấy tóc đen dưới sàn tự cuộn về lỗ thoát nước phòng gội... thì mặc xác nó, cấm cầm chổi quét!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "barber_dark_backroom",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "worried",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_sang_tho",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Còn điều thứ ba... quan trọng nhất: khi trụ đèn ngoài hẻm xoay ngược chiều kim đồng hồ, tay cậu không được chạm vào con dao cạo đặt trên khay inox! Giờ tôi về đây... sáng mai ghé xem cậu còn bình an không."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Mùi dầu gió pha mùi nước cống ẩm từ phòng gội phía sau bốc lên lành lạnh. Cường cười gượng tiễn ông lão ra ngõ, bụng thầm nghĩ chắc người già hay mê tín chuyện nghề."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "barber_foggy_alley",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.3,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "x_pct": 0.36,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ba đêm đầu trôi qua yên ả đến mức Cường suýt quên bẵng lời dặn. Nhưng đến đêm thứ tư... trời đổ mưa rào tầm tã khiến con hẻm cụt ngập sương mù trắng xóa. Áo Cường ướt sũng khi anh chạy vội từ đầu hẻm về tiệm kéo cửa xếp, tiếng sấm nổ rền vang trên mái tôn."
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "conversational",
+          "text": "Mưa gió kiểu này chắc tốn điện lắm đây... Để tắt phứt cầu dao trụ đèn ngoài cửa cho đỡ chập cháy, sáng mai bật lại!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "barber_shop_window",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cường gạt hẳn cầu dao tổng xuống nấc tắt, tóc tai vẫn còn nhỏ nước ròng ròng. Nhưng đúng khoảnh khắc đồng hồ treo tường điểm 0 giờ 15 phút... một vệt sáng đỏ trắng xanh từ bên ngoài cửa sổ bất ngờ hắt ngược vào tường tiệm!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Cái quái gì vậy? Cầu dao gạt xuống hết rồi mà... sao trụ đèn ngoài hẻm lại tự bật sáng trưng lên thế kia?!"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "none",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cùng lúc đó, chiếc đài AM cũ kỹ nằm cạnh hộc tủ tông-đơ bỗng rè rè tự mở máy dù núm vặn đang ở vị trí tắt."
+        },
+        {
+          "speaker": "radio_tiem_toc",
+          "delivery": "radio_static",
+          "text": "...Rẹt... Bản tin đêm khuya năm một nghìn chín trăm chín mươi tư... hẻm số mười bốn phát hiện cửa tiệm tóc khóa trái từ bên trong... không tìm thấy thợ... chỉ còn... rẹt... một vị khách ngồi nguyên trên ghế số một..."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "barber_foggy_alley",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "tremble",
+          "expression": "worried",
+          "x_pct": 0.50,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Cường hé tấm rèm nhìn ra hiên hẻm. Trụ đèn ba màu không chỉ tự sáng... mà ba dải sọc đỏ trắng xanh đang cuộn xoắn ngược từ dưới lên trên, quay ngược chiều kim đồng hồ kèm tiếng rít kim loại lạnh buốt!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "barber_shop_window",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "knock_2",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "knock",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "wet": true,
+          "win_x_pct": 0.50,
+          "win_foot_pct": 0.90,
+          "scale": 0.56,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cốp... cốp! Tiếng gõ cửa ngoài mặt kính làm Cường giật bắn người. Qua lớp kính lấm tấm nước mưa, một người phụ nữ mặc áo khoác choàng khăn đỏ sẫm, tay cầm chiếc dù cũ ướt đẫm đang đứng sát khung cửa sổ."
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Xin lỗi chị ơi! Quá 0 giờ rồi, tiệm em tắt điện nghỉ làm rồi ạ!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "barber_shop_window",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "knock_3",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "knock",
+          "expression": "eerie_smile",
+          "behind_window": true,
+          "wet": true,
+          "win_x_pct": 0.50,
+          "win_foot_pct": 0.90,
+          "scale": 0.58,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "tremble",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Người phụ nữ không đáp... chỉ gõ thêm ba nhịp đều tăm tắp lên mặt kính lạnh. Dưới ánh đèn xoay ngoài hẻm, nước mưa nhỏ từng giọt đặc quánh xuống mũi giày bà ta, còn nụ cười trên môi lại cong lên cứng đờ đến rợn gáy."
+        },
+        {
+          "speaker": "co_nhan_khach",
+          "delivery": "whisper_eerie",
+          "text": "Đèn... vẫn... đang... xoay... mà... chú... thợ..."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "barber_glass_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "reach",
+          "expression": "worried",
+          "x_pct": 0.42,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Giọng nói mảnh như sợi chỉ lọt qua khe cửa kính đóng kín. Cường đứng chôn chân trước tay nắm cửa. Anh chắc chắn mình đã xoay hai vòng khóa trong... nhưng ổ khóa đồng bỗng tự nhích tách một tiếng."
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Ơ... sao chốt khóa tự trượt ra thế này? Chờ đã... cửa bị kẹt rồi hay có ai đẩy từ ngoài vào?"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "barber_glass_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "tremble",
+          "expression": "shocked",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_nhan_khach",
+          "action": "walk",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa kính ra hẻm tự mở toang trước gió lạnh. Người phụ nữ gập chiếc dù lại, bước vào nhà với bộ đồ ướt sũng... nhưng kỳ lạ thay, dưới đế giày của cô ta không hề in vũng nước bẩn nào trên nền gạch!"
+        },
+        {
+          "speaker": "co_nhan_khach",
+          "delivery": "ghost",
+          "text": "Tôi... chỉ... muốn... sửa... lại... phần... tóc... sau... gáy... một... chút..."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Không đợi Cường đồng ý, cô ta đi thẳng tới chiếc ghế đỏ số một... rồi ngồi xuống ngay ngắn. Vạt áo choàng ướt nước dính sát vào lưng ghế. Cường nuốt nước bọt... nhớ lời ông Sáng dặn không được từ chối khách khi đèn đã xoay."
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "conversational",
+          "text": "Dạ... vậy chị ngồi yên giúp em một lát... em lấy khăn choàng rồi tỉa nhẹ phần đuôi tóc giúp chị nhé."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "none",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_nhan_khach",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Cường vòng ra phía sau ghế số một, giơ chiếc lược nhựa chuẩn bị vén mái tóc bob ướt nước lên để soi phần gáy. Nhưng ngay khi hai tay anh chạm vào lọn tóc lạnh buốt như rong rêu... mắt anh ngước nhìn thẳng vào tấm gương lớn!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Khoan... khoan đã! Tại sao... nhìn từ đằng sau đầu chị ta... lại không thấy gáy đâu cả?!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "none",
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Thứ ẩn dưới lớp tóc đen sau đầu cô ta không phải là làn da cổ hay phần gáy người thường... mà là một khuôn mặt trắng bệch thứ hai đang mở to mắt trừng trừng nhìn thẳng vào Cường trong gương! Cả mặt trước lẫn mặt sau đều là cùng một nụ cười ngoác mang tai!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "none",
+      "bulb_broken": true,
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_nhan_khach",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Á! Cô... cô là cái thứ gì vậy?! Tránh ra!"
+        },
+        {
+          "speaker": "co_nhan_khach",
+          "delivery": "ghost",
+          "text": "Gáy... của... tôi... bị... cắt... mất... rồi... Cậu... có... chiếc... gáy... mới... cho... tôi... mượn... không..."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "barber_dark_backroom",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bulb_broken": true,
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "walk",
+          "expression": "terrified",
+          "x_start_pct": 0.60,
+          "x_end_pct": 0.34,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cường lùi giật lùi thục mạng vào phòng gội đầu tối om phía sau, bóng đèn tuýp trên trần nổ tách một tiếng rồi tắt phụt. Anh bật đèn pin cầm tay rọi xuống nền gạch lạnh ẩm."
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Trời ơi... dưới sàn phòng gội toàn là tóc cắt vụn từ lúc nào... Mà sao đống tóc đen đó lại tự bò ngoằn ngoèo thành từng cuộn về phía lỗ thoát nước kia?!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "barber_dark_backroom",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "none",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "tremble",
+          "expression": "shocked",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Theo bản năng, chân Cường suýt đá vào cây chổi cạnh bồn gội để quét dọn đống tóc đen đang quấn sát cổ chân anh. Nhưng ngay giây cuối cùng... câu dặn của ông Sáng vang lên trong đầu: không được quét mớ tóc tự cuộn về lỗ thoát nước!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "whisper_eerie",
+          "text": "Không quét... tuyệt đối không cầm chổi... Đứng yên... nín thở nhìn đi chỗ khác..."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "none",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "worried",
+          "x_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đợi tiếng sột soạt dưới nền gạch rút hẳn xuống cống, Cường mới rón rén lần ra quầy tủ tông-đơ. Chiếc đài AM trên mặt bàn vẫn rít lên từng hồi nhiễu sóng gay gắt như đang báo hiệu điều gì đó bên dưới."
+        },
+        {
+          "speaker": "radio_tiem_toc",
+          "delivery": "radio_static",
+          "text": "...Rẹt... Hồ sơ lưu trữ năm chín tư... nạn nhân nữ mặc áo khoác đỏ thẫm... thi thể mất dấu vân tay... vết cắt sâu sau gáy... con dao cạo số một được niêm phong trong hộc tủ cuối..."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "none",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "reach",
+          "expression": "shocked",
+          "x_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cường run tay nhìn ổ khóa đồng ở ngăn tủ dưới cùng. Ổ khóa đã bung chốt từ lúc nào không hay! Anh kéo hé ra vài phân: bên trong là cuốn sổ cắt tóc 0 giờ 00 phút đã ố vàng, ghi vỏn vẹn dòng chữ máu khô: KHÁCH KHÔNG CÓ GÁY... cùng một con dao cạo rỉ sét!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Trời đất ơi... tên người ghi trong cuốn sổ này là... Nguyễn Văn Sáng?! Chú Sáng... chú ấy chính là người thợ trực đêm năm đó sao?!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "barber_glass_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.66,
+          "facing": -1
+        },
+        {
+          "char_id": "cuong",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.30,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng lúc tia chớp lóe qua màn mưa ngoài hẻm... cửa kính bật mở! Ông Sáng người ướt sũng nước mưa lảo đảo bước vào, tay nắm chặt cây ba-toong như biết chắc chuyện gì vừa xảy ra."
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Chú Sáng! Cháu thấy cuốn sổ năm chín tư trong ngăn dưới cùng rồi! Người khách ngồi ghế số một không có gáy đó là ai... và năm xưa chú đã làm gì cô ấy?!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "barber_shop_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Cậu kéo ngăn đó ra thật rồi à... Thôi, tôi cũng chẳng giấu nữa. Đêm mưa năm chín tư... cô Nhàn vào tiệm tôi lúc 0 giờ 15 để cạo tóc gáy. Tôi lơ đãng vì say ngủ... trượt tay kéo con dao cạo quá sâu..."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Giọng ông lão run lên giữa tiếng mưa gõ lộp bộp vào khung kính. Ngoài kia, vệt sáng đỏ trắng xanh vẫn xoay ngược đều đặn, hắt bóng cả hai người lên tường tiệm."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "point",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "urgent",
+          "text": "Tôi hoảng quá giấu dao vào ngăn cuối, dội tóc xuống cống phòng gội... rồi suốt ba mươi năm qua không dám đóng hẳn tiệm! Vì hễ không có thợ trực giữ ghế số một, cô Nhàn sẽ tìm ra tận nhà bắt người thế mạng cho cái gáy bị rạch nát của cô ấy!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Chú lừa cháu thuê tiệm này để làm người giữ ghế thay chú sao?! Vậy giờ cô ấy đâu rồi?!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "idle",
+          "expression": "eerie_smile",
+          "wet": true,
+          "x_pct": 0.36,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Ánh đèn trong tiệm bỗng nhuộm một màu đỏ thẫm rợn người! Ngay trên ghế số một, cô Nhàn đã ngồi trở lại tự bao giờ, đầu xoay ngược một trăm tám mươi độ nhìn thẳng về phía hai người thợ!"
+        },
+        {
+          "speaker": "co_nhan_khach",
+          "delivery": "ghost",
+          "text": "Ông... Sáng... quay... lại... rồi... à... Ba... mươi... năm... dao... cạo... vẫn... còn... dính... máu..."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "reach",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "point",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Con dao cạo rỉ sét trong ngăn tủ kéo bật nảy lên như có nam châm hút! Ông Sáng định lao tới chộp lấy con dao để tự kết liễu lời nguyền, nhưng Cường hét lớn giữ chặt tay ông lão lại!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Đừng chạm vào dao cạo chú ơi! Trụ đèn ngoài kia vẫn đang quay ngược chiều! Chú chạm vào lưỡi dao là cả hai chú cháu mình chết tại chỗ luôn đấy!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "barber_dark_backroom",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "bulb_broken": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "walk",
+          "expression": "terrified",
+          "x_start_pct": 0.44,
+          "x_end_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "co_nhan_khach",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Từ lỗ thoát nước trong phòng gội đầu, những búi tóc đen ướt nhẹp trào ngược lên như hàng trăm cánh tay đang trườn tới bủa vây Cường. Cô Nhàn lướt qua khung cửa tối không phát ra một tiếng bước chân."
+        },
+        {
+          "speaker": "co_nhan_khach",
+          "delivery": "whisper_eerie",
+          "text": "Trả... lại... tên... tôi... Trả... lại... tấm... gương... soi... gáy..."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "barber_shop_window",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "x_pct": 0.38,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngoài khung kính, tia chớp xanh giật ngang xé toạc bầu trời hẻm cụt, kèm theo tiếng sấm nổ rền rung chuyển cả mặt sàn gạch. Ông Sáng quỳ sụp xuống trước bệ cửa sổ, nước mắt hòa cùng nước mưa ướt đẫm trên gò má nhăn nheo."
+        },
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Tôi xin lỗi cô Nhàn ơi... Ba mươi năm trước tôi hèn nhát không dám đi đầu thú... để cô nằm lạnh lẽo dưới nền xi-măng phòng gội đến tận bây giờ!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "barber_dark_backroom",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "none",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.50,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Cường khựng lại! Lời thú nhận của ông Sáng vừa dứt, cuộn tóc đen dưới sàn bỗng chỉ thẳng mũi về phía viên gạch lát nứt sát lỗ thoát nước! Hóa ra thi thể năm xưa không hề biến mất khỏi hẻm... mà bị chôn vùi ngay bên dưới bồn gội đầu này!"
+        },
+        {
+          "speaker": "cuong",
+          "delivery": "urgent",
+          "text": "Chú Sáng! Cô ấy không đòi mạng cháu... cô ấy muốn chú thừa nhận chỗ giấu xác dưới nền phòng gội trước khi trời sáng!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "none",
+      "clue_revealed": true,
+      "radio_battery_out": true,
+      "bgm_mood": "tense",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ong_sang_tho",
+          "action": "reach",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Pin của chiếc đài AM bỗng cạn kiệt rồi tắt lịm sau một tiếng bíp dài. Ông Sáng run rẩy lấy chiếc điện thoại bàn cũ, bấm từng số gọi thẳng lên đồn công an phường báo lại tọa độ nền phòng gội của căn nhà."
+        },
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "stern",
+          "text": "Alo... tôi là Nguyễn Văn Sáng... Tôi muốn tự thú về vụ mất tích đêm mưa năm chín tư tại tiệm cắt tóc cuối hẻm mười bốn..."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "idle",
+          "expression": "neutral",
+          "wet": true,
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_sang_tho",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Khoảnh khắc ông Sáng đặt ống nghe xuống, ánh sáng đỏ quái dị trong phòng liền tan biến. Đứng trước ghế số một, cô Nhàn khẽ quay đầu lại... Lần này, trong tấm gương lớn, phần gáy thon gọn dưới mái tóc bob cuối cùng cũng hiện ra nguyên vẹn."
+        },
+        {
+          "speaker": "co_nhan_khach",
+          "delivery": "whisper_eerie",
+          "text": "Cuối cùng... ông cũng nói thật... Đừng để chiếc ghế số một đợi thêm ai nữa..."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "barber_glass_door",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "co_nhan_khach",
+          "action": "walk",
+          "expression": "neutral",
+          "wet": true,
+          "x_start_pct": 0.34,
+          "x_end_pct": 0.62,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bóng dáng trong chiếc áo choàng đỏ sẫm cầm dù bước chậm qua khung cửa kính ra hẻm, hòa tan vào làn sương trắng đục như chưa từng tồn tại. Tiếng rít kim loại của trụ đèn ngoài cửa cũng ngừng bặt ngay giây phút ấy."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "barber_foggy_alley",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.30,
+          "facing": 1
+        },
+        {
+          "char_id": "ong_sang_tho",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai giờ sáng, ánh đèn còi hụ xanh đỏ từ đầu hẻm rọi vào. Ông Sáng lặng lẽ giao cây ba-toong cho Cường giữ làm kỷ niệm, tự nguyện bước ra xe trực ban để giải thoát cho cả quá khứ tội lỗi suốt ba thập kỷ."
+        },
+        {
+          "speaker": "ong_sang_tho",
+          "delivery": "conversational",
+          "text": "Cảm ơn cậu Cường... Nhờ cậu cứng rắn không phá luật, tôi mới kịp tỉnh ngộ. Sáng mai cứ tháo bỏ cái trụ đèn ấy đi nhé."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "barber_mirror_chairs",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "look_around",
+          "expression": "tired",
+          "x_pct": 0.42,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sau đêm kinh hoàng đó, lực lượng chức năng đã đào lớp xi-măng phòng gội và tìm thấy bộ hài cốt vô danh được chôn bên dưới suốt gần ba mươi năm. Căn tiệm nhỏ được trả lại cho chủ đất, không còn ai dám mở cửa sau 0 giờ nữa."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "barber_counter_drawer",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "clue_revealed": false,
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cuong",
+          "delivery": "conversational",
+          "text": "Hôm thu dọn đồ đạc rời khỏi con hẻm... tôi chỉ kịp phủ một tấm vải trắng che kín chiếc gương lớn và đặt khóa mới vào ngăn tủ cuối. Dù mọi chuyện đã sáng tỏ... nhưng thỉnh thoảng đi ngang những tiệm tóc vắng người lúc nửa đêm, sống lưng tôi vẫn lạnh toát."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "barber_shop_window",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nhìn qua khung cửa kính lần cuối, tấm biển Đèn Xoay Tự Bật 0H15 đã được tháo xuống cất vào góc tối. Cường hít một hơi thật sâu, thu hết can đảm bước ra khỏi căn tiệm ám ảnh."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "barber_glass_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "walk",
+          "expression": "neutral",
+          "x_start_pct": 0.34,
+          "x_end_pct": 0.56,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cuong",
+          "delivery": "conversational",
+          "text": "Tôi chuyển sang làm thợ cắt tóc ban ngày ở một khu chợ đông đúc, ồn ào ánh nắng. Không bao giờ nhận ca đêm... và cũng không bao giờ thuê nhà giá rẻ trong hẻm cụt thêm một lần nào nữa."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "barber_dawn_alley",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh bình minh nhạt màu rọi xuống đầu con hẻm nhỏ, xua tan màn sương lạnh lẽo suốt đêm dài. Trụ đèn đỏ trắng xanh trước cửa tiệm cũ giờ đã tắt ngấm, im lìm như một khối nhựa vô tri."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "barber_dark_backroom",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "whisper_eerie",
+          "text": "Thế nhưng... nhiều người dân sống cuối hẻm vẫn kháo nhau một chuyện lạ. Thỉnh thoảng vào những đêm mưa bão mất điện lúc 0 giờ 15 phút... từ phía lỗ thoát nước cũ vẫn vẳng lên tiếng kéo cắt lách cách khô khốc."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "barber_foggy_alley",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nếu một đêm mưa nào đó bạn lạc bước vào con hẻm nhỏ... thấy một tiệm cắt tóc vẫn sáng ánh đèn vàng dù đã quá nửa đêm, hãy dừng chân lại kiểm tra thật kỹ."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "barber_dawn_alley",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "cuong",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cuong",
+          "delivery": "whisper_eerie",
+          "text": "Hãy nhìn trụ đèn ba màu trước cửa... Nếu thấy ba dải sọc đang xoay ngược chiều kim đồng hồ và có bóng người ngồi sẵn trên ghế số một... hãy quay lưng bỏ chạy ngay đừng ngoái lại!"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "barber_dawn_alley",
+      "camera_shot": "closeup_center",
+      "transition": "dip_black",
+      "weather": "none",
+      "bgm_mood": "outro",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.3,
+      "tail_pause": 0.7,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Bởi vì người khách ngồi trong gương kia... biết đâu đang mỉm cười nhìn thẳng vào bạn từ phía sau gáy! Cảm ơn bạn đã lắng nghe câu chuyện đêm nay."
+        }
+      ]
+    }
+  ]
+}

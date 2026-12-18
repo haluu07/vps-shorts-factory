@@ -36,6 +36,16 @@ _INTERIOR_ENV_NAMES = {
     "interior_beam",
     "boarding_hallway",
     "night_bedroom",
+    "weigh_booth_window", "weigh_booth_entry", "weigh_control_console", "weigh_truck_cargo",
+    "laundry_glass_front", "laundry_door_entry", "laundry_washer_row", "laundry_folding_counter", "laundry_back_boiler",
+    "b4_ramp_entrance", "b4_guard_booth_window", "b4_barrier_gate", "b4_pillar_corridor", "b4_elevator_lobby", "b4_phantom_level_b5",
+    "coldroom_viewport", "coldroom_heavy_door", "coldroom_aisle_shelves", "coldroom_packing_desk", "coldroom_deep_freezer",
+    "pool_office_window", "pool_locker_door", "pool_lane_six", "pool_pump_console", "pool_deep_drain",
+    "cinema_projection_glass", "cinema_auditorium_door", "cinema_red_seats", "cinema_projector_room", "cinema_cursed_screen",
+    "workshop_glass_partition", "workshop_roller_door", "workshop_mannequin_floor", "workshop_sculpt_table", "workshop_storage_attic",
+    "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave",
+    "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom",
+    "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_engine_desk", "ferry_lower_hull",
 }
 
 
@@ -160,12 +170,13 @@ def generate_horror_bgm(
     pad = pad_osc * pad_shimmer
     piano_l, piano_r = _generate_horror_piano(n, sample_rate)
 
-    # Build dynamic mood, pad, piano, rain & train ambience envelopes
+    # Build dynamic mood, pad, piano, rain & theme-reactive ambience envelopes
     mood_env = np.full(n, 0.48, dtype=np.float32)
     pad_env = np.zeros(n, dtype=np.float32)
     piano_env = np.full(n, 0.18, dtype=np.float32)
     rain_env = np.zeros(n, dtype=np.float32)
     train_env = np.zeros(n, dtype=np.float32)
+    hum_env = np.zeros(n, dtype=np.float32)
 
     for sc in scene_timeline:
         s_idx = max(0, int(round(sc["start_sec"] * sample_rate)))
@@ -193,11 +204,18 @@ def generate_horror_bgm(
         if env_name.startswith("train_") or env_name == "railway_cliff_storm":
             train_env[s_idx:e_idx] = 0.095 if env_name.startswith("train_") else 0.11
 
+        if env_name.startswith(("coldroom_", "laundry_", "ferry_", "lighthouse_", "pool_")):
+            hum_env[s_idx:e_idx] = 0.075
+
     mood_env = _envelope_smooth(mood_env, 0.55, sample_rate)
     pad_env = _envelope_smooth(pad_env, 0.65, sample_rate)
     piano_env = _envelope_smooth(piano_env, 0.45, sample_rate)
     rain_env = _envelope_smooth(rain_env, 0.45, sample_rate)
     train_env = _envelope_smooth(train_env, 0.50, sample_rate)
+    hum_env = _envelope_smooth(hum_env, 0.55, sample_rate)
+    mech_hum = _smooth_lowpass((0.55 * np.sin(2.0 * np.pi * 64.0 * t) + 0.35 * np.sin(2.0 * np.pi * 128.0 * t)).astype(np.float32), 0.04) * (
+        0.72 + 0.28 * np.sin(2.0 * np.pi * 0.35 * t)
+    )
 
     # Gentle fade-in (0.8s) and outro fade-out (1.4s)
     fade_in_n = min(n, int(0.8 * sample_rate))
@@ -208,24 +226,28 @@ def generate_horror_bgm(
         piano_env[:fade_in_n] *= fade_in
         rain_env[:fade_in_n] *= fade_in
         train_env[:fade_in_n] *= fade_in
+        hum_env[:fade_in_n] *= fade_in
     if fade_out_n > 0:
         fade_out = np.linspace(1.0, 0.0, fade_out_n, dtype=np.float32)
         mood_env[-fade_out_n:] *= fade_out
         piano_env[-fade_out_n:] *= fade_out
         rain_env[-fade_out_n:] *= fade_out
         train_env[-fade_out_n:] *= fade_out
+        hum_env[-fade_out_n:] *= fade_out
 
     left = (
         (0.32 * drone + 0.18 * wind_l + pad * pad_env) * mood_env
         + piano_l * piano_env
         + rain_l * rain_env
         + train_rumble * train_env
+        + mech_hum * hum_env
     )
     right = (
         (0.32 * np.roll(drone, 120) + 0.18 * wind_r + pad * pad_env * 0.92) * mood_env
         + piano_r * piano_env
         + rain_r * rain_env
         + np.roll(train_rumble, 45) * train_env
+        + np.roll(mech_hum, 65) * hum_env
     )
 
     stereo = np.stack([left, right], axis=1).astype(np.float32)

@@ -9,20 +9,20 @@ Hãy viết kịch bản phim hoạt hình kinh dị 2D Việt Nam dạng JSON h
 
 CHỦ ĐỀ TẬP NÀY:
 - Tiêu đề: [Ví dụ: Ngôi Nhà Trọ Cuối Hẻm Số 13 — Quy Tắc Tầng Thượng]
-- Bối cảnh chính: [Chọn 1 chủ đề `"story_theme": "watchtower"` hoặc `"railway"` — TUYỆT ĐỐI KHÔNG trộn chéo bối cảnh giữa 2 chủ đề]
-- Nhân vật (3–4 người, đa vùng miền VieNeu giàu cảm xúc, phải khác ngoại hình tập trước):
-  1. Nhân vật chính (giọng nam trẻ tự nhiên "Adam bựa", fx "young_male")
-  2. Người lớn tuổi nắm bí mật (giọng nam truyền cảm/trầm "Thanh Bình" hoặc giọng Trung "Quang Sơn", fx "elder_male")
-  3. Khách lạ / nạn nhân (giọng nữ kể chuyện "Mỹ Duyên" hoặc "Quỳnh Anh", fx "female")
-  4. Thực thể bí ẩn (giọng ma mị "Ngọc Trân" hoặc "Quỳnh Anh", fx "ghost")
-  5. Người dẫn chuyện ("Thiện Minh", fx "narrator") và giọng loa/radio ("Minh Đức", fx "radio_static")
+- Bối cảnh chính: [Chọn 1 chủ đề `"story_theme"` riêng biệt — TUYỆT ĐỐI KHÔNG trộn chéo bối cảnh giữa các chủ đề]
+- Nhân vật (3–4 người, chỉ dùng giọng Bắc/Nam kể chuyện cuốn, dễ nghe toàn quốc — CẤM dùng giọng Trung khó nghe như Quang Sơn / Ngọc Trân):
+  1. Nhân vật chính (Nam trẻ: "Adam bựa", "Hải Đăng", "Phạm Tuyên", "Adam" | Nữ trẻ: "Quỳnh Anh", "Mỹ Duyên", "Ngọc Linh")
+  2. Người lớn tuổi nắm bí mật (giọng nam truyền cảm/trầm: "Thanh Bình", "Thiền Tâm Đức", "Thái Sơn", "Xuân Vĩnh", "Quốc Tuấn")
+  3. Khách lạ / nạn nhân (nữ kể chuyện cuốn: "Mỹ Duyên", "Quỳnh Anh", "Ngọc Linh", "Kim Thanh", "Thục Đoan", "Ngọc Huyền", "Đoan Trang")
+  4. Thực thể bí ẩn ("Trúc Ly", "Ngọc Linh", "Quỳnh Anh", "Đức Trí", fx "ghost")
+  5. Người dẫn chuyện ("Thiện Minh", "Đức Trí", "Thanh Bình", fx "narrator") và giọng loa/radio ("Minh Đức", "Mai Anh", fx "radio_static")
   (Mẹo pro: thả file WAV 3–8 giây đặt tên `shorts_pipeline/voices/<speaker>.wav` như `minh.wav`, `co_lan.wav` để VieNeu tự động clone giọng thật siêu mượt!)
 
 QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. THÔNG SỐ & CÔ LẬP CHỦ ĐỀ (THEME ISOLATION):
-   - Khai báo `"story_theme": "railway"` (nếu phim tàu/ga) hoặc `"watchtower"` (nếu phim trạm gác đèo). QA Linter sẽ BÁO LỖI ngay nếu tập `"railway"` dùng nhầm bối cảnh nhà gỗ/rừng thông của tập trạm gác (ví dụ `guard_post_*`, `mountain_ravine_storm`).
+   - Khai báo `"story_theme"` chuẩn theo chủ đề phim (`watchtower`, `railway`, `weigh_station`, `laundromat_24h`, `basement_b4`, `cold_flower_vault`, `night_swimming_pool`, `midnight_cinema`, `mannequin_workshop`, `black_rock_lighthouse`, `midnight_barbershop`, `foggy_river_ferry`). QA Linter sẽ BÁO LỖI ngay nếu trộn chéo bối cảnh giữa các tập.
    - `"fps": 24`, `"aspect_ratio": "16:9"`, `"tts_engine": "vieneu"`, `"tts_tempo": 0.94`.
-   - Tổng số lượng khoảng 31–38 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.100 – 2.380 từ** để đạt đúng **9,5 – 11 phút**.
+   - Tổng số lượng khoảng 42–46 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.750 – 3.100 từ** để đạt đúng **12 – 15 phút**.
    - Mỗi cảnh dùng `lines` theo cấu trúc `{"speaker": "...", "delivery": "...", "text": "..."}` với ngắt nhịp kịch tính (`...`, `!`, `?`), chia câu tự nhiên, có đối thoại qua lại giữa các nhân vật (`delivery`: `hook_dramatic | storyteller | conversational | stern | urgent | whisper_eerie | ghost | radio_static`).
 
 2. CẤU TRÚC MỞ ĐẦU CHUẨN ĐIỆN ẢNH:
@@ -45,6 +45,16 @@ QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 DANH SÁCH MÔI TRƯỜNG (`environment`) TÁCH RIÊNG THEO CHỦ ĐỀ:
 - Chủ đề `"watchtower"` (Trạm gác / Đèo núi — 13 cảnh): `intro_title_card`, `misty_pine_pass`, `exterior_porch_rain`, `window_peek_inside`, `door_opening_entry`, `guard_post_interior`, `guard_post_desk`, `guard_post_bedroom_door`, `guard_post_floor_dry`, `guard_post_clock_wall`, `guard_post_storm_breach`, `mountain_ravine_storm`, `dawn_memorial_pass`.
 - Chủ đề `"railway"` (Ga tàu / Tàu đêm — 8 cảnh thuần đường sắt, 0% nhà gỗ/rừng thông): `intro_title_card` (`"title_theme": "railway"`), `station_ticket_hall`, `rainy_station_platform`, `train_carriage_interior`, `train_vestibule_door`, `train_ghost_carriage`, `railway_cliff_storm`, `dawn_coastal_station`.
+- Chủ đề `"weigh_station"` (Trạm cân xe tải KM 18): `intro_title_card` (`title_theme: "weigh_station"`), `weigh_highway_night`, `weigh_scale_pad`, `weigh_booth_window`, `weigh_booth_entry`, `weigh_control_console`, `weigh_truck_cargo`, `weigh_dawn_highway`.
+- Chủ đề `"laundromat_24h"` (Tiệm giặt sấy tự động 24h): `intro_title_card` (`title_theme: "laundromat_24h"`), `laundry_rainy_street`, `laundry_glass_front`, `laundry_door_entry`, `laundry_washer_row`, `laundry_folding_counter`, `laundry_back_boiler`, `laundry_dawn_street`.
+- Chủ đề `"basement_b4"` (Hầm gửi xe chung cư cũ): `intro_title_card` (`title_theme: "basement_b4"`), `b4_ramp_entrance`, `b4_guard_booth_window`, `b4_barrier_gate`, `b4_pillar_corridor`, `b4_elevator_lobby`, `b4_phantom_level_b5`, `b4_dawn_courtyard`.
+- Chủ đề `"cold_flower_vault"` (Kho lạnh hoa tươi -4°C): `intro_title_card` (`title_theme: "cold_flower_vault"`), `flower_market_rain`, `coldroom_viewport`, `coldroom_heavy_door`, `coldroom_aisle_shelves`, `coldroom_packing_desk`, `coldroom_deep_freezer`, `flower_market_dawn`.
+- Chủ đề `"night_swimming_pool"` (Hồ bơi trong nhà đóng cửa sau 23h — Làn 6): `intro_title_card` (`title_theme: "night_swimming_pool"`), `pool_rainy_entrance`, `pool_office_window`, `pool_locker_door`, `pool_lane_six`, `pool_pump_console`, `pool_deep_drain`, `pool_dawn_deck`.
+- Chủ đề `"midnight_cinema"` (Rạp chiếu phim suất 0h): `intro_title_card` (`title_theme: "midnight_cinema"`), `cinema_rainy_marquee`, `cinema_projection_glass`, `cinema_auditorium_door`, `cinema_red_seats`, `cinema_projector_room`, `cinema_cursed_screen`, `cinema_dawn_lobby`.
+- Chủ đề `"mannequin_workshop"` (Xưởng đúc ma-nơ-canh đêm): `intro_title_card` (`title_theme: "mannequin_workshop"`), `workshop_alley_rain`, `workshop_glass_partition`, `workshop_roller_door`, `workshop_mannequin_floor`, `workshop_sculpt_table`, `workshop_storage_attic`, `workshop_dawn_yard`.
+- Chủ đề `"black_rock_lighthouse"` (Hải đăng Đảo Đá Đen): `intro_title_card` (`title_theme: "black_rock_lighthouse"`), `lighthouse_cliff_sea`, `lighthouse_porthole_view`, `lighthouse_iron_hatch`, `lighthouse_lantern_room`, `lighthouse_spiral_desk`, `lighthouse_sea_cave`, `lighthouse_dawn_ocean`.
+- Chủ đề `"midnight_barbershop"` (Tiệm cắt tóc gội đầu sau 0 giờ): `intro_title_card` (`title_theme: "midnight_barbershop"`), `barber_foggy_alley`, `barber_shop_window`, `barber_glass_door`, `barber_mirror_chairs`, `barber_counter_drawer`, `barber_dark_backroom`, `barber_dawn_alley`.
+- Chủ đề `"foggy_river_ferry"` (Bến phà sông đục sương mù): `intro_title_card` (`title_theme: "foggy_river_ferry"`), `ferry_muddy_pier`, `ferry_wheelhouse_window`, `ferry_cabin_door`, `ferry_open_deck`, `ferry_engine_desk`, `ferry_lower_hull`, `ferry_dawn_riverbank`.
 - Đô thị / Làng cổ (dự phòng): `graveyard_shack`, `interior_beam`, `village_bamboo_road`, `foggy_alley`, `boarding_hallway`, `night_bedroom`.
 
 DNA NHÂN VẬT HỢP LỆ:
@@ -59,5 +69,5 @@ DNA NHÂN VẬT HỢP LỆ:
 SAU KHI VIẾT XONG:
 Lưu thành `shorts_pipeline/scripts/movie_<ten_tap>_10min_2d_movie.json` và chạy ngay:
 `python shorts_pipeline/validate_2d_movie.py shorts_pipeline/scripts/movie_<ten_tap>_10min_2d_movie.json --strict`
-Chỉ chấp nhận khi `Errors=0` và tổng từ nằm trong `2.150 – 2.350` từ.
+Chỉ chấp nhận khi `Errors=0` và tổng từ nằm trong `2.750 – 3.100` từ (12–15 phút).
 ```
