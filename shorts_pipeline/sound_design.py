@@ -12,11 +12,30 @@ import numpy as np
 SAMPLE_RATE = 48000
 
 MOOD_LEVELS = {
-    "normal": 0.46,
-    "tense": 0.78,
+    "normal": 0.48,
+    "tense": 0.80,
     "silence": 0.14,
-    "climax": 0.96,
-    "outro": 0.42,
+    "climax": 0.98,
+    "outro": 0.44,
+}
+
+_INTERIOR_ENV_NAMES = {
+    "window_peek_inside",
+    "guard_post_door_porch",
+    "door_opening_entry",
+    "guard_post_interior",
+    "guard_post_desk",
+    "guard_post_bedroom_door",
+    "guard_post_clock_wall",
+    "guard_post_floor_dry",
+    "guard_post_storm_breach",
+    "station_ticket_hall",
+    "train_carriage_interior",
+    "train_vestibule_door",
+    "train_ghost_carriage",
+    "interior_beam",
+    "boarding_hallway",
+    "night_bedroom",
 }
 
 
@@ -49,27 +68,66 @@ def _envelope_smooth(env: np.ndarray, smooth_sec: float, sr: int) -> np.ndarray:
     return _boxcar_smooth(_boxcar_smooth(env, k2), k2)
 
 
+def _generate_horror_piano(n: int, sample_rate: int) -> tuple[np.ndarray, np.ndarray]:
+    """Synthesize sparse haunting minor/Phrygian felt piano notes with stereo echo tail."""
+    mono = np.zeros(n, dtype=np.float32)
+    motif = [220.0, 233.08, 329.63, 261.63, 349.23, 220.0, 196.0, 110.0]
+    spacings = [4.2, 3.6, 4.8, 3.9, 4.5, 5.1]
+    note_dur = 2.8
+    note_n = int(note_dur * sample_rate)
+    tn = np.arange(note_n, dtype=np.float32) / float(sample_rate)
+    attack = np.minimum(1.0, tn / 0.024)
+
+    cursor_s = 1.4
+    idx = 0
+    total_sec = n / float(sample_rate)
+    while cursor_s < total_sec - 1.5:
+        freq = motif[idx % len(motif)]
+        pos = int(round(cursor_s * sample_rate))
+        seg_n = min(note_n, n - pos)
+        if seg_n > 64:
+            t_seg = tn[:seg_n]
+            env = attack[:seg_n] * np.exp(-t_seg * 1.45)
+            tone = (
+                0.70 * np.sin(2.0 * np.pi * freq * t_seg)
+                + 0.22 * np.sin(2.0 * np.pi * (freq * 2.0) * t_seg) * np.exp(-t_seg * 2.1)
+                + 0.08 * np.sin(2.0 * np.pi * (freq * 3.0) * t_seg) * np.exp(-t_seg * 3.2)
+            )
+            mono[pos : pos + seg_n] += tone * env * 0.24
+        cursor_s += spacings[idx % len(spacings)]
+        idx += 1
+
+    delay_samps = int(0.19 * sample_rate)
+    echo = np.roll(mono, delay_samps) * 0.42
+    if delay_samps > 0:
+        echo[:delay_samps] = 0.0
+    left = mono * 0.88 + echo * 0.28
+    right = np.roll(mono, int(0.014 * sample_rate)) * 0.84 + echo * 0.62
+    return left.astype(np.float32), right.astype(np.float32)
+
+
 def generate_horror_bgm(
     total_sec: float,
     scene_timeline: list[dict[str, Any]],
     sample_rate: int = SAMPLE_RATE,
 ) -> np.ndarray:
-    """Synthesize layered dark drone, eerie wind, and tension pads modulated by mood."""
+    """Synthesize layered dark drone, cello pad, sparse piano, wind, rain & train ambience."""
     n = int(round(total_sec * sample_rate))
     t = np.arange(n, dtype=np.float32) / float(sample_rate)
 
-    # 1. Dark bass drone (A1=55Hz, E2=82.41Hz, detuned 55.35Hz, sub 27.5Hz)
+    # 1. Dark bass drone + warm cello harmonic fifth
     lfo = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.11 * t)
     drone = (
-        0.38 * np.sin(2.0 * np.pi * 55.0 * t)
-        + 0.24 * np.sin(2.0 * np.pi * 55.35 * t + 0.7)
-        + 0.22 * np.sin(2.0 * np.pi * 82.41 * t)
-        + 0.25 * lfo * np.sin(2.0 * np.pi * 27.5 * t)
+        0.34 * np.sin(2.0 * np.pi * 55.0 * t)
+        + 0.22 * np.sin(2.0 * np.pi * 55.35 * t + 0.7)
+        + 0.20 * np.sin(2.0 * np.pi * 82.41 * t)
+        + 0.16 * np.sin(2.0 * np.pi * 110.0 * t + 0.3)
+        + 0.10 * np.sin(2.0 * np.pi * 164.81 * t + 0.5)
+        + 0.24 * lfo * np.sin(2.0 * np.pi * 27.5 * t)
     )
-    # Subtle slow pulsing tremor
     drone *= 0.82 + 0.18 * np.sin(2.0 * np.pi * 0.23 * t + 1.2)
 
-    # 2. Eerie filtered wind (deterministic noise + slow sweep)
+    # 2. Eerie filtered wind + bandpass rain bed
     rng = np.random.default_rng(42)
     noise_l = rng.standard_normal(n).astype(np.float32)
     noise_r = rng.standard_normal(n).astype(np.float32)
@@ -79,7 +137,20 @@ def generate_horror_bgm(
     wind_l *= wind_swell
     wind_r *= 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2.0 * np.pi * 0.07 * t + 0.9))
 
-    # 3. Eerie minor-second harmonic pad (A3=220Hz + Bb3=233.08Hz) for tension/climax
+    rain_swell = 0.78 + 0.22 * np.sin(2.0 * np.pi * 0.19 * t)
+    rain_l = (_smooth_lowpass(noise_l, 0.22) - _smooth_lowpass(noise_l, 0.03)) * rain_swell
+    rain_r = (_smooth_lowpass(noise_r, 0.22) - _smooth_lowpass(noise_r, 0.03)) * (
+        0.78 + 0.22 * np.sin(2.0 * np.pi * 0.19 * t + 1.1)
+    )
+
+    # 3. Hypnotic muffled railway clack ("cục-tắc ... cục-tắc") below 220Hz
+    cyc_t = t % 1.25
+    b1 = np.sin(2.0 * np.pi * 62.0 * cyc_t) * np.exp(-cyc_t * 18.0) * np.minimum(1.0, cyc_t / 0.012)
+    dt2 = np.maximum(0.0, cyc_t - 0.24)
+    b2 = np.sin(2.0 * np.pi * 54.0 * dt2) * np.exp(-dt2 * 18.0) * np.minimum(1.0, dt2 / 0.012) * (cyc_t >= 0.24)
+    train_rumble = _smooth_lowpass((b1 + 0.85 * b2).astype(np.float32), 0.025) * 1.15
+
+    # 4. Eerie minor-second harmonic pad + sparse haunting piano motif
     pad_osc = (
         0.55 * np.sin(2.0 * np.pi * 220.0 * t)
         + 0.45 * np.sin(2.0 * np.pi * 233.08 * t + 0.4)
@@ -87,35 +158,75 @@ def generate_horror_bgm(
     )
     pad_shimmer = 0.5 + 0.5 * np.sin(2.0 * np.pi * 0.17 * t)
     pad = pad_osc * pad_shimmer
+    piano_l, piano_r = _generate_horror_piano(n, sample_rate)
 
-    # Build dynamic mood and pad intensity envelopes from scene timeline
-    mood_env = np.full(n, 0.46, dtype=np.float32)
+    # Build dynamic mood, pad, piano, rain & train ambience envelopes
+    mood_env = np.full(n, 0.48, dtype=np.float32)
     pad_env = np.zeros(n, dtype=np.float32)
+    piano_env = np.full(n, 0.18, dtype=np.float32)
+    rain_env = np.zeros(n, dtype=np.float32)
+    train_env = np.zeros(n, dtype=np.float32)
 
     for sc in scene_timeline:
         s_idx = max(0, int(round(sc["start_sec"] * sample_rate)))
         e_idx = min(n, int(round(sc["end_sec"] * sample_rate)))
         mood = sc.get("bgm_mood", "normal")
-        mood_env[s_idx:e_idx] = MOOD_LEVELS.get(mood, 0.46)
+        env_name = str(sc.get("environment") or "")
+        weather = str(sc.get("weather") or "mist")
+
+        mood_env[s_idx:e_idx] = MOOD_LEVELS.get(mood, 0.48)
         if mood in ("tense", "climax"):
-            pad_env[s_idx:e_idx] = 0.22 if mood == "tense" else 0.42
+            pad_env[s_idx:e_idx] = 0.22 if mood == "tense" else 0.40
         elif mood == "outro":
-            pad_env[s_idx:e_idx] = 0.12
+            pad_env[s_idx:e_idx] = 0.14
+
+        if mood == "silence":
+            piano_env[s_idx:e_idx] = 0.0
+        elif mood == "climax":
+            piano_env[s_idx:e_idx] = 0.08
+        else:
+            piano_env[s_idx:e_idx] = 0.22 if mood == "tense" else 0.26
+
+        if weather == "rain":
+            rain_env[s_idx:e_idx] = 0.065 if env_name in _INTERIOR_ENV_NAMES else 0.14
+
+        if env_name.startswith("train_") or env_name == "railway_cliff_storm":
+            train_env[s_idx:e_idx] = 0.095 if env_name.startswith("train_") else 0.11
 
     mood_env = _envelope_smooth(mood_env, 0.55, sample_rate)
     pad_env = _envelope_smooth(pad_env, 0.65, sample_rate)
+    piano_env = _envelope_smooth(piano_env, 0.45, sample_rate)
+    rain_env = _envelope_smooth(rain_env, 0.45, sample_rate)
+    train_env = _envelope_smooth(train_env, 0.50, sample_rate)
 
     # Gentle fade-in (0.8s) and outro fade-out (1.4s)
     fade_in_n = min(n, int(0.8 * sample_rate))
     fade_out_n = min(n, int(1.4 * sample_rate))
     if fade_in_n > 0:
-        mood_env[:fade_in_n] *= np.linspace(0.0, 1.0, fade_in_n, dtype=np.float32)
+        fade_in = np.linspace(0.0, 1.0, fade_in_n, dtype=np.float32)
+        mood_env[:fade_in_n] *= fade_in
+        piano_env[:fade_in_n] *= fade_in
+        rain_env[:fade_in_n] *= fade_in
+        train_env[:fade_in_n] *= fade_in
     if fade_out_n > 0:
-        mood_env[-fade_out_n:] *= np.linspace(1.0, 0.0, fade_out_n, dtype=np.float32)
+        fade_out = np.linspace(1.0, 0.0, fade_out_n, dtype=np.float32)
+        mood_env[-fade_out_n:] *= fade_out
+        piano_env[-fade_out_n:] *= fade_out
+        rain_env[-fade_out_n:] *= fade_out
+        train_env[-fade_out_n:] *= fade_out
 
-    # Stereo spread
-    left = (0.34 * drone + 0.22 * wind_l + pad * pad_env) * mood_env
-    right = (0.34 * np.roll(drone, 120) + 0.22 * wind_r + pad * pad_env * 0.92) * mood_env
+    left = (
+        (0.32 * drone + 0.18 * wind_l + pad * pad_env) * mood_env
+        + piano_l * piano_env
+        + rain_l * rain_env
+        + train_rumble * train_env
+    )
+    right = (
+        (0.32 * np.roll(drone, 120) + 0.18 * wind_r + pad * pad_env * 0.92) * mood_env
+        + piano_r * piano_env
+        + rain_r * rain_env
+        + np.roll(train_rumble, 45) * train_env
+    )
 
     stereo = np.stack([left, right], axis=1).astype(np.float32)
     return stereo
@@ -413,29 +524,27 @@ def mix_master_audio(
     out_wav_path: str | Path,
     sample_rate: int = SAMPLE_RATE,
 ) -> Path:
-    """Mix TTS voiceovers, mood-reactive horror BGM, and SFX with auto-ducking."""
+    """Mix expressive TTS dialogue, dynamic horror score/ambience, and speech-envelope sidechain ducking."""
     n = int(round(total_sec * sample_rate))
     voice_bus = np.zeros((n, 2), dtype=np.float32)
     sfx_bus = np.zeros((n, 2), dtype=np.float32)
-    duck_mask = np.ones(n, dtype=np.float32)
 
     for sc in scene_audio_specs:
         start_sec = float(sc["start_sec"])
         lead_pause = float(sc.get("lead_pause", 0.25))
         j_cut_sec = float(sc.get("j_cut_sec", 0.0))
 
-        # Place voiceover (optionally leading in via J-cut across hard cuts)
+        # Preserve per-line acting dynamics (whisper vs urgent) and stereo pan; guard only true peaks
         tts_path = sc.get("tts_path")
         if tts_path and Path(tts_path).exists():
-            clip = _normalize_voice(decode_audio_to_stereo_f32(tts_path, sample_rate))
+            clip = decode_audio_to_stereo_f32(tts_path, sample_rate)
+            peak = float(np.max(np.abs(clip))) if len(clip) > 0 else 0.0
+            if peak > 0.94:
+                clip = clip * (0.94 / peak)
             v_start = max(0, int(round((start_sec + lead_pause - j_cut_sec) * sample_rate)))
             v_end = min(n, v_start + len(clip))
             if v_end > v_start:
                 voice_bus[v_start:v_end] += clip[: v_end - v_start]
-                # Duck BGM while narration is speaking (plus small pre/post cushion)
-                d_start = max(0, v_start - int(0.12 * sample_rate))
-                d_end = min(n, v_end + int(0.18 * sample_rate))
-                duck_mask[d_start:d_end] = 0.34
 
         # Place SFX
         sfx_name = sc.get("sfx", "none")
@@ -456,11 +565,16 @@ def mix_master_audio(
     if len(bgm_bus) != n:
         bgm_bus = bgm_bus[:n]
 
-    smooth_duck = _envelope_smooth(duck_mask, 0.28, sample_rate)[:, None]
-    mix = voice_bus + bgm_bus * smooth_duck + sfx_bus * 0.85
+    # Real speech-envelope sidechain ducking: music/rain breathes up during pauses & down during speech
+    speech_abs = 0.5 * (np.abs(voice_bus[:, 0]) + np.abs(voice_bus[:, 1]))
+    speech_env = _envelope_smooth(speech_abs, 0.22, sample_rate)
+    activity = np.clip((speech_env - 0.014) / 0.045, 0.0, 1.0)
+    duck_env = (0.86 - 0.60 * activity).astype(np.float32)[:, None]
 
-    # Soft limiter to prevent any harsh digital clipping while keeping punch
-    mix = np.tanh(mix * 0.92) / np.tanh(0.92) * 0.92
+    mix = voice_bus + bgm_bus * duck_env + sfx_bus * 0.88
+
+    # Soft master limiter to prevent any harsh clipping while keeping punch
+    mix = np.tanh(mix * 0.93) / np.tanh(0.93) * 0.93
     pcm16 = np.clip(mix * 32767.0, -32768.0, 32767.0).astype("<i2")
 
     out_path = Path(out_wav_path)

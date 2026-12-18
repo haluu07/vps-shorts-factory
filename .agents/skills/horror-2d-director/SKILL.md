@@ -16,8 +16,8 @@ Follow this mandatory workflow whenever creating, editing, or reviewing a `*_2d_
    - **Scene 1:** Cold-Open Hook summarizing the mystery over a dramatic storm/location establishing shot (`actors: []`).
    - **Scene 2:** `intro_title_card` (`actors: []`, `midnight_chime` SFX, `title_eyebrow`, `title_main`, `title_sub`; MUST set `title_theme: "railway"` for railway stories).
    - **Scene 3:** First-person protagonist self-introduction (`speaker != "narrator"`), animated `walk` entry (`x_start_pct -> x_end_pct`).
-2. **Runtime & Anti-Repetition (9–11 Minutes Target):**
-   - At `tts_tempo: 0.87`, aim for **2,150–2,380 Vietnamese words** (~36–40 scenes).
+2. **Runtime, Expressive Voice Acting & Anti-Repetition (9–11 Minutes Target):**
+   - At `tts_tempo: 0.94`, aim for **2,100–2,380 Vietnamese words** (~31–40 scenes). Use short punctuated beats (`...`, `!`, `?`) and `delivery` tags (`hook_dramatic`, `storyteller`, `conversational`, `stern`, `urgent`, `whisper_eerie`, `ghost`, `radio_static`) plus distinct multi-region VieNeu storytelling presets (`Thiện Minh`, `Adam bựa`, `Quang Sơn`/`Thanh Bình`, `Mỹ Duyên`/`Quỳnh Anh`, `Minh Đức`). Optional `voices/<speaker>.wav` clips auto-clone per speaker.
    - Use **at least 7 distinct environments** (`./references/script_schema_and_checklist.md`) strictly isolated by `story_theme` (`watchtower` vs `railway` — NEVER leak cabin/pine backdrops into railway episodes).
    - **NEVER** repeat the same `(environment, camera_shot, actors, flags)` in adjacent scenes.
 3. **Physical Floor Grounding & Non-Overlap:**

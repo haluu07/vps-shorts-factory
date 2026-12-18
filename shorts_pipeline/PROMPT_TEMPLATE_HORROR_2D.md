@@ -10,19 +10,20 @@ Hãy viết kịch bản phim hoạt hình kinh dị 2D Việt Nam dạng JSON h
 CHỦ ĐỀ TẬP NÀY:
 - Tiêu đề: [Ví dụ: Ngôi Nhà Trọ Cuối Hẻm Số 13 — Quy Tắc Tầng Thượng]
 - Bối cảnh chính: [Chọn 1 chủ đề `"story_theme": "watchtower"` hoặc `"railway"` — TUYỆT ĐỐI KHÔNG trộn chéo bối cảnh giữa 2 chủ đề]
-- Nhân vật (3–4 người, phải khác ngoại hình tập trước):
-  1. Nhân vật chính (giọng nam trẻ "Hải Đăng", fx "young_male")
-  2. Người lớn tuổi nắm bí mật (giọng nam già "Thiền Tâm Đức", fx "elder_male")
-  3. Khách lạ / nạn nhân (giọng nữ "Ngọc Linh", fx "female")
-  4. Thực thể bí ẩn (giọng ma mị "Trúc Ly", fx "ghost")
-  5. Người dẫn chuyện ("Thiện Minh", fx "narrator") và giọng loa/radio ("fx": "radio_static")
+- Nhân vật (3–4 người, đa vùng miền VieNeu giàu cảm xúc, phải khác ngoại hình tập trước):
+  1. Nhân vật chính (giọng nam trẻ tự nhiên "Adam bựa", fx "young_male")
+  2. Người lớn tuổi nắm bí mật (giọng nam truyền cảm/trầm "Thanh Bình" hoặc giọng Trung "Quang Sơn", fx "elder_male")
+  3. Khách lạ / nạn nhân (giọng nữ kể chuyện "Mỹ Duyên" hoặc "Quỳnh Anh", fx "female")
+  4. Thực thể bí ẩn (giọng ma mị "Ngọc Trân" hoặc "Quỳnh Anh", fx "ghost")
+  5. Người dẫn chuyện ("Thiện Minh", fx "narrator") và giọng loa/radio ("Minh Đức", fx "radio_static")
+  (Mẹo pro: thả file WAV 3–8 giây đặt tên `shorts_pipeline/voices/<speaker>.wav` như `minh.wav`, `co_lan.wav` để VieNeu tự động clone giọng thật siêu mượt!)
 
 QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. THÔNG SỐ & CÔ LẬP CHỦ ĐỀ (THEME ISOLATION):
    - Khai báo `"story_theme": "railway"` (nếu phim tàu/ga) hoặc `"watchtower"` (nếu phim trạm gác đèo). QA Linter sẽ BÁO LỖI ngay nếu tập `"railway"` dùng nhầm bối cảnh nhà gỗ/rừng thông của tập trạm gác (ví dụ `guard_post_*`, `mountain_ravine_storm`).
-   - `"fps": 24`, `"aspect_ratio": "16:9"`, `"tts_engine": "vieneu"`, `"tts_tempo": 0.87`.
-   - Tổng số lượng khoảng 31–38 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.150 – 2.350 từ** để đạt đúng **9,5 – 11 phút**.
-   - Mỗi cảnh dùng `lines` theo cấu trúc `{"speaker": "...", "text": "..."}` với câu văn tự nhiên, giàu kịch tính, có đối thoại qua lại giữa các nhân vật.
+   - `"fps": 24`, `"aspect_ratio": "16:9"`, `"tts_engine": "vieneu"`, `"tts_tempo": 0.94`.
+   - Tổng số lượng khoảng 31–38 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.100 – 2.380 từ** để đạt đúng **9,5 – 11 phút**.
+   - Mỗi cảnh dùng `lines` theo cấu trúc `{"speaker": "...", "delivery": "...", "text": "..."}` với ngắt nhịp kịch tính (`...`, `!`, `?`), chia câu tự nhiên, có đối thoại qua lại giữa các nhân vật (`delivery`: `hook_dramatic | storyteller | conversational | stern | urgent | whisper_eerie | ghost | radio_static`).
 
 2. CẤU TRÚC MỞ ĐẦU CHUẨN ĐIỆN ẢNH:
    - Cảnh 1 (`id: 1`): Cold-Open Hook tóm tắt câu chuyện & 3 quy tắc bí ẩn (`"actors": []`, cảnh toàn rộng + mưa/sấm).
@@ -52,6 +53,7 @@ DNA NHÂN VẬT HỢP LỆ:
 - `prop`: radio | flashlight | lantern | umbrella | notebook | cane | incense | shovel | null
 - `expression`: neutral | tired | skeptical | worried | sigh_closed | stern | eerie_smile | shocked | terrified | relieved | ghost_stare
 - `action`: idle | walk | knock | point | reach | tremble | lean_in | look_around
+- `delivery`: hook_dramatic | storyteller | conversational | stern | urgent | whisper_eerie | ghost | radio_static
 - `sfx`: none | midnight_chime | knock_2 | knock_3 | knock_2_silence | heartbeat | stinger | creak | crickets_night | thunder_distant | thunder_crack | radio_burst | glass_shatter
 
 SAU KHI VIẾT XONG:

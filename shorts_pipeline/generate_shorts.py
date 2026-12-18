@@ -39,37 +39,49 @@ ASPECT_PRESETS: dict[str, tuple[int, int]] = {
 OVERSCAN = 1.12
 
 VOICE_FX_FILTERS: dict[str, str] = {
-    "none": "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120",
-    "clean": "highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120",
+    "none": "highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=9:release=115",
+    "clean": (
+        "highpass=f=75,equalizer=f=320:t=q:w=1.4:g=-1.5,"
+        "equalizer=f=2900:t=q:w=1.3:g=2.0,acompressor=threshold=-18dB:ratio=2.5:attack=9:release=115"
+    ),
     "narrator": (
-        "highpass=f=65,equalizer=f=115:t=q:w=1.2:g=3.2,equalizer=f=3400:t=q:w=1.5:g=-1.5,"
-        "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120"
+        "highpass=f=65,equalizer=f=105:t=q:w=1.1:g=3.2,"
+        "equalizer=f=320:t=q:w=1.4:g=-2.2,equalizer=f=3000:t=q:w=1.3:g=2.6,"
+        "equalizer=f=8500:t=q:w=1.2:g=1.4,"
+        "acompressor=threshold=-19dB:ratio=2.8:attack=8:release=115:makeup=2dB"
     ),
     "elder_male": (
-        "aresample=48000,asetrate=44160,aresample=48000,atempo=1.087,"
-        "highpass=f=70,lowpass=f=7600,"
-        "equalizer=f=140:t=q:w=1.2:g=1.8,"
-        "equalizer=f=1200:t=q:w=1.4:g=1.5,"
-        "equalizer=f=2400:t=q:w=1.3:g=3.0,"
-        "acompressor=threshold=-22dB:ratio=3.2:attack=8:release=110:makeup=4dB"
+        "aresample=48000,asetrate=45840,aresample=48000,atempo=1.047,"
+        "highpass=f=70,lowpass=f=8200,"
+        "equalizer=f=135:t=q:w=1.2:g=2.6,"
+        "equalizer=f=350:t=q:w=1.4:g=-2.0,"
+        "equalizer=f=2500:t=q:w=1.3:g=3.2,"
+        "equalizer=f=4200:t=q:w=1.5:g=1.4,"
+        "acompressor=threshold=-21dB:ratio=3.2:attack=8:release=110:makeup=3.5dB"
     ),
     "young_male": (
-        "highpass=f=85,equalizer=f=2400:t=q:w=1.5:g=1.4,"
-        "acompressor=threshold=-18dB:ratio=2.4:attack=10:release=120"
+        "highpass=f=80,equalizer=f=180:t=q:w=1.3:g=1.4,"
+        "equalizer=f=360:t=q:w=1.5:g=-1.6,equalizer=f=2800:t=q:w=1.3:g=2.6,"
+        "equalizer=f=7500:t=q:w=1.4:g=1.2,"
+        "acompressor=threshold=-18dB:ratio=2.6:attack=8:release=105:makeup=1.5dB"
     ),
     "female": (
-        "highpass=f=100,equalizer=f=3000:t=q:w=1.5:g=1.2,"
-        "acompressor=threshold=-18dB:ratio=2.4:attack=10:release=120"
+        "highpass=f=95,equalizer=f=220:t=q:w=1.3:g=1.2,"
+        "equalizer=f=420:t=q:w=1.5:g=-1.5,equalizer=f=3200:t=q:w=1.3:g=2.4,"
+        "equalizer=f=8800:t=q:w=1.3:g=1.5,"
+        "acompressor=threshold=-18dB:ratio=2.5:attack=8:release=105:makeup=1.5dB"
     ),
     "radio_static": (
-        "highpass=f=420,lowpass=f=2600,"
+        "highpass=f=380,lowpass=f=2800,"
         "acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,"
+        "aecho=0.85:0.70:46:0.20,"
         "acompressor=threshold=-22dB:ratio=4.5:attack=4:release=60"
     ),
     "ghost": (
-        "aresample=48000,asetrate=44640,aresample=48000,atempo=1.04,"
-        "highpass=f=150,lowpass=f=4600,aecho=0.8:0.72:65|140:0.42|0.24,"
-        "acompressor=threshold=-19dB:ratio=3.0:attack=8:release=100"
+        "aresample=48000,asetrate=45360,aresample=48000,atempo=1.058,"
+        "highpass=f=145,lowpass=f=5200,equalizer=f=3200:t=q:w=1.3:g=2.2,"
+        "aecho=0.82:0.74:58|135:0.38|0.22,"
+        "acompressor=threshold=-20dB:ratio=3.0:attack=8:release=100"
     ),
     "distant_echo": (
         "highpass=f=240,lowpass=f=3800,"
@@ -85,6 +97,65 @@ VOICE_FX_FILTERS: dict[str, str] = {
         "highpass=f=350,lowpass=f=3200,"
         "acompressor=threshold=-20dB:ratio=4.0:attack=5:release=80"
     ),
+}
+
+DELIVERY_PROFILES: dict[str, dict[str, Any]] = {
+    "hook_dramatic": {
+        "rate_mult": 0.96,
+        "extra_af": "equalizer=f=95:t=q:w=1.1:g=1.5,aecho=0.92:0.88:24:0.10",
+        "target_rms": 0.225,
+        "temperature": 0.76,
+        "pause_scale": 1.12,
+    },
+    "storyteller": {
+        "rate_mult": 0.98,
+        "extra_af": "aecho=0.93:0.90:20:0.08",
+        "target_rms": 0.218,
+        "temperature": 0.75,
+        "pause_scale": 1.0,
+    },
+    "conversational": {
+        "rate_mult": 1.04,
+        "extra_af": "aecho=0.92:0.88:18:0.09",
+        "target_rms": 0.218,
+        "temperature": 0.82,
+        "pause_scale": 0.86,
+    },
+    "stern": {
+        "rate_mult": 0.99,
+        "extra_af": "equalizer=f=150:t=q:w=1.2:g=1.6,equalizer=f=2400:t=q:w=1.3:g=1.4,aecho=0.92:0.88:22:0.09",
+        "target_rms": 0.232,
+        "temperature": 0.78,
+        "pause_scale": 0.95,
+    },
+    "urgent": {
+        "rate_mult": 1.09,
+        "extra_af": "equalizer=f=2600:t=q:w=1.3:g=2.2,equalizer=f=4800:t=q:w=1.4:g=1.4,aecho=0.92:0.88:18:0.09",
+        "target_rms": 0.235,
+        "temperature": 0.86,
+        "pause_scale": 0.70,
+    },
+    "whisper_eerie": {
+        "rate_mult": 0.93,
+        "extra_af": "highpass=f=150,equalizer=f=4200:t=q:w=1.3:g=2.8,aecho=0.84:0.76:42|92:0.22|0.12",
+        "target_rms": 0.198,
+        "temperature": 0.74,
+        "pause_scale": 1.18,
+    },
+    "ghost": {
+        "rate_mult": 0.94,
+        "extra_af": "",
+        "target_rms": 0.212,
+        "temperature": 0.78,
+        "pause_scale": 1.15,
+    },
+    "radio_static": {
+        "rate_mult": 1.02,
+        "extra_af": "",
+        "target_rms": 0.205,
+        "temperature": 0.72,
+        "pause_scale": 0.92,
+    },
 }
 
 
@@ -140,9 +211,14 @@ def _postprocess_tts_audio(
     final_mp3: Path,
     fx: str = "clean",
     atempo: float = 1.0,
+    delivery: str = "storyteller",
+    pan: float = 0.0,
 ) -> None:
     fx_chain = VOICE_FX_FILTERS.get(fx, VOICE_FX_FILTERS["clean"])
+    prof = DELIVERY_PROFILES.get(delivery, DELIVERY_PROFILES["storyteller"])
     parts = [fx_chain]
+    if prof.get("extra_af"):
+        parts.append(str(prof["extra_af"]))
     if abs(atempo - 1.0) > 1e-3:
         parts.insert(0, f"atempo={atempo:.3f}")
     cmd_decode = [
@@ -170,13 +246,18 @@ def _postprocess_tts_audio(
         arr = arr[:-1]
     stereo = arr.reshape(-1, 2).copy()
 
-    if fx == "elder_male":
-        target_rms = 0.235
-    elif fx == "radio_static":
-        target_rms = 0.200
-    else:
-        target_rms = 0.215
+    target_rms = float(prof.get("target_rms", 0.218))
+    if fx == "elder_male" and target_rms < 0.232:
+        target_rms = 0.232
     normed = active_speech_rms_normalize(stereo, target_rms=target_rms, sample_rate=48000, max_gain=14.0)
+
+    if abs(pan) > 1e-3:
+        pan_clamped = max(-0.45, min(0.45, float(pan)))
+        angle = (pan_clamped + 1.0) * 0.25 * float(np.pi)
+        l_gain = float(np.cos(angle) * np.sqrt(2.0))
+        r_gain = float(np.sin(angle) * np.sqrt(2.0))
+        normed[:, 0] *= l_gain
+        normed[:, 1] *= r_gain
 
     cmd_encode = [
         "ffmpeg",
@@ -257,6 +338,70 @@ def _synth_gtts_line(text: str, lang: str, out_mp3: Path, fx: str, atempo: float
     _postprocess_tts_audio(raw_mp3, out_mp3, fx=fx, atempo=atempo)
 
 
+def _infer_line_delivery(sc: dict[str, Any], ln: dict[str, Any], spk: str, spk_cfg: dict[str, Any], fx: str) -> str:
+    explicit = ln.get("delivery") or spk_cfg.get("delivery")
+    if explicit and explicit in DELIVERY_PROFILES:
+        return str(explicit)
+    if fx == "ghost":
+        return "ghost"
+    if fx == "radio_static":
+        return "radio_static"
+    txt_l = (ln.get("text") or "").lower()
+    if spk == "narrator":
+        if sc.get("id") == 1 or sc.get("bgm_mood") in ("climax", "silence"):
+            return "hook_dramatic"
+        return "storyteller"
+    if "suỵt" in txt_l or "thì thầm" in txt_l:
+        return "whisper_eerie"
+    char_id = spk_cfg.get("char_id") or spk
+    for actor in sc.get("actors") or []:
+        if actor.get("char_id") == char_id:
+            expr = actor.get("expression", "")
+            if expr in ("terrified", "shocked"):
+                return "urgent"
+            if expr in ("eerie_smile", "ghost_stare"):
+                return "whisper_eerie"
+            if expr == "stern":
+                return "stern"
+    if txt_l.count("!") >= 2:
+        return "urgent"
+    return "conversational"
+
+
+def _infer_line_pan(sc: dict[str, Any], spk: str, spk_cfg: dict[str, Any]) -> float:
+    if spk == "narrator" or sc.get("camera_shot") == "closeup_center":
+        return 0.0
+    char_id = spk_cfg.get("char_id") or spk
+    for actor in sc.get("actors") or []:
+        if actor.get("char_id") == char_id:
+            if "x_pct" in actor:
+                xp = float(actor["x_pct"])
+            elif "x_start_pct" in actor and "x_end_pct" in actor:
+                xp = 0.5 * (float(actor["x_start_pct"]) + float(actor["x_end_pct"]))
+            else:
+                return 0.0
+            if xp < 0.45:
+                return -0.16
+            if xp > 0.55:
+                return 0.16
+            return 0.0
+    return 0.0
+
+
+def _discover_speaker_ref_wav(spk: str, spk_cfg: dict[str, Any]) -> str:
+    char_id = str(spk_cfg.get("char_id") or "").strip()
+    candidates = [spk] + ([char_id] if char_id and char_id != spk else [])
+    search_dirs = [Path.cwd() / "voices", Path(__file__).resolve().parent / "voices"]
+    for d in search_dirs:
+        if not d.is_dir():
+            continue
+        for name in candidates:
+            wav = d / f"{name}.wav"
+            if wav.exists() and wav.stat().st_size > 8000:
+                return str(wav.resolve())
+    return ""
+
+
 def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voice: str) -> list[dict[str, Any]]:
     """Support both multi-speaker `lines` and legacy single-string `narration`."""
     raw_lines = sc.get("lines")
@@ -267,14 +412,21 @@ def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voi
     for ln in raw_lines:
         spk = ln.get("speaker", "narrator")
         spk_cfg = cast.get(spk, {})
+        fx = ln.get("fx") or spk_cfg.get("fx") or "clean"
+        delivery = _infer_line_delivery(sc, ln, spk, spk_cfg, fx)
+        pan = float(ln.get("pan", _infer_line_pan(sc, spk, spk_cfg)))
+        auto_ref = _discover_speaker_ref_wav(spk, spk_cfg)
         normalized.append(
             {
                 "speaker": spk,
                 "text": ln["text"].strip(),
                 "voice": ln.get("voice") or spk_cfg.get("voice") or default_voice,
-                "ref_audio": ln.get("ref_audio") or spk_cfg.get("ref_audio") or "",
+                "ref_audio": ln.get("ref_audio") or spk_cfg.get("ref_audio") or auto_ref,
                 "ref_text": ln.get("ref_text") or spk_cfg.get("ref_text") or "",
-                "fx": ln.get("fx") or spk_cfg.get("fx") or "clean",
+                "fx": fx,
+                "delivery": delivery,
+                "rate": float(ln.get("rate", 1.0)),
+                "pan": pan,
                 "pause_after": float(ln.get("pause_after", 0.22)),
                 "label": ln.get("label") if "label" in ln else spk_cfg.get("label", ""),
                 "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "&H00FFFFFF&",
@@ -300,16 +452,20 @@ async def synthesize_dialogue_scenes(
     scene_lines_list = [_normalize_scene_lines(sc, cast, default_voice) for sc in scenes]
     sig_payload = json.dumps(
         {
-            "v": "v8_active_rms",
+            "v": "v9_cinematic_voice",
             "engine": tts_engine,
             "voice": default_voice,
             "lang": lang,
             "atempo": round(atempo, 3),
             "ref": default_ref_audio or "",
             "fx": VOICE_FX_FILTERS,
+            "delivery_profiles": DELIVERY_PROFILES,
             "cast": cast,
             "lines": [
-                [(ln["speaker"], ln["voice"], ln["fx"], ln["text"]) for ln in sl]
+                [
+                    (ln["speaker"], ln["voice"], ln["fx"], ln["delivery"], ln["rate"], ln["pan"], ln["ref_audio"], ln["text"])
+                    for ln in sl
+                ]
                 for sl in scene_lines_list
             ],
         },
@@ -318,7 +474,7 @@ async def synthesize_dialogue_scenes(
     )
     sig_hash = hashlib.sha256(sig_payload.encode("utf-8")).hexdigest()[:24]
     marker_file = tts_dir / ".engine"
-    marker_val = f"v8:{sig_hash}"
+    marker_val = f"v9:{sig_hash}"
     if marker_file.exists() and marker_file.read_text(encoding="utf-8").strip() != marker_val:
         for stale in tts_dir.glob("*.mp3"):
             stale.unlink(missing_ok=True)
@@ -328,7 +484,7 @@ async def synthesize_dialogue_scenes(
 
     # Pre-synthesize all uncached VieNeu lines in ONE subprocess call (loads model once!)
     vieneu_jobs: list[dict[str, Any]] = []
-    vieneu_pending: list[tuple[Path, Path, str]] = []
+    vieneu_pending: list[tuple[Path, Path, str, float, str, float]] = []
     if tts_engine == "vieneu":
         for s_i, (sc, lines) in enumerate(zip(scenes, scene_lines_list)):
             if sc.get("audio"):
@@ -341,16 +497,20 @@ async def synthesize_dialogue_scenes(
                 raw_wav = tts_dir / f"line_{sid:02d}_{l_i + 1:02d}.raw.wav"
                 ref_a = ln["ref_audio"] or (default_ref_audio or "")
                 ref_t = ln["ref_text"] or (default_ref_text or "")
+                prof = DELIVERY_PROFILES.get(ln["delivery"], DELIVERY_PROFILES["storyteller"])
+                eff_tempo = min(1.14, max(0.84, atempo * float(prof["rate_mult"]) * float(ln["rate"])))
                 vieneu_jobs.append(
                     {
                         "text": ln["text"],
                         "voice": ln["voice"],
                         "ref_audio": ref_a,
                         "ref_text": ref_t,
+                        "temperature": float(prof.get("temperature", 0.78)),
+                        "pause_scale": float(prof.get("pause_scale", 1.0)),
                         "out_wav": str(raw_wav),
                     }
                 )
-                vieneu_pending.append((raw_wav, line_mp3, ln["fx"]))
+                vieneu_pending.append((raw_wav, line_mp3, ln["fx"], eff_tempo, ln["delivery"], ln["pan"]))
 
         if vieneu_jobs:
             manifest_path = tts_dir / "vieneu_manifest.json"
@@ -358,8 +518,8 @@ async def synthesize_dialogue_scenes(
             py_exe = vieneu_python or _discover_venv_python("vieneu") or sys.executable
             batch_script = Path(__file__).resolve().parent / "vieneu_batch_tts.py"
             subprocess.run([py_exe, "-u", str(batch_script), "--manifest", str(manifest_path)], check=True)
-            for raw_wav, line_mp3, fx in vieneu_pending:
-                _postprocess_tts_audio(raw_wav, line_mp3, fx=fx, atempo=atempo)
+            for raw_wav, line_mp3, fx, eff_tempo, delivery, pan in vieneu_pending:
+                _postprocess_tts_audio(raw_wav, line_mp3, fx=fx, atempo=eff_tempo, delivery=delivery, pan=pan)
 
     active_engine = tts_engine
     results: list[dict[str, Any]] = []
@@ -390,7 +550,7 @@ async def synthesize_dialogue_scenes(
                     try:
                         raw_mp3 = line_mp3.with_suffix(".raw.mp3")
                         await _try_edge_tts_line(ln["text"], ln["voice"], raw_mp3)
-                        _postprocess_tts_audio(raw_mp3, line_mp3, fx=ln["fx"], atempo=1.0)
+                        _postprocess_tts_audio(raw_mp3, line_mp3, fx=ln["fx"], atempo=1.0, delivery=ln["delivery"], pan=ln["pan"])
                         await asyncio.sleep(0.3)
                     except Exception as exc:
                         if active_engine == "edge_tts":

@@ -89,6 +89,17 @@ OUTDOOR_KNOCK_RE = re.compile(
     re.IGNORECASE,
 )
 SOAKED_RE = re.compile(r"(ướt sũng|nhỏ nước|ướt đẫm)", re.IGNORECASE)
+RAILWAY_LEAK_TEXT_RE = re.compile(r"\b(sàn gỗ|nhà gỗ|trạm gác)\b", re.IGNORECASE)
+VALID_DELIVERIES = {
+    "hook_dramatic",
+    "storyteller",
+    "conversational",
+    "stern",
+    "urgent",
+    "whisper_eerie",
+    "ghost",
+    "radio_static",
+}
 
 
 def _extract_js_set(js_path: Path, const_name: str) -> set[str]:
@@ -244,6 +255,9 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
         cid = sdef.get("char_id")
         if cid and cid not in characters:
             errors.append(f"Cast '{spk}': references missing character '{cid}'.")
+        dlv = sdef.get("delivery")
+        if dlv and dlv not in VALID_DELIVERIES:
+            errors.append(f"Cast '{spk}': invalid delivery '{dlv}' (valid: {sorted(VALID_DELIVERIES)}).")
 
     # 2. Opening structure & runtime
     if len(scenes) >= 3:
@@ -294,6 +308,9 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
             spk = ln.get("speaker", "narrator")
             if cast and spk not in cast:
                 errors.append(f"Scene {sid} line {l_i}: speaker '{spk}' missing from cast.")
+            dlv = ln.get("delivery")
+            if dlv and dlv not in VALID_DELIVERIES:
+                errors.append(f"Scene {sid} line {l_i}: invalid delivery '{dlv}'.")
             txt = (ln.get("text") or "").strip()
             total_words += len(txt.split())
             total_pauses += float(ln.get("pause_after", 0.22))
@@ -365,7 +382,10 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
             if not sc.get("lightning") and sfx not in ("thunder_crack", "thunder_distant"):
                 warnings.append(f"Scene {sid}: mentions lightning/thunder without lightning=true or thunder SFX.")
 
-    wpm = 235.0 if tempo <= 0.90 else 260.0
+        if story_theme == "railway" and RAILWAY_LEAK_TEXT_RE.search(full_text):
+            errors.append(f"Scene {sid}: railway dialogue mentions watchtower/wooden-cabin wording (e.g. 'sàn gỗ').")
+
+    wpm = 225.0 if tempo <= 0.96 else 255.0
     est_min = (total_words / wpm) + (total_pauses / 60.0)
     if len(scenes) >= 20:
         if len(unique_envs) < 7:

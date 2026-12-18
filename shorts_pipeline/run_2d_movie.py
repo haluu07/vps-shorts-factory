@@ -219,10 +219,6 @@ def render_2d_movie(
     lang = cfg.get("lang", "vi")
     atempo = float(cfg.get("tts_tempo", 1.0))
     ref_audio = ref_audio_override or cfg.get("ref_audio")
-    if not ref_audio:
-        default_narrator = root_dir / "voices" / "narrator.wav"
-        if default_narrator.exists():
-            ref_audio = str(default_narrator)
     ref_text = cfg.get("ref_text")
 
     print(f"[{slug}] 1/4 Synthesizing multi-voice Vietnamese dialogue ({tts_engine})...")

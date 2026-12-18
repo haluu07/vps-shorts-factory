@@ -6,7 +6,7 @@
   "aspect_ratio": "16:9",
   "fps": 24,
   "tts_engine": "vieneu",
-  "tts_tempo": 0.87,
+  "tts_tempo": 0.94,
   "voice": "Thiện Minh",
   "output_file": "output/movie_tram_gac_deo_suong_v8_2d.mp4",
   "cast": {
@@ -15,27 +15,27 @@
       "fx": "narrator"
     },
     "chu_nam": {
-      "voice": "Thiền Tâm Đức",
+      "voice": "Thanh Bình",
       "fx": "elder_male",
       "char_id": "chu_nam"
     },
     "kien": {
-      "voice": "Hải Đăng",
+      "voice": "Adam bựa",
       "fx": "young_male",
       "char_id": "kien"
     },
     "chi_hanh": {
-      "voice": "Ngọc Linh",
+      "voice": "Quỳnh Anh",
       "fx": "female",
       "char_id": "chi_hanh"
     },
     "thuc_the": {
-      "voice": "Trúc Ly",
+      "voice": "Ngọc Trân",
       "fx": "ghost",
       "char_id": "thuc_the"
     },
     "radio_voice": {
-      "voice": "Hải Đăng",
+      "voice": "Minh Đức",
       "fx": "radio_static"
     }
   },

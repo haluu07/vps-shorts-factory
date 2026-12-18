@@ -6,7 +6,7 @@
   "aspect_ratio": "16:9",
   "fps": 24,
   "tts_engine": "vieneu",
-  "tts_tempo": 0.87,
+  "tts_tempo": 0.94,
   "voice": "Thiện Minh",
   "output_file": "output/movie_chuyen_tau_dem_so_7_v8_2d.mp4",
   "cast": {
@@ -15,27 +15,27 @@
       "fx": "narrator"
     },
     "ong_tu": {
-      "voice": "Thiền Tâm Đức",
+      "voice": "Quang Sơn",
       "fx": "elder_male",
       "char_id": "ong_tu"
     },
     "minh": {
-      "voice": "Hải Đăng",
+      "voice": "Adam bựa",
       "fx": "young_male",
       "char_id": "minh"
     },
     "co_lan": {
-      "voice": "Ngọc Linh",
+      "voice": "Mỹ Duyên",
       "fx": "female",
       "char_id": "co_lan"
     },
     "bong_den": {
-      "voice": "Trúc Ly",
+      "voice": "Quỳnh Anh",
       "fx": "ghost",
       "char_id": "bong_den"
     },
     "loa_tau": {
-      "voice": "Thiện Minh",
+      "voice": "Minh Đức",
       "fx": "radio_static"
     }
   },
@@ -120,7 +120,8 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Trên tuyến đường sắt ven sườn núi miền Trung, chuyến tàu đêm số bảy luôn khóa chặt cánh cửa sắt dẫn xuống toa số tám ở cuối đoàn. Ai lên nhầm chuyến tàu mưa lúc nửa đêm đều phải thuộc nằm lòng ba điều cấm kỵ của người trưởng toa già: không nhặt vé rơi dưới sàn, không đáp lời phát thanh khi chui hầm, và tuyệt đối không mở chốt nối sang toa cuối."
+          "delivery": "hook_dramatic",
+          "text": "Trên tuyến đường sắt ven sườn núi miền Trung... chuyến tàu đêm số bảy luôn khóa chặt cánh cửa sắt dẫn xuống toa số tám ở cuối đoàn. Ai lên nhầm chuyến tàu mưa lúc nửa đêm đều phải thuộc nằm lòng ba điều cấm kỵ của người trưởng toa già: không nhặt vé rơi dưới sàn... không đáp lời phát thanh khi chui hầm... và tuyệt đối không mở chốt nối sang toa cuối!"
         }
       ]
     },
@@ -170,7 +171,8 @@
       "lines": [
         {
           "speaker": "minh",
-          "text": "Chào mọi người, tôi là Minh, hai mươi bốn tuổi, làm nghề vẽ minh họa tự do. Đêm tháng Tám mưa tầm tã năm ngoái, vì lỡ mất chuyến xe khách cuối ngày nên tôi đành mua vé vớt lên chuyến tàu đêm số bảy tại ga Đèo Cả để kịp sáng hôm sau về tới phố biển."
+          "delivery": "conversational",
+          "text": "Chào mọi người, tôi là Minh, hai mươi bốn tuổi, làm nghề vẽ minh họa tự do. Đêm tháng Tám mưa tầm tã năm ngoái, vì lỡ mất chuyến xe khách cuối ngày... tôi đành mua vé vớt lên chuyến tàu đêm số bảy tại ga Đèo Cả để kịp sáng hôm sau về tới phố biển."
         }
       ]
     },
@@ -275,10 +277,12 @@
       "lines": [
         {
           "speaker": "ong_tu",
-          "text": "Quy tắc thứ nhất: cánh cửa thép nối sang toa số tám phía cuối kia luôn khóa xích từ lâu. Sau mười hai giờ đêm, dù nghe tiếng ai đập kính nhờ mở chốt đi vệ sinh hay tìm chỗ ngồi, tuyệt đối không được chạm tay vào tay nắm cửa!"
+          "delivery": "stern",
+          "text": "Quy tắc thứ nhất: cánh cửa thép nối sang toa số tám phía cuối kia luôn khóa xích từ lâu! Sau mười hai giờ đêm, dù nghe tiếng ai đập kính nhờ mở chốt đi vệ sinh hay tìm chỗ ngồi... tuyệt đối không được chạm tay vào tay nắm cửa!"
         },
         {
           "speaker": "minh",
+          "delivery": "conversational",
           "text": "Ủa chú ơi, toa số tám bị hỏng phanh hay đang niêm phong chở hàng sao mà phải dán chữ cấm qua đỏ chót thế kia ạ?"
         }
       ]
@@ -424,10 +428,12 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Tàu vừa ra khỏi miệng hầm, giọng phát thanh quái lạ tắt ngấm. Nhưng ngay lập tức từ phía cửa nối toa số tám vang lên ba tiếng đập cửa kính dồn dập khiến tôi giật bắn mình."
+          "delivery": "hook_dramatic",
+          "text": "Tàu vừa ra khỏi miệng hầm, giọng phát thanh quái lạ tắt ngấm. Nhưng ngay lập tức... từ phía cửa nối toa số tám vang lên ba tiếng đập cửa kính dồn dập khiến tôi giật bắn mình!"
         },
         {
           "speaker": "co_lan",
+          "delivery": "urgent",
           "text": "Có ai ở trong toa bảy không? Làm ơn mở chốt giúp tôi với! Mái toa sau bị dột nước mưa lạnh buốt hết cả người rồi!"
         }
       ]
@@ -570,11 +576,13 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Cây bút chì trên tay tôi rơi cạch xuống sàn gỗ. Ngày mười hai tháng Tám năm hai nghìn không trăm hai mươi mốt... chính là năm năm trước, và cũng trùng khớp từng chữ với giọng loa thông báo ga ma trong hầm đá!"
+          "delivery": "hook_dramatic",
+          "text": "Cây bút chì trên tay tôi rơi cạch xuống sàn toa... Ngày mười hai tháng Tám năm hai nghìn không trăm hai mươi mốt... chính là năm năm trước, và cũng trùng khớp từng chữ với giọng loa thông báo ga ma trong hầm đá!"
         },
         {
           "speaker": "minh",
-          "text": "Chị... chị vừa đọc ngày in trên vé tàu là năm năm trước cơ ạ? Chắc vé cũ in nhầm ngày chứ sao..."
+          "delivery": "urgent",
+          "text": "Chị... chị vừa đọc ngày in trên vé tàu là năm năm trước cơ ạ?! Chắc vé cũ in nhầm ngày chứ sao..."
         }
       ]
     },
@@ -608,11 +616,13 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Tôi nuốt khan, lén cúi mắt xuống tấm thảm hành lang nơi cô Lan vừa đứng. Chiếc áo khoác đỏ thẫm của cô vẫn ướt sũng nhỏ nước mưa lộp độp từng giọt nặng nề, vậy mà mặt thảm bên dưới đôi giày cao gót lại khô rang không hề có lấy một giọt ẩm ướt nào!"
+          "delivery": "whisper_eerie",
+          "text": "Tôi nuốt khan, lén cúi mắt xuống tấm thảm hành lang nơi cô Lan vừa đứng. Chiếc áo khoác đỏ thẫm của cô vẫn ướt sũng nhỏ nước mưa lộp độp từng giọt nặng nề... vậy mà mặt thảm bên dưới đôi giày cao gót lại khô rang không hề có lấy một giọt ẩm ướt nào!"
         },
         {
           "speaker": "co_lan",
-          "text": "Cậu họa sĩ ơi... sao cậu lại run dữ vậy? Hay cậu vẽ tặng tôi một bức chân dung cho tôi khỏi buồn nhé?"
+          "delivery": "whisper_eerie",
+          "text": "Cậu họa sĩ ơi... sao cậu lại run dữ vậy? Hay cậu vẽ tặng tôi một bức chân dung... cho tôi khỏi buồn nhé?"
         }
       ]
     },
@@ -721,11 +731,13 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Cả toa tàu như đông cứng giữa tiếng bánh sắt nghiến trên đường ray kẽo kẹt kéo dài. Cô Lan từ tốn đứng thẳng người dậy khỏi băng ghế nỉ xanh, đôi mắt thâm quầng nhìn chằm chằm vào ông Tư, nụ cười nhợt nhạt kéo dài đến rợn gáy."
+          "delivery": "hook_dramatic",
+          "text": "Cả toa tàu như đông cứng giữa tiếng bánh sắt nghiến trên đường ray kẽo kẹt kéo dài. Cô Lan từ tốn đứng thẳng người dậy khỏi băng ghế nỉ xanh, đôi mắt thâm quầng nhìn chằm chằm vào ông Tư... nụ cười nhợt nhạt kéo dài đến rợn gáy."
         },
         {
           "speaker": "co_lan",
-          "text": "Ông trưởng toa vẫn nhớ rõ ngày đó nhỉ... Vậy mà năm năm qua ông cứ khóa chặt cửa thép, mặc kệ chúng tôi đứng rét cóng ngoài toa cuối."
+          "delivery": "whisper_eerie",
+          "text": "Ông trưởng toa vẫn nhớ rõ ngày đó nhỉ... Vậy mà năm năm qua ông cứ khóa chặt cửa thép, mặc kệ chúng tôi đứng rét cóng ngoài toa cuối..."
         }
       ]
     },
@@ -872,11 +884,13 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Gió lốc hất tung cánh cửa tủ sắt cuối toa tám, kính cửa sổ nứt toác dưới tia chớp lóe sáng. Trong lúc lùi lại né bàn tay lạnh buốt của bóng ma, tôi va mạnh vào hộc hồ sơ rơi ra một tập giấy đóng dấu đỏ rực!"
+          "delivery": "hook_dramatic",
+          "text": "Gió lốc hất tung cánh cửa tủ sắt cuối toa tám, kính cửa sổ nứt toác dưới tia chớp lóe sáng! Trong lúc lùi lại né bàn tay lạnh buốt của bóng ma, tôi va mạnh vào hộc hồ sơ... rơi ra một tập giấy đóng dấu đỏ rực!"
         },
         {
           "speaker": "minh",
-          "text": "Cái gì đây... Hồ sơ kiểm tra phanh ngày mười hai tháng Tám... Người ký tên bỏ qua lỗi kẹt móc nối: Trưởng toa Tư?! Chú Tư ơi, chuyện này là sao ạ?!"
+          "delivery": "urgent",
+          "text": "Cái gì đây... Hồ sơ kiểm tra phanh ngày mười hai tháng Tám... Người ký tên bỏ qua lỗi kẹt móc nối: Trưởng toa Tư?! Chú Tư ơi! Chuyện này là sao ạ?!"
         }
       ]
     },

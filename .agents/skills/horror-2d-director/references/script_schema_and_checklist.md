@@ -33,4 +33,5 @@
 - `prop`: `radio`, `flashlight`, `lantern`, `umbrella`, `notebook`, `cane`, `incense`, `shovel`, `null`
 - `expression`: `neutral`, `tired`, `skeptical`, `worried`, `sigh_closed`, `stern`, `eerie_smile`, `shocked`, `terrified`, `relieved`, `ghost_stare`
 - `action`: `idle`, `walk`, `knock`, `point`, `reach`, `tremble`, `lean_in`, `look_around`
+- `delivery`: `hook_dramatic`, `storyteller`, `conversational`, `stern`, `urgent`, `whisper_eerie`, `ghost`, `radio_static`
 - `sfx`: `none`, `midnight_chime`, `bell`, `knock_2`, `knock_3`, `knock_2_silence`, `heartbeat`, `stinger`, `creak`, `shovel_dig`, `crickets_night`, `thunder_distant`, `thunder_crack`, `radio_burst`, `glass_shatter`
