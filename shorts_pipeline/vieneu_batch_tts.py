@@ -177,6 +177,14 @@ def main() -> int:
     for idx, item in enumerate(items, start=1):
         out_wav = Path(item["out_wav"])
         out_wav.parent.mkdir(parents=True, exist_ok=True)
+        if out_wav.exists() and out_wav.stat().st_size > 8000:
+            try:
+                with wave.open(str(out_wav), "rb") as wf:
+                    if wf.getnframes() > 800:
+                        print(f"[vieneu_batch] ({idx}/{len(items)}) SKIP cached -> {out_wav.name}")
+                        continue
+            except Exception:
+                pass
         text = item["text"]
         voice = (item.get("voice") or "").strip()
         ref_audio = (item.get("ref_audio") or "").strip()
