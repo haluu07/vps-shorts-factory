@@ -104,37 +104,37 @@ function resolveActorPlacements(actorsList, shot, W, H) {
 
     if (shot === "wide_establishing") {
       x = W * (n === 1 ? 0.34 : (i === 0 ? 0.28 : 0.68));
-      y = H * (isVertical ? 0.64 : 0.70);
-      scale = baseScale * 0.66;
+      y = H * (isVertical ? 0.56 : 0.60);
+      scale = baseScale * 0.72;
     } else if (shot === "medium_left") {
       x = W * (n === 1 ? 0.38 : (i === 0 ? 0.34 : 0.68));
-      y = H * (isVertical ? 0.60 : 0.68);
-      scale = baseScale * 0.92;
+      y = H * (isVertical ? 0.54 : 0.56);
+      scale = baseScale * 0.96;
     } else if (shot === "medium_right") {
       x = W * (n === 1 ? 0.62 : (i === 0 ? 0.66 : 0.32));
-      y = H * (isVertical ? 0.60 : 0.68);
-      scale = baseScale * 0.92;
+      y = H * (isVertical ? 0.54 : 0.56);
+      scale = baseScale * 0.96;
       if (a.facing === undefined) facing = -1;
     } else if (shot === "closeup_center") {
       x = W * 0.5 + (n > 1 && i > 0 ? W * 0.28 : 0);
-      y = H * (isVertical ? 0.52 : 0.53);
+      y = H * (isVertical ? 0.52 : 0.54);
       scale = baseScale * 1.48;
     } else if (shot === "two_shot_dialogue" || shot === "over_shoulder") {
       if (n >= 2) {
         x = W * (i === 0 ? (isVertical ? 0.26 : 0.30) : (isVertical ? 0.74 : 0.70));
-        y = H * (isVertical ? 0.58 : 0.60);
-        const mult = shot === "over_shoulder" && i === 0 ? 1.32 : (isVertical ? 0.88 : 1.05);
+        y = H * (isVertical ? 0.54 : 0.55);
+        const mult = shot === "over_shoulder" && i === 0 ? 1.24 : (isVertical ? 0.86 : 1.02);
         scale = baseScale * mult;
         if (a.facing === undefined) facing = i === 0 ? 1 : -1;
       } else {
         x = W * 0.5;
-        y = H * 0.58;
-        scale = baseScale * 1.15;
+        y = H * 0.55;
+        scale = baseScale * 1.08;
       }
     } else if (shot === "slow_push_in" || shot === "shake_horror") {
       x = W * (n === 1 ? 0.5 : (i === 0 ? 0.35 : 0.65));
-      y = H * (isVertical ? 0.56 : 0.58);
-      scale = baseScale * (shot === "shake_horror" ? 1.24 : 1.14);
+      y = H * (isVertical ? 0.54 : 0.54);
+      scale = baseScale * (shot === "shake_horror" ? 1.18 : 1.08);
     }
 
     if (a.x_pct !== undefined) x = W * Number(a.x_pct);

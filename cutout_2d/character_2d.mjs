@@ -102,141 +102,168 @@ function _traceChibiHead(ctx) {
   ctx.closePath();
 }
 
-function _drawChibiBody(ctx, charDef) {
+function _drawChibiBody(ctx, charDef, state, t) {
   const style = charDef.outfit_style || "ranger_jacket";
   const outer = charDef.outfit_color || "#2a3b30";
   const inner = charDef.inner_color || "#c2bdb2";
   const accent = charDef.accent_color || "#18211c";
   const skin = charDef.skin || "#c59d84";
+  const pants = charDef.pants_color || "#1b2029";
+  const shoe = charDef.shoe_color || "#13151b";
 
-  // Compact cute chibi torso tapering smoothly below bottom frame
+  const torsoBot = style === "shroud_robe" ? 268 : (style === "coat_scarf" ? 246 : 226);
+  const legStepL = state.action === "walk" ? Math.max(0, Math.sin(t * 6.4)) * -8.0 : 0.0;
+  const legStepR = state.action === "walk" ? Math.max(0, -Math.sin(t * 6.4)) * -8.0 : 0.0;
+
+  // Soft ground contact shadow beneath chibi boots
+  ctx.fillStyle = "rgba(6, 10, 16, 0.34)";
   ctx.beginPath();
-  ctx.moveTo(-68, 114);
-  ctx.quadraticCurveTo(-38, 98, 0, 98);
-  ctx.quadraticCurveTo(38, 98, 68, 114);
-  ctx.bezierCurveTo(80, 178, 82, 310, 82, 480);
-  ctx.lineTo(-82, 480);
-  ctx.bezierCurveTo(-82, 310, -80, 178, -68, 114);
+  ctx.ellipse(0, 302, 58, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cute stubby Chibi legs + rounded boots
+  for (const [lx, stepY, shade] of [[-24, legStepL, 1.0], [24, legStepR, 0.85]]) {
+    ctx.beginPath();
+    ctx.roundRect(lx - 13, 214, 26, 76 + stepY, 8);
+    ctx.fillStyle = _shadeHex(pants, shade);
+    ctx.fill();
+    _ink(ctx, 3.6);
+
+    // Rounded chibi boot
+    ctx.beginPath();
+    ctx.ellipse(lx + 2, 290 + stepY, 20, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = _shadeHex(shoe, shade);
+    ctx.fill();
+    _ink(ctx, 3.6);
+  }
+
+  // Short compact Chibi torso / jacket hem (never elongated!)
+  ctx.beginPath();
+  ctx.moveTo(-64, 114);
+  ctx.quadraticCurveTo(-36, 98, 0, 98);
+  ctx.quadraticCurveTo(36, 98, 64, 114);
+  ctx.bezierCurveTo(74, 152, 74, torsoBot - 22, 72, torsoBot);
+  ctx.quadraticCurveTo(0, torsoBot + 10, -72, torsoBot);
+  ctx.bezierCurveTo(-74, torsoBot - 22, -74, 152, -64, 114);
   ctx.closePath();
   ctx.fillStyle = outer;
   ctx.fill();
-  _ink(ctx, 4.2);
+  _ink(ctx, 4.0);
 
   if (style === "ranger_jacket") {
     ctx.beginPath();
-    ctx.moveTo(-22, 98); ctx.lineTo(0, 148); ctx.lineTo(22, 98);
+    ctx.moveTo(-20, 98); ctx.lineTo(0, 142); ctx.lineTo(20, 98);
     ctx.closePath();
     ctx.fillStyle = inner;
     ctx.fill();
-    _ink(ctx, 3.0);
-    ctx.beginPath(); ctx.moveTo(0, 148); ctx.lineTo(0, 480); _ink(ctx, 3.0, _shadeHex(outer, 0.55));
-    for (const px of [-52, 16]) {
+    _ink(ctx, 2.8);
+    ctx.beginPath(); ctx.moveTo(0, 142); ctx.lineTo(0, torsoBot); _ink(ctx, 2.8, _shadeHex(outer, 0.55));
+    for (const px of [-48, 14]) {
       ctx.beginPath();
-      ctx.roundRect(px, 184, 36, 40, 5);
+      ctx.roundRect(px, 162, 34, 34, 5);
       ctx.fillStyle = _shadeHex(outer, 0.86);
       ctx.fill();
-      _ink(ctx, 2.6);
-      ctx.beginPath();
-      ctx.moveTo(px, 196); ctx.lineTo(px + 18, 204); ctx.lineTo(px + 36, 196);
       _ink(ctx, 2.4);
+      ctx.beginPath();
+      ctx.moveTo(px, 173); ctx.lineTo(px + 17, 180); ctx.lineTo(px + 34, 173);
+      _ink(ctx, 2.2);
     }
     for (const s of [-1, 1]) {
       ctx.beginPath();
-      ctx.moveTo(s * 20, 98); ctx.lineTo(s * 42, 128); ctx.lineTo(s * 12, 148);
+      ctx.moveTo(s * 18, 98); ctx.lineTo(s * 38, 124); ctx.lineTo(s * 12, 142);
       ctx.closePath();
       ctx.fillStyle = accent;
       ctx.fill();
-      _ink(ctx, 2.8);
+      _ink(ctx, 2.6);
     }
   } else if (style === "flannel_vest") {
     ctx.beginPath();
-    ctx.moveTo(-30, 98); ctx.lineTo(-28, 480); ctx.lineTo(28, 480); ctx.lineTo(30, 98);
+    ctx.moveTo(-28, 98); ctx.lineTo(-26, torsoBot); ctx.lineTo(26, torsoBot); ctx.lineTo(28, 98);
     ctx.closePath();
     ctx.fillStyle = inner;
     ctx.fill();
-    _ink(ctx, 3.0);
+    _ink(ctx, 2.8);
     for (const s of [-1, 1]) {
       ctx.beginPath();
-      ctx.moveTo(s * 22, 98); ctx.lineTo(s * 38, 132); ctx.lineTo(s * 12, 136);
+      ctx.moveTo(s * 20, 98); ctx.lineTo(s * 36, 126); ctx.lineTo(s * 12, 130);
       ctx.closePath();
       ctx.fillStyle = _shadeHex(inner, 0.88);
       ctx.fill();
-      _ink(ctx, 2.6);
+      _ink(ctx, 2.4);
     }
     ctx.beginPath();
-    ctx.moveTo(-30, 102); ctx.lineTo(-28, 480);
-    ctx.moveTo(30, 102); ctx.lineTo(28, 480);
-    _ink(ctx, 3.0);
+    ctx.moveTo(-28, 102); ctx.lineTo(-26, torsoBot);
+    ctx.moveTo(28, 102); ctx.lineTo(26, torsoBot);
+    _ink(ctx, 2.8);
   } else if (style === "coat_scarf") {
     ctx.beginPath();
-    ctx.moveTo(-18, 154); ctx.lineTo(-12, 480); ctx.lineTo(12, 480); ctx.lineTo(18, 154);
+    ctx.moveTo(-16, 148); ctx.lineTo(-11, torsoBot); ctx.lineTo(11, torsoBot); ctx.lineTo(16, 148);
     ctx.closePath();
     ctx.fillStyle = _shadeHex(outer, 0.72);
     ctx.fill();
-    _ink(ctx, 2.8);
+    _ink(ctx, 2.6);
     ctx.beginPath();
-    ctx.roundRect(-42, 96, 84, 38, 16);
+    ctx.roundRect(-40, 96, 80, 34, 15);
     ctx.fillStyle = accent;
     ctx.fill();
-    _ink(ctx, 3.4);
+    _ink(ctx, 3.2);
     ctx.beginPath();
-    ctx.roundRect(6, 122, 28, 112, 8);
+    ctx.roundRect(6, 118, 26, 78, 7);
     ctx.fillStyle = _shadeHex(accent, 0.92);
     ctx.fill();
-    _ink(ctx, 3.0);
+    _ink(ctx, 2.8);
   } else if (style === "open_jacket") {
     ctx.beginPath();
-    ctx.moveTo(-28, 98); ctx.lineTo(-32, 480); ctx.lineTo(32, 480); ctx.lineTo(28, 98);
+    ctx.moveTo(-26, 98); ctx.lineTo(-28, torsoBot); ctx.lineTo(28, torsoBot); ctx.lineTo(26, 98);
     ctx.closePath();
     ctx.fillStyle = inner;
     ctx.fill();
-    _ink(ctx, 3.0);
+    _ink(ctx, 2.8);
   } else if (style === "ao_ba_ba") {
     ctx.beginPath();
-    ctx.moveTo(-18, 100); ctx.lineTo(22, 134); ctx.lineTo(14, 480);
-    _ink(ctx, 3.0);
+    ctx.moveTo(-18, 100); ctx.lineTo(20, 128); ctx.lineTo(14, torsoBot);
+    _ink(ctx, 2.8);
     ctx.fillStyle = accent;
-    for (const by of [150, 196, 242]) {
-      ctx.beginPath(); ctx.arc(18, by, 4, 0, Math.PI * 2); ctx.fill(); _ink(ctx, 1.8);
+    for (const by of [144, 176, 206]) {
+      ctx.beginPath(); ctx.arc(16, by, 3.8, 0, Math.PI * 2); ctx.fill(); _ink(ctx, 1.8);
     }
   } else if (style === "dark_shirt_buttons") {
-    ctx.beginPath(); ctx.moveTo(-20, 98); ctx.lineTo(0, 128); ctx.lineTo(20, 98); _ink(ctx, 3.0);
-    ctx.beginPath(); ctx.moveTo(0, 128); ctx.lineTo(0, 480); _ink(ctx, 2.8, _shadeHex(outer, 0.55));
+    ctx.beginPath(); ctx.moveTo(-18, 98); ctx.lineTo(0, 124); ctx.lineTo(18, 98); _ink(ctx, 2.8);
+    ctx.beginPath(); ctx.moveTo(0, 124); ctx.lineTo(0, torsoBot); _ink(ctx, 2.6, _shadeHex(outer, 0.55));
   } else if (style === "raincoat") {
     ctx.beginPath();
-    ctx.moveTo(-46, 86); ctx.lineTo(-36, 134); ctx.lineTo(36, 134); ctx.lineTo(46, 86);
+    ctx.moveTo(-42, 86); ctx.lineTo(-32, 128); ctx.lineTo(32, 128); ctx.lineTo(42, 86);
     ctx.closePath();
     ctx.fillStyle = _shadeHex(outer, 0.80);
     ctx.fill();
-    _ink(ctx, 3.4);
+    _ink(ctx, 3.2);
   }
 
-  // Cute stubby rounded chibi sleeves + mitten hands near sides/chest
+  // Cute short rounded chibi sleeves + mitten hands raised cleanly at sides (y=208)
   for (const s of [-1, 1]) {
     ctx.beginPath();
-    ctx.moveTo(s * 66, 114);
-    ctx.bezierCurveTo(s * 102, 126, s * 108, 182, s * 98, 224);
-    ctx.quadraticCurveTo(s * 82, 232, s * 68, 218);
-    ctx.bezierCurveTo(s * 74, 180, s * 70, 150, s * 62, 134);
+    ctx.moveTo(s * 62, 114);
+    ctx.bezierCurveTo(s * 96, 126, s * 102, 172, s * 92, 204);
+    ctx.quadraticCurveTo(s * 78, 212, s * 64, 198);
+    ctx.bezierCurveTo(s * 70, 168, s * 66, 146, s * 58, 132);
     ctx.closePath();
     ctx.fillStyle = _shadeHex(outer, s === 1 ? 0.84 : 0.96);
     ctx.fill();
-    _ink(ctx, 3.8);
+    _ink(ctx, 3.6);
 
-    // Chibi rounded hand at cuff
     ctx.beginPath();
-    ctx.arc(s * 84, 230, 15, 0, Math.PI * 2);
+    ctx.arc(s * 79, 210, 14, 0, Math.PI * 2);
     ctx.fillStyle = skin;
     ctx.fill();
-    _ink(ctx, 3.4);
+    _ink(ctx, 3.2);
   }
 
   // Short cute chibi neck bridging torso and plump chin
   ctx.beginPath();
-  ctx.roundRect(-18, 76, 36, 34, 12);
+  ctx.roundRect(-16, 76, 32, 32, 11);
   ctx.fillStyle = _shadeHex(skin, 0.86);
   ctx.fill();
-  _ink(ctx, 3.4);
+  _ink(ctx, 3.2);
 }
 
 function _drawHairBack(ctx, charDef, t) {
@@ -661,75 +688,72 @@ function _drawChibiEyesAndMouth(ctx, charDef, state, t, isBlinking) {
 function _drawProp(ctx, propName, t) {
   if (!propName) return;
   if (propName === "radio") {
-    // Walkie-talkie nestled right beside cute right chibi hand (84, 230)
     ctx.save();
-    ctx.translate(94, 198);
+    ctx.translate(90, 184);
     ctx.rotate(-0.14);
-    ctx.beginPath(); ctx.moveTo(10, -40); ctx.lineTo(10, -90); _ink(ctx, 6.0, "#1c2028");
-    ctx.beginPath(); ctx.roundRect(-18, -42, 40, 76, 8); ctx.fillStyle = "#222730"; ctx.fill(); _ink(ctx, 3.4);
-    ctx.fillStyle = "#363e4a"; ctx.fillRect(-10, -28, 24, 18);
+    ctx.beginPath(); ctx.moveTo(10, -36); ctx.lineTo(10, -84); _ink(ctx, 5.5, "#1c2028");
+    ctx.beginPath(); ctx.roundRect(-17, -38, 36, 68, 7); ctx.fillStyle = "#222730"; ctx.fill(); _ink(ctx, 3.2);
+    ctx.fillStyle = "#363e4a"; ctx.fillRect(-9, -26, 22, 16);
     const ledOn = Math.sin(t * 7.5) > -0.2;
-    ctx.beginPath(); ctx.arc(-9, -35, 3.4, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(-8, -32, 3.2, 0, Math.PI * 2);
     ctx.fillStyle = ledOn ? "#ff4040" : "#551818"; ctx.fill();
     ctx.restore();
   } else if (propName === "lantern") {
-    // Warm kerosene lantern held neatly by left chibi hand (-84, 230)
     const sw = Math.sin(t * 2.4) * 0.08;
     ctx.save();
-    ctx.translate(-86, 224);
+    ctx.translate(-82, 206);
     ctx.rotate(sw);
-    const glow = ctx.createRadialGradient(0, 44, 6, 0, 44, 128);
+    const glow = ctx.createRadialGradient(0, 40, 6, 0, 40, 118);
     glow.addColorStop(0, "rgba(255, 206, 102, 0.72)");
     glow.addColorStop(0.45, "rgba(255, 160, 62, 0.24)");
     glow.addColorStop(1, "rgba(255, 140, 40, 0)");
     ctx.fillStyle = glow;
-    ctx.beginPath(); ctx.arc(0, 44, 128, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, 12, 15, Math.PI, 0); _ink(ctx, 3.0);
-    ctx.beginPath(); ctx.roundRect(-15, 20, 30, 42, 8); ctx.fillStyle = "#ffcb6b"; ctx.fill(); _ink(ctx, 3.2);
-    ctx.beginPath(); ctx.roundRect(-19, 14, 38, 8, 3); ctx.roundRect(-19, 58, 38, 8, 3);
-    ctx.fillStyle = "#3a3128"; ctx.fill(); _ink(ctx, 2.8);
+    ctx.beginPath(); ctx.arc(0, 40, 118, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 11, 14, Math.PI, 0); _ink(ctx, 2.8);
+    ctx.beginPath(); ctx.roundRect(-14, 18, 28, 38, 7); ctx.fillStyle = "#ffcb6b"; ctx.fill(); _ink(ctx, 3.0);
+    ctx.beginPath(); ctx.roundRect(-18, 12, 36, 7, 3); ctx.roundRect(-18, 53, 36, 7, 3);
+    ctx.fillStyle = "#3a3128"; ctx.fill(); _ink(ctx, 2.6);
     ctx.restore();
   } else if (propName === "umbrella") {
-    // Folded umbrella beside right chibi hand (84, 230)
     ctx.save();
-    ctx.translate(92, 220);
+    ctx.translate(88, 204);
     ctx.rotate(0.14);
-    ctx.beginPath(); ctx.moveTo(-9, -62); ctx.lineTo(9, -62); ctx.lineTo(5, 165); ctx.lineTo(-5, 165); ctx.closePath();
-    ctx.fillStyle = "#263242"; ctx.fill(); _ink(ctx, 3.4);
-    ctx.beginPath(); ctx.arc(-8, -64, 11, Math.PI, 0); _ink(ctx, 5.5, "#5c3d28");
+    ctx.beginPath(); ctx.moveTo(-8, -50); ctx.lineTo(8, -50); ctx.lineTo(5, 92); ctx.lineTo(-5, 92); ctx.closePath();
+    ctx.fillStyle = "#263242"; ctx.fill(); _ink(ctx, 3.2);
+    ctx.beginPath(); ctx.arc(-7, -52, 10, Math.PI, 0); _ink(ctx, 5.0, "#5c3d28");
     ctx.restore();
   } else if (propName === "flashlight") {
     ctx.save();
-    ctx.translate(90, 226);
+    ctx.translate(86, 208);
     ctx.rotate(-0.26);
-    const beam = ctx.createLinearGradient(12, 0, 250, 0);
+    const beam = ctx.createLinearGradient(12, 0, 240, 0);
     beam.addColorStop(0, "rgba(255, 244, 195, 0.40)");
     beam.addColorStop(1, "rgba(255, 244, 195, 0)");
     ctx.fillStyle = beam;
-    ctx.beginPath(); ctx.moveTo(12, -8); ctx.lineTo(250, -74); ctx.lineTo(250, 74); ctx.lineTo(12, 8); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(-30, -8, 42, 16, 5); ctx.fillStyle = "#262d36"; ctx.fill(); _ink(ctx, 3.0);
+    ctx.beginPath(); ctx.moveTo(12, -8); ctx.lineTo(240, -70); ctx.lineTo(240, 70); ctx.lineTo(12, 8); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-28, -8, 40, 15, 5); ctx.fillStyle = "#262d36"; ctx.fill(); _ink(ctx, 2.8);
     ctx.restore();
   } else if (propName === "shovel") {
     ctx.save();
-    ctx.translate(124, 152);
+    ctx.translate(120, 152);
     ctx.rotate(0.14);
-    ctx.beginPath(); ctx.roundRect(-6, -82, 12, 230, 5); ctx.fillStyle = "#68482f"; ctx.fill(); _ink(ctx, 3.4);
-    ctx.beginPath(); ctx.moveTo(-25, -134); ctx.lineTo(25, -134); ctx.lineTo(21, -80); ctx.quadraticCurveTo(0, -70, -21, -80); ctx.closePath();
-    ctx.fillStyle = "#3a4552"; ctx.fill(); _ink(ctx, 3.6);
+    ctx.beginPath(); ctx.roundRect(-5, -72, 10, 195, 5); ctx.fillStyle = "#68482f"; ctx.fill(); _ink(ctx, 3.2);
+    ctx.beginPath(); ctx.moveTo(-22, -120); ctx.lineTo(22, -120); ctx.lineTo(18, -70); ctx.quadraticCurveTo(0, -60, -18, -70); ctx.closePath();
+    ctx.fillStyle = "#3a4552"; ctx.fill(); _ink(ctx, 3.4);
     ctx.restore();
   } else if (propName === "notebook") {
-    ctx.save(); ctx.translate(-86, 220); ctx.rotate(-0.12);
-    ctx.beginPath(); ctx.roundRect(-20, -24, 40, 48, 4); ctx.fillStyle = "#4d3528"; ctx.fill(); _ink(ctx, 3.2);
+    ctx.save(); ctx.translate(-82, 204); ctx.rotate(-0.12);
+    ctx.beginPath(); ctx.roundRect(-18, -22, 36, 44, 4); ctx.fillStyle = "#4d3528"; ctx.fill(); _ink(ctx, 3.0);
     ctx.restore();
   } else if (propName === "cane") {
-    ctx.save(); ctx.translate(-94, 210);
-    ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, 145); _ink(ctx, 7.5, "#5c3d28"); _ink(ctx, 2.8, INK);
+    ctx.save(); ctx.translate(-88, 202);
+    ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(0, 98); _ink(ctx, 7.0, "#5c3d28"); _ink(ctx, 2.6, INK);
     ctx.restore();
   } else if (propName === "incense") {
-    ctx.save(); ctx.translate(-86, 210); ctx.rotate(-0.15);
+    ctx.save(); ctx.translate(-82, 196); ctx.rotate(-0.15);
     for (const dx of [-5, 0, 5]) {
-      ctx.beginPath(); ctx.moveTo(dx, 26); ctx.lineTo(dx, -44); _ink(ctx, 3.0, "#7e5e44");
-      ctx.beginPath(); ctx.arc(dx, -46, 3, 0, Math.PI * 2); ctx.fillStyle = "#ff5b28"; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(dx, 24); ctx.lineTo(dx, -40); _ink(ctx, 2.8, "#7e5e44");
+      ctx.beginPath(); ctx.arc(dx, -42, 3, 0, Math.PI * 2); ctx.fillStyle = "#ff5b28"; ctx.fill();
     }
     ctx.restore();
   }
@@ -740,7 +764,7 @@ function _renderCharacterLocal(ctx, charDef, state, t) {
   const isBlinking = (t % 3.5) > 3.34;
 
   _drawHairBack(ctx, charDef, t);
-  _drawChibiBody(ctx, charDef);
+  _drawChibiBody(ctx, charDef, state, t);
 
   // Cute rounded chibi ears
   for (const ex of [-114, 114]) {
@@ -784,8 +808,8 @@ function _renderCharacterLocal(ctx, charDef, state, t) {
  */
 export function drawCharacter(ctx, charDef, state, t) {
   const sW = 500;
-  const sH = 720;
-  const headOriginY = 235;
+  const sH = 640;
+  const headOriginY = 225;
   const { sc, sctx, rc, rctx } = _getCanvases(sW, sH);
 
   sctx.save();
