@@ -180,7 +180,7 @@
           "action": "idle",
           "expression": "neutral",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -218,7 +218,7 @@
           "char_id": "chu_bay_bao_ve",
           "action": "point",
           "expression": "worried",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -257,14 +257,14 @@
           "char_id": "chu_bay_bao_ve",
           "action": "point",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
           "char_id": "tuan_anh",
           "action": "idle",
           "expression": "worried",
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],
@@ -295,7 +295,7 @@
           "char_id": "chu_bay_bao_ve",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -363,7 +363,7 @@
           "char_id": "tuan_anh",
           "action": "idle",
           "expression": "skeptical",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],
@@ -500,7 +500,7 @@
           "action": "lean_in",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.44,
           "facing": 1
         }
       ],
@@ -594,9 +594,9 @@
           "action": "walk",
           "expression": "terrified",
           "wet": true,
-          "x_start_pct": 0.36,
-          "x_end_pct": 0.62,
-          "facing": 1
+          "x_start_pct": 0.46,
+          "x_end_pct": 0.2,
+          "facing": -1
         }
       ],
       "lines": [
@@ -886,7 +886,7 @@
           "action": "reach",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -924,7 +924,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -1038,7 +1038,7 @@
           "action": "idle",
           "expression": "ghost_stare",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -1067,7 +1067,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1104,9 +1104,10 @@
           "action": "walk",
           "expression": "stern",
           "wet": true,
-          "x_start_pct": 0.72,
+          "x_start_pct": 0.73,
           "x_end_pct": 0.48,
-          "facing": -1
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
@@ -1135,7 +1136,7 @@
           "action": "reach",
           "expression": "stern",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1178,7 +1179,7 @@
           "action": "idle",
           "expression": "stern",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1213,7 +1214,7 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1253,7 +1254,7 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1317,7 +1318,7 @@
           "action": "idle",
           "expression": "sigh_closed",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
@@ -1325,7 +1326,7 @@
           "action": "idle",
           "expression": "shocked",
           "wet": true,
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],
@@ -1412,7 +1413,7 @@
           "char_id": "tuan_anh",
           "action": "idle",
           "expression": "tired",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1452,7 +1453,7 @@
           "action": "lean_in",
           "expression": "shocked",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],

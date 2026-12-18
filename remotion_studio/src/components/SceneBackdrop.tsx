@@ -15,6 +15,7 @@ export interface SceneLayout {
   footY: number;
   behindDesk: boolean;
   windowRect: { x: number; y: number; w: number; h: number } | null;
+  doorRect?: { x: number; y: number; w: number; h: number; slideMode?: boolean } | null;
   isTitleCard: boolean;
 }
 
@@ -198,7 +199,8 @@ export const SceneBackdropLayer: React.FC<{
   p: number;
   sceneFrame: number;
   renderWindowActors?: () => React.ReactNode;
-}> = ({ scene, W, H, camX, p, sceneFrame, renderWindowActors }) => {
+  renderDoorActors?: () => React.ReactNode;
+}> = ({ scene, W, H, camX, p, sceneFrame, renderWindowActors, renderDoorActors }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -896,8 +898,10 @@ export const SceneBackdropLayer: React.FC<{
           H={H}
           camX={camX}
           p={p}
+          t={t}
           windowRect={layout.windowRect}
           renderWindowActors={renderWindowActors}
+          renderDoorActors={renderDoorActors}
         />
       )}
     </g>

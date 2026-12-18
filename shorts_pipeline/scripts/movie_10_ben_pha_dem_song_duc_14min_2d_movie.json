@@ -258,14 +258,14 @@
           "char_id": "bac_tu_lai_pha",
           "action": "point",
           "expression": "worried",
-          "x_pct": 0.32,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
           "char_id": "loc",
           "action": "lean_in",
           "expression": "worried",
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],
@@ -480,8 +480,6 @@
           "behind_window": true,
           "wet": true,
           "win_x_pct": 0.5,
-          "win_foot_pct": 0.9,
-          "scale": 0.56,
           "facing": 1
         },
         {
@@ -523,8 +521,6 @@
           "behind_window": true,
           "wet": true,
           "win_x_pct": 0.5,
-          "win_foot_pct": 0.9,
-          "scale": 0.58,
           "facing": 1
         },
         {
@@ -540,12 +536,12 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tiếng gõ cửa ngoài hành lang lại vang lên ba nhịp nặng nề hơn. Lộc liếc xuống mũi dép của bà cụ bên ngoài ô cửa kính... Một vệt bùn sông đặc quánh màu xám ngoét đang rỉ ra từ gót chân bà ta, dính bết lên sàn thép!"
+          "text": "Tiếng gõ cửa ngoài hành lang lại vang lên ba nhịp nặng nề hơn. Lộc rùng mình nhìn đôi bàn tay nhăn nheo của bà cụ áp sát mặt kính... Một vệt bùn sông đặc quánh màu xám ngoét đang rỉ ra từ kẽ móng tay bà ta, trôi loang lổ dọc tấm kính buồng lái!"
         },
         {
           "speaker": "loc",
           "delivery": "whisper_eerie",
-          "text": "Bác Tư... dấu bùn sông! Bà ta không nhỏ nước lã... đôi dép đó kéo toàn bùn đáy sông lên sàn tàu rồi!"
+          "text": "Bác Tư... vệt bùn sông! Bà ta không nhỏ nước lã... đôi tay đó kéo toàn bùn đặc đáy sông dính bết đầy ô kính buồng lái rồi!"
         }
       ]
     },
@@ -640,8 +636,8 @@
           "action": "tremble",
           "expression": "shocked",
           "wet": true,
-          "x_pct": 0.62,
-          "facing": -1
+          "x_pct": 0.44,
+          "facing": 1
         }
       ],
       "lines": [
@@ -789,15 +785,15 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.3,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
           "char_id": "bac_tu_lai_pha",
           "action": "point",
           "expression": "terrified",
-          "x_pct": 0.68,
-          "facing": -1
+          "x_pct": 0.46,
+          "facing": 1
         }
       ],
       "lines": [
@@ -1020,8 +1016,8 @@
           "action": "walk",
           "expression": "worried",
           "wet": true,
-          "x_start_pct": 0.44,
-          "x_end_pct": 0.32,
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.2,
           "facing": 1
         },
         {
@@ -1029,7 +1025,7 @@
           "action": "reach",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],

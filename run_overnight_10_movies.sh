@@ -15,7 +15,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-0}"
 AI_BG="${AI_BG:-0}"
-ENGINE="${ENGINE:-canvas2d}"
+ENGINE="${ENGINE:-remotion}"
+export REMOTION_CONCURRENCY="${REMOTION_CONCURRENCY:-2}"
 BG_MODEL="${BG_MODEL:-Lykon/dreamshaper-8}"
 ASPECT_RATIO="${ASPECT_RATIO:-16:9}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
@@ -86,7 +87,7 @@ TOTAL=${#SCRIPTS[@]}
 IDX=0
 
 echo "================================================================="
-echo "  OVERNIGHT 10-MOVIE SEQUENTIAL BATCH (ENGINE=$ENGINE | GPU=$GPU_ID | ASPECT=$ASPECT_RATIO)"
+echo "  OVERNIGHT 10-MOVIE SEQUENTIAL BATCH (ENGINE=$ENGINE | CONCURRENCY=$REMOTION_CONCURRENCY | GPU=$GPU_ID | ASPECT=$ASPECT_RATIO)"
 echo "  Started: $(date '+%Y-%m-%d %H:%M:%S')"
 echo "================================================================="
 

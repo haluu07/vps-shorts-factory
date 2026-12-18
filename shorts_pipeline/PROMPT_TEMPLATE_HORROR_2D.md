@@ -36,8 +36,10 @@ QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 
 4. LIÊN KẾT HÌNH – TIẾNG & MẶT SÀN VẬT LÝ (RÀNG BUỘC CỨNG):
    - Nhân vật đứng ngoài trời mưa / gõ cửa BẮT BUỘC đặt trong cảnh ngoài trời (`exterior_porch_rain`, `rainy_station_platform`) với `x_pct <= 0.54` (`facing: 1`) — TUYỆT ĐỐI KHÔNG cho đứng đè lên cánh cửa đóng hay ở trong nhà.
-   - Khi nhân vật trong nhà nhìn ra ngoài thấy khách: dùng `window_peek_inside` hoặc `train_carriage_interior`, đặt khách ở ngoài với `"behind_window": true`, `"win_x_pct": 0.50`, `"win_foot_pct": 0.90`.
-   - Khi mở cửa mời vào: BẮT BUỘC có cảnh cầu nối `door_opening_entry` hoặc `train_vestibule_door` với `"door_open": "opening"`, nhân vật bước vào dùng `"x_start_pct": 0.68`, `"x_end_pct": 0.50`.
+   - Khi nhân vật trong nhà nhìn ra ngoài thấy khách: dùng `window_peek_inside` hoặc cảnh `*_window` / `*_glass*` / `*_viewport` / `*_porthole_view`, đặt khách ở ngoài với `"behind_window": true` (hệ thống tự crop khung bán thân từ ngực trở lên sát bệ cửa sổ — TUYỆT ĐỐI KHÔNG mô tả chân/giày hay đứng lơ lửng).
+   - Khi cửa đang đóng (`"door_open": "closed"`) hoặc đang mở sẵn (`"door_open": "open"`): mọi nhân vật đứng yên trong phòng PHẢI đứng phía trái (`x_pct <= 0.52`), KHÔNG đứng đè lên ô cửa (`0.60..0.86`).
+   - Khi có người từ ngoài mở cửa bước vào: dùng `"door_open": "opening"`, gắn `"through_door": true`, `"x_start_pct": 0.73`, `"x_end_pct": 0.54`, `"facing": -1` (người trong phòng đứng bên trái `x_pct <= 0.44`); người bước vào sẽ ẩn sau cánh cửa khi cửa khép và bước ra tự nhiên khi cửa hé mở.
+   - Không dùng `"expression": "relieved"` trong cảnh có `crimson_twist`, `shake_horror`, sét đánh hay đập cửa.
    - Mọi cảnh mô tả "ướt sũng / nhỏ nước / ướt đẫm": BẮT BUỘC nhân vật đó có `"wet": true`.
    - Mọi cảnh mô tả "tia chớp / sét đánh / sấm nổ": BẮT BUỘC có `"lightning": true` và/hoặc `"sfx": "thunder_crack"`.
    - Cảnh có 2 nhân vật trở lên luôn giữ khoảng cách ngang an toàn (`x_pct: 0.30` và `0.68`).

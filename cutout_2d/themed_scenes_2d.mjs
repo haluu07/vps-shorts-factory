@@ -125,20 +125,36 @@ export const THEMED_WINDOW_ENVS = new Set([
   "ferry_wheelhouse_window",
 ]);
 
+export const THEMED_DOOR_ENVS = new Set([
+  "weigh_booth_entry",
+  "laundry_door_entry",
+  "b4_barrier_gate",
+  "coldroom_heavy_door",
+  "pool_locker_door",
+  "cinema_auditorium_door",
+  "workshop_roller_door",
+  "lighthouse_iron_hatch",
+  "barber_glass_door",
+  "ferry_cabin_door",
+]);
+
 const FONT = '"Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif';
 
 export function getThemedLayoutSpec(env, W, H, cam = { x: 0, y: 0 }) {
   const px = cam ? cam.x : 0;
-  if (THEMED_WINDOW_ENVS.has(env)) {
-    return {
-      env,
-      footY: H * 0.855,
-      behindDesk: false,
-      windowRect: { x: W * 0.08 - px * 0.34, y: H * 0.16, w: W * 0.34, h: H * 0.38 },
-      isTitleCard: false,
-    };
-  }
-  return { env, footY: H * 0.855, behindDesk: false, windowRect: null, isTitleCard: false };
+  const windowRect = THEMED_WINDOW_ENVS.has(env)
+    ? { x: W * 0.08 - px * 0.34, y: H * 0.16, w: W * 0.34, h: H * 0.38 }
+    : null;
+  const doorRect = THEMED_DOOR_ENVS.has(env)
+    ? {
+        x: W * 0.60 - px * 0.4,
+        y: H * 0.14,
+        w: W * 0.26,
+        h: H * 0.58,
+        slideMode: env === "workshop_roller_door" || env === "b4_barrier_gate",
+      }
+    : null;
+  return { env, footY: H * 0.855, behindDesk: false, windowRect, doorRect, isTitleCard: false };
 }
 
 export function getThemedRimColor(env, crimson) {
@@ -180,8 +196,38 @@ function _drawClueCard(ctx, cx, cy, l1, l2, borderCol = "#e06c48") {
   ctx.fillText(l2, cx, cy + 20);
 }
 
-function _drawInteriorShell(ctx, W, H, wallCol, dadoCol, floorTop, floorBot, gridCol, px, tileGrid = true) {
+function _drawInteriorShell(ctx, W, H, wallCol, dadoCol, floorTop, floorBot, gridCol, px, tileGrid = true, windowRect = null, t = 0) {
   const wb = H * 0.72;
+  if (windowRect) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(windowRect.x, windowRect.y, windowRect.w, windowRect.h);
+    ctx.clip();
+    ctx.fillStyle = "rgba(16, 30, 44, 0.22)";
+    ctx.fillRect(windowRect.x, windowRect.y, windowRect.w, windowRect.h);
+    ctx.fillStyle = "rgba(210, 238, 255, 0.09)";
+    ctx.beginPath();
+    ctx.moveTo(windowRect.x + windowRect.w * 0.12, windowRect.y);
+    ctx.lineTo(windowRect.x + windowRect.w * 0.28, windowRect.y);
+    ctx.lineTo(windowRect.x + windowRect.w * 0.06, windowRect.y + windowRect.h);
+    ctx.lineTo(windowRect.x - windowRect.w * 0.08, windowRect.y + windowRect.h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(195, 224, 248, 0.34)";
+    ctx.lineWidth = 1.8;
+    for (let i = 0; i < 12; i++) {
+      const rx = windowRect.x + ((i * 59 + t * 25) % windowRect.w);
+      const ry = windowRect.y + ((i * 77 + t * 260) % Math.max(20, windowRect.h - 20));
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 18); ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-160, -40, W + 320, wb + 40);
+    ctx.rect(windowRect.x, windowRect.y, windowRect.w, windowRect.h);
+    ctx.clip("evenodd");
+  }
   ctx.fillStyle = wallCol;
   ctx.fillRect(-160, -40, W + 320, wb + 40);
   ctx.fillStyle = dadoCol;
@@ -189,6 +235,24 @@ function _drawInteriorShell(ctx, W, H, wallCol, dadoCol, floorTop, floorBot, gri
   ctx.fillStyle = "rgba(8, 10, 14, 0.72)";
   ctx.fillRect(-160, H * 0.55, W + 320, 8);
   ctx.fillRect(-160, wb - 8, W + 320, 10);
+  if (windowRect) {
+    ctx.restore();
+    ctx.strokeStyle = "#0d1217";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(windowRect.x + windowRect.w * 0.5, windowRect.y);
+    ctx.lineTo(windowRect.x + windowRect.w * 0.5, windowRect.y + windowRect.h);
+    ctx.moveTo(windowRect.x, windowRect.y + windowRect.h * 0.5);
+    ctx.lineTo(windowRect.x + windowRect.w, windowRect.y + windowRect.h * 0.5);
+    ctx.stroke();
+    ctx.lineWidth = 9;
+    ctx.strokeRect(windowRect.x, windowRect.y, windowRect.w, windowRect.h);
+    ctx.fillStyle = "#182028";
+    ctx.strokeStyle = "#090d11";
+    ctx.lineWidth = 3;
+    ctx.fillRect(windowRect.x - 10, windowRect.y + windowRect.h - 4, windowRect.w + 20, 14);
+    ctx.strokeRect(windowRect.x - 10, windowRect.y + windowRect.h - 4, windowRect.w + 20, 14);
+  }
 
   const fg = ctx.createLinearGradient(0, wb, 0, H);
   fg.addColorStop(0, floorTop);
@@ -258,11 +322,15 @@ function _drawHangingTubeOrBulb(ctx, x, y, w, col, glowRgba) {
   ctx.fill();
 }
 
-function _drawAnimatedDoorway(ctx, dx, dy, dw, dh, p, doorOpen, innerBg, spillCol, frameCol = "#1e2730", slideMode = false) {
-  const openAmt = doorOpen === "open" ? 1 : doorOpen === "opening" ? _clamp01(p * 2.2) : 0;
+function _smoothstep(x) {
+  const t = _clamp01(x);
+  return t * t * (3 - 2 * t);
+}
+
+function _drawAnimatedDoorwayBack(ctx, dx, dy, dw, dh, p, doorOpen, innerBg, spillCol) {
+  const openAmt = doorOpen === "open" ? 1 : doorOpen === "opening" ? _smoothstep(_clamp01(p / 0.42)) : 0;
   ctx.fillStyle = innerBg;
   ctx.fillRect(dx, dy, dw, dh);
-  // Perspective inner room lines inside doorway
   ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
   ctx.beginPath();
   ctx.moveTo(dx, dy); ctx.lineTo(dx + dw * 0.22, dy + dh * 0.16);
@@ -281,25 +349,70 @@ function _drawAnimatedDoorway(ctx, dx, dy, dw, dh, p, doorOpen, innerBg, spillCo
     ctx.closePath();
     ctx.fill();
   }
+}
+
+export function drawThemedDoorLeafOverlay(ctx, W, H, env, sceneSpec, cam, t, p = 0.5) {
+  if (!THEMED_DOOR_ENVS.has(env)) return;
+  const px = cam ? cam.x : 0;
+  const dx = W * 0.60 - px * 0.4;
+  const dy = H * 0.14;
+  const dw = W * 0.26;
+  const dh = H * 0.58;
+  const slideMode = env === "workshop_roller_door" || env === "b4_barrier_gate";
+  const doorOpen = (sceneSpec && sceneSpec.door_open) || "closed";
+  const openAmt = doorOpen === "open" ? 1 : doorOpen === "opening" ? _smoothstep(_clamp01(p / 0.42)) : 0;
+  const sfx = (sceneSpec && sceneSpec.sfx) || "";
+  const knockShake = Boolean(sfx && (sfx.startsWith("knock") || sfx === "stinger" || sfx === "creak"));
+  const rattle = doorOpen === "closed" && knockShake && ((t * 1.4) % 1.0) < 0.28 ? Math.sin(t * 48) * 3.5 : 0;
+  const knockPulse = doorOpen === "closed" && knockShake ? Math.pow(Math.max(0, Math.sin(t * 6.5)), 2) : 0;
+
+  let frameCol = "#2c353f";
+  if (env === "b4_barrier_gate") frameCol = "#323a42";
+  else if (env === "coldroom_heavy_door") frameCol = "#6e7d8a";
+  else if (env === "pool_locker_door") frameCol = "#2a3c48";
+  else if (env === "cinema_auditorium_door") frameCol = "#421a20";
+  else if (env === "workshop_roller_door") frameCol = "#353a42";
+  else if (env === "lighthouse_iron_hatch") frameCol = "#4c5864";
+  else if (env === "ferry_cabin_door") frameCol = "#364450";
 
   ctx.fillStyle = frameCol;
   ctx.strokeStyle = "#0b0e12";
   ctx.lineWidth = 4;
   if (slideMode) {
-    const sy = dy + dh * (1 - openAmt * 0.72);
-    const sh = dh * (1 - openAmt * 0.72);
-    ctx.fillRect(dx, dy, dw, sh);
-    ctx.strokeRect(dx, dy, dw, sh);
+    const sh = Math.max(24, dh * (1 - openAmt * 0.74));
+    ctx.fillRect(dx + rattle, dy, dw, sh);
+    ctx.strokeRect(dx + rattle, dy, dw, sh);
+    ctx.lineWidth = 2.5;
+    for (const r of [0.25, 0.5, 0.75]) {
+      ctx.beginPath(); ctx.moveTo(dx + rattle + 6, dy + sh * r); ctx.lineTo(dx + dw + rattle - 6, dy + sh * r); ctx.stroke();
+    }
   } else {
-    const slideX = dx + dw * 0.84 * openAmt;
+    const slideX = dx + rattle + dw * 0.84 * openAmt;
     const lw = Math.max(24, dw * (1 - openAmt * 0.84));
     ctx.fillRect(slideX, dy, lw, dh);
     ctx.strokeRect(slideX, dy, lw, dh);
     if (lw > 46) {
-      ctx.fillStyle = "rgba(18, 28, 38, 0.8)";
-      ctx.fillRect(slideX + 12, dy + 34, lw - 24, dh * 0.34);
+      ctx.fillStyle = "rgba(16, 26, 36, 0.82)";
+      ctx.fillRect(slideX + 12, dy + 34, lw - 24, dh * 0.32);
+      ctx.fillStyle = "#c89e48";
+      ctx.beginPath(); ctx.arc(slideX + 16, dy + dh * 0.54, 5, 0, Math.PI * 2); ctx.fill();
     }
   }
+
+  if (knockPulse > 0.05) {
+    ctx.save();
+    const kx = dx + dw * 0.48 + rattle;
+    const ky = dy + dh * 0.46;
+    ctx.globalAlpha = knockPulse;
+    ctx.strokeStyle = "#ffbe68";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(kx, ky, 16 + (1 - knockPulse) * 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "#ff7a52";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(kx, ky, 30 + (1 - knockPulse) * 34, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
   ctx.strokeStyle = "#090c10";
   ctx.lineWidth = 8;
   ctx.strokeRect(dx, dy, dw, dh);
@@ -494,6 +607,8 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
   const crimson = Boolean(sceneSpec && sceneSpec.crimson_twist);
   const clue = Boolean(sceneSpec && sceneSpec.clue_revealed);
   const doorOpen = (sceneSpec && sceneSpec.door_open) || "closed";
+  const winRect = THEMED_WINDOW_ENVS.has(env) ? getThemedLayoutSpec(env, W, H, cam).windowRect : null;
+  const doorX = W * 0.60 - px * 0.4;
 
   // 1. WEIGH STATION
   if (env === "weigh_highway_night" || env === "weigh_scale_pad" || env === "weigh_dawn_highway") {
@@ -531,13 +646,12 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("weigh_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260c10" : "#1d252e", "#141a22", "#1c222a", "#12161c", "rgba(10,14,18,0.45)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260c10" : "#1d252e", "#141a22", "#1c222a", "#12161c", "rgba(10,14,18,0.45)", px, true, winRect, t);
     if (env === "weigh_booth_window") {
-      ctx.strokeStyle = "#0e1217"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
-      _drawSign(ctx, W * 0.66 - px * 0.38, H * 0.24, 210, 44, "LỊCH TRỰC CÂN ĐÊM", "#212b36", "#f2c278", 16);
+      _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.24, 210, 44, "LỊCH TRỰC CÂN ĐÊM", "#212b36", "#f2c278", 16);
     } else if (env === "weigh_booth_entry") {
-      _drawSign(ctx, W * 0.12 - px * 0.35, H * 0.24, 220, 44, "CỬA RA SÀN CÂN", "#8a2822");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#091119", "rgba(165, 210, 245, 0.24)");
+      _drawSign(ctx, W * 0.12 - px * 0.35, H * 0.22, 220, 44, "CỬA RA SÀN CÂN", "#8a2822");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#091119", "rgba(165, 210, 245, 0.24)");
     } else if (env === "weigh_control_console") {
       ctx.fillStyle = "#262f38"; ctx.fillRect(W * 0.16 - px * 0.38, H * 0.44, W * 0.44, H * 0.28);
       _drawSign(ctx, W * 0.20 - px * 0.38, H * 0.22, 230, 52, "18.400 KG", "#10161a", "#ff5242", 22);
@@ -566,14 +680,13 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("laundry_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#222e36", "#162028", "#232d35", "#141c22", "rgba(12, 20, 26, 0.48)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#222e36", "#162028", "#232d35", "#141c22", "rgba(12, 20, 26, 0.48)", px, true, winRect, t);
     _drawHangingTubeOrBulb(ctx, W * 0.5 - px * 0.2, H * 0.05, 190, crimson ? "#ff7272" : "#b8f4ee", "rgba(165, 240, 232, 0.28)");
     if (env === "laundry_glass_front") {
-      ctx.strokeStyle = "#0e151c"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 42, "MỞ CỬA XUYÊN ĐÊM", "#143038", "#8bf2e6", 16);
     } else if (env === "laundry_door_entry") {
       _drawSign(ctx, W * 0.12 - px * 0.35, H * 0.24, 210, 44, "LỐI VÀO · ĐẨY", "#18464c", "#e8fbf8", 16);
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#0e1a22", "rgba(120, 235, 225, 0.24)");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#0e1a22", "rgba(120, 235, 225, 0.24)");
     } else if (env === "laundry_washer_row") {
       for (let i = 0; i < 4; i++) {
         const wx = W * (0.14 + i * 0.21) - px * 0.38;
@@ -602,7 +715,7 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("b4_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260a0e" : "#1c2228", "#161a1e", "#1c2127", "#11151a", "rgba(10,12,16,0.5)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260a0e" : "#1c2228", "#161a1e", "#1c2127", "#11151a", "rgba(10,12,16,0.5)", px, true, winRect, t);
     if (env === "b4_ramp_entrance") {
       // Sloping concrete ramp with yellow-black hazard curbs
       ctx.fillStyle = "#141920";
@@ -610,11 +723,10 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
       ctx.lineTo(W * 0.68, H * 0.24); ctx.lineTo(W * 0.84, H * 0.72); ctx.closePath(); ctx.fill();
       _drawSign(ctx, W * 0.44 - px * 0.35, H * 0.14, 180, 42, "TẦNG HẦM B4", "#c99628", "#141210", 18);
     } else if (env === "b4_guard_booth_window") {
-      ctx.strokeStyle = "#0e1217"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 44, "CHỐT BẢO VỆ B4", "#2a323b", "#f0c862", 16);
     } else if (env === "b4_barrier_gate") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "CỔNG HẦM CỤT", "#8a2424");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#070a0e", "rgba(190, 215, 240, 0.22)", "#323a42", true);
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#070a0e", "rgba(190, 215, 240, 0.22)");
     } else if (env === "b4_pillar_corridor") {
       for (const xr of [0.20, 0.50, 0.80]) {
         const cxp = W * xr - px * 0.38;
@@ -649,14 +761,13 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("coldroom_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b12" : "#1b2c38", "#13212c", "#1e2e3a", "#121d24", "rgba(16, 30, 42, 0.45)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b12" : "#1b2c38", "#13212c", "#1e2e3a", "#121d24", "rgba(16, 30, 42, 0.45)", px, true, winRect, t);
     _drawHangingTubeOrBulb(ctx, W * 0.5 - px * 0.2, H * 0.04, 180, crimson ? "#ff7272" : "#c4f0ff", "rgba(170, 232, 255, 0.26)");
     if (env === "coldroom_viewport") {
-      ctx.strokeStyle = "#5c7080"; ctx.lineWidth = 10; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.66 - px * 0.38, H * 0.22, 180, 44, "NHIỆT ĐỘ: -4°C", "#122430", "#82e4ff", 18);
     } else if (env === "coldroom_heavy_door") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "CỬA KHO ĐÔNG", "#24445a", "#e8f8ff", 16);
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.28, H * 0.58, p, doorOpen, "#0c1822", "rgba(180, 235, 255, 0.28)", "#6e7d8a");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#0c1822", "rgba(180, 235, 255, 0.28)");
     } else if (env === "coldroom_aisle_shelves") {
       for (const xr of [0.10, 0.62]) {
         const sx = W * xr - px * 0.38;
@@ -687,14 +798,13 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("pool_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#152a36", "#0e1d26", "#1d323e", "#101d26", "rgba(95, 195, 225, 0.25)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#152a36", "#0e1d26", "#1d323e", "#101d26", "rgba(95, 195, 225, 0.25)", px, true, winRect, t);
     _drawHangingTubeOrBulb(ctx, W * 0.5 - px * 0.2, H * 0.04, 210, crimson ? "#ff7070" : "#8eeaff", "rgba(110, 225, 250, 0.26)");
     if (env === "pool_office_window") {
-      ctx.strokeStyle = "#0c141a"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 44, "CA TRỰC HỒ BƠI", "#133544", "#8ceeff", 17);
     } else if (env === "pool_locker_door") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 230, 44, "CỬA RA KHU BỂ BƠI", "#163d4c");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#092430", "rgba(90, 225, 245, 0.26)", "#2a3c48");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#092430", "rgba(90, 225, 245, 0.26)");
     } else if (env === "pool_lane_six") {
       ctx.fillStyle = crimson ? "#4a1218" : "#135266";
       ctx.fillRect(-160, H * 0.62, W + 320, H * 0.18);
@@ -729,13 +839,12 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("cinema_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#2e080e" : "#261217", "#1a0c10", "#3a1419", "#1e090c", "rgba(18, 6, 8, 0.5)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#2e080e" : "#261217", "#1a0c10", "#3a1419", "#1e090c", "rgba(18, 6, 8, 0.5)", px, true, winRect, t);
     if (env === "cinema_projection_glass") {
-      ctx.strokeStyle = "#100a0c"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 44, "PHÒNG MÁY CHIẾU", "#781d22");
     } else if (env === "cinema_auditorium_door") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "CỬA KHÁN ĐÀI G", "#841f24");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#14080c", "rgba(255, 195, 130, 0.22)", "#421a20");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#14080c", "rgba(255, 195, 130, 0.22)");
     } else if (env === "cinema_red_seats") {
       for (let r = 0; r < 3; r++) {
         const ySeat = H * (0.42 + r * 0.11);
@@ -766,13 +875,12 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("workshop_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#24272d", "#1a1d22", "#26282e", "#16181c", "rgba(10,12,16,0.45)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#24272d", "#1a1d22", "#26282e", "#16181c", "rgba(10,12,16,0.45)", px, true, winRect, t);
     if (env === "workshop_glass_partition") {
-      ctx.strokeStyle = "#101418"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 44, "KHU ĐÚC THẠCH CAO", "#2d323a", "#e8dec8", 16);
     } else if (env === "workshop_roller_door") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "CỬA CUỐN KHO 13", "#7c2626");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.28, H * 0.58, p, doorOpen, "#0c0f14", "rgba(210, 220, 235, 0.22)", "#353a42", true);
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#0c0f14", "rgba(210, 220, 235, 0.22)");
     } else if (env === "workshop_mannequin_floor") {
       for (let i = 0; i < 4; i++) {
         const mx = W * (0.16 + i * 0.20) - px * 0.38;
@@ -798,13 +906,12 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("lighthouse_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#1e262e", "#151b22", "#20272e", "#12171c", "rgba(10,14,18,0.45)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#1e262e", "#151b22", "#20272e", "#12171c", "rgba(10,14,18,0.45)", px, true, winRect, t);
     if (env === "lighthouse_porthole_view") {
-      ctx.strokeStyle = "#5c6874"; ctx.lineWidth = 10; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 44, "TRẠM ĐÈN ĐÁ ĐEN", "#1c3242", "#e8f2f8", 16);
     } else if (env === "lighthouse_iron_hatch") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "CỬA SẮT RA BỜ ĐÁ", "#223442");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#09141d", "rgba(170, 218, 248, 0.24)", "#4c5864");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#09141d", "rgba(170, 218, 248, 0.24)");
     } else if (env === "lighthouse_lantern_room") {
       ctx.fillStyle = "#f2c65e"; ctx.fillRect(W * 0.42 - px * 0.35, H * 0.18, W * 0.16, H * 0.24);
       ctx.fillStyle = "rgba(255, 222, 130, 0.20)";
@@ -832,13 +939,12 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("barber_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#1f252b", "#14191e", "#262b30", "#14171c", "rgba(10,14,18,0.48)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#1f252b", "#14191e", "#262b30", "#14171c", "rgba(10,14,18,0.48)", px, true, winRect, t);
     if (env === "barber_shop_window") {
-      ctx.strokeStyle = "#101418"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 210, 42, "ĐÈN XOAY TỰ BẬT 0H15", "#7c2428");
     } else if (env === "barber_glass_door") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "CỬA KÍNH RA HẺM", "#24303a");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#0c121a", "rgba(255, 200, 128, 0.22)");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#0c121a", "rgba(255, 200, 128, 0.22)");
     } else if (env === "barber_mirror_chairs") {
       for (const xr of [0.22, 0.62]) {
         ctx.fillStyle = "#121c26"; ctx.strokeStyle = "#6e5a38"; ctx.lineWidth = 6;
@@ -872,13 +978,12 @@ export function drawThemedBackground(ctx, W, H, env, sceneSpec, cam, t, p = 0.5)
     return;
   }
   if (env.startsWith("ferry_")) {
-    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#1b262e", "#131c24", "#1d242c", "#10151a", "rgba(10,14,18,0.48)", px);
+    _drawInteriorShell(ctx, W, H, crimson ? "#260b10" : "#1b262e", "#131c24", "#1d242c", "#10151a", "rgba(10,14,18,0.48)", px, true, winRect, t);
     if (env === "ferry_wheelhouse_window") {
-      ctx.strokeStyle = "#0e1318"; ctx.lineWidth = 8; ctx.strokeRect(W * 0.08 - px * 0.34, H * 0.16, W * 0.34, H * 0.38);
       _drawSign(ctx, W * 0.64 - px * 0.38, H * 0.22, 220, 44, "BUỒNG LÁI PHÀ ĐÊM", "#1c3442", "#f2d896", 16);
     } else if (env === "ferry_cabin_door") {
       _drawSign(ctx, W * 0.14 - px * 0.35, H * 0.24, 210, 44, "HẦM MÁY · KHÓA", "#8a2424");
-      _drawAnimatedDoorway(ctx, W * 0.54 - px * 0.4, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#091218", "rgba(155, 225, 215, 0.24)", "#364450");
+      _drawAnimatedDoorwayBack(ctx, doorX, H * 0.14, W * 0.26, H * 0.58, p, doorOpen, "#091218", "rgba(155, 225, 215, 0.24)");
     } else if (env === "ferry_engine_desk") {
       ctx.fillStyle = "#26323c"; ctx.fillRect(W * 0.18 - px * 0.38, H * 0.48, W * 0.48, H * 0.24);
       if (clue) _drawClueCard(ctx, W * 0.70 - px * 0.4, H * 0.26, "SỔ BẾN NĂM 1998", "7 LÊN · CHỈ 6 BÓNG");

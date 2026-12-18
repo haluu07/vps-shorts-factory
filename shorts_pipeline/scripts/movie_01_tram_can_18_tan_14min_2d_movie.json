@@ -216,7 +216,7 @@
           "char_id": "khanh",
           "action": "idle",
           "expression": "skeptical",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -336,7 +336,7 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -420,8 +420,7 @@
           "action": "knock",
           "expression": "stern",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": 1
         }
@@ -488,7 +487,7 @@
           "action": "point",
           "expression": "skeptical",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -593,8 +592,7 @@
           "action": "knock",
           "expression": "ghost_stare",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": 1
         }
@@ -719,9 +717,10 @@
           "action": "walk",
           "expression": "terrified",
           "wet": true,
-          "x_start_pct": 0.68,
+          "x_start_pct": 0.73,
           "x_end_pct": 0.44,
-          "facing": -1
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
@@ -826,8 +825,7 @@
           "action": "knock",
           "expression": "eerie_smile",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": 1
         }
@@ -862,7 +860,7 @@
           "action": "idle",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.26,
           "facing": 1
         },
         {
@@ -870,9 +868,10 @@
           "action": "walk",
           "expression": "stern",
           "wet": true,
-          "x_start_pct": 0.72,
-          "x_end_pct": 0.66,
-          "facing": -1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.56,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
@@ -946,7 +945,7 @@
           "action": "point",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1021,7 +1020,7 @@
           "action": "point",
           "expression": "ghost_stare",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1064,7 +1063,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1107,7 +1106,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1148,7 +1147,7 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1487,7 +1486,7 @@
           "char_id": "khanh",
           "action": "look_around",
           "expression": "worried",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],

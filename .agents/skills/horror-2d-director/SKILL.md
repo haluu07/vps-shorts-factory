@@ -26,10 +26,10 @@ Follow this mandatory workflow whenever creating, editing, or reviewing a `*_2d_
    - Multi-character shots MUST keep >= `0.16W` horizontal separation (`x_pct: 0.30` and `0.68–0.70`).
    - Behind-desk scenes (`guard_post_desk`) automatically render actors behind the foreground table surface.
 4. **Beat-by-Beat Voice-to-Visual Continuity:**
-   - Outdoor rain/knocking: use exterior (`exterior_porch_rain`, `rainy_station_platform`) OR interior with `behind_window: true` (`window_peek_inside`, `train_carriage_interior`).
-   - Drenched/dripping narration: set `"wet": true` on the soaked actor.
-   - Entering a building/carriage: bridge exterior and interior with `door_opening_entry` or `train_vestibule_door` (`"door_open": "opening"`).
-   - Lightning/thunder mentions: pair `"lightning": true` + `thunder_crack` / `thunder_distant`.
+   - Outdoor rain/knocking: use exterior OR interior `*_window` / `*_glass*` with `"behind_window": true` (chest-up bust framing clipped neatly at window sill; NEVER mention shoes/feet/floating in dialogue).
+   - Closed/open door environments (`DOOR_ENVS`, doorway at `0.60..0.86`): keep indoor/stationary actors safely at `x_pct <= 0.52`.
+   - Entering through an opening door: set `"door_open": "opening"` + `"through_door": true`, `"x_start_pct": 0.73` -> `"x_end_pct": 0.54` (`facing: -1`), with indoor actors at `<= 0.44`; never jump actors in front of a closed door or reverse walk out of the opposite wall.
+   - Never use `"expression": "relieved"` during `crimson_twist`, `shake_horror`, lightning/thunder, or door-banging beats.
 5. **Automated QA & Visual Gate (MANDATORY Before Commit/Run):**
    - Run `python validate_2d_movie.py <script.json> --strict` -> MUST pass with `0 errors`.
    - Run `--dry-preview` (both Canvas2D and `--engine remotion` when modified) and inspect the key 1080p PNG previews visually.

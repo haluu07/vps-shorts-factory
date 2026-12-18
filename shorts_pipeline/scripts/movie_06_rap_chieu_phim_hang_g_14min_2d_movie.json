@@ -180,14 +180,14 @@
           "char_id": "minh_vu",
           "action": "idle",
           "expression": "neutral",
-          "x_pct": 0.30,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
           "char_id": "ong_hiep_rap",
           "action": "point",
           "expression": "stern",
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],
@@ -218,7 +218,7 @@
           "char_id": "ong_hiep_rap",
           "action": "point",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -251,7 +251,7 @@
           "char_id": "minh_vu",
           "action": "look_around",
           "expression": "skeptical",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -317,7 +317,7 @@
           "char_id": "minh_vu",
           "action": "look_around",
           "expression": "shocked",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],
@@ -466,7 +466,7 @@
           "char_id": "minh_vu",
           "action": "tremble",
           "expression": "terrified",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -594,7 +594,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -653,7 +653,7 @@
           "char_id": "minh_vu",
           "action": "idle",
           "expression": "worried",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -685,9 +685,9 @@
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
       "weather": "mist",
-      "door_open": "open",
+      "door_open": "closed",
       "bgm_mood": "tense",
-      "sfx": "creak",
+      "sfx": "knock_3",
       "lead_pause": 0.22,
       "tail_pause": 0.34,
       "actors": [
@@ -696,15 +696,15 @@
           "action": "reach",
           "expression": "shocked",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
           "char_id": "minh_vu",
-          "action": "idle",
+          "action": "tremble",
           "expression": "worried",
-          "x_pct": 0.68,
-          "facing": -1
+          "x_pct": 0.46,
+          "facing": 1
         }
       ],
       "lines": [
@@ -765,7 +765,7 @@
           "action": "idle",
           "expression": "sigh_closed",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -908,8 +908,8 @@
           "action": "reach",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.62,
-          "facing": -1
+          "x_pct": 0.48,
+          "facing": 1
         }
       ],
       "lines": [
@@ -937,7 +937,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -979,7 +979,7 @@
           "char_id": "minh_vu",
           "action": "reach",
           "expression": "terrified",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1017,7 +1017,7 @@
           "action": "lean_in",
           "expression": "eerie_smile",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -1044,7 +1044,7 @@
           "char_id": "minh_vu",
           "action": "tremble",
           "expression": "shocked",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1080,7 +1080,7 @@
           "char_id": "minh_vu",
           "action": "reach",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1188,7 +1188,7 @@
           "action": "reach",
           "expression": "stern",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.48,
           "facing": 1
         }
       ],
@@ -1220,7 +1220,7 @@
           "char_id": "minh_vu",
           "action": "idle",
           "expression": "shocked",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1282,7 +1282,7 @@
           "char_id": "minh_vu",
           "action": "idle",
           "expression": "tired",
-          "x_pct": 0.30,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
@@ -1290,7 +1290,7 @@
           "action": "idle",
           "expression": "relieved",
           "wet": true,
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],
@@ -1350,7 +1350,7 @@
           "char_id": "minh_vu",
           "action": "idle",
           "expression": "tired",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1383,7 +1383,7 @@
           "char_id": "minh_vu",
           "action": "idle",
           "expression": "relieved",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {

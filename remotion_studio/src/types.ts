@@ -23,6 +23,7 @@ export interface ActorSpec {
   facing?: number;
   wet?: boolean;
   behind_window?: boolean;
+  through_door?: boolean;
   x_pct?: number;
   x_start_pct?: number;
   x_end_pct?: number;
@@ -52,6 +53,7 @@ export interface SceneSpec {
   light_beam?: boolean;
   crimson_twist?: boolean;
   door_open?: string;
+  sfx?: string;
   bulb_broken?: boolean;
   clock_revealed?: boolean;
   clue_revealed?: boolean;

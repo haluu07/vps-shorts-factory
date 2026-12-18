@@ -194,6 +194,24 @@ THEME_ALLOWED_ENVS: dict[str, set[str]] = {
     },
 }
 DISALLOWED_VOICES = {"Quang Sơn", "Ngọc Trân"}
+DOOR_ENVS = {
+    "weigh_booth_entry",
+    "laundry_door_entry",
+    "b4_barrier_gate",
+    "coldroom_heavy_door",
+    "pool_locker_door",
+    "cinema_auditorium_door",
+    "workshop_roller_door",
+    "lighthouse_iron_hatch",
+    "barber_glass_door",
+    "ferry_cabin_door",
+}
+WINDOW_FEET_FLOAT_RE = re.compile(r"(đứng lơ lửng|mũi dép|mũi giày|gót chân|đế giày)", re.IGNORECASE)
+LOCKED_DOOR_CONTRADICT_RE = re.compile(
+    r"(bên kia khe cửa|cào sột soạt.*cửa|đòi mở khóa|khóa kín mít|đóng kín bít|sập mạnh đóng kín)",
+    re.IGNORECASE,
+)
+HORROR_BEAT_RE = re.compile(r"(kinh hoàng|tia chớp|sấm nổ|bật tung|đập cửa)", re.IGNORECASE)
 LIGHTNING_RE = re.compile(r"\b(tia chớp|sét đánh|chớp xanh|chớp lóe|sấm nổ)\b", re.IGNORECASE)
 OUTDOOR_KNOCK_RE = re.compile(
     r"(ngoài hiên|ngoài bậc thềm|đập cửa ngoài|gõ cửa ngoài|ngoài trời mưa|ngoài sân ga)",
@@ -495,6 +513,60 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
         if LIGHTNING_RE.search(full_text):
             if not sc.get("lightning") and sfx not in ("thunder_crack", "thunder_distant"):
                 warnings.append(f"Scene {sid}: mentions lightning/thunder without lightning=true or thunder SFX.")
+
+        # 5 Hard Immersion & Physical Staging Checks
+        if env in DOOR_ENVS:
+            door_state = sc.get("door_open") or "closed"
+            has_left_walker = any(
+                a.get("x_start_pct") is not None and float(a.get("x_start_pct")) < 0.45
+                for a in stand_actors
+            )
+            has_through_door = any(bool(a.get("through_door")) for a in stand_actors)
+            for s_i, a in enumerate(stand_actors):
+                cid = a.get("char_id", f"actor{s_i}")
+                x0, _ = _resolve_actor_x_and_foot(a, s_i, len(stand_actors), shot, env, characters, 1920.0, 1080.0, 0.0)
+                x1, _ = _resolve_actor_x_and_foot(a, s_i, len(stand_actors), shot, env, characters, 1920.0, 1080.0, 1.0)
+                xp0, xp1 = x0 / 1920.0, x1 / 1920.0
+                if door_state == "closed" and (xp0 > 0.54 or xp1 > 0.54):
+                    errors.append(
+                        f"Scene {sid}: closed-door overlap in '{env}' — '{cid}' reaches x={max(xp0, xp1):.2f} (> 0.54)."
+                    )
+                elif door_state == "open" and a.get("x_start_pct") is None and a.get("x_end_pct") is None and xp0 > 0.54:
+                    errors.append(
+                        f"Scene {sid}: open-door standing collision in '{env}' — stationary '{cid}' at x={xp0:.2f} (> 0.54)."
+                    )
+                elif door_state == "opening":
+                    if a.get("through_door"):
+                        xs_p = a.get("x_start_pct")
+                        xe_p = a.get("x_end_pct")
+                        if xs_p is None or xe_p is None or float(xs_p) < 0.62 or float(xe_p) >= float(xs_p):
+                            errors.append(
+                                f"Scene {sid}: through_door actor '{cid}' must enter from doorway (x_start_pct>=0.62 -> x_end_pct<start)."
+                            )
+                    elif has_through_door and (xp0 > 0.46 or xp1 > 0.46):
+                        errors.append(
+                            f"Scene {sid}: indoor actor '{cid}' at x={max(xp0, xp1):.2f} blocks doorway entry (> 0.46) during through_door."
+                        )
+                    elif (not has_through_door) and has_left_walker and a.get("x_start_pct") is None and xp0 > 0.54:
+                        errors.append(
+                            f"Scene {sid}: stationary actor '{cid}' at x={xp0:.2f} (> 0.54) blocks doorway while left actor walks."
+                        )
+            if door_state == "open" and LOCKED_DOOR_CONTRADICT_RE.search(full_text):
+                errors.append(
+                    f"Scene {sid}: '{env}' has door_open='open' while dialogue describes a locked/sealed door barrier."
+                )
+
+        if story_theme not in ("", "watchtower", "railway") and any(bool(a.get("behind_window")) for a in actors) and WINDOW_FEET_FLOAT_RE.search(full_text):
+            errors.append(
+                f"Scene {sid}: behind_window actor dialogue mentions floating body/shoes (window is chest-up bust framing)."
+            )
+
+        if actors and (sc.get("crimson_twist") or shot == "shake_horror" or HORROR_BEAT_RE.search(full_text)):
+            for a in actors:
+                if a.get("expression") == "relieved":
+                    errors.append(
+                        f"Scene {sid}: actor '{a.get('char_id')}' uses 'relieved' expression during a horror/storm beat."
+                    )
 
         if story_theme == "railway" and RAILWAY_LEAK_TEXT_RE.search(full_text):
             errors.append(f"Scene {sid}: railway dialogue mentions watchtower/wooden-cabin wording (e.g. 'sàn gỗ').")

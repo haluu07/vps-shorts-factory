@@ -178,17 +178,19 @@
       "actors": [
         {
           "char_id": "cuong",
-          "action": "idle",
+          "action": "walk",
           "expression": "neutral",
-          "x_pct": 0.30,
-          "facing": 1
+          "facing": -1,
+          "through_door": true,
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54
         },
         {
           "char_id": "ong_sang_tho",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.68,
-          "facing": -1
+          "x_pct": 0.26,
+          "facing": 1
         }
       ],
       "lines": [
@@ -218,7 +220,7 @@
           "char_id": "cuong",
           "action": "look_around",
           "expression": "skeptical",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -263,7 +265,7 @@
           "char_id": "cuong",
           "action": "lean_in",
           "expression": "skeptical",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         }
       ],
@@ -433,7 +435,7 @@
           "char_id": "cuong",
           "action": "tremble",
           "expression": "worried",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": -1
         }
       ],
@@ -462,9 +464,7 @@
           "expression": "ghost_stare",
           "behind_window": true,
           "wet": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
-          "scale": 0.56,
+          "win_x_pct": 0.5,
           "facing": 1
         },
         {
@@ -505,9 +505,7 @@
           "expression": "eerie_smile",
           "behind_window": true,
           "wet": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
-          "scale": 0.58,
+          "win_x_pct": 0.5,
           "facing": 1
         },
         {
@@ -522,7 +520,7 @@
         {
           "speaker": "narrator",
           "delivery": "whisper_eerie",
-          "text": "Người phụ nữ không đáp... chỉ gõ thêm ba nhịp đều tăm tắp lên mặt kính lạnh. Dưới ánh đèn xoay ngoài hẻm, nước mưa nhỏ từng giọt đặc quánh xuống mũi giày bà ta, còn nụ cười trên môi lại cong lên cứng đờ đến rợn gáy."
+          "text": "Người phụ nữ không đáp... chỉ gõ thêm ba nhịp đều tăm tắp lên mặt kính lạnh. Dưới ánh đèn xoay ngoài hẻm, nước mưa nhỏ từng giọt đặc quánh xuống cổ áo choàng đỏ sẫm của bà ta, còn nụ cười trên môi lại cong lên cứng đờ đến rợn gáy."
         },
         {
           "speaker": "co_nhan_khach",
@@ -580,7 +578,7 @@
           "char_id": "cuong",
           "action": "tremble",
           "expression": "shocked",
-          "x_pct": 0.30,
+          "x_pct": 0.26,
           "facing": 1
         },
         {
@@ -588,9 +586,10 @@
           "action": "walk",
           "expression": "ghost_stare",
           "wet": true,
-          "x_start_pct": 0.78,
-          "x_end_pct": 0.66,
-          "facing": -1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.56,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
@@ -660,7 +659,7 @@
           "char_id": "cuong",
           "action": "lean_in",
           "expression": "shocked",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -701,7 +700,7 @@
           "action": "idle",
           "expression": "eerie_smile",
           "wet": true,
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],
@@ -729,7 +728,7 @@
           "char_id": "cuong",
           "action": "tremble",
           "expression": "terrified",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -770,7 +769,7 @@
           "char_id": "cuong",
           "action": "walk",
           "expression": "terrified",
-          "x_start_pct": 0.60,
+          "x_start_pct": 0.6,
           "x_end_pct": 0.34,
           "facing": -1
         }
@@ -892,7 +891,7 @@
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
       "weather": "rain",
-      "door_open": "open",
+      "door_open": "opening",
       "bgm_mood": "tense",
       "sfx": "thunder_distant",
       "lead_pause": 0.25,
@@ -903,15 +902,16 @@
           "action": "walk",
           "expression": "worried",
           "wet": true,
-          "x_start_pct": 0.78,
-          "x_end_pct": 0.66,
-          "facing": -1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.56,
+          "facing": -1,
+          "through_door": true
         },
         {
           "char_id": "cuong",
           "action": "point",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.26,
           "facing": 1
         }
       ],
@@ -943,7 +943,7 @@
           "action": "idle",
           "expression": "sigh_closed",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -982,7 +982,7 @@
           "action": "point",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1066,7 +1066,7 @@
           "action": "reach",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1108,7 +1108,7 @@
           "action": "walk",
           "expression": "terrified",
           "x_start_pct": 0.44,
-          "x_end_pct": 0.30,
+          "x_end_pct": 0.3,
           "facing": 1
         },
         {
@@ -1184,7 +1184,7 @@
           "char_id": "cuong",
           "action": "look_around",
           "expression": "shocked",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],
@@ -1219,7 +1219,7 @@
           "action": "reach",
           "expression": "sigh_closed",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1259,7 +1259,7 @@
           "action": "idle",
           "expression": "neutral",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1302,7 +1302,7 @@
           "expression": "neutral",
           "wet": true,
           "x_start_pct": 0.34,
-          "x_end_pct": 0.62,
+          "x_end_pct": 0.54,
           "facing": 1
         }
       ],
@@ -1328,7 +1328,7 @@
           "char_id": "cuong",
           "action": "idle",
           "expression": "tired",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1448,7 +1448,7 @@
           "action": "walk",
           "expression": "neutral",
           "x_start_pct": 0.34,
-          "x_end_pct": 0.56,
+          "x_end_pct": 0.54,
           "facing": 1
         }
       ],

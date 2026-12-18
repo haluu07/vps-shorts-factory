@@ -14,6 +14,7 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { drawCharacter, CHIBI_FOOT_Y } from "./character_2d.mjs";
 import {
   drawSceneBackground,
+  drawSceneDoorOverlay,
   drawSceneExteriorBehindWindow,
   drawSceneForeground,
   drawSceneMidForeground,
@@ -96,7 +97,7 @@ function computeCameraState(shot, p, W, H, t) {
   return { x: camX, y: camY, zoom };
 }
 
-function resolveActorPlacements(actorsList, shot, W, H, layout, p, characters) {
+function resolveActorPlacements(actorsList, shot, W, H, layout, p, characters, sceneSpec) {
   const isVertical = H > W;
   const n = actorsList.length;
   const baseScale = isVertical ? 1.48 : 1.0;
@@ -109,19 +110,49 @@ function resolveActorPlacements(actorsList, shot, W, H, layout, p, characters) {
     const charDef = (characters && characters[a.char_id]) || {};
     const charScale = Number(charDef.scale || 1.0);
     const isWindowActor = Boolean(a.behind_window && layout && layout.windowRect);
+    const isDoorEntry = Boolean(
+      layout &&
+        layout.doorRect &&
+        sceneSpec &&
+        sceneSpec.door_open === "opening" &&
+        (a.through_door ||
+          (a.x_start_pct !== undefined &&
+            a.x_end_pct !== undefined &&
+            Number(a.x_start_pct) >= 0.58 &&
+            Number(a.x_end_pct) < Number(a.x_start_pct))),
+    );
 
     let x = W * 0.5;
     let y = H * (isVertical ? 0.56 : 0.60);
     let scale = baseScale;
     let facing = a.facing ?? 1;
+    let entryProgress = 1;
+    let hiddenUntilOpen = false;
+    let entryOpacity = 1;
 
     if (isWindowActor) {
       const wr = layout.windowRect;
       x = wr.x + wr.w * (a.win_x_pct !== undefined ? Number(a.win_x_pct) : 0.50);
-      scale = baseScale * (a.scale !== undefined ? Number(a.scale) : 0.56);
+      // Chest/waist-up bust framing clipped cleanly at window bottom sill (never floating shoes!)
+      const fitScale = (wr.h * 0.78) / 320;
+      const reqMult = a.scale !== undefined ? Math.max(0.92, Math.min(1.18, Number(a.scale))) : 1.0;
+      scale = (fitScale * reqMult) / Math.max(0.75, charScale);
       const totalWinScale = scale * charScale;
-      const winFootY = wr.y + wr.h * (a.win_foot_pct !== undefined ? Number(a.win_foot_pct) : 0.90);
-      y = a.y_pct !== undefined ? H * Number(a.y_pct) : (winFootY - CHIBI_FOOT_Y * totalWinScale);
+      y = wr.y + wr.h - 182 * totalWinScale;
+    } else if (isDoorEntry) {
+      entryProgress = Math.max(0, Math.min(1, (p - 0.22) / 0.56));
+      hiddenUntilOpen = p < 0.18;
+      entryOpacity = smoothstep(Math.max(0, Math.min(1, (p - 0.18) / 0.14)));
+      const walkT = smoothstep(entryProgress);
+      const sx = a.x_start_pct !== undefined ? Number(a.x_start_pct) : 0.73;
+      const ex = a.x_end_pct !== undefined ? Number(a.x_end_pct) : 0.54;
+      x = W * (sx + (ex - sx) * walkT);
+      scale = baseScale * (0.88 + 0.12 * walkT);
+      if (a.facing === undefined) facing = ex < sx ? -1 : 1;
+      const totalScale = scale * charScale;
+      const defaultFoot = (layout && layout.footY) ? layout.footY : H * 0.855;
+      const targetFootY = a.foot_y_pct !== undefined ? H * Number(a.foot_y_pct) : defaultFoot;
+      y = targetFootY - CHIBI_FOOT_Y * totalScale;
     } else {
       const si = standIdx++;
       if (shot === "wide_establishing") {
@@ -184,6 +215,10 @@ function resolveActorPlacements(actorsList, shot, W, H, layout, p, characters) {
       facing,
       wet: Boolean(a.wet),
       behind_window: isWindowActor,
+      isDoorEntry,
+      entryProgress,
+      hiddenUntilOpen,
+      entryOpacity,
     });
   }
   return placements;
@@ -236,9 +271,10 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
         .filter(([, spec]) => spec && spec.action !== "hidden")
         .map(([char_id, spec]) => ({ char_id, ...spec }));
 
-  const placed = resolveActorPlacements(rawActors, shot, W, H, layout, p, characters);
+  const placed = resolveActorPlacements(rawActors, shot, W, H, layout, p, characters, scene);
   const windowActors = placed.filter((a) => a.behind_window);
-  const mainActors = placed.filter((a) => !a.behind_window);
+  const doorEntryBehindActors = placed.filter((a) => a.isDoorEntry && !a.hiddenUntilOpen && a.entryProgress < 0.55);
+  const mainActors = placed.filter((a) => !a.behind_window && !(a.isDoorEntry && (a.hiddenUntilOpen || a.entryProgress < 0.55)));
   const rimColor = getSceneRimColor(scene);
 
   const drawActorItem = (actor, idx, customRim) => {
@@ -292,6 +328,22 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
       }
     }
     drawSceneBackground(ctx, W, H, scene, cam, t, p);
+    if (doorEntryBehindActors.length > 0 && layout.doorRect) {
+      const openAmt = smoothstep(Math.max(0, Math.min(1, p / 0.42)));
+      const clipLeft = openAmt < 0.92 ? layout.doorRect.x : layout.doorRect.x - W * 0.08;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(clipLeft, layout.doorRect.y - 60, W - clipLeft + 220, H - layout.doorRect.y + 120);
+      ctx.clip();
+      for (let i = 0; i < doorEntryBehindActors.length; i++) {
+        ctx.save();
+        ctx.globalAlpha = doorEntryBehindActors[i].entryOpacity;
+        drawActorItem(doorEntryBehindActors[i], i + 5);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    drawSceneDoorOverlay(ctx, W, H, scene, cam, t, p);
   }
 
   for (let i = 0; i < mainActors.length; i++) {

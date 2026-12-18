@@ -181,7 +181,7 @@
           "char_id": "thuyen_truong_nam",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.26,
           "facing": 1
         },
         {
@@ -189,9 +189,10 @@
           "action": "walk",
           "expression": "neutral",
           "wet": true,
-          "x_start_pct": 0.68,
-          "x_end_pct": 0.50,
-          "facing": -1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
@@ -221,7 +222,7 @@
           "char_id": "thuyen_truong_nam",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -259,7 +260,7 @@
           "char_id": "thuyen_truong_nam",
           "action": "point",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -298,14 +299,14 @@
           "char_id": "thuyen_truong_nam",
           "action": "point",
           "expression": "worried",
-          "x_pct": 0.30,
+          "x_pct": 0.2,
           "facing": 1
         },
         {
           "char_id": "quang_huy",
           "action": "look_around",
           "expression": "skeptical",
-          "x_pct": 0.68,
+          "x_pct": 0.46,
           "facing": -1
         }
       ],
@@ -336,7 +337,7 @@
           "char_id": "thuyen_truong_nam",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -508,7 +509,7 @@
           "action": "idle",
           "expression": "shocked",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -516,8 +517,7 @@
           "action": "knock",
           "expression": "ghost_stare",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": -1
         }
@@ -550,7 +550,7 @@
           "char_id": "quang_huy",
           "action": "tremble",
           "expression": "terrified",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -558,8 +558,7 @@
           "action": "lean_in",
           "expression": "ghost_stare",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": -1
         }
@@ -593,7 +592,7 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "worried",
-          "x_pct": 0.60,
+          "x_pct": 0.6,
           "facing": -1
         }
       ],
@@ -663,7 +662,7 @@
           "char_id": "quang_huy",
           "action": "look_around",
           "expression": "worried",
-          "x_pct": 0.50,
+          "x_pct": 0.46,
           "facing": 1
         }
       ],
@@ -694,7 +693,7 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "worried",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -702,8 +701,7 @@
           "action": "point",
           "expression": "ghost_stare",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": -1
         }
@@ -837,7 +835,7 @@
           "action": "idle",
           "expression": "ghost_stare",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.26,
           "facing": 1
         },
         {
@@ -845,9 +843,10 @@
           "action": "walk",
           "expression": "shocked",
           "wet": true,
-          "x_start_pct": 0.72,
-          "x_end_pct": 0.66,
-          "facing": -1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
@@ -879,7 +878,7 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -918,7 +917,7 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -988,16 +987,17 @@
           "action": "walk",
           "expression": "stern",
           "wet": true,
-          "x_start_pct": 0.24,
-          "x_end_pct": 0.34,
-          "facing": 1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
         },
         {
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "shocked",
-          "x_pct": 0.70,
-          "facing": -1
+          "x_pct": 0.26,
+          "facing": 1
         }
       ],
       "lines": [
@@ -1030,7 +1030,7 @@
           "action": "reach",
           "expression": "stern",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1070,7 +1070,7 @@
           "action": "tremble",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1078,8 +1078,7 @@
           "action": "point",
           "expression": "ghost_stare",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": -1
         }
@@ -1114,7 +1113,7 @@
           "action": "idle",
           "expression": "ghost_stare",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1154,7 +1153,7 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "stern",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1190,7 +1189,7 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1225,7 +1224,7 @@
           "action": "idle",
           "expression": "relieved",
           "wet": true,
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1292,8 +1291,8 @@
           "char_id": "thuyen_truong_nam",
           "action": "walk",
           "expression": "sigh_closed",
-          "x_start_pct": 0.42,
-          "x_end_pct": 0.66,
+          "x_start_pct": 0.36,
+          "x_end_pct": 0.54,
           "facing": 1
         }
       ],
@@ -1319,7 +1318,7 @@
           "char_id": "thuyen_truong_nam",
           "action": "idle",
           "expression": "tired",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1438,7 +1437,7 @@
           "char_id": "quang_huy",
           "action": "tremble",
           "expression": "terrified",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],
@@ -1472,7 +1471,7 @@
           "char_id": "quang_huy",
           "action": "tremble",
           "expression": "terrified",
-          "x_pct": 0.50,
+          "x_pct": 0.5,
           "facing": 1
         }
       ],
@@ -1499,7 +1498,7 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "terrified",
-          "x_pct": 0.30,
+          "x_pct": 0.3,
           "facing": 1
         },
         {
@@ -1507,8 +1506,7 @@
           "action": "knock",
           "expression": "eerie_smile",
           "behind_window": true,
-          "win_x_pct": 0.50,
-          "win_foot_pct": 0.90,
+          "win_x_pct": 0.5,
           "wet": true,
           "facing": -1
         }
@@ -1517,7 +1515,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Hai tiếng gõ chậm rãi lại vang lên trên mặt kính ô cửa tròn... Cộp... Cộp! Cô Liên ướt sũng đứng lơ lửng ngoài làn mưa muối, khẽ mỉm cười đầy quỷ dị rồi giơ lên một thẻ chìa khóa bằng đồng khắc đúng mã số nhân viên trực thay ca của tôi!"
+          "text": "Hai tiếng gõ chậm rãi lại vang lên trên mặt kính ô cửa tròn... Cộp... Cộp! Cô Liên ướt sũng áp sát khuôn mặt trắng bệch ngoài ô kính tròn giữa làn mưa muối, khẽ mỉm cười đầy quỷ dị rồi giơ lên một thẻ chìa khóa bằng đồng khắc đúng mã số nhân viên trực thay ca của tôi!"
         },
         {
           "speaker": "linh_bien_1984",

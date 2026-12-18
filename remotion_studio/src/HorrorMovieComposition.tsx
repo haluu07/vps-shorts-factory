@@ -96,19 +96,46 @@ const SceneFrameView: React.FC<{
     const charDef = (timeline.characters || {})[a.char_id] || {};
     const charScale = Number(charDef.scale || 1.0);
     const isWindowActor = Boolean(a.behind_window && layout.windowRect);
+    const isDoorEntry = Boolean(
+      layout.doorRect &&
+        scene.door_open === "opening" &&
+        (a.through_door ||
+          (a.x_start_pct !== undefined &&
+            a.x_end_pct !== undefined &&
+            Number(a.x_start_pct) >= 0.58 &&
+            Number(a.x_end_pct) < Number(a.x_start_pct))),
+    );
 
     let x = W * 0.5;
     let y = H * 0.6;
     let scale = baseScale;
     let facing = a.facing ?? 1;
+    let entryProgress = 1;
+    let hiddenUntilOpen = false;
+    let entryOpacity = 1;
 
     if (isWindowActor && layout.windowRect) {
       const wr = layout.windowRect;
       x = wr.x + wr.w * (a.win_x_pct !== undefined ? Number(a.win_x_pct) : 0.5);
-      scale = baseScale * (a.scale !== undefined ? Number(a.scale) : 0.56);
+      // Chest/waist-up bust framing clipped cleanly behind bottom window sill (never floating shoes!)
+      const fitScale = (wr.h * 0.78) / 320;
+      const reqMult = a.scale !== undefined ? Math.max(0.92, Math.min(1.18, Number(a.scale))) : 1.0;
+      scale = (fitScale * reqMult) / Math.max(0.75, charScale);
       const totalWinScale = scale * charScale;
-      const winFootY = wr.y + wr.h * (a.win_foot_pct !== undefined ? Number(a.win_foot_pct) : 0.9);
-      y = a.y_pct !== undefined ? H * Number(a.y_pct) : winFootY - CHIBI_FOOT_Y * totalWinScale;
+      y = wr.y + wr.h - 182 * totalWinScale;
+    } else if (isDoorEntry) {
+      entryProgress = Math.max(0, Math.min(1, (p - 0.22) / 0.56));
+      hiddenUntilOpen = p < 0.18;
+      entryOpacity = smoothstep(Math.max(0, Math.min(1, (p - 0.18) / 0.14)));
+      const walkT = smoothstep(entryProgress);
+      const sx = a.x_start_pct !== undefined ? Number(a.x_start_pct) : 0.73;
+      const ex = a.x_end_pct !== undefined ? Number(a.x_end_pct) : 0.54;
+      x = W * (sx + (ex - sx) * walkT);
+      scale = baseScale * (0.88 + 0.12 * walkT);
+      if (a.facing === undefined) facing = ex < sx ? -1 : 1;
+      const totalScale = scale * charScale;
+      const targetFootY = a.foot_y_pct !== undefined ? H * Number(a.foot_y_pct) : layout.footY;
+      y = targetFootY - CHIBI_FOOT_Y * totalScale;
     } else {
       const si = standIdx++;
       if (shot === "wide_establishing") {
@@ -161,11 +188,12 @@ const SceneFrameView: React.FC<{
       }
     }
 
-    return { ...a, x, y, scale, facing, isWindowActor };
+    return { ...a, x, y, scale, facing, isWindowActor, isDoorEntry, entryProgress, hiddenUntilOpen, entryOpacity };
   });
 
   const windowActors = placed.filter((a) => a.isWindowActor);
-  const mainActors = placed.filter((a) => !a.isWindowActor);
+  const doorEntryBehindActors = placed.filter((a) => a.isDoorEntry && !a.hiddenUntilOpen && a.entryProgress < 0.55);
+  const mainActors = placed.filter((a) => !a.isWindowActor && !(a.isDoorEntry && (a.hiddenUntilOpen || a.entryProgress < 0.55)));
 
   // Incoming & outgoing transitions
   let overlayColor = "";
@@ -221,6 +249,31 @@ const SceneFrameView: React.FC<{
                   phase={idx * 1.4}
                   sceneFrame={localFrame}
                 />
+              );
+            })
+          }
+          renderDoorActors={() =>
+            doorEntryBehindActors.map((actor, idx) => {
+              const charDef = timeline.characters[actor.char_id];
+              if (!charDef) return null;
+              return (
+                <g key={`${actor.char_id}-door-${idx}`} opacity={actor.entryOpacity}>
+                  <ChibiRig
+                    charDef={charDef}
+                    x={actor.x}
+                    y={actor.y}
+                    scale={actor.scale}
+                    facing={actor.facing}
+                    expression={actor.expression || "neutral"}
+                    action={actor.action || "walk"}
+                    mouthOpen={frameLipsync[actor.char_id] || 0}
+                    dimmed={false}
+                    wet={Boolean(actor.wet)}
+                    rimColor={rimColor}
+                    phase={idx * 1.4}
+                    sceneFrame={localFrame}
+                  />
+                </g>
               );
             })
           }

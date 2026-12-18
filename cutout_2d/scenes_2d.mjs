@@ -11,6 +11,7 @@ import {
   drawThemedTitleSkyline,
   drawThemedExteriorBehindWindow,
   drawThemedBackground,
+  drawThemedDoorLeafOverlay,
 } from "./themed_scenes_2d.mjs";
 
 export const VALID_ENVIRONMENTS = new Set([
@@ -123,7 +124,7 @@ export function getSceneLayoutSpec(sceneSpec, W, H, cam = { x: 0, y: 0 }) {
   if (env === "mountain_ravine_storm" || env === "railway_cliff_storm") {
     return { env, footY: H * 0.86, behindDesk: false, windowRect: null, isTitleCard: false };
   }
-  return { env, footY: H * 0.855, behindDesk: false, windowRect: null, isTitleCard: false };
+  return { env, footY: H * 0.855, behindDesk: false, windowRect: null, doorRect: null, isTitleCard: false };
 }
 
 export function getSceneRimColor(sceneSpec) {
@@ -2381,6 +2382,13 @@ export function drawSceneBackground(ctx, W, H, sceneSpec, cam, t, p = 0.5) {
   else if (env === "foggy_alley") _drawFoggyAlley(ctx, W, H, cam, t);
   else if (env === "boarding_hallway") _drawBoardingHallway(ctx, W, H, cam, t, crimson);
   else _drawNightBedroom(ctx, W, H, cam, t);
+}
+
+export function drawSceneDoorOverlay(ctx, W, H, sceneSpec, cam, t, p = 0.5) {
+  const env = _normalizeEnv(sceneSpec && sceneSpec.environment);
+  if (THEMED_ENVIRONMENTS.has(env)) {
+    drawThemedDoorLeafOverlay(ctx, W, H, env, sceneSpec, cam, t, p);
+  }
 }
 
 export function drawSceneMidForeground(ctx, W, H, sceneSpec, cam, t, p = 0.5) {

@@ -119,6 +119,24 @@ async function main() {
         inputProps: { timeline },
       });
       console.log(`[remotion-preview] Wrote ${outPng}`);
+
+      if (sc.door_open === "opening" && (sc.actors || []).some((a) => a.through_door || (a.x_start_pct !== undefined && a.x_start_pct >= 0.58))) {
+        for (const [tag, frac] of [["early_closed", 0.08], ["late_entered", 0.78]]) {
+          const checkFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * frac)));
+          const pairPng = path.join(
+            previewDir,
+            `remotion_s${String(idx + 1).padStart(2, "0")}_${tag}.png`,
+          );
+          await renderStill({
+            composition,
+            serveUrl,
+            output: pairPng,
+            frame: checkFrame,
+            inputProps: { timeline },
+          });
+          console.log(`[remotion-preview] Wrote ${pairPng}`);
+        }
+      }
     }
     return;
   }
@@ -141,6 +159,7 @@ async function main() {
       inputProps: { timeline },
     });
 
+    const concurrency = Math.max(1, Number(process.env.REMOTION_CONCURRENCY || 2));
     await renderMedia({
       composition,
       serveUrl,
@@ -148,6 +167,7 @@ async function main() {
       outputLocation: path.resolve(args.out),
       inputProps: { timeline },
       crf: 18,
+      concurrency,
       onProgress: ({ progress, renderedFrames }) => {
         if (renderedFrames % 120 === 0 || progress >= 0.999) {
           console.log(`[remotion-render] ${(progress * 100).toFixed(1)}% (${renderedFrames}/${timeline.total_frames})`);
