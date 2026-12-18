@@ -7,6 +7,10 @@ NODE_VER="v22.14.0"
 NODE_DIR="$ROOT_DIR/tools/node"
 NODE_BIN="$NODE_DIR/bin/node"
 
+export TMPDIR="$ROOT_DIR/tools/.tmp"
+export npm_config_cache="$ROOT_DIR/tools/.npm_cache"
+mkdir -p "$TMPDIR" "$npm_config_cache"
+
 have_good_node() {
   local bin="$1"
   [ -x "$bin" ] || return 1
@@ -28,7 +32,7 @@ if ! have_good_node "$NODE_BIN"; then
     echo "[setup_2d] Downloading standalone Node.js $NODE_VER Linux x64..."
     mkdir -p "$ROOT_DIR/tools"
     TAR_URL="https://nodejs.org/dist/${NODE_VER}/node-${NODE_VER}-linux-x64.tar.xz"
-    TMP_TAR="/tmp/node-${NODE_VER}-linux-x64.tar.xz"
+    TMP_TAR="$TMPDIR/node-${NODE_VER}-linux-x64.tar.xz"
     curl -fsSL "$TAR_URL" -o "$TMP_TAR"
     rm -rf "$NODE_DIR"
     tar -xJf "$TMP_TAR" -C "$ROOT_DIR/tools"
@@ -41,5 +45,5 @@ export PATH="$NODE_DIR/bin:$PATH"
 echo "[setup_2d] Node ready: $(node -v) | npm: $(npm -v)"
 
 cd "$ROOT_DIR/cutout_2d"
-npm install --omit=dev
+npm install --omit=dev --cache "$npm_config_cache" --no-audit --no-fund
 node -e "import('@napi-rs/canvas').then(({createCanvas}) => { const c = createCanvas(128, 128); console.log('[setup_2d] @napi-rs/canvas OK:', c.toBuffer('image/png').length, 'bytes'); })"

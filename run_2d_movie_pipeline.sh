@@ -21,6 +21,8 @@ fi
 
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES="$GPU_ID"
+export TMPDIR="$ROOT_DIR/tools/.tmp"
+mkdir -p "$TMPDIR"
 export PATH="$ROOT_DIR/tools/node/bin:$PATH"
 
 if [ ! -d "$ROOT_DIR/cutout_2d/node_modules/@napi-rs/canvas" ] || ! command -v node >/dev/null 2>&1; then
