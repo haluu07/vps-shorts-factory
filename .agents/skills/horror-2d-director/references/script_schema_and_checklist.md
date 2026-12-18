@@ -47,3 +47,9 @@
 - `action`: `idle`, `walk`, `knock`, `point`, `reach`, `tremble`, `lean_in`, `look_around`
 - `delivery`: `hook_dramatic`, `storyteller`, `conversational`, `stern`, `urgent`, `whisper_eerie`, `ghost`, `radio_static`
 - `sfx`: `none`, `midnight_chime`, `bell`, `knock_2`, `knock_3`, `knock_2_silence`, `heartbeat`, `stinger`, `creak`, `shovel_dig`, `crickets_night`, `thunder_distant`, `thunder_crack`, `radio_burst`, `glass_shatter`
+
+## Scene-level story effects (themed movies)
+- `flashback: true` + `flashback_label: "10 NĂM TRƯỚC · 01:18"`: old-film look (desaturated sepia, grain, scratches, flicker, vignette, corner label). Use 3-5 consecutive scenes to SHOW a past incident; enter with `dip_black`/`flash_white`, return with `crossfade`/`dip_black` to the exact pre-flashback location. Past people are living characters with `_xua` char_ids.
+- `rule_card: {"number": 1|2|3, "kind": "rule"|"violation", "text": "<=78 chars"}`: dim + slam + camera shake + hazard bars + typed text, then collapses to a pulsing red plaque. Pair with `sfx: stinger`, `lead_pause: 0.9` (rule) or `transition: flash_white` (violation). One card per scene; never inside a flashback.
+- `through_door: true` (door entry), `behind_window: true` (chest-up bust framing).
+

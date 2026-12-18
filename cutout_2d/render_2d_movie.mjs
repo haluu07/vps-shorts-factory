@@ -259,6 +259,12 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
   const shot = scene.camera_shot || "medium_left";
 
   const cam = computeCameraState(shot, p, W, H, t);
+  const ruleTSec = Math.max(0, (frameIdx - fStart) / fps);
+  if (scene.rule_card) {
+    const rs = ruleCardShake(ruleTSec, scene.rule_card);
+    cam.x += rs.x;
+    cam.y += rs.y;
+  }
   const frameLipsync = lipsyncLookup.get(frameIdx) || {};
   const speakingIds = Object.keys(frameLipsync).filter((k) => frameLipsync[k] > 0.08);
   const hasActiveSpeaker = speakingIds.length > 0;
@@ -357,6 +363,225 @@ function renderSceneToContext(ctx, W, H, timeline, scene, frameIdx, lipsyncLooku
 
   // Render full-bleed weather, lightning, vignette & subtitle backdrop after camera transform
   drawSceneForeground(ctx, W, H, scene, cam, t, p);
+
+  if (scene.flashback) applyFlashbackLook(ctx, W, H, t, scene, frameIdx);
+  if (scene.rule_card) drawRuleCard(ctx, W, H, scene.rule_card, ruleTSec);
+}
+
+// ---------------------------------------------------------------------------
+// RULE CARD: serious "forbidden rule" / "rule broken" overlay.
+// Timeline (seconds from scene start): dim -> SLAM (shake + red flash) -> typed text -> collapse to a pulsing top plaque.
+// ---------------------------------------------------------------------------
+const RC_SLAM = 0.30;
+const RC_BIG_UNTIL = 2.6;
+const RC_COLLAPSE = 0.55;
+
+function _rcClamp(x) { return Math.max(0, Math.min(1, x)); }
+function _rcEaseOut(x) { const k = 1 - _rcClamp(x); return 1 - k * k * k; }
+
+function ruleCardShake(tSec, rc) {
+  const k = tSec - RC_SLAM;
+  if (k < 0 || k > 0.55) return { x: 0, y: 0 };
+  const amp = (1 - k / 0.55) * (rc.kind === "violation" ? 1.35 : 1.0);
+  return { x: Math.sin(tSec * 95) * 60 * amp, y: Math.cos(tSec * 110) * 11 * amp };
+}
+
+function _rcWrap(ctx, text, maxW) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else { cur = test; }
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 3);
+}
+
+function _rcNoSign(ctx, x, y, r, lw, col) {
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x - r * 0.72, y - r * 0.72); ctx.lineTo(x + r * 0.72, y + r * 0.72);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function _rcHazard(ctx, x, y, w, h, shift) {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.fillStyle = "#e8b020"; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = "#14100a";
+  const step = h * 1.6;
+  for (let sx = x - h * 2 + (shift % step); sx < x + w + h; sx += step) {
+    ctx.beginPath();
+    ctx.moveTo(sx, y + h); ctx.lineTo(sx + h * 0.8, y); ctx.lineTo(sx + h * 1.6, y); ctx.lineTo(sx + h * 0.8, y + h);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function _rcPlate(ctx, cx, cy, s, rc, typedChars, tSec, W) {
+  const sc = W / 1920;
+  const violation = rc.kind === "violation";
+  const title = rc.title || (violation ? `PHÁ QUY TẮC SỐ ${rc.number ?? ""}` : `QUY TẮC SỐ ${rc.number ?? ""}`);
+  const pw = 1380 * sc;
+  const ph = 330 * sc;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(s, s);
+  const flick = violation ? (Math.sin(tSec * 40) > 0.55 ? 0.82 : 1) : 1;
+  ctx.globalAlpha *= flick;
+
+  ctx.shadowColor = violation ? "rgba(255, 30, 30, 0.9)" : "rgba(200, 20, 20, 0.7)";
+  ctx.shadowBlur = 36 * sc;
+  ctx.fillStyle = violation ? "#7a0a0e" : "#120a0c";
+  ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+  ctx.shadowBlur = 0;
+  const pulse = 0.55 + 0.45 * Math.abs(Math.sin(tSec * 3.6));
+  ctx.strokeStyle = `rgba(255, 52, 46, ${pulse.toFixed(2)})`;
+  ctx.lineWidth = 9 * sc;
+  ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
+  ctx.strokeStyle = "rgba(255, 240, 230, 0.85)";
+  ctx.lineWidth = 3 * sc;
+  ctx.strokeRect(-pw / 2 + 16 * sc, -ph / 2 + 16 * sc, pw - 32 * sc, ph - 32 * sc);
+
+  const iconR = 64 * sc;
+  _rcNoSign(ctx, -pw / 2 + 120 * sc, -ph / 2 + 100 * sc, iconR, 14 * sc, violation ? "#ffd0cc" : "#ff3b30");
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = violation ? "#fff2ee" : "#ffcf3a";
+  ctx.font = `900 ${Math.round(100 * sc)}px "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif`;
+  ctx.fillText(title, -pw / 2 + 220 * sc, -ph / 2 + 104 * sc);
+
+  ctx.font = `800 ${Math.round(50 * sc)}px "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif`;
+  ctx.fillStyle = "#fbf6ee";
+  const full = String(rc.text || "").toUpperCase();
+  const shown = full.slice(0, typedChars);
+  const wrapped = _rcWrap(ctx, full, pw - 120 * sc);
+  let consumed = 0;
+  let ly = -ph / 2 + 200 * sc;
+  for (const line of wrapped) {
+    const take = Math.max(0, Math.min(line.length, shown.length - consumed));
+    ctx.fillText(line.slice(0, take), -pw / 2 + 60 * sc, ly);
+    consumed += line.length + 1;
+    ly += 62 * sc;
+  }
+  ctx.restore();
+}
+
+function drawRuleCard(ctx, W, H, rc, tSec) {
+  if (tSec < 0) return;
+  const sc = W / 1920;
+  const violation = rc.kind === "violation";
+  const bigUntil = violation ? RC_BIG_UNTIL - 0.5 : RC_BIG_UNTIL;
+  ctx.save();
+
+  // 1. Dim the whole frame, ramp in before the slam and out while collapsing
+  const dimIn = _rcClamp(tSec / RC_SLAM);
+  const dimOut = 1 - _rcClamp((tSec - bigUntil) / RC_COLLAPSE);
+  const dim = 0.66 * dimIn * dimOut;
+  ctx.fillStyle = `rgba(4, 2, 4, ${dim.toFixed(3)})`;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Pulsing red vignette while the rule is on screen
+  const redA = (0.20 + 0.14 * Math.abs(Math.sin(tSec * 3.6))) * dimIn;
+  const rv = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.30, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+  rv.addColorStop(0, "rgba(120, 0, 0, 0)");
+  rv.addColorStop(1, `rgba(150, 6, 8, ${redA.toFixed(3)})`);
+  ctx.fillStyle = rv;
+  ctx.fillRect(0, 0, W, H);
+
+  // 3. Impact flash on slam
+  const fk = (tSec - RC_SLAM) / 0.16;
+  if (fk >= 0 && fk < 1) {
+    ctx.fillStyle = violation ? `rgba(255, 40, 30, ${(0.55 * (1 - fk)).toFixed(3)})` : `rgba(255, 235, 225, ${(0.50 * (1 - fk)).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // 4. Plate: big (slam) -> compact top plaque
+  if (tSec >= RC_SLAM) {
+    const appear = _rcClamp((tSec - RC_SLAM) / 0.20);
+    const slamScale = 2.7 - 1.7 * _rcEaseOut(appear);
+    const collapse = _rcEaseOut((tSec - bigUntil) / RC_COLLAPSE);
+    const bigScale = 1.0;
+    const smallScale = 0.46;
+    const s = (collapse > 0 ? bigScale + (smallScale - bigScale) * collapse : bigScale) * (collapse > 0 ? 1 : slamScale);
+    const cy = H * 0.40 + (H * 0.105 - H * 0.40) * collapse;
+    const typedChars = Math.floor(Math.max(0, tSec - (RC_SLAM + 0.45)) * 42);
+    ctx.globalAlpha = appear;
+
+    if (collapse < 1) {
+      const hz = H * 0.05;
+      const slide = _rcEaseOut((tSec - RC_SLAM) / 0.35);
+      const off = (1 - slide) * W;
+      ctx.globalAlpha = appear * (1 - collapse);
+      _rcHazard(ctx, -off, H * 0.40 - 250 * sc - hz, W, hz, tSec * 120);
+      _rcHazard(ctx, off, H * 0.40 + 250 * sc, W, hz, -tSec * 120);
+      ctx.globalAlpha = appear;
+    }
+    _rcPlate(ctx, W * 0.5, cy, s, rc, typedChars, tSec, W);
+  }
+  ctx.restore();
+}
+
+// Old-film flashback look: desaturate, warm sepia multiply, grain, scratches, flicker, heavy vignette & label.
+function applyFlashbackLook(ctx, W, H, t, scene, frameIdx) {
+  ctx.save();
+  ctx.globalCompositeOperation = "saturation";
+  ctx.fillStyle = "rgba(128, 128, 128, 0.78)";
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = "rgba(214, 182, 132, 0.62)";
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "source-over";
+
+  // Film grain + vertical scratches (deterministic per frame)
+  let seed = (frameIdx * 9301 + 49297) % 233280;
+  const rnd = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  ctx.fillStyle = "rgba(255, 244, 220, 0.10)";
+  for (let i = 0; i < 260; i++) ctx.fillRect(rnd() * W, rnd() * H, 1.6, 1.6);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
+  for (let i = 0; i < 200; i++) ctx.fillRect(rnd() * W, rnd() * H, 1.6, 1.6);
+  ctx.strokeStyle = "rgba(255, 240, 210, 0.16)";
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 2; i++) {
+    const sx = rnd() * W;
+    ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx + (rnd() - 0.5) * 8, H); ctx.stroke();
+  }
+
+  // Projector flicker + heavy vignette
+  const flick = 0.04 + 0.04 * Math.abs(Math.sin(t * 17.3));
+  ctx.fillStyle = `rgba(255, 236, 190, ${flick.toFixed(3)})`;
+  ctx.fillRect(0, 0, W, H);
+  const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.30, W * 0.5, H * 0.5, Math.max(W, H) * 0.70);
+  vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+  vig.addColorStop(1, "rgba(24, 14, 6, 0.62)");
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  // Label box (top-left)
+  const sc = W / 1920;
+  const label = `\u25cf ${scene.flashback_label || "H\u1ed2I T\u01af\u1edeNG"}`;
+  ctx.font = `800 ${Math.round(26 * sc)}px "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif`;
+  const tw = ctx.measureText(label).width;
+  const bx = W * 0.035;
+  const by = H * 0.06;
+  ctx.fillStyle = "rgba(20, 12, 6, 0.55)";
+  ctx.fillRect(bx, by, tw + 32 * sc, 46 * sc);
+  ctx.strokeStyle = "rgba(240, 210, 150, 0.85)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(bx, by, tw + 32 * sc, 46 * sc);
+  ctx.fillStyle = "rgba(246, 222, 170, 0.95)";
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
+  ctx.fillText(label, bx + 16 * sc, by + 24 * sc);
+  ctx.restore();
 }
 
 function applyOutgoingTransitionOverlay(ctx, W, H, nextScene, framesToEnd) {

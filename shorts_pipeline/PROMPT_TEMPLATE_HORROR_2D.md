@@ -22,7 +22,7 @@ QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
 1. THÔNG SỐ & CÔ LẬP CHỦ ĐỀ (THEME ISOLATION):
    - Khai báo `"story_theme"` chuẩn theo chủ đề phim (`watchtower`, `railway`, `weigh_station`, `laundromat_24h`, `basement_b4`, `cold_flower_vault`, `night_swimming_pool`, `midnight_cinema`, `mannequin_workshop`, `black_rock_lighthouse`, `midnight_barbershop`, `foggy_river_ferry`). QA Linter sẽ BÁO LỖI ngay nếu trộn chéo bối cảnh giữa các tập.
    - `"fps": 24`, `"aspect_ratio": "16:9"`, `"tts_engine": "vieneu"`, `"tts_tempo": 0.94`.
-   - Tổng số lượng khoảng 42–46 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.750 – 3.100 từ** để đạt đúng **12 – 15 phút**.
+   - Tổng số lượng khoảng 42–46 cảnh, tổng số từ thoại + dẫn chuyện ĐẠT CHUẨN **2.750 – 3.350 từ** (tối đa ~52 cảnh) để đạt đúng **12 – 15 phút**.
    - Mỗi cảnh dùng `lines` theo cấu trúc `{"speaker": "...", "delivery": "...", "text": "..."}` với ngắt nhịp kịch tính (`...`, `!`, `?`), chia câu tự nhiên, có đối thoại qua lại giữa các nhân vật (`delivery`: `hook_dramatic | storyteller | conversational | stern | urgent | whisper_eerie | ghost | radio_static`).
 
 2. CẤU TRÚC MỞ ĐẦU CHUẨN ĐIỆN ẢNH:
@@ -43,6 +43,18 @@ QUY TẮC BẮT BUỘC (KHÔNG ĐƯỢC VI PHẠM):
    - Mọi cảnh mô tả "ướt sũng / nhỏ nước / ướt đẫm": BẮT BUỘC nhân vật đó có `"wet": true`.
    - Mọi cảnh mô tả "tia chớp / sét đánh / sấm nổ": BẮT BUỘC có `"lightning": true` và/hoặc `"sfx": "thunder_crack"`.
    - Cảnh có 2 nhân vật trở lên luôn giữ khoảng cách ngang an toàn (`x_pct: 0.30` và `0.68`).
+
+5. CẢNH HỒI TƯỞNG (DIỄN LẠI, KHÔNG CHỈ KỂ MIỆNG) — BẮT BUỘC:
+   - Mọi biến cố quá khứ then chốt (tai nạn, vụ chìm tàu, hỏa hoạn, ngập hầm...) PHẢI được dựng thành khối 3–5 cảnh liên tiếp có `"flashback": true` và `"flashback_label": "5 NĂM TRƯỚC · 23:47"` (renderer tự đổi sang phim cũ: đen trắng ngả nâu, hạt phim, vết xước, vignette, nhãn góc trái).
+   - Khối hồi tưởng diễn theo trình tự nhân quả: (a) bình thường trước tai nạn -> (b) nguyên nhân/khoảnh khắc xảy ra -> (c) hậu quả. Dùng đúng bối cảnh của chủ đề, đúng địa điểm biến cố xảy ra, thời tiết/sét/âm thanh (`thunder_crack`, `glass_shatter`...) để người xem TỰ THẤY chuyện đã xảy ra.
+   - Người trong quá khứ dùng nhân vật SỐNG riêng (thêm vào `characters`, DNA khác mọi nhân vật hiện tại, `char_id` có hậu tố `_xua`), không dùng áo liệm/mặt ma. Người nói phải có mặt trong khung; thoại ngắn, tả đúng hành động đang diễn ra.
+   - Vào hồi tưởng: `transition` là `dip_black` hoặc `flash_white`; trở về hiện tại: `crossfade` hoặc `dip_black`, cảnh đầu sau hồi tưởng quay lại ĐÚNG địa điểm trước hồi tưởng và có câu thoại nối ("Tôi chợt hiểu ra...").
+   - Không đặt `rule_card` trong cảnh hồi tưởng. Cảnh kể lại bằng lời đã được dựng thành hồi tưởng thì rút gọn lời kể, tránh nói hai lần.
+
+6. QUY TẮC CẤM — NHẤN MẠNH NGHIÊM TRỌNG (`rule_card`) — BẮT BUỘC:
+   - Mỗi quy tắc (1, 2, 3) có MỘT cảnh riêng nêu quy tắc, gắn `"rule_card": {"number": N, "kind": "rule", "text": "<=78 ký tự, câu cấm ngắn gọn"}`, `"sfx": "stinger"`, `"lead_pause": 0.9` (để cú đập chữ rơi trước khi giọng vào). Renderer: màn hình tối, đập rung, vạch cảnh báo vàng-đen, chữ gõ từng ký tự, rồi thu nhỏ thành bảng cảnh báo đỏ nhấp nháy trên đầu khung hình.
+   - Mỗi quy tắc phải bị phá ít nhất một lần trong truyện: cảnh đó gắn `"rule_card": {"number": N, "kind": "violation", "text": "hậu quả <=78 ký tự"}`, `"transition": "flash_white"`, kèm `stinger`/`thunder_crack`/`glass_shatter`. Cảnh phá quy tắc phải đến SAU cảnh nêu quy tắc đó.
+   - Không đặt hai `rule_card` trong một cảnh; tách cảnh nếu cần.
 
 DANH SÁCH MÔI TRƯỜNG (`environment`) TÁCH RIÊNG THEO CHỦ ĐỀ:
 - Chủ đề `"watchtower"` (Trạm gác / Đèo núi — 13 cảnh): `intro_title_card`, `misty_pine_pass`, `exterior_porch_rain`, `window_peek_inside`, `door_opening_entry`, `guard_post_interior`, `guard_post_desk`, `guard_post_bedroom_door`, `guard_post_floor_dry`, `guard_post_clock_wall`, `guard_post_storm_breach`, `mountain_ravine_storm`, `dawn_memorial_pass`.
@@ -71,5 +83,5 @@ DNA NHÂN VẬT HỢP LỆ:
 SAU KHI VIẾT XONG:
 Lưu thành `shorts_pipeline/scripts/movie_<ten_tap>_10min_2d_movie.json` và chạy ngay:
 `python shorts_pipeline/validate_2d_movie.py shorts_pipeline/scripts/movie_<ten_tap>_10min_2d_movie.json --strict`
-Chỉ chấp nhận khi `Errors=0` và tổng từ nằm trong `2.750 – 3.100` từ (12–15 phút).
+Chỉ chấp nhận khi `Errors=0` và tổng từ nằm trong `2.750 – 3.350` từ (12–15 phút).
 ```

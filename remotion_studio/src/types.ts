@@ -54,6 +54,9 @@ export interface SceneSpec {
   crimson_twist?: boolean;
   door_open?: string;
   sfx?: string;
+  flashback?: boolean;
+  flashback_label?: string;
+  rule_card?: { number?: number; kind?: "rule" | "violation"; title?: string; text?: string };
   bulb_broken?: boolean;
   clock_revealed?: boolean;
   clue_revealed?: boolean;

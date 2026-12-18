@@ -1,0 +1,148 @@
+"""Cross-scene continuity, flashback and rule-card checks for themed 2D horror movie scripts.
+
+Used by validate_2d_movie.py (hard errors) and tools/continuity_audit.py (reporting).
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+EXTERIOR_RE = re.compile(
+    r"(_(rainy_street|highway_night|scale_pad|dawn_[a-z]+|rainy_entrance|dawn_deck|rainy_marquee|dawn_lobby|alley_rain|"
+    r"dawn_yard|cliff_sea|dawn_ocean|foggy_alley|dawn_alley|muddy_pier|open_deck|dawn_riverbank|market_rain|market_dawn|"
+    r"ramp_entrance|dawn_courtyard|dawn_street|dawn_highway)$|^flower_market_)"
+)
+TRANSITIONAL_RE = re.compile(
+    r"(window|glass_front|viewport|porthole_view|projection_glass|glass_partition|_door|_entry|barrier_gate|iron_hatch|roller_door)"
+)
+DAWN_RE = re.compile(r"dawn")
+SOFT_TRANSITIONS = {"crossfade", "dip_black", "flash_white"}
+RULE_TEXT_MAX = 78
+
+
+def is_exterior(env: str) -> bool:
+    return bool(EXTERIOR_RE.search(env)) or env.startswith("flower_market")
+
+
+def audit_continuity(cfg: dict[str, Any]) -> list[tuple[int, str, str]]:
+    """Return (scene_id, kind, message) for every continuity problem found."""
+    cast = cfg.get("cast") or {}
+    scenes = cfg.get("scenes") or []
+    n = len(scenes)
+    issues: list[tuple[int, str, str]] = []
+    wet_state: dict[str, bool] = {}
+    prev_present: dict[str, Any] | None = None
+    prev_any: dict[str, Any] | None = None
+
+    for sc in scenes:
+        sid = int(sc.get("id", 0))
+        env = sc.get("environment", "")
+        is_fb = bool(sc.get("flashback"))
+        actors = sc.get("actors") or []
+        ids = {a.get("char_id") for a in actors}
+        spk = [ln.get("speaker", "narrator") for ln in (sc.get("lines") or [])]
+
+        # Speakers must be on screen (radio/loud-speaker voices excepted)
+        if env != "intro_title_card":
+            for s in set(spk):
+                if s == "narrator" or (cast.get(s) or {}).get("fx") == "radio_static":
+                    continue
+                cid = (cast.get(s) or {}).get("char_id", s)
+                if cid not in ids:
+                    issues.append((sid, "VOICE_OFFSCREEN", f"'{s}' speaks but is not on screen"))
+
+        # Flashbacks are a separate time: skip present-day state tracking
+        if is_fb:
+            if not sc.get("flashback_label"):
+                issues.append((sid, "FLASHBACK_LABEL", "flashback scene needs flashback_label (e.g. '5 NĂM TRƯỚC · 23:47')"))
+            if prev_any is not None and not prev_any.get("flashback") and sc.get("transition", "cut") not in SOFT_TRANSITIONS:
+                issues.append((sid, "FLASHBACK_TRANSITION", "entering a flashback needs crossfade/dip_black/flash_white"))
+            prev_any = sc
+            continue
+        if prev_any is not None and prev_any.get("flashback") and sc.get("transition", "cut") not in SOFT_TRANSITIONS:
+            issues.append((sid, "FLASHBACK_TRANSITION", "returning from a flashback needs crossfade/dip_black/flash_white"))
+
+        # Wet persistence until dawn
+        if DAWN_RE.search(env):
+            wet_state = {}
+        for a in actors:
+            cid = a.get("char_id")
+            if a.get("wet"):
+                wet_state[cid] = True
+            elif wet_state.get(cid) and not a.get("behind_window") and not DAWN_RE.search(env) and sid < n - 6:
+                issues.append((sid, "WET_REGRESSION", f"'{cid}' was wet, now dry"))
+
+        if prev_present is not None and env != "intro_title_card" and prev_present.get("environment") != "intro_title_card":
+            pe = prev_present.get("environment", "")
+            pids = {a.get("char_id") for a in (prev_present.get("actors") or [])}
+            if pe != env:
+                shared = pids & ids
+                bridge = TRANSITIONAL_RE.search(pe) or TRANSITIONAL_RE.search(env)
+                if shared and is_exterior(pe) != is_exterior(env) and not bridge:
+                    issues.append((sid, "ENV_JUMP", f"{pe} -> {env} with {sorted(shared)} and no door/window bridge"))
+                if sc.get("transition", "cut") == "cut" and is_exterior(pe) != is_exterior(env):
+                    issues.append((sid, "HARD_CUT_LOCATION", f"inside/outside change {pe}->{env} on 'cut'"))
+            if (
+                is_exterior(pe)
+                and is_exterior(env)
+                and prev_present.get("weather") != sc.get("weather")
+                and not DAWN_RE.search(env)
+            ):
+                issues.append((sid, "WEATHER_FLIP", f"{prev_present.get('weather')} -> {sc.get('weather')} between exterior scenes"))
+            if pe == env and not (prev_any and prev_any.get("flashback")):
+                for a in actors:
+                    if (
+                        a.get("char_id") not in pids
+                        and not a.get("behind_window")
+                        and not a.get("through_door")
+                        and a.get("x_start_pct") is None
+                    ):
+                        issues.append((sid, "POP_IN", f"'{a.get('char_id')}' appears in same location without entering"))
+
+        if DAWN_RE.search(env) and sid < n - 8:
+            issues.append((sid, "DAWN_TOO_EARLY", env))
+        prev_present = sc
+        prev_any = sc
+
+    return issues
+
+
+def audit_story_structure(cfg: dict[str, Any]) -> list[tuple[int, str, str]]:
+    """Flashback + three-rule structure checks (themed scripts)."""
+    scenes = cfg.get("scenes") or []
+    issues: list[tuple[int, str, str]] = []
+
+    fb_ids = [int(s.get("id", 0)) for s in scenes if s.get("flashback")]
+    if len(fb_ids) < 2:
+        issues.append((0, "FLASHBACK_MISSING", "movie needs a flashback block (>= 2 scenes with flashback=true) that SHOWS the past incident"))
+
+    first_rule: dict[int, int] = {}
+    first_violation: dict[int, int] = {}
+    for s in scenes:
+        rc = s.get("rule_card")
+        sid = int(s.get("id", 0))
+        if not rc:
+            continue
+        num = rc.get("number")
+        kind = rc.get("kind", "rule")
+        text = str(rc.get("text", ""))
+        if kind not in ("rule", "violation"):
+            issues.append((sid, "RULE_CARD_KIND", f"rule_card.kind must be 'rule' or 'violation', got '{kind}'"))
+        if not isinstance(num, int) or num < 1 or num > 3:
+            issues.append((sid, "RULE_CARD_NUMBER", "rule_card.number must be 1, 2 or 3"))
+            continue
+        if not text.strip() or len(text) > RULE_TEXT_MAX:
+            issues.append((sid, "RULE_CARD_TEXT", f"rule_card.text must be 1-{RULE_TEXT_MAX} chars (got {len(text)})"))
+        if s.get("flashback"):
+            issues.append((sid, "RULE_CARD_IN_FLASHBACK", "do not put a rule_card inside a flashback scene"))
+        (first_rule if kind == "rule" else first_violation).setdefault(num, sid)
+
+    for num in (1, 2, 3):
+        if num not in first_rule:
+            issues.append((0, "RULE_CARD_MISSING", f"rule {num} needs a scene with rule_card kind='rule' (slam animation)"))
+        if num not in first_violation:
+            issues.append((0, "RULE_VIOLATION_MISSING", f"rule {num} needs a scene with rule_card kind='violation' showing it being broken"))
+        elif num in first_rule and first_violation[num] <= first_rule[num]:
+            issues.append((first_violation[num], "RULE_ORDER", f"violation of rule {num} must come after the rule is introduced (scene {first_rule[num]})"))
+    return issues

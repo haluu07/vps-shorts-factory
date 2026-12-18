@@ -9,6 +9,7 @@ import {
   SceneMidForegroundLayer,
 } from "./components/SceneBackdrop";
 import { SubtitlesOverlay } from "./components/SubtitlesOverlay";
+import { RuleCardOverlay, ruleCardShake } from "./components/RuleCardOverlay";
 import type { ActorSpec, MovieTimeline, SceneSpec } from "./types";
 
 function smoothstep(x: number): number {
@@ -75,6 +76,11 @@ const SceneFrameView: React.FC<{
   const shot = scene.camera_shot || "medium_left";
 
   const cam = computeCameraState(shot, p, W, t);
+  if (scene.rule_card) {
+    const rs = ruleCardShake(localFrame / fps, scene.rule_card);
+    cam.x += rs.x;
+    cam.y += rs.y;
+  }
   const layout = getSceneLayoutSpec(scene, W, H, cam.x);
   const rimColor = getSceneRimColor(scene);
   const isVertical = H > W;
@@ -219,6 +225,7 @@ const SceneFrameView: React.FC<{
         style={{
           transform: `scale(${cam.zoom}) translate(${(cam.x * 0.15).toFixed(2)}px, ${cam.y.toFixed(2)}px)`,
           transformOrigin: "center center",
+          filter: scene.flashback ? "grayscale(0.78) sepia(0.5) contrast(1.12) brightness(0.9)" : undefined,
         }}
       >
         <SceneBackdropLayer
@@ -308,7 +315,44 @@ const SceneFrameView: React.FC<{
         <SceneMidForegroundLayer scene={scene} W={W} H={H} camX={cam.x} />
       </svg>
 
+      {scene.flashback && (
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.16, mixBlendMode: "overlay" }}>
+            <filter id={`grain-${scene.id}`}>
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={localFrame % 7} />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+            <rect width={W} height={H} filter={`url(#grain-${scene.id})`} />
+          </svg>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(24,14,6,0.62) 100%)",
+              opacity: 0.85 + 0.1 * Math.sin(localFrame * 0.9),
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: Math.round(W * 0.035),
+              top: Math.round(H * 0.06),
+              padding: "6px 16px",
+              border: "2px solid rgba(240,210,150,0.85)",
+              color: "rgba(246,222,170,0.95)",
+              fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
+              fontWeight: 800,
+              letterSpacing: 2,
+              fontSize: Math.round((26 * W) / 1920),
+              background: "rgba(20,12,6,0.55)",
+            }}
+          >
+            {`● ${scene.flashback_label || "HỒI TƯỞNG"}`}
+          </div>
+        </div>
+      )}
       <SceneAtmosphereOverlay scene={scene} W={W} H={H} />
+      {scene.rule_card && <RuleCardOverlay rc={scene.rule_card} W={W} H={H} tSec={localFrame / fps} />}
       <SubtitlesOverlay scene={scene} width={W} height={H} />
       {overlayColor && <div style={{ position: "absolute", inset: 0, backgroundColor: overlayColor }} />}
     </AbsoluteFill>

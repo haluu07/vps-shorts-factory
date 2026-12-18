@@ -34,3 +34,7 @@ Follow this mandatory workflow whenever creating, editing, or reviewing a `*_2d_
    - Run `python validate_2d_movie.py <script.json> --strict` -> MUST pass with `0 errors`.
    - Run `--dry-preview` (both Canvas2D and `--engine remotion` when modified) and inspect the key 1080p PNG previews visually.
    - Note that `run_2d_movie.py` also runs `audit_tts_loudness` after VieNeu-TTS synthesis to verify all voices (`elder_male`, `young_male`, `female`, `narrator`) sit within `±2.5 dB`.
+6. **Flashback & Rule Cards (MANDATORY for themed movies):**
+   - SHOW past incidents as a 3–5 scene `flashback: true` block (cause -> moment -> aftermath) with `flashback_label`, living `_xua` characters, soft transitions in/out, and a return scene that reconnects to the exact pre-flashback location. Never only narrate the incident.
+   - Each of the 3 rules gets its own scene with `rule_card {number, kind: "rule", text<=78}` + `sfx: stinger` + `lead_pause: 0.9`; each rule is later broken in a scene with `rule_card {kind: "violation"}` + `flash_white`.
+   - Cross-scene continuity (speaker on screen, wet persistence, no env jump without door/window bridge, no pop-in, weather steady, dawn only at the end) is enforced by `continuity_rules.py` inside `validate_2d_movie.py --strict`.

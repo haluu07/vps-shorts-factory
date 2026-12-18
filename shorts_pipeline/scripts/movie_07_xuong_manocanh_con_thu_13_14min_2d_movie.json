@@ -38,6 +38,18 @@
       "fx": "radio_static",
       "delivery": "radio_static",
       "char_id": "kien"
+    },
+    "mai_xua": {
+      "voice": "Ngọc Linh",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "mai_xua"
+    },
+    "hung_xua": {
+      "voice": "Thiền Tâm Đức",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "hung_xua"
     }
   },
   "characters": {
@@ -90,6 +102,38 @@
       ],
       "prop": null,
       "scale": 0.98
+    },
+    "mai_xua": {
+      "name": "Thanh Mai (8 năm trước)",
+      "skin": "#e0bda4",
+      "eye_color": "#2a1d18",
+      "hair_color": "#2a1a14",
+      "hair_style": "bob_wavy",
+      "outfit_style": "raincoat",
+      "outfit_color": "#6b3f66",
+      "inner_color": "#3f2a3d",
+      "accent_color": "#d8c27a",
+      "face_features": [
+        "freckles"
+      ],
+      "prop": "flashlight",
+      "scale": 0.98
+    },
+    "hung_xua": {
+      "name": "Hùng (8 năm trước)",
+      "skin": "#c09479",
+      "eye_color": "#231a15",
+      "hair_color": "#1c1a1e",
+      "hair_style": "swept_mature",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#6d6a3a",
+      "inner_color": "#3a3820",
+      "accent_color": "#c9b36b",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "lantern",
+      "scale": 1.03
     }
   },
   "scenes": [
@@ -161,7 +205,7 @@
         {
           "speaker": "kien",
           "delivery": "conversational",
-          "text": "Chào các bạn, tôi là Kiên, hai mươi ba tuổi, thợ học việc đổ khuôn composite mới nhận ca đêm ở xưởng ma-nơ-canh hẻm vải cũ. Mẹ tôi nằm viện nên nghe nói phụ cấp ca đêm trả gấp đôi, tôi nhận ngay dù mưa tạt ướt đẫm cả áo."
+          "text": "Chào các bạn, tôi là Kiên, hai mươi ba tuổi, thợ học việc đổ khuôn composite mới nhận ca đêm ở xưởng ma-nơ-canh hẻm vải cũ. Mẹ tôi nằm viện nên nghe nói phụ cấp ca đêm trả gấp đôi, tôi nhận ngay dù mưa tạt ướt đẫm cả áo. Cuối hẻm, tôi gõ cửa cuốn sắt thì nghe giọng ông già gọi vọng ra."
         }
       ]
     },
@@ -169,7 +213,7 @@
       "id": 4,
       "environment": "workshop_roller_door",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "door_open": "opening",
       "bgm_mood": "normal",
@@ -212,7 +256,7 @@
       "id": 5,
       "environment": "workshop_mannequin_floor",
       "camera_shot": "wide_establishing",
-      "transition": "dip_black",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
@@ -223,7 +267,8 @@
           "action": "idle",
           "expression": "neutral",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tho_ca_hung",
@@ -242,7 +287,7 @@
         {
           "speaker": "tho_ca_hung",
           "delivery": "stern",
-          "text": "Chỗ này là mười hai mẫu chờ sơn lót. Việc của cậu đêm nay chỉ là canh máy hút ẩm và chà nhám khớp vai... cấm tự ý pha keo mới!"
+          "text": "Không có đơn gấp đâu, đèn để sáng suốt đêm cho nhựa nguội đều thôi. Chỗ này là mười hai mẫu chờ sơn lót. Việc của cậu chỉ là canh máy hút ẩm và chà nhám khớp vai... cấm tự ý pha keo mới!"
         }
       ]
     },
@@ -250,10 +295,10 @@
       "id": 6,
       "environment": "workshop_sculpt_table",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "lead_pause": 0.25,
+      "lead_pause": 0.9,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -268,14 +313,15 @@
           "action": "idle",
           "expression": "skeptical",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "tho_ca_hung",
           "delivery": "stern",
-          "text": "Nhìn kỹ mặt bàn điêu khắc này đi cậu Kiên. Có một bức phôi trắng chưa sơn mắt nằm úp mặt xuống tấm nỉ xám đấy. Quy tắc đầu tiên: sau đúng không giờ đêm, tuyệt đối không được lật ngửa phôi chưa sơn lên mặt bàn!"
+          "text": "Nhìn kỹ mặt bàn điêu khắc này đi cậu Kiên. Có một bức phôi trắng chưa sơn mắt nằm úp mặt xuống tấm nỉ xám đấy. Quy tắc thứ nhất: sau đúng không giờ đêm, tuyệt đối không được lật ngửa phôi chưa sơn lên mặt bàn!"
         },
         {
           "speaker": "kien",
@@ -287,7 +333,13 @@
           "delivery": "whisper_eerie",
           "text": "Nhựa composite ban đêm nguội chậm lắm... cậu để mặt nó hướng lên trần nhà, mắt không tròng nhưng nó vẫn ghi nhớ hết bóng người đi qua đi lại dưới ánh đèn đấy."
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 1,
+        "kind": "rule",
+        "text": "CẤM lật ngửa phôi chưa sơn lên bàn điêu khắc sau nửa đêm"
+      },
+      "sfx": "stinger"
     },
     {
       "id": 7,
@@ -296,8 +348,8 @@
       "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "sfx": "creak",
-      "lead_pause": 0.25,
+      "sfx": "stinger",
+      "lead_pause": 0.9,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -312,7 +364,8 @@
           "action": "look_around",
           "expression": "skeptical",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -324,18 +377,23 @@
         {
           "speaker": "tho_ca_hung",
           "delivery": "stern",
-          "text": "Quy tắc thứ hai: gác xép đóng ván tám năm nay rồi. Nếu nửa đêm nghe tiếng gõ lộc cộc từ trên đó dội xuống... cấm mở miệng hỏi, cấm trèo thang lên nhìn!"
+          "text": "Còn điều thứ hai: gác xép đóng ván tám năm nay rồi. Nếu nửa đêm nghe tiếng gõ lộc cộc từ trên đó dội xuống... cấm mở miệng hỏi, cấm trèo thang lên nhìn!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 2,
+        "kind": "rule",
+        "text": "CẤM đáp lại tiếng gõ từ gác xép — CẤM trèo thang lên nhìn"
+      }
     },
     {
       "id": 8,
       "environment": "workshop_glass_partition",
       "camera_shot": "medium_left",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "lead_pause": 0.25,
+      "lead_pause": 0.9,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -350,21 +408,28 @@
           "action": "idle",
           "expression": "worried",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "tho_ca_hung",
           "delivery": "stern",
-          "text": "Còn đây là vách kính phòng trực. Quy tắc cuối cùng: khi đèn tuýp ngoài sàn bị sụt áp nhấp nháy... cậu chỉ được đếm hàng tượng một lượt duy nhất! Dù thấy thiếu hay thừa cũng cấm quay lại đếm lần hai!"
+          "text": "Điều cuối cùng, ngay vách kính phòng trực này: khi đèn tuýp ngoài sàn sụt áp nhấp nháy... cậu chỉ được đếm hàng tượng một lượt duy nhất! Dù thấy thiếu hay thừa cũng cấm quay lại đếm lần hai!"
         },
         {
           "speaker": "kien",
           "delivery": "conversational",
           "text": "Dạ... cháu ghi hết vào sổ tay rồi ạ. Nhưng mà sao chú phải dặn kỹ ba điều nghe rờn rợn thế, xưởng mình từng có chuyện gì à chú?"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 3,
+        "kind": "rule",
+        "text": "Đèn nhấp nháy: chỉ đếm hàng tượng MỘT lượt — CẤM đếm lần hai"
+      },
+      "sfx": "stinger"
     },
     {
       "id": 9,
@@ -379,11 +444,18 @@
       "tail_pause": 0.35,
       "actors": [
         {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.2,
+          "facing": 1
+        },
+        {
           "char_id": "tho_ca_hung",
           "action": "walk",
           "expression": "stern",
-          "wet": true,
-          "x_start_pct": 0.36,
+          "x_start_pct": 0.4,
           "x_end_pct": 0.54,
           "facing": 1
         }
@@ -392,7 +464,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Thợ cả Hùng không trả lời. Ông kéo áo khoác, lách qua khe cửa cuốn giữa mưa tạt ướt sũng rồi khóa xích bên ngoài đánh cạch."
+          "text": "Thợ cả Hùng không trả lời. Ông kéo áo khoác, lách qua khe cửa cuốn giữa mưa tạt xối xả rồi khóa xích bên ngoài đánh cạch."
         },
         {
           "speaker": "tho_ca_hung",
@@ -405,7 +477,7 @@
       "id": 10,
       "environment": "workshop_glass_partition",
       "camera_shot": "closeup_center",
-      "transition": "cut",
+      "transition": "dip_black",
       "weather": "mist",
       "radio_static_fx": true,
       "bgm_mood": "tense",
@@ -417,14 +489,15 @@
           "char_id": "kien",
           "action": "idle",
           "expression": "neutral",
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Mười một giờ bốn mươi lăm phút đêm. Ngồi sau vách kính phòng trực, tôi mở nắp sổ tay ghi giờ nhận ca thì hộp tổng đài báo động gắn tường bỗng rè lên một tràng nhiễu sóng chói tai."
+          "text": "Mười một giờ bốn mươi lăm phút đêm. Tiếng xích ngoài cửa cuốn đã im từ lâu, tôi ngồi sau vách kính phòng trực mở sổ tay ghi giờ nhận ca thì hộp tổng đài báo động gắn tường bỗng rè lên một tràng nhiễu sóng chói tai."
         },
         {
           "speaker": "tong_dai_xuong",
@@ -450,7 +523,8 @@
           "expression": "tired",
           "x_start_pct": 0.24,
           "x_end_pct": 0.46,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
@@ -470,7 +544,7 @@
       "id": 12,
       "environment": "workshop_sculpt_table",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -481,7 +555,8 @@
           "action": "lean_in",
           "expression": "skeptical",
           "x_pct": 0.62,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -501,7 +576,7 @@
       "id": 13,
       "environment": "workshop_glass_partition",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "bgm_mood": "scary",
       "sfx": "stinger",
@@ -513,7 +588,8 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tuong_so_13",
@@ -541,11 +617,11 @@
       "id": 14,
       "environment": "workshop_mannequin_floor",
       "camera_shot": "shake_horror",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "bulb_broken": true,
       "bgm_mood": "scary",
-      "sfx": "heartbeat",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
@@ -554,21 +630,27 @@
           "action": "tremble",
           "expression": "terrified",
           "x_pct": 0.5,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi xô cửa kính lao ra sàn, định đếm lại cả hai hàng dưới bóng đèn huỳnh quang đang chớp tắt liên tục. Đến bức thứ mười hai thì sực nhớ quy tắc thứ ba của chú Hùng... tôi vội nhắm nghiền mắt, đưa tay sờ lần theo chân đế gắn thẻ đồng!"
+          "text": "Tôi xô cửa kính lao ra sàn, hoảng quá nên quên khuấy quy tắc thứ ba mà đếm lại cả hai hàng dưới bóng đèn chớp tắt liên hồi. Đếm tới bức thứ mười hai tôi mới sực nhớ mình vừa phạm cấm, vội nhắm nghiền mắt, sờ lần theo chân đế gắn thẻ đồng!"
         },
         {
           "speaker": "kien",
           "delivery": "urgent",
-          "text": "Mười hai... đúng mười hai đế đồng... Vậy ô gạch trống ở hàng cuối vừa rồi chẳng có đế gỗ nào cả, chỉ có hai dấu chân phấn trắng in sát ngay trước vách kính!"
+          "text": "Chết rồi, mình lỡ đếm lần thứ hai! Mười hai đế đồng... vậy ô gạch trống ở hàng cuối chẳng có đế gỗ nào, chỉ có hai dấu chân phấn trắng in sát vách kính!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 3,
+        "kind": "violation",
+        "text": "Đếm lại hàng tượng lần thứ hai — bức số 13 đã nhìn thấy cậu"
+      }
     },
     {
       "id": 15,
@@ -586,14 +668,15 @@
           "action": "idle",
           "expression": "worried",
           "x_pct": 0.5,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ngay lúc tôi còn chưa kịp thở dốc, từ trên trần gác xép khóa kín bất ngờ vang xuống ba tiếng gõ gỗ khô khốc... Cốc... Cốc... Cốc... Cả bụi thạch cao trên khe cửa sập rụng lả tả xuống vai áo tôi!"
+          "text": "Tôi lùi tới sát chân thang gác xép, chưa kịp thở dốc thì từ trên trần gác xép khóa kín bất ngờ vang xuống ba tiếng gõ gỗ khô khốc... Cốc... Cốc... Cốc... Cả bụi thạch cao trên khe cửa sập rụng lả tả xuống vai áo tôi!"
         },
         {
           "speaker": "kien",
@@ -606,7 +689,7 @@
       "id": 16,
       "environment": "workshop_glass_partition",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "radio_static_fx": true,
       "bgm_mood": "scary",
@@ -619,7 +702,8 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.62,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -639,7 +723,7 @@
       "id": 17,
       "environment": "workshop_mannequin_floor",
       "camera_shot": "wide_establishing",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bulb_broken": true,
       "bgm_mood": "scary",
@@ -651,7 +735,8 @@
           "action": "idle",
           "expression": "terrified",
           "x_pct": 0.28,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tuong_so_13",
@@ -665,7 +750,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Mỗi lần bóng huỳnh quang chớp tắt trong tích tắc, bức tượng thứ mười ba lại đổi tư thế mới! Chớp đèn đầu tiên, hai tay nó buông thõng... chớp tiếp theo, khuỷu tay nhựa gập ngược góc vuông... rồi tiến sát vách kính thêm nửa mét như đang học cách bẻ khớp đi đứng!"
+          "text": "Tôi hé cửa kính bước ra sàn. Mỗi lần bóng huỳnh quang chớp tắt trong tích tắc, bức tượng thứ mười ba lại đổi tư thế mới! Chớp đèn đầu tiên, hai tay nó buông thõng... chớp tiếp theo, khuỷu tay nhựa gập ngược góc vuông... rồi tiến sát vách kính thêm nửa mét như đang học cách bẻ khớp đi đứng!"
         },
         {
           "speaker": "kien",
@@ -678,10 +763,10 @@
       "id": 18,
       "environment": "workshop_sculpt_table",
       "camera_shot": "closeup_center",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "bgm_mood": "scary",
-      "sfx": "creak",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
@@ -689,27 +774,33 @@
           "char_id": "kien",
           "action": "reach",
           "expression": "terrified",
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi hoảng loạn ngoái sang bàn điêu khắc bên hông — và máu trong người như đông cứng lại! Bức phôi chưa sơn vốn nằm úp mặt lúc nãy... giờ đã tự lật ngửa lên trời, ngay giữa hốc mắt nhựa trơn nhẵn xuất hiện hai lỗ khoét sâu hoắm đang chĩa thẳng lên chiếc quạt trần!"
+          "text": "Tôi hoảng loạn xoay người, khuỷu tay hất trúng bức phôi chưa sơn trên bàn điêu khắc — máu trong người như đông cứng lại! Bức phôi đang úp mặt bỗng lật ngửa lên trời giữa lúc đã quá nửa đêm, ngay hốc mắt nhựa trơn nhẵn hiện ra hai lỗ khoét sâu hoắm!"
         },
         {
           "speaker": "kien",
           "delivery": "urgent",
-          "text": "Ai... ai lật nó lên vậy?! Rõ ràng cả xưởng này khóa kín từ ngoài rồi mà!"
+          "text": "Chết rồi, mình lỡ tay lật ngửa nó sau nửa đêm! Hai hốc mắt kia... vừa mở ra nhìn mình thật rồi!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 1,
+        "kind": "violation",
+        "text": "Phôi chưa sơn bị lật ngửa sau nửa đêm — hai hốc mắt đã mở"
+      }
     },
     {
       "id": 19,
-      "environment": "workshop_alley_rain",
+      "environment": "workshop_roller_door",
       "camera_shot": "medium_left",
-      "transition": "crossfade",
+      "transition": "flash_white",
       "weather": "rain",
       "lightning": true,
       "bgm_mood": "tense",
@@ -730,7 +821,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi đẩy cửa sổ thông gió nhỏ bên hông xưởng thò đầu ra hít khí trời. Nước mưa hẻm dệt may tạt thẳng vào mặt ướt sũng tóc tai. Một tia chớp xanh loé sáng cả mặt vũng nước đọng... phản chiếu qua khung kính sau lưng tôi, cả mười hai bức tượng thương mại cũng đang quay cổ nhìn thẳng về phía tôi!"
+          "text": "Tôi chạy tới sát cửa cuốn, đẩy ô thông gió nhỏ bên hông thò đầu ra hít khí trời. Nước mưa hẻm dệt may tạt thẳng vào mặt ướt sũng tóc tai. Một tia chớp xanh loé sáng cả mặt vũng nước đọng ngoài hẻm... Ngoái nhìn lại sau lưng, tôi thấy cả mười hai bức tượng thương mại cũng đang quay cổ nhìn thẳng về phía mình!"
         },
         {
           "speaker": "kien",
@@ -763,7 +854,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi lao tới kéo dây xích cửa cuốn, nhưng sợi xích sắt nặng trịch không nhúc nhích lấy một ly! Cúi xuống rọi đèn điện thoại vào hai bên rãnh trượt, tôi chết lặng khi thấy cả rãnh thép đã bị đổ đầy thứ nhựa lỏng trắng đục vừa kịp đông cứng như keo dán kín mít!"
+          "text": "Tôi quay sang kéo dây xích cửa cuốn, nhưng sợi xích sắt nặng trịch không nhúc nhích lấy một ly! Cúi xuống rọi đèn điện thoại vào hai bên rãnh trượt, tôi chết lặng khi thấy cả rãnh thép đã bị đổ đầy thứ nhựa lỏng trắng đục vừa đông cứng như keo dán!"
         },
         {
           "speaker": "kien",
@@ -776,7 +867,7 @@
       "id": 21,
       "environment": "workshop_glass_partition",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "scary",
       "sfx": "knock_2_silence",
@@ -788,7 +879,8 @@
           "action": "idle",
           "expression": "terrified",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tuong_so_13",
@@ -829,14 +921,15 @@
           "action": "reach",
           "expression": "shocked",
           "x_pct": 0.5,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Run rẩy cạy bật hộp thiếc dưới gầm bàn điêu khắc ghi nhãn Mẫu Mười Ba — Ngưng Đúc Hai Không Mười Sáu, tôi thấy chiếc trâm cài tóc bằng sứ sứt mẻ cùng tờ biên bản xé nham nhở!"
+          "text": "Câu nói ấy dội mãi trong đầu. Khi bóng trắng ngoài kính lùi đi, tôi mò ra bàn điêu khắc, cạy bật hộp thiếc dưới gầm bàn ghi nhãn Mẫu Mười Ba — Ngưng Đúc Hai Không Mười Sáu, thấy chiếc trâm sứ sứt mẻ cùng tờ biên bản xé nham nhở!"
         },
         {
           "speaker": "kien",
@@ -849,10 +942,10 @@
       "id": 23,
       "environment": "workshop_storage_attic",
       "camera_shot": "medium_left",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "bgm_mood": "tense",
-      "sfx": "creak",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -861,21 +954,27 @@
           "action": "look_around",
           "expression": "worried",
           "x_pct": 0.42,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Nhớ tới tiếng gõ lúc nãy trên gác xép khóa kín, tôi giữ im lặng tuyệt đối không gọi tên ai, chỉ kéo chiếc thang nhôm lên soi đèn pin qua khe hở thông gió của cánh cửa sập. Phía sau bức tường gạch xây vội lấp góc xép lộ ra một bộ khuôn thạch cao cỡ người thật bị chèn cứng bằng thanh sắt."
+          "text": "Biết rõ quy tắc thứ hai cấm trèo thang lên nhìn, nhưng câu nói của bóng trắng cứ thôi thúc, tôi vẫn kéo thang nhôm tới, bật đèn pin trèo lên soi qua khe cánh cửa sập. Qua khe gạch hở, tôi thấy sau bức tường xây vội một bộ khuôn thạch cao cỡ người thật bị chèn cứng bằng thanh sắt."
         },
         {
           "speaker": "kien",
           "delivery": "whisper_eerie",
-          "text": "Khuôn gốc số mười ba... nó được xây tường giấu kín ngay trên đầu mình suốt tám năm trời..."
+          "text": "Khuôn gốc số mười ba... mình đã trèo lên nhìn mất rồi. Nó bị xây tường giấu ngay trên đầu mình suốt tám năm trời..."
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 2,
+        "kind": "violation",
+        "text": "Trèo thang lên gác xép nhìn — tiếng gõ đã tìm ra cậu"
+      }
     },
     {
       "id": 24,
@@ -892,7 +991,8 @@
           "action": "idle",
           "expression": "worried",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tuong_so_13",
@@ -906,12 +1006,12 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Khi tôi vừa bước chân xuống khỏi thang, bức tượng thứ mười ba đã đứng lặng lẽ cách tôi chỉ vài bước chân giữa sàn xưởng. Khớp cổ nhựa của nó kêu lạo xạo khi xoay thẳng về phía tôi."
+          "text": "Bức tượng thứ mười ba đã đứng lặng lẽ cách tôi vài bước chân giữa sàn xưởng, khớp cổ nhựa kêu lạo xạo khi xoay thẳng về phía tôi."
         },
         {
           "speaker": "tuong_so_13",
           "delivery": "ghost",
-          "text": "Mỗi đêm tôi đều cố đứng vào hàng để người trực đêm chịu đếm tới con số mười ba... Nhưng suốt tám năm, ai nhìn thấy thừa một bóng cũng đều bỏ chạy trước khi hỏi vì sao có người bị đúc làm khuôn mẫu..."
+          "text": "Mỗi đêm tôi đều cố đứng vào hàng để người trực đêm đếm tới con số mười ba... Nhưng suốt tám năm, ai thấy thừa một bóng cũng bỏ chạy trước khi hỏi vì sao."
         },
         {
           "speaker": "kien",
@@ -923,8 +1023,8 @@
     {
       "id": 25,
       "environment": "workshop_sculpt_table",
-      "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
       "weather": "mist",
       "clue_revealed": true,
       "bgm_mood": "tense",
@@ -943,38 +1043,42 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "tuong_so_13",
           "delivery": "ghost",
-          "text": "Đêm đó tôi phát hiện ông Hùng nhập lậu thùng dung môi độc hại cấm lưu hành để hạ giá thành khuôn... Tôi cầm đục gỗ dọa báo công an, nhưng trong lúc giằng co quanh bồn trộn nhựa dưới bàn điêu khắc, ông ta đẩy tôi ngã vào lò sấy rồi khóa chốt ngoài..."
+          "text": "Đêm mười bốn tháng Bảy... Nhìn đi, tôi sẽ cho cậu thấy từng giây phút."
         },
         {
-          "speaker": "kien",
-          "delivery": "urgent",
-          "text": "Trời ơi... vết sẹo dài trên má chú Hùng không phải do tai nạn máy cắt như chú ấy kể, mà là vết đục của chị đêm đó sao?!"
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đèn tuýp tắt phụt. Một màn sáng nâu cũ kỹ như cuộn phim phủ kín cả sàn xưởng..."
         }
       ]
     },
     {
       "id": 26,
-      "environment": "workshop_glass_partition",
-      "camera_shot": "closeup_center",
-      "transition": "cut",
-      "weather": "mist",
-      "radio_static_fx": true,
-      "bgm_mood": "scary",
-      "sfx": "radio_burst",
+      "environment": "workshop_alley_rain",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "8 NĂM TRƯỚC · 23:40",
+      "bgm_mood": "normal",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
         {
-          "char_id": "kien",
-          "action": "idle",
-          "expression": "shocked",
+          "char_id": "mai_xua",
+          "action": "walk",
+          "expression": "tired",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
           "facing": 1
         }
       ],
@@ -982,12 +1086,12 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Bỗng chiếc máy bộ đàm tổng đài trong phòng trực lại bật sáng, phát ra một đoạn băng cũ đã rách nát từ hệ thống ghi âm nội bộ ngày xưa."
+          "text": "Tám năm trước, đêm mười bốn tháng Bảy, cũng một cơn mưa dầm như thế này. Thanh Mai, cô thợ tạo mẫu tập sự hai mươi sáu tuổi, quay lại xưởng muộn để chỉnh nốt bộ khuôn mẫu mười ba."
         },
         {
-          "speaker": "tong_dai_xuong",
-          "delivery": "radio_static",
-          "text": "Ghi âm ca đêm mười bốn tháng bảy... Hùng ơi mở cửa lò sấy cho tôi ra... khói dung môi ngạt quá... đừng trét vữa lên gác xép..."
+          "speaker": "mai_xua",
+          "delivery": "conversational",
+          "text": "Gần nửa đêm rồi... chắc chú Hùng còn thức, mình gõ cửa cuốn nhờ chú mở thôi."
         }
       ]
     },
@@ -995,7 +1099,215 @@
       "id": 27,
       "environment": "workshop_roller_door",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "8 NĂM TRƯỚC · 23:47",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "hung_xua",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "mai_xua",
+          "action": "walk",
+          "expression": "neutral",
+          "wet": true,
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung_xua",
+          "delivery": "stern",
+          "text": "Khuya thế này cô Mai còn về xưởng làm gì? Vào nhanh đi cho khỏi lạnh."
+        },
+        {
+          "speaker": "mai_xua",
+          "delivery": "conversational",
+          "text": "Dạ cháu quên bản vẽ mẫu mười ba ạ. Mà chú Hùng, sao mùi dung môi trong xưởng nồng thế?"
+        }
+      ],
+      "door_open": "opening",
+      "sfx": "creak"
+    },
+    {
+      "id": 28,
+      "environment": "workshop_sculpt_table",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "8 NĂM TRƯỚC · 23:55",
+      "bgm_mood": "scary",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_xua",
+          "action": "reach",
+          "expression": "shocked",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "hung_xua",
+          "action": "point",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Dưới gầm bàn điêu khắc, Mai kéo tấm bạt ra và sững người: mười thùng dung môi cấm lưu hành, nhãn ngoại văn bị bôi đen."
+        },
+        {
+          "speaker": "mai_xua",
+          "delivery": "urgent",
+          "text": "Dung môi cấm nhập lậu... chú pha thứ độc hại này vào khuôn à? Cháu sẽ báo công an!"
+        },
+        {
+          "speaker": "hung_xua",
+          "delivery": "stern",
+          "text": "Đặt cây đục xuống, Mai! Cô mà mở miệng là cả xưởng này sập tiệm!"
+        }
+      ],
+      "sfx": "stinger"
+    },
+    {
+      "id": 29,
+      "environment": "workshop_mannequin_floor",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "8 NĂM TRƯỚC · 00:02",
+      "bgm_mood": "scary",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "mai_xua",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "hung_xua",
+          "action": "reach",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Giằng co quanh bồn trộn nhựa, Mai quơ cây đục rạch ngang má Hùng. Ông ta nghiến răng xô cô ngã vào lò sấy, sập cửa gài chốt ngoài, đúng lúc tia chớp giáng xuống mái tôn và ống dẫn hơi dung môi nổ bục!"
+        },
+        {
+          "speaker": "mai_xua",
+          "delivery": "urgent",
+          "text": "Chú Hùng mở cửa lò sấy cho cháu... khói dung môi ngạt quá... cháu không thở được!"
+        }
+      ],
+      "lightning": true,
+      "sfx": "thunder_crack",
+      "bulb_broken": true
+    },
+    {
+      "id": 30,
+      "environment": "workshop_storage_attic",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "8 NĂM TRƯỚC · 00:40",
+      "bgm_mood": "scary",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "hung_xua",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.45,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiếng gõ trong lò sấy tắt lịm. Hùng đổ nhựa lỏng bịt kẽ hở, rồi xây bức tường gạch giam bộ khuôn mẫu mười ba trên gác xép."
+        },
+        {
+          "speaker": "hung_xua",
+          "delivery": "whisper_eerie",
+          "text": "Không ai biết... từ nay xưởng này chỉ có mười hai khuôn thôi."
+        }
+      ],
+      "sfx": "heartbeat"
+    },
+    {
+      "id": 31,
+      "environment": "workshop_sculpt_table",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "tuong_so_13",
+          "action": "idle",
+          "expression": "ghost_stare",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "kien",
+          "action": "idle",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Màn sáng nâu tan đi. Ngoài phòng trực, hộp tổng đài tự bật đèn đỏ, nút ghi âm nhấp nháy như chờ ai đó khai ra sự thật."
+        },
+        {
+          "speaker": "kien",
+          "delivery": "urgent",
+          "text": "Tôi chợt hiểu ra rồi... vết sẹo trên má chú Hùng không phải do máy cắt như chú ấy vẫn kể, mà là vết đục của chị đêm đó!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "workshop_roller_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
       "weather": "rain",
       "door_open": "opening",
       "lightning": true,
@@ -1019,14 +1331,15 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.26,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Đúng khoảnh khắc tiếng sét đánh rền trời ngoài hẻm, cánh cửa cuốn bỗng rít lên giật mở nửa chừng! Thợ cả Hùng ướt sũng nước mưa lao vào, tay siết chặt cây gậy gỗ như biết tỏng tôi đã lục ra hộp thiếc!"
+          "text": "Tôi đang ôm hộp thiếc dạt về phía cửa cuốn thì đúng khoảnh khắc tiếng sét đánh rền trời ngoài hẻm, cánh cửa bỗng rít lên giật mở nửa chừng! Thợ cả Hùng ướt sũng nước mưa lao vào, tay siết chặt cây gậy gỗ như biết tỏng tôi đã lục ra hộp thiếc!"
         },
         {
           "speaker": "tho_ca_hung",
@@ -1036,10 +1349,10 @@
       ]
     },
     {
-      "id": 28,
+      "id": 33,
       "environment": "workshop_mannequin_floor",
-      "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
       "weather": "mist",
       "bulb_broken": true,
       "bgm_mood": "scary",
@@ -1059,7 +1372,8 @@
           "action": "idle",
           "expression": "stern",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -1071,15 +1385,15 @@
         {
           "speaker": "tho_ca_hung",
           "delivery": "stern",
-          "text": "Câm mồm! Con bé đó tự đòi kiện tao ra tòa làm cả cái xưởng này sập tiệm... Tao chỉ khóa cửa cho nó bình tĩnh lại, ai ngờ ống dẫn hơi dung môi tự bục!"
+          "text": "Câm mồm! Tao chỉ khóa cửa cho nó bình tĩnh lại thôi, ai ngờ ống dẫn hơi dung môi tự bục!"
         }
       ]
     },
     {
-      "id": 29,
+      "id": 34,
       "environment": "workshop_glass_partition",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "crimson_twist": true,
       "bgm_mood": "scary",
@@ -1108,7 +1422,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Vừa dứt lời, toàn bộ dãy đèn sự cố trong xưởng đồng loạt nhuộm đỏ rực như máu! Nhìn qua vách kính văn phòng, ông Hùng kinh hoàng chết lặng khi thấy tất cả mười hai bức tượng trắng đồng loạt bẻ ngoặt cổ về phía ông ta... còn Tượng Số Mười Ba giơ thẳng cánh tay nhựa cứng đờ chỉ ngay vào vết sẹo trên gò má ông!"
+          "text": "Vừa dứt lời, toàn bộ dãy đèn sự cố đồng loạt nhuộm đỏ rực như máu! Ông Hùng loạng choạng lùi vào phòng trực, qua vách kính kinh hoàng thấy cả mười hai bức tượng trắng đồng loạt bẻ ngoặt cổ về phía mình... còn Tượng Số Mười Ba giơ cánh tay nhựa cứng đờ chỉ ngay vào vết sẹo trên gò má ông!"
         },
         {
           "speaker": "tho_ca_hung",
@@ -1118,10 +1432,10 @@
       ]
     },
     {
-      "id": 30,
+      "id": 35,
       "environment": "workshop_mannequin_floor",
       "camera_shot": "shake_horror",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "crimson_twist": true,
       "bgm_mood": "scary",
@@ -1150,19 +1464,19 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Trong ánh đèn đỏ chớp tắt, Tượng Số Mười Ba nhích từng bước cứng ngắc tiến thẳng về phía ông Hùng. Cây gậy gỗ trên tay gã thợ cả rơi cạch xuống nền xi măng."
+          "text": "Tôi nép sau cột bê tông, nín thở nhìn Tượng Số Mười Ba nhích từng bước cứng ngắc dưới ánh đèn đỏ chớp tắt, tiến thẳng về phía ông Hùng vừa xô cửa kính lao ra sàn. Cây gậy gỗ trên tay gã thợ cả rơi cạch xuống nền xi măng."
         },
         {
           "speaker": "tuong_so_13",
           "delivery": "ghost",
-          "text": "Ông đổ nhựa lỏng bịt kẽ hở lò sấy... rồi xây tường gạch giam khuôn mặt tôi trên gác xép... Đêm nay còn thiếu một chữ ký nhận tội nữa là đủ mười ba..."
+          "text": "Ông xây tường gạch giam khuôn mặt tôi trên gác xép... Đêm nay còn thiếu một chữ ký nhận tội nữa là đủ mười ba..."
         }
       ]
     },
     {
-      "id": 31,
+      "id": 36,
       "environment": "workshop_sculpt_table",
-      "camera_shot": "two_shot_dialogue",
+      "camera_shot": "medium_left",
       "transition": "crossfade",
       "weather": "mist",
       "crimson_twist": true,
@@ -1175,7 +1489,8 @@
           "action": "idle",
           "expression": "stern",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tho_ca_hung",
@@ -1190,7 +1505,7 @@
         {
           "speaker": "kien",
           "delivery": "stern",
-          "text": "Ông Hùng, máy ghi âm trên tổng đài trực đang thu lại toàn bộ lời thú tội này rồi! Nếu ông còn muốn sống qua đêm nay, hãy tự mình mở gác xép và trả lại sự thật cho Thanh Mai đi!"
+          "text": "Ông Hùng, hệ thống ghi âm nội bộ trên tổng đài đang thu lại toàn bộ lời thú tội này rồi! Nếu còn muốn sống qua đêm nay, hãy tự mở gác xép và trả lại sự thật cho Thanh Mai đi!"
         },
         {
           "speaker": "tho_ca_hung",
@@ -1200,10 +1515,10 @@
       ]
     },
     {
-      "id": 32,
+      "id": 37,
       "environment": "workshop_storage_attic",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "clue_revealed": true,
       "bgm_mood": "tense",
@@ -1231,19 +1546,20 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Run rẩy mở ổ khóa đồng gỉ sét, ông Hùng dùng xà beng nạy vỡ bức tường gạch mỏng trên gác xép, để lộ bộ khuôn thạch cao phủ kín lớp nhựa composite ngả vàng suốt tám năm bị giấu kín."
+          "text": "Tôi cầm đèn soi sáng chân thang, nhìn ông Hùng run rẩy mở ổ khóa đồng gỉ sét rồi dùng xà beng nạy vỡ bức tường gạch mỏng trên gác xép, để lộ bộ khuôn thạch cao phủ kín lớp nhựa composite ngả vàng suốt tám năm bị giấu kín."
         },
         {
           "speaker": "tho_ca_hung",
           "delivery": "conversational",
           "text": "Tôi xin lỗi cô Thanh Mai... Sáng mai tôi sẽ lên công an phường đầu thú và dẫn người nhà cô tới nhận hài cốt về chôn cất đàng hoàng."
         }
-      ]
+      ],
+      "crimson_twist": true
     },
     {
-      "id": 33,
+      "id": 38,
       "environment": "workshop_mannequin_floor",
-      "camera_shot": "two_shot_dialogue",
+      "camera_shot": "medium_right",
       "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "silence",
@@ -1262,7 +1578,8 @@
           "action": "idle",
           "expression": "relieved",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -1279,7 +1596,7 @@
       ]
     },
     {
-      "id": 34,
+      "id": 39,
       "environment": "workshop_sculpt_table",
       "camera_shot": "medium_left",
       "transition": "crossfade",
@@ -1293,7 +1610,8 @@
           "action": "idle",
           "expression": "sigh_closed",
           "x_pct": 0.42,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
@@ -1305,10 +1623,10 @@
       ]
     },
     {
-      "id": 35,
+      "id": 40,
       "environment": "workshop_roller_door",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "door_open": "opening",
       "bgm_mood": "normal",
@@ -1322,19 +1640,20 @@
           "expression": "relieved",
           "x_start_pct": 0.32,
           "x_end_pct": 0.52,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Lạ lùng thay, lớp nhựa cứng kẹt trong rãnh cửa cuốn bỗng vỡ vụn như đường phèn khi tôi kéo nhẹ dây xích. Cánh cửa sắt từ từ cuộn lên, đón luồng gió mát lạnh lúc rạng đông ùa vào xua tan mùi dung môi ngột ngạt."
+          "text": "Tôi đỡ chú Hùng dậy rồi kéo nhẹ dây xích. Lớp nhựa cứng kẹt trong rãnh cửa cuốn bỗng vỡ vụn như đường phèn. Cửa sắt từ từ cuộn lên, đón gió mát rạng đông xua tan mùi dung môi ngột ngạt."
         }
       ]
     },
     {
-      "id": 36,
+      "id": 41,
       "environment": "workshop_alley_rain",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",
@@ -1348,14 +1667,16 @@
           "action": "idle",
           "expression": "tired",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "tho_ca_hung",
           "action": "idle",
           "expression": "sigh_closed",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -1367,7 +1688,7 @@
       ]
     },
     {
-      "id": 37,
+      "id": 42,
       "environment": "workshop_dawn_yard",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -1405,10 +1726,10 @@
       ]
     },
     {
-      "id": 38,
+      "id": 43,
       "environment": "workshop_dawn_yard",
       "camera_shot": "medium_left",
-      "transition": "crossfade",
+      "transition": "dip_black",
       "weather": "mist",
       "bgm_mood": "outro",
       "lead_pause": 0.25,
@@ -1432,10 +1753,10 @@
       ]
     },
     {
-      "id": 39,
-      "environment": "workshop_mannequin_floor",
+      "id": 44,
+      "environment": "workshop_roller_door",
       "camera_shot": "wide_establishing",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
@@ -1443,25 +1764,28 @@
       "actors": [
         {
           "char_id": "kien",
-          "action": "idle",
+          "action": "walk",
           "expression": "relieved",
-          "x_pct": 0.36,
-          "facing": 1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Chiều cuối tháng, tôi quay lại sân xưởng vắng tanh xin phép lấy nốt chiếc ba lô và cuốn sổ trực đêm bỏ quên hôm trước. Cả mặt sàn bê tông rộng thênh thang giờ trống trơn không còn bóng dáng bức tượng nào."
+          "text": "Chiều cuối tháng, tôi quay lại xưởng xin phép lấy nốt chiếc ba lô và cuốn sổ trực đêm bỏ quên hôm trước. Cửa cuốn kéo lên, cả mặt sàn bê tông rộng thênh thang giờ trống trơn không còn bóng dáng bức tượng nào."
         }
-      ]
+      ],
+      "door_open": "opening"
     },
     {
-      "id": 40,
+      "id": 45,
       "environment": "workshop_sculpt_table",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
       "sfx": "creak",
@@ -1490,10 +1814,10 @@
       ]
     },
     {
-      "id": 41,
+      "id": 46,
       "environment": "workshop_glass_partition",
       "camera_shot": "closeup_center",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "scary",
       "sfx": "heartbeat",
@@ -1511,7 +1835,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi lật vội trang cuối cùng của cuốn sổ và cứng đờ cả sống lưng! Nét bút chì đen tự bao giờ đã vẽ kín mười hai ô gạch trống trải... còn ngay sau bóng lưng của chính tôi qua tấm vách kính phòng trực là bức tượng thứ mười ba đang mặc chiếc áo sơ mi tối màu có hàng khuy giống hệt chiếc áo tôi đang mặc!"
+          "text": "Tôi mang sổ vào phòng trực, lật vội trang cuối cùng và cứng đờ sống lưng! Nét bút chì đen tự bao giờ đã vẽ kín mười hai ô gạch trống trải... còn ô thứ mười ba là hình phác một bức tượng mặc chiếc áo sơ mi tối màu có hàng khuy giống hệt chiếc áo tôi đang mặc!"
         },
         {
           "speaker": "kien",
@@ -1521,10 +1845,10 @@
       ]
     },
     {
-      "id": 42,
+      "id": 47,
       "environment": "workshop_storage_attic",
       "camera_shot": "slow_push_in",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "crimson_twist": true,
       "bgm_mood": "scary",
@@ -1544,14 +1868,14 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ngay lúc ấy, bóng đèn hành lang bất chợt lóe sắc đỏ, và cánh cửa sập gác xép phía trên đầu tôi tự động sập xuống cái rầm, chốt lại bằng một tiếng gõ khô khốc... Cốc... Không phải tiếng chị Thanh Mai nữa... mà giống hệt nhịp gõ của một bộ khuôn mới đang tìm người thế chỗ!"
+          "text": "Một tiếng cạch khô khốc từ chân thang gác xép khiến tôi lao ra khỏi phòng trực. Ngay lúc ấy, bóng đèn hành lang bất chợt lóe sắc đỏ, và cánh cửa sập gác xép phía trên đầu tôi tự động sập xuống cái rầm, chốt lại bằng một tiếng gõ khô khốc... Cốc... Không phải tiếng chị Thanh Mai nữa... mà giống hệt nhịp gõ của một bộ khuôn mới đang tìm người thế chỗ!"
         }
       ]
     },
     {
-      "id": 43,
-      "environment": "workshop_alley_rain",
-      "camera_shot": "medium_left",
+      "id": 48,
+      "environment": "workshop_roller_door",
+      "camera_shot": "medium_right",
       "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
@@ -1562,21 +1886,22 @@
           "char_id": "kien",
           "action": "walk",
           "expression": "worried",
-          "x_start_pct": 0.52,
-          "x_end_pct": 0.26,
-          "facing": -1
+          "x_start_pct": 0.3,
+          "x_end_pct": 0.54,
+          "facing": 1
         }
       ],
       "lines": [
         {
           "speaker": "kien",
           "delivery": "urgent",
-          "text": "Tôi ôm chặt cuốn sổ chạy thục mạng ra khỏi con hẻm dệt may, thề suốt đời này không bao giờ bước chân vào bất kỳ xưởng tượng hay tiệm áo cưới nào lúc nửa đêm nữa!"
+          "text": "Tôi ôm chặt cuốn sổ lao tới cửa cuốn, giật bật chốt chạy thục mạng ra khỏi con hẻm dệt may, thề suốt đời này không bao giờ bước chân vào bất kỳ xưởng tượng hay tiệm áo cưới nào lúc nửa đêm nữa!"
         }
-      ]
+      ],
+      "door_open": "opening"
     },
     {
-      "id": 44,
+      "id": 49,
       "environment": "workshop_dawn_yard",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",

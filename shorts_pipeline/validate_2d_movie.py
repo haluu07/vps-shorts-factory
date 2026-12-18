@@ -18,6 +18,7 @@ from typing import Any
 import numpy as np
 
 from sound_design import SAMPLE_RATE, decode_audio_to_stereo_f32
+from continuity_rules import audit_continuity, audit_story_structure
 
 CHIBI_FOOT_Y = 302.0
 VALID_SFX = {
@@ -582,6 +583,12 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
                 warnings.append(msg)
             else:
                 warnings.append(msg)
+
+    # Cross-scene continuity, flashback & three-rule structure (themed movies only)
+    if story_theme and story_theme not in ("watchtower", "railway"):
+        for c_sid, c_kind, c_msg in audit_continuity(cfg) + audit_story_structure(cfg):
+            where = f"Scene {c_sid}" if c_sid else "Movie"
+            errors.append(f"{where}: [{c_kind}] {c_msg}")
 
     return errors, warnings
 

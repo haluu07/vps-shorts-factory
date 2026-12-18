@@ -38,6 +38,18 @@
       "fx": "radio_static",
       "delivery": "radio_static",
       "char_id": "quang_huy"
+    },
+    "nam_xua": {
+      "voice": "Xuân Vĩnh",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "nam_xua"
+    },
+    "lien_xua": {
+      "voice": "Mỹ Duyên",
+      "fx": "none",
+      "delivery": "urgent",
+      "char_id": "lien_xua"
     }
   },
   "characters": {
@@ -89,6 +101,38 @@
         "scar"
       ],
       "prop": null,
+      "scale": 0.97
+    },
+    "nam_xua": {
+      "name": "Năm (42 năm trước)",
+      "skin": "#c39a80",
+      "eye_color": "#231a15",
+      "hair_color": "#17151a",
+      "hair_style": "slick_short",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#6b3a2a",
+      "inner_color": "#2e1a14",
+      "accent_color": "#c9a24f",
+      "face_features": [
+        "stubble"
+      ],
+      "prop": "flashlight",
+      "scale": 1.02
+    },
+    "lien_xua": {
+      "name": "Liên (42 năm trước)",
+      "skin": "#e0bba2",
+      "eye_color": "#2a1d18",
+      "hair_color": "#241812",
+      "hair_style": "curly_puff",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#9a6a2f",
+      "inner_color": "#4a3218",
+      "accent_color": "#e0d6b0",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "radio",
       "scale": 0.97
     }
   },
@@ -161,7 +205,7 @@
         {
           "speaker": "quang_huy",
           "delivery": "conversational",
-          "text": "Xin chào mọi người, tôi là Quang Huy, hai mươi lăm tuổi, kỹ thuật viên trực ca tại hải đăng Đảo Đá Đen. Chiều muộn tháng Mười Một năm ngoái, tàu tiếp tế vừa thả tôi xuống cầu đá thì gió Đông Bắc nổi lên ầm ầm, sóng biển tạt ướt sũng cả chiếc áo mưa."
+          "text": "Xin chào mọi người, tôi là Quang Huy, hai mươi lăm tuổi, kỹ thuật viên trực ca tại hải đăng Đảo Đá Đen. Chiều muộn tháng Mười Một năm ngoái, tàu tiếp tế vừa thả tôi xuống cầu đá thì gió Đông Bắc nổi lên ầm ầm, sóng biển tạt ướt sũng cả chiếc áo mưa. Tôi lên chân tháp gõ cửa sắt thì nghe giọng ông già gọi vọng ra."
         }
       ]
     },
@@ -169,7 +213,7 @@
       "id": 4,
       "environment": "lighthouse_iron_hatch",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "door_open": "opening",
       "bgm_mood": "normal",
@@ -211,8 +255,8 @@
     {
       "id": 5,
       "environment": "lighthouse_spiral_desk",
-      "camera_shot": "two_shot_dialogue",
-      "transition": "dip_black",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
@@ -230,7 +274,8 @@
           "action": "idle",
           "expression": "neutral",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -242,7 +287,7 @@
         {
           "speaker": "thuyen_truong_nam",
           "delivery": "stern",
-          "text": "Người trực chính xin nghỉ ốm đột xuất nên ban quản lý nhờ tôi ở lại dặn dò cậu trước khi bão đổ bộ. Gác đèn ngoài đảo xa không giống đất liền đâu, cậu phải nghe thật kỹ ba quy tắc của Đá Đen."
+          "text": "Người trực chính xin nghỉ ốm đột xuất nên ban quản lý nhờ tôi ở lại dặn dò cậu trước khi bão đổ bộ. Gác đèn ngoài đảo xa không giống đất liền đâu, cậu phải nghe thật kỹ ba quy tắc của Đá Đen. Đi theo tôi lên phòng đèn."
         }
       ]
     },
@@ -250,10 +295,10 @@
       "id": 6,
       "environment": "lighthouse_lantern_room",
       "camera_shot": "wide_establishing",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "lead_pause": 0.25,
+      "lead_pause": 0.9,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -268,21 +313,28 @@
           "action": "idle",
           "expression": "skeptical",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "thuyen_truong_nam",
           "delivery": "stern",
-          "text": "Lên phòng đèn lăng kính này, cậu nhớ quy tắc thứ nhất: không bao giờ hạ công suất bóng chính dưới một trăm phần trăm! Kể cả khi mặt kính lóa hơi nước hay có tiếng than vãn dưới biển rằng đèn chói quá... cũng cấm vặn giảm sáng!"
+          "text": "Đây là phòng đèn lăng kính, cậu nhớ quy tắc thứ nhất: không bao giờ hạ công suất bóng chính dưới một trăm phần trăm! Kể cả khi mặt kính lóa hơi nước hay có tiếng than vãn dưới biển rằng đèn chói quá... cũng cấm vặn giảm sáng!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "conversational",
           "text": "Dạ rõ ạ, giữ nguyên một trăm phần trăm công suất thì tàu thuyền mới nhìn rõ bãi đá ngầm từ xa chứ chú."
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 1,
+        "kind": "rule",
+        "text": "CẤM hạ công suất đèn lăng kính dưới 100% — dù bất cứ lý do gì"
+      },
+      "sfx": "stinger"
     },
     {
       "id": 7,
@@ -291,8 +343,8 @@
       "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "sfx": "creak",
-      "lead_pause": 0.25,
+      "sfx": "stinger",
+      "lead_pause": 0.9,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -307,7 +359,8 @@
           "action": "look_around",
           "expression": "skeptical",
           "x_pct": 0.46,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
@@ -319,18 +372,23 @@
         {
           "speaker": "thuyen_truong_nam",
           "delivery": "stern",
-          "text": "Quy tắc thứ hai: dưới đáy tháp là hang biển ăn ra rạn Đá Đen. Nếu giữa cơn bão mà nước biển rút cạn im ắng lạ thường... cấm mở chốt cửa sập sắt trèo xuống hang!"
+          "text": "Còn điều thứ hai: dưới đáy tháp là hang biển ăn ra rạn Đá Đen. Nếu giữa cơn bão mà nước biển rút cạn im ắng lạ thường... cấm mở chốt cửa sập sắt trèo xuống hang!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 2,
+        "kind": "rule",
+        "text": "Nước biển rút cạn giữa bão: CẤM mở chốt cửa sập sắt xuống hang"
+      }
     },
     {
       "id": 8,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "medium_left",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
-      "lead_pause": 0.25,
+      "lead_pause": 0.9,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -345,25 +403,32 @@
           "action": "idle",
           "expression": "worried",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "thuyen_truong_nam",
           "delivery": "whisper_eerie",
-          "text": "Quy tắc cuối cùng: nếu có con tàu tự xưng Hải Âu Một Chín Tám Tư gọi bộ đàm hoặc hiện ra trong luồng đèn xoay... cấm viết tên nó vào sổ trực! Viết xuống là ký nhận dẫn đường cho người chết lên bờ đấy!"
+          "text": "Điều cuối cùng: nếu có con tàu tự xưng Hải Âu Một Chín Tám Tư gọi bộ đàm hoặc hiện ra trong luồng đèn xoay... cấm viết tên nó vào sổ trực! Viết xuống là ký nhận dẫn đường cho người chết lên bờ đấy!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "conversational",
           "text": "Tàu Hải Âu... năm một nghìn chín trăm tám mươi tư sao chú? Con tàu đó từng đắm ngay ngoài rạn đá này ạ?"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 3,
+        "kind": "rule",
+        "text": "CẤM ghi tên tàu Hải Âu 1984 vào sổ trực — viết xuống là ký nhận"
+      },
+      "sfx": "stinger"
     },
     {
       "id": 9,
-      "environment": "lighthouse_cliff_sea",
+      "environment": "lighthouse_iron_hatch",
       "camera_shot": "medium_right",
       "transition": "crossfade",
       "weather": "rain",
@@ -372,12 +437,19 @@
       "tail_pause": 0.35,
       "actors": [
         {
+          "char_id": "quang_huy",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.2,
+          "facing": 1
+        },
+        {
           "char_id": "thuyen_truong_nam",
           "action": "walk",
           "expression": "stern",
-          "wet": true,
-          "x_start_pct": 0.34,
-          "x_end_pct": 0.68,
+          "x_start_pct": 0.4,
+          "x_end_pct": 0.54,
           "facing": 1
         }
       ],
@@ -385,20 +457,22 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Thuyền trưởng Năm chỉ lắc đầu không nói thêm nửa lời. Ông trùm vội chiếc nón lá sờn mép, bước xuống cầu đá nhảy lên chiếc xuồng máy nhỏ giữa làn mưa tạt ướt sũng rồi nổ máy rẽ sóng hướng về phía đất liền."
+          "text": "Thuyền trưởng Năm chỉ lắc đầu không nói thêm nửa lời. Ông trùm nón lá, đẩy cửa sắt bước ra cầu đá, nhảy lên xuồng máy giữa làn mưa tạt ướt sũng rồi nổ máy hướng về đất liền."
         },
         {
           "speaker": "thuyen_truong_nam",
           "delivery": "stern",
           "text": "Nhớ giữ đèn sáng đủ một trăm phần trăm đấy! Sáng mai êm gió chú quay tàu ra đón!"
         }
-      ]
+      ],
+      "door_open": "opening",
+      "sfx": "creak"
     },
     {
       "id": 10,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "closeup_center",
-      "transition": "cut",
+      "transition": "dip_black",
       "weather": "mist",
       "radio_static_fx": true,
       "bgm_mood": "tense",
@@ -410,14 +484,15 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "neutral",
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Không giờ bốn mươi lăm phút sáng. Gió Đông Bắc bắt đầu gào rít qua khe đá quanh chân tháp, làm chiếc máy bộ đàm tần số biển trên bàn trực bỗng rè lên những đợt nhiễu sóng lạnh lẽo."
+          "text": "Không giờ bốn mươi lăm phút sáng. Tiếng xuồng máy đã tắt hẳn phía đất liền, gió Đông Bắc bắt đầu gào rít qua khe đá quanh chân tháp, làm chiếc máy bộ đàm tần số biển trên bàn trực bỗng rè lên những đợt nhiễu sóng lạnh lẽo."
         },
         {
           "speaker": "may_bo_dam_bien",
@@ -443,7 +518,8 @@
           "action": "lean_in",
           "expression": "worried",
           "x_pct": 0.48,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
@@ -461,9 +537,9 @@
     },
     {
       "id": 12,
-      "environment": "lighthouse_cliff_sea",
+      "environment": "lighthouse_iron_hatch",
       "camera_shot": "wide_establishing",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "rain",
       "lightning": true,
       "bgm_mood": "scary",
@@ -473,10 +549,11 @@
       "actors": [
         {
           "char_id": "quang_huy",
-          "action": "look_around",
+          "action": "walk",
           "expression": "shocked",
           "wet": true,
-          "x_pct": 0.36,
+          "x_start_pct": 0.36,
+          "x_end_pct": 0.54,
           "facing": 1
         }
       ],
@@ -484,20 +561,21 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi lách ra hành lang đá ngoài tháp mặc sóng mặn tạt ướt đẫm mặt mũi. Tiếng sấm nổ rền trời đúng lúc chùm sáng rọi vào mạn sườn rỉ sét: dòng chữ HẢI ÂU, một chín tám tư hiện rõ mồn một, lướt êm trên sóng dữ mà không rẽ nước lấy một gợn bọt!"
+          "text": "Tôi lao xuống chân tháp, giật cửa sắt lách ra hành lang đá, mặc sóng mặn tạt ướt đẫm mặt mũi. Tiếng sấm nổ rền trời đúng lúc chùm sáng rọi vào mạn sườn rỉ sét: dòng chữ HẢI ÂU, một chín tám tư hiện rõ mồn một, lướt êm trên sóng dữ mà không rẽ nước lấy một gợn bọt!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
           "text": "Không có sóng mũi tàu... không có tiếng máy dầu... nó là con tàu đắm từ hơn bốn mươi năm trước!"
         }
-      ]
+      ],
+      "door_open": "opening"
     },
     {
       "id": 13,
       "environment": "lighthouse_porthole_view",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "bgm_mood": "scary",
       "sfx": "knock_3",
@@ -526,7 +604,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi chạy vào tầng ba đóng sập cửa chống bão. Chưa kịp hoàn hồn thì ba tiếng đập ướt nhẹp dội lên mặt kính ô cửa tròn sắt dày... Cộp... Cộp... Cộp! Bám ngoài mặt kính cao ba tầng lầu giữa mưa muối là người phụ nữ ướt sũng, tóc dài bết rong biển!"
+          "text": "Tôi lùi vào tháp, lao lên tầng ba đóng sập cửa chống bão. Chưa kịp hoàn hồn thì ba tiếng đập ướt nhẹp dội lên mặt kính ô cửa tròn sắt dày... Cộp... Cộp... Cộp! Bám ngoài mặt kính cao ba tầng lầu giữa mưa muối là người phụ nữ ướt sũng, tóc dài bết rong biển!"
         },
         {
           "speaker": "quang_huy",
@@ -551,7 +629,8 @@
           "action": "tremble",
           "expression": "terrified",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "linh_bien_1984",
@@ -580,11 +659,11 @@
       "id": 15,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "medium_right",
-      "transition": "crossfade",
+      "transition": "flash_white",
       "weather": "mist",
       "radio_static_fx": true,
       "bgm_mood": "scary",
-      "sfx": "radio_burst",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -593,14 +672,15 @@
           "action": "idle",
           "expression": "worried",
           "x_pct": 0.6,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Đúng lúc đó máy bộ đàm dưới bàn trực bỗng rú lên một giọng gọi cấp cứu méo mó xen lẫn tiếng sóng vỗ ầm ào. Theo phản xạ nghề nghiệp, tôi vội chộp lấy cây bút bi chuẩn bị ghi tên tàu vào sổ nhật ký..."
+          "text": "Tôi vừa lùi xuống bàn trực thì máy bộ đàm rú lên một giọng gọi cấp cứu méo mó xen tiếng sóng vỗ ầm ào. Theo phản xạ nghề nghiệp, tôi chộp cây bút bi, tay cứ thế ghi tên tàu vào sổ nhật ký..."
         },
         {
           "speaker": "may_bo_dam_bien",
@@ -610,19 +690,24 @@
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
-          "text": "Dừng tay lại! Quy tắc thứ ba... suýt nữa thì mình viết chữ Hải Âu vào trang nhật ký rồi!"
+          "text": "Chết rồi... quy tắc thứ ba! Mình lỡ viết chữ Hải Âu vào sổ rồi! Gạch đi, gạch ngay đi!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 3,
+        "kind": "violation",
+        "text": "Huy lỡ tay viết tên tàu Hải Âu vào sổ — người chết đã ký nhận"
+      }
     },
     {
       "id": 16,
       "environment": "lighthouse_lantern_room",
       "camera_shot": "medium_left",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "bulb_broken": true,
       "bgm_mood": "scary",
-      "sfx": "heartbeat",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
@@ -631,21 +716,27 @@
           "action": "reach",
           "expression": "shocked",
           "x_pct": 0.44,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Vừa buông cây bút xuống, chuông báo động trên phòng đèn đỉnh tháp bỗng réo inh ỏi! Tôi lao vội lên thang xoắn ốc và chết điếng khi thấy kim đồng hồ công suất bóng lăng kính chính đang tự tụt phanh xuống mức sáu mươi phần trăm mà không có ai đụng vào cần gạt!"
+          "text": "Vừa buông cây bút, chuông báo động trên phòng đèn bỗng réo inh ỏi! Tôi lao lên thang xoắn ốc, tay áo mưa vướng đúng cần gạt công suất, kim đồng hồ bóng lăng kính chính tụt thẳng xuống sáu mươi phần trăm!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
-          "text": "Không được tắt! Điện áp bị rút từ tầng dưới... mình phải đóng ngay cầu dao dự phòng để kéo đèn lên lại một trăm phần trăm!"
+          "text": "Chết rồi, tay áo mình đè cần gạt! Phải kéo ngay về một trăm phần trăm, dưới mức đó con tàu sẽ lao vào đá mất!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 1,
+        "kind": "violation",
+        "text": "Công suất đèn tụt dưới 100% — con tàu ma lao thẳng vào bãi đá"
+      }
     },
     {
       "id": 17,
@@ -663,14 +754,15 @@
           "action": "look_around",
           "expression": "worried",
           "x_pct": 0.46,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Khi dòng điện vừa ổn định trở lại, tôi chạy xuống chân tháp dò tìm nguyên nhân sụt áp... thì thấy bọt nước biển mặn đang sủi ngược từ kẽ hở nắp cửa sập sắt! Và rợn người hơn cả là tiếng sóng gió gào thét quanh đảo bỗng im bặt như tờ — thủy triều ngoài kia đã rút cạn không một tiếng động!"
+          "text": "Khi đèn đã sáng lại đủ một trăm phần trăm, tôi chạy xuống chân tháp xem điều gì làm cả tháp rung lên... thì thấy bọt nước biển mặn đang sủi ngược từ kẽ hở nắp cửa sập sắt! Và rợn người hơn cả là tiếng sóng gió gào thét quanh đảo bỗng im bặt như tờ — thủy triều ngoài kia đã rút cạn không một tiếng động!"
         },
         {
           "speaker": "quang_huy",
@@ -683,7 +775,7 @@
       "id": 18,
       "environment": "lighthouse_porthole_view",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -694,7 +786,8 @@
           "action": "idle",
           "expression": "worried",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "linh_bien_1984",
@@ -723,7 +816,7 @@
       "id": 19,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "closeup_center",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "clue_revealed": true,
       "bgm_mood": "tense",
@@ -735,7 +828,8 @@
           "char_id": "quang_huy",
           "action": "reach",
           "expression": "shocked",
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
@@ -753,19 +847,19 @@
     },
     {
       "id": 20,
-      "environment": "lighthouse_sea_cave",
-      "camera_shot": "wide_establishing",
-      "transition": "crossfade",
+      "environment": "lighthouse_iron_hatch",
+      "camera_shot": "medium_left",
+      "transition": "flash_white",
       "weather": "mist",
       "bgm_mood": "scary",
-      "sfx": "heartbeat",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
         {
           "char_id": "quang_huy",
-          "action": "idle",
-          "expression": "shocked",
+          "action": "reach",
+          "expression": "worried",
           "wet": true,
           "x_pct": 0.36,
           "facing": 1
@@ -775,14 +869,20 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Để tìm ra sự thật trước khi thủy triều dâng ngược trở lại, tôi đánh liều gạt chốt cửa sập sắt, bước xuống chiếc thang trơn tuột dẫn vào lòng hang biển Đá Đen. Hơi nước mặn nhỏ giọt xuống áo mưa ướt sũng từng mảng, dưới ánh đèn bão là bãi đá lộ thiên đầy rong đen ẩm ướt."
+          "text": "Muốn tìm ra sự thật trước khi thủy triều dâng ngược, tôi bất chấp quy tắc thứ hai, gạt chốt cửa sập sắt rồi bước xuống chiếc thang trơn tuột dẫn vào hang biển Đá Đen. Hơi nước mặn nhỏ giọt xuống áo mưa ướt sũng, dưới ánh đèn bão là bãi đá lộ thiên đầy rong đen."
         },
         {
           "speaker": "quang_huy",
           "delivery": "whisper_eerie",
-          "text": "Nước rút sạch xuống tận đáy hang thật rồi... mùi bùn biển trộn lẫn mùi dầu máy tàu cũ nồng nặc quá..."
+          "text": "Mình mở cửa hang cấm mất rồi... nước rút sạch tận đáy, mùi bùn biển trộn dầu máy tàu cũ nồng nặc quá..."
         }
-      ]
+      ],
+      "door_open": "open",
+      "rule_card": {
+        "number": 2,
+        "kind": "violation",
+        "text": "Mở chốt cửa sập sắt giữa lúc nước rút — hang biển đã mở lối"
+      }
     },
     {
       "id": 21,
@@ -809,7 +909,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Lách sâu vào hốc đá cuối hang, tôi rọi đèn trúng một đống thùng hàng gỗ đóng hàu xanh rì mang dấu triện HẢI ÂU 1984... nằm ngay bên cạnh chiếc chuông đồng tàu đắm và một bộ công tắc ngắt điện dự phòng bị ai đó cố tình đập vỡ nát bằng búa sắt!"
+          "text": "Lách sâu vào hốc đá cuối hang, tôi rọi đèn trúng đống thùng gỗ đóng hàu xanh rì mang dấu triện HẢI ÂU 1984... cạnh chiếc chuông đồng tàu đắm và bộ công tắc ngắt điện dự phòng bị ai đó đập vỡ nát bằng búa sắt!"
         },
         {
           "speaker": "quang_huy",
@@ -822,7 +922,7 @@
       "id": 22,
       "environment": "lighthouse_iron_hatch",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "mist",
       "door_open": "opening",
       "bgm_mood": "scary",
@@ -865,7 +965,7 @@
     {
       "id": 23,
       "environment": "lighthouse_spiral_desk",
-      "camera_shot": "two_shot_dialogue",
+      "camera_shot": "medium_right",
       "transition": "crossfade",
       "weather": "mist",
       "clue_revealed": true,
@@ -894,20 +994,247 @@
         {
           "speaker": "linh_bien_1984",
           "delivery": "ghost",
-          "text": "Bốn mươi hai năm trước, đúng một giờ sáng giữa gió mùa Đông Bắc, ngọn hải đăng đột ngột giảm đèn xuống không phần trăm! Thuyền trưởng mất phương hướng đâm thẳng vào bãi đá ngầm. Mười hai thủy thủ chìm xuống đáy... để sáng hôm sau có kẻ xuống hang thu gom hàng quý!"
-        },
-        {
-          "speaker": "quang_huy",
-          "delivery": "conversational",
-          "text": "Vậy suốt đêm nay cô không hề muốn hại tôi... mà chỉ muốn ngăn kẻ nào đó tiếp tục kéo cầu dao tắt đèn lần nữa sao?"
+          "text": "Bốn mươi hai năm trước, cũng một giờ sáng giữa gió mùa này, ngọn đèn trên đầu anh đã tắt. Hãy nhìn đi... để biết vì sao tôi phải gõ cửa kính."
         }
       ]
     },
     {
       "id": 24,
       "environment": "lighthouse_lantern_room",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "42 NĂM TRƯỚC · 00:35",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "nam_xua",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.42,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đêm mười hai tháng Mười Một năm một chín tám tư, gió mùa Đông Bắc đang nổi. Người gác đèn Trần Văn Năm mới ba mươi tuổi, đứng trong phòng đèn lăng kính trông chừng ngọn đèn đang sáng đủ một trăm phần trăm."
+        },
+        {
+          "speaker": "nam_xua",
+          "delivery": "conversational",
+          "text": "Sắp tới giờ tàu Hải Âu qua rạn rồi... đèn sáng thế này thì chẳng lo gì."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "lighthouse_spiral_desk",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "42 NĂM TRƯỚC · 00:45",
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "nam_xua",
+          "action": "lean_in",
+          "expression": "worried",
+          "x_pct": 0.45,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chiếc bộ đàm trên bàn trực rè lên giọng một gã lái buôn hàng lậu, kèm lời hứa một xấp tiền dày và nửa số hàng trôi dạt vào hang đá."
+        },
+        {
+          "speaker": "nam_xua",
+          "delivery": "whisper_eerie",
+          "text": "Chỉ mười lăm phút thôi... tắt đèn mười lăm phút, chắc sẽ chẳng ai chết đâu."
+        }
+      ],
+      "sfx": "radio_burst",
+      "radio_static_fx": true
+    },
+    {
+      "id": 26,
+      "environment": "lighthouse_lantern_room",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "42 NĂM TRƯỚC · 00:55",
+      "bgm_mood": "scary",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "nam_xua",
+          "action": "reach",
+          "expression": "terrified",
+          "x_pct": 0.5,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một tia chớp xanh rạch ngang trời, ngón tay Năm run run kéo sập cần gạt. Khối lăng kính pha lê tắt lịm, cả bãi Đá Đen chìm vào bóng tối."
+        },
+        {
+          "speaker": "nam_xua",
+          "delivery": "whisper_eerie",
+          "text": "Mười lăm phút thôi... tha lỗi cho tôi."
+        }
+      ],
+      "lightning": true,
+      "sfx": "thunder_crack",
+      "bulb_broken": true
+    },
+    {
+      "id": 27,
+      "environment": "lighthouse_cliff_sea",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "42 NĂM TRƯỚC · 01:00",
+      "bgm_mood": "scary",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "lien_xua",
+          "action": "walk",
+          "expression": "terrified",
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngoài khơi, tàu hàng Hải Âu mất phương hướng đâm thẳng vào rạn ngầm, thép gãy vang như tiếng kính vỡ. Mười hai thủy thủ lần lượt chìm xuống nước đen. Chỉ có Liên, cô nhân viên điện đài, bị sóng quăng lên bãi đá chân tháp."
+        },
+        {
+          "speaker": "lien_xua",
+          "delivery": "urgent",
+          "text": "Cứu với! Tàu Hải Âu đắm rồi... mười hai anh em còn dưới nước! Tháp đèn sao lại tắt hả trời?!"
+        }
+      ],
+      "lightning": true,
+      "sfx": "glass_shatter"
+    },
+    {
+      "id": 28,
+      "environment": "lighthouse_iron_hatch",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "42 NĂM TRƯỚC · 01:12",
+      "bgm_mood": "scary",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "nam_xua",
+          "action": "idle",
+          "expression": "terrified",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "lien_xua",
+          "action": "walk",
+          "expression": "shocked",
+          "wet": true,
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lien_xua",
+          "delivery": "urgent",
+          "text": "Anh gác đèn... sao anh tắt đèn?! Mười hai người chết rồi!"
+        },
+        {
+          "speaker": "nam_xua",
+          "delivery": "urgent",
+          "text": "Tôi không biết gì hết! Cô chưa từng nhìn thấy tôi ở đây!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ông ta xô cô ra khỏi ngưỡng cửa, gài chốt đồng bỏ mặc cô gục ngoài mưa gió, rồi sáng hôm sau một mình xuống hang thu gom thùng hàng."
+        }
+      ],
+      "door_open": "opening",
+      "sfx": "stinger"
+    },
+    {
+      "id": 29,
+      "environment": "lighthouse_spiral_desk",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "linh_bien_1984",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "quang_huy",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Vệt sáng ngả nâu tan đi. Tôi chợt hiểu ra vì sao suốt đêm nay người phụ nữ ướt sũng kia chỉ gõ cửa kính mà không hề hại tôi."
+        },
+        {
+          "speaker": "quang_huy",
+          "delivery": "conversational",
+          "text": "Vậy cô không hề muốn hại tôi... mà chỉ muốn ngăn kẻ nào đó kéo cầu dao tắt đèn thêm lần nữa, đúng không?"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "lighthouse_lantern_room",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -918,7 +1245,8 @@
           "action": "idle",
           "expression": "stern",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "linh_bien_1984",
@@ -933,15 +1261,15 @@
         {
           "speaker": "linh_bien_1984",
           "delivery": "ghost",
-          "text": "Ông ta đặt ra ba quy tắc không phải để bảo vệ anh... mà để cấm anh mở cửa hang dưới đáy biển và cấm anh động vào trang sổ năm tám mươi tư! Hãy nhìn xuống bến đá ngoài kia đi, chiếc xuồng máy chưa từng rời đảo đâu!"
+          "text": "Đúng vậy. Ông ta đặt ra ba quy tắc không phải để bảo vệ anh... mà để cấm anh mở cửa hang và cấm anh động vào trang sổ năm tám mươi tư! Từ phòng đèn này nhìn xuống bến đá đi, chiếc xuồng máy chưa từng rời đảo đâu!"
         }
       ]
     },
     {
-      "id": 25,
+      "id": 31,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "closeup_center",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "radio_static_fx": true,
       "bgm_mood": "scary",
@@ -953,7 +1281,8 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "terrified",
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
@@ -970,10 +1299,10 @@
       ]
     },
     {
-      "id": 26,
+      "id": 32,
       "environment": "lighthouse_iron_hatch",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "rain",
       "door_open": "opening",
       "lightning": true,
@@ -997,14 +1326,15 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.26,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Một tia sét đánh xé toạc bầu trời ngoài vách đá! Cánh cửa sắt chân tháp bật mở tung, ông Năm mặc nguyên bộ đồ bà ba ướt sũng nước biển lao xộc vào, mắt trợn ngược khi thấy tờ nhật ký năm tám mươi tư trên tay tôi!"
+          "text": "Tôi ôm tờ nhật ký năm tám mươi tư chạy xuống chân tháp thì một tia sét đánh xé toạc bầu trời ngoài vách đá! Cánh cửa sắt bật mở tung, ông Năm mặc đồ bà ba ướt sũng nước biển lao xộc vào, mắt trợn ngược khi thấy tờ nhật ký trên tay tôi!"
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -1014,10 +1344,10 @@
       ]
     },
     {
-      "id": 27,
+      "id": 33,
       "environment": "lighthouse_lantern_room",
-      "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
       "weather": "rain",
       "crimson_twist": true,
       "bgm_mood": "scary",
@@ -1038,14 +1368,15 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ông Năm lao lên phòng đèn đỉnh tháp định giật cần chiết áp tắt phụt ngọn đèn lăng kính chính! Nhưng vừa chạm tay vào cần gạt, toàn bộ lồng kính pha lê khổng lồ bỗng chuyển màu đỏ rực như máu!"
+          "text": "Ông Năm lao lên phòng đèn đỉnh tháp, tôi đuổi sát theo sau. Ông định giật cần chiết áp tắt phụt ngọn đèn lăng kính chính! Nhưng vừa chạm tay vào cần gạt, toàn bộ lồng kính pha lê khổng lồ bỗng chuyển màu đỏ rực như máu!"
         },
         {
           "speaker": "quang_huy",
@@ -1055,10 +1386,10 @@
       ]
     },
     {
-      "id": 28,
+      "id": 34,
       "environment": "lighthouse_porthole_view",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "crimson_twist": true,
       "bgm_mood": "scary",
@@ -1087,7 +1418,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Nhìn qua ô cửa sổ tròn ánh đỏ ngoài hành lang, ông Năm khuỵu gối run bần bật! Ngay sát bên ngoài mặt kính cao ba tầng lầu, mũi tàu thép rỉ sét của con tàu Hải Âu đang lù lù chĩa thẳng vào tháp hải đăng, còn cô Liên ướt đẫm chỉ thẳng ngón tay trắng bệch vào ngực ông ta!"
+          "text": "Ông Năm lùi xuống tầng ba, nhìn qua ô cửa sổ tròn ánh đỏ rồi khuỵu gối run bần bật! Sát ngoài mặt kính cao ba tầng lầu, mũi tàu thép rỉ sét Hải Âu lù lù chĩa thẳng vào tháp, còn cô Liên ướt đẫm chỉ ngón tay trắng bệch vào ngực ông ta!"
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -1097,10 +1428,10 @@
       ]
     },
     {
-      "id": 29,
+      "id": 35,
       "environment": "lighthouse_lantern_room",
       "camera_shot": "shake_horror",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "crimson_twist": true,
       "bgm_mood": "scary",
@@ -1129,7 +1460,7 @@
         {
           "speaker": "linh_bien_1984",
           "delivery": "ghost",
-          "text": "Mười lăm phút tắt đèn của ông đã cướp đi mười hai mạng người giữa bão tố! Suốt bốn mươi hai năm qua, ông ra vào đảo chỉ để canh gác mấy thùng hàng cất giấu dưới hang đá... sợ có ngày người gác đèn trẻ tìm ra dấu vết!"
+          "text": "Chạy lên phòng đèn cũng vô ích! Mười lăm phút tắt đèn của ông đã cướp đi mười hai mạng người! Suốt bốn mươi hai năm, ông ra vào đảo chỉ để canh mấy thùng hàng giấu dưới hang đá!"
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -1139,7 +1470,7 @@
       ]
     },
     {
-      "id": 30,
+      "id": 36,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -1154,7 +1485,8 @@
           "action": "idle",
           "expression": "stern",
           "x_pct": 0.3,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         },
         {
           "char_id": "thuyen_truong_nam",
@@ -1174,10 +1506,10 @@
       ]
     },
     {
-      "id": 31,
-      "environment": "lighthouse_sea_cave",
-      "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "id": 37,
+      "environment": "lighthouse_iron_hatch",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
       "sfx": "creak",
@@ -1189,28 +1521,31 @@
           "action": "idle",
           "expression": "worried",
           "wet": true,
-          "x_pct": 0.3,
+          "x_pct": 0.26,
           "facing": 1
         },
         {
           "char_id": "thuyen_truong_nam",
-          "action": "reach",
+          "action": "walk",
           "expression": "tired",
           "wet": true,
-          "x_pct": 0.68,
-          "facing": -1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.54,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Trước khi thủy triều bắt đầu ầm ầm dâng trở lại lấp kín cửa hang, tôi bắt ông Năm cùng trèo xuống bê lên mặt đất chiếc chuông đồng khắc tên tàu và ống thép niêm phong bản kê khai thủy thủ đoàn năm xưa."
+          "text": "Trước khi thủy triều dâng lấp kín cửa hang, tôi bắt ông Năm cùng trèo xuống bê chiếc chuông đồng khắc tên tàu và ống thép niêm phong bản kê khai thủy thủ đoàn năm xưa lên."
         }
-      ]
+      ],
+      "door_open": "opening"
     },
     {
-      "id": 32,
+      "id": 38,
       "environment": "lighthouse_cliff_sea",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -1240,18 +1575,18 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ngoài rìa vách đá, gió mùa Đông Bắc đột ngột dịu hẳn. Từ xa ngoài bãi Đá Đen vang lên một hồi còi tàu trầm đục dài dặc, rồi bóng dáng con tàu Hải Âu từ từ tan biến vào màn sương trắng."
+          "text": "Tôi đặt chiếc chuông đồng xuống rìa vách đá, nơi gió mùa Đông Bắc đột ngột dịu hẳn. Từ xa ngoài bãi Đá Đen vang lên một hồi còi tàu trầm đục dài dặc, rồi bóng dáng con tàu Hải Âu từ từ tan biến vào màn sương trắng."
         },
         {
           "speaker": "linh_bien_1984",
           "delivery": "ghost",
-          "text": "Cảm ơn anh vì đã giữ ngọn đèn sáng trọn vẹn tới cùng... Bây giờ con tàu của chúng tôi có thể cập bến yên nghỉ rồi."
+          "text": "Cảm ơn anh vì đã kéo đèn sáng lại và giữ nó tới cùng... Bây giờ con tàu của chúng tôi có thể cập bến yên nghỉ rồi."
         }
       ]
     },
     {
-      "id": 33,
-      "environment": "lighthouse_lantern_room",
+      "id": 39,
+      "environment": "lighthouse_porthole_view",
       "camera_shot": "medium_left",
       "transition": "crossfade",
       "weather": "mist",
@@ -1264,22 +1599,23 @@
           "action": "idle",
           "expression": "relieved",
           "x_pct": 0.42,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Trở lại phòng đèn đỉnh tháp, luồng sáng trắng ấm áp của khối lăng kính pha lê lại xoay đều đặn từng vòng vững chãi qua bãi Đá Đen cho tới khi chân trời hửng sáng."
+          "text": "Tôi trở vào tháp, leo lên tầng ba. Qua ô cửa sổ tròn, luồng sáng trắng ấm áp của khối lăng kính pha lê xoay đều từng vòng vững chãi qua bãi Đá Đen cho tới khi chân trời hửng sáng."
         }
       ]
     },
     {
-      "id": 34,
+      "id": 40,
       "environment": "lighthouse_iron_hatch",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "door_open": "opening",
       "bgm_mood": "normal",
@@ -1288,10 +1624,19 @@
       "tail_pause": 0.35,
       "actors": [
         {
+          "char_id": "quang_huy",
+          "action": "idle",
+          "expression": "relieved",
+          "wet": true,
+          "x_pct": 0.18,
+          "facing": 1
+        },
+        {
           "char_id": "thuyen_truong_nam",
           "action": "walk",
           "expression": "sigh_closed",
-          "x_start_pct": 0.36,
+          "wet": true,
+          "x_start_pct": 0.38,
           "x_end_pct": 0.54,
           "facing": 1
         }
@@ -1300,15 +1645,15 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Vừa tờ mờ sáng, khi tàu tuần tra cảnh sát biển cập cầu đá ngoài đảo, thuyền trưởng Năm lặng lẽ bước qua cánh cửa sắt chân tháp, tự nguyện đưa hai tay vào còng mà không hề phản kháng."
+          "text": "Vừa tờ mờ sáng, tàu tuần tra cảnh sát biển cập cầu đá ngoài đảo. Tôi áp giải thuyền trưởng Năm xuống chân tháp, ông lặng lẽ bước qua cánh cửa sắt ra bến mà không hề phản kháng."
         }
       ]
     },
     {
-      "id": 35,
-      "environment": "lighthouse_dawn_ocean",
+      "id": 41,
+      "environment": "lighthouse_cliff_sea",
       "camera_shot": "two_shot_dialogue",
-      "transition": "dip_black",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
@@ -1318,6 +1663,7 @@
           "char_id": "thuyen_truong_nam",
           "action": "idle",
           "expression": "tired",
+          "wet": true,
           "x_pct": 0.3,
           "facing": 1
         },
@@ -1325,6 +1671,7 @@
           "char_id": "quang_huy",
           "action": "idle",
           "expression": "relieved",
+          "wet": true,
           "x_pct": 0.68,
           "facing": -1
         }
@@ -1333,7 +1680,7 @@
         {
           "speaker": "thuyen_truong_nam",
           "delivery": "conversational",
-          "text": "Cuối cùng tôi cũng được ngủ một giấc trọn vẹn mà không còn nghe tiếng gõ cửa kính lúc một giờ sáng nữa rồi. Cảm ơn cậu Huy nhé."
+          "text": "Các anh cứ còng tay tôi đi... cuối cùng tôi cũng được ngủ một giấc trọn vẹn mà không còn nghe tiếng gõ cửa kính lúc một giờ sáng nữa rồi. Cảm ơn cậu Huy nhé."
         },
         {
           "speaker": "quang_huy",
@@ -1343,10 +1690,10 @@
       ]
     },
     {
-      "id": 36,
+      "id": 42,
       "environment": "lighthouse_dawn_ocean",
       "camera_shot": "medium_left",
-      "transition": "crossfade",
+      "transition": "dip_black",
       "weather": "mist",
       "bgm_mood": "outro",
       "lead_pause": 0.25,
@@ -1365,15 +1712,15 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Hai tuần sau, lực lượng trục vớt tiến hành lặn xuống rạn Đá Đen đưa hài cốt các thuyền viên tàu Hải Âu về đất liền an táng, còn trạm hải đăng được nâng cấp lên hệ thống đèn năng lượng mặt trời tự động không cần người trực qua đêm."
+          "text": "Hai tuần sau, lực lượng trục vớt đưa hài cốt các thuyền viên tàu Hải Âu về đất liền an táng, còn hải đăng được thay bằng hệ thống đèn năng lượng mặt trời tự động."
         }
       ]
     },
     {
-      "id": 37,
-      "environment": "lighthouse_spiral_desk",
+      "id": 43,
+      "environment": "lighthouse_porthole_view",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
@@ -1391,12 +1738,12 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Buổi trưa cuối cùng trước khi bàn giao đảo hoàn toàn cho hệ thống tự động, tôi ngồi bên bàn trực thu dọn đồ đạc và mở cuốn sổ nhật ký bọc da để ký xác nhận kết thúc ca công tác."
+          "text": "Buổi trưa cuối cùng trước khi bàn giao đảo, tôi bê cuốn sổ nhật ký lên bàn kê sát ô cửa sổ tròn tầng ba, mở sổ ký xác nhận kết thúc ca công tác."
         }
       ]
     },
     {
-      "id": 38,
+      "id": 44,
       "environment": "lighthouse_porthole_view",
       "camera_shot": "closeup_center",
       "transition": "cut",
@@ -1422,10 +1769,10 @@
       ]
     },
     {
-      "id": 39,
+      "id": 45,
       "environment": "lighthouse_spiral_desk",
       "camera_shot": "slow_push_in",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "clue_revealed": true,
       "bgm_mood": "scary",
@@ -1445,20 +1792,20 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Bằng nét chữ nghiêng giống hệt nét tay của tôi, ai đó đã tự ghi vào sổ nhật ký lúc một giờ sáng hôm nay: Tàu Hải Âu Một Chín Tám Tư — cập bến an toàn — mười hai thủy thủ cộng thêm một người gác đèn mới!"
+          "text": "Tôi ôm cuốn sổ chạy xuống bàn trực, bật đèn soi kỹ. Bằng nét chữ nghiêng giống hệt nét tay của tôi, ai đó đã tự ghi vào sổ nhật ký lúc một giờ sáng hôm nay: Tàu Hải Âu Một Chín Tám Tư — cập bến an toàn — mười hai thủy thủ cộng thêm một người gác đèn mới!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
-          "text": "Không thể nào... rõ ràng đêm đó tôi đâu hề viết tên con tàu vào sổ... sao nét chữ này lại là chữ ký của chính mình thế này?!"
+          "text": "Không thể nào... rõ ràng đêm đó tôi đã gạch bỏ chữ Hải Âu rồi mà... sao nó lại hiện nguyên vẹn, còn thêm cả chữ ký của chính mình thế này?!"
         }
       ]
     },
     {
-      "id": 40,
+      "id": 46,
       "environment": "lighthouse_lantern_room",
       "camera_shot": "shake_horror",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "rain",
       "lightning": true,
       "crimson_twist": true,
@@ -1479,15 +1826,15 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ngay giữa ban ngày, bầu trời ngoài lồng kính bỗng nhuộm sắc đỏ quạch kèm một tiếng sét đánh chát chúa! Khối lăng kính pha lê tự quay tít, rọi xuống mũi tàu Hải Âu rỉ sét đang trôi sát chân đảo... và trên boong tàu kia có một bóng người mặc áo mưa xanh đậm đang ngước cổ nhìn thẳng lên chỗ tôi đứng!"
+          "text": "Một tiếng sét đánh chát chúa giữa ban ngày kéo tôi chạy lên phòng đèn, bầu trời ngoài lồng kính nhuộm sắc đỏ quạch! Khối lăng kính tự quay tít, rọi xuống mũi tàu Hải Âu rỉ sét đang trôi sát chân đảo... và trên boong có một bóng người áo mưa xanh đậm ngước nhìn thẳng lên chỗ tôi!"
         }
       ]
     },
     {
-      "id": 41,
+      "id": 47,
       "environment": "lighthouse_porthole_view",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "bgm_mood": "scary",
       "sfx": "knock_2_silence",
@@ -1515,7 +1862,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Hai tiếng gõ chậm rãi lại vang lên trên mặt kính ô cửa tròn... Cộp... Cộp! Cô Liên ướt sũng áp sát khuôn mặt trắng bệch ngoài ô kính tròn giữa làn mưa muối, khẽ mỉm cười đầy quỷ dị rồi giơ lên một thẻ chìa khóa bằng đồng khắc đúng mã số nhân viên trực thay ca của tôi!"
+          "text": "Tôi hốt hoảng chạy xuống tầng ba thì hai tiếng gõ chậm rãi lại vang lên trên mặt kính ô cửa tròn... Cộp... Cộp! Cô Liên ướt sũng áp khuôn mặt trắng bệch ngoài kính giữa làn mưa muối, khẽ mỉm cười quỷ dị rồi giơ lên thẻ chìa khóa đồng khắc đúng mã số nhân viên trực thay ca của tôi!"
         },
         {
           "speaker": "linh_bien_1984",
@@ -1525,8 +1872,8 @@
       ]
     },
     {
-      "id": 42,
-      "environment": "lighthouse_sea_cave",
+      "id": 48,
+      "environment": "lighthouse_iron_hatch",
       "camera_shot": "medium_left",
       "transition": "crossfade",
       "weather": "mist",
@@ -1550,13 +1897,14 @@
           "delivery": "storyteller",
           "text": "Tôi lao xuống chân tháp và lạnh sống lưng khi thấy chốt cửa sập sắt đã tự bật mở sẵn, còn mực nước trong hang biển giữa trưa nắng gắt bỗng nhiên tụt xuống cạn trơ đáy đá nhỏ nước ròng ròng!"
         }
-      ]
+      ],
+      "door_open": "open"
     },
     {
-      "id": 43,
+      "id": 49,
       "environment": "lighthouse_cliff_sea",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -1568,19 +1916,20 @@
           "expression": "worried",
           "x_start_pct": 0.52,
           "x_end_pct": 0.26,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
-          "text": "Tôi bỏ mặc túi đồ trên tháp, chạy bán sống bán chết xuống cầu đá nhảy lên xuồng tiếp tế đang chờ ngoài vũng neo và thề không bao giờ ngoái nhìn lại Đảo Đá Đen thêm một lần nào nữa!"
+          "text": "Tôi bỏ mặc túi đồ trên tháp, lao qua cửa sắt chạy xuống cầu đá nhảy lên xuồng tiếp tế, thề không bao giờ ngoái nhìn lại Đảo Đá Đen thêm lần nào nữa!"
         }
       ]
     },
     {
-      "id": 44,
+      "id": 50,
       "environment": "lighthouse_dawn_ocean",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",

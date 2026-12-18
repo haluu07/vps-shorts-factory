@@ -38,6 +38,12 @@
       "fx": "radio_static",
       "delivery": "radio_static",
       "char_id": "khanh"
+    },
+    "hoan_xua": {
+      "voice": "Thanh Bình",
+      "fx": "none",
+      "delivery": "urgent",
+      "char_id": "hoan_xua"
     }
   },
   "characters": {
@@ -90,6 +96,39 @@
       ],
       "prop": null,
       "scale": 0.98
+    },
+    "trong_xua": {
+      "name": "Trọng (10 năm trước)",
+      "skin": "#d9b49c",
+      "eye_color": "#21170f",
+      "hair_color": "#2a1d14",
+      "hair_style": "curly_puff",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#56703f",
+      "inner_color": "#d8d0b8",
+      "accent_color": "#2c3a22",
+      "face_features": [
+        "freckles"
+      ],
+      "prop": "lantern",
+      "scale": 0.98
+    },
+    "hoan_xua": {
+      "name": "Hoan (10 năm trước)",
+      "skin": "#b88f76",
+      "eye_color": "#1f1712",
+      "hair_color": "#1b1a1f",
+      "hair_style": "slick_short",
+      "outfit_style": "raincoat",
+      "outfit_color": "#7b6226",
+      "inner_color": "#2c2824",
+      "accent_color": "#4a3a14",
+      "face_features": [
+        "stubble",
+        "eyebags"
+      ],
+      "prop": "radio",
+      "scale": 1.02
     }
   },
   "scenes": [
@@ -109,7 +148,7 @@
         {
           "speaker": "narrator",
           "delivery": "hook_dramatic",
-          "text": "Tại cây số mười tám quốc lộ vắng... trạm cân tải trọng mười tám tấn luôn sáng đèn suốt đêm mưa gió. Bất kỳ nhân viên trực đêm nào mới nhận ca ở đây đều phải chép tay vào sổ ba quy tắc kỳ dị: không mở khóa kẹp chì container mang ba số không... không bước chân trần lên bàn cân thép... và tuyệt đối không cân lại một chiếc xe rỗng quá hai lần sau nửa đêm!"
+          "text": "Tại cây số mười tám quốc lộ vắng... trạm cân tải trọng mười tám tấn luôn sáng đèn suốt đêm mưa gió. Bất kỳ nhân viên trực đêm nào mới nhận ca ở đây đều phải chép tay vào sổ ba quy tắc kỳ dị: không mở khóa kẹp chì container mang ba số không... không bước chân trần lên bàn cân thép... và tuyệt đối không cân lại chiếc xe rỗng lần thứ hai sau nửa đêm!"
         }
       ]
     },
@@ -142,7 +181,7 @@
       "environment": "weigh_control_console",
       "camera_shot": "medium_left",
       "transition": "crossfade",
-      "weather": "mist",
+      "weather": "rain",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
@@ -171,46 +210,18 @@
     },
     {
       "id": 4,
-      "environment": "weigh_booth_window",
-      "camera_shot": "medium_right",
-      "transition": "cut",
-      "weather": "rain",
-      "bgm_mood": "normal",
-      "lead_pause": 0.22,
-      "tail_pause": 0.32,
-      "actors": [
-        {
-          "char_id": "khanh",
-          "action": "look_around",
-          "expression": "tired",
-          "x_pct": 0.62,
-          "facing": -1
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "delivery": "storyteller",
-          "text": "Đêm đầu tiên của tôi rơi đúng trận mưa rào nặng hạt quất rát mặt kính buồng cân. Ngoài quốc lộ tối đen thỉnh thoảng mới có chiếc xe ben vụt qua."
-        },
-        {
-          "speaker": "khanh",
-          "delivery": "conversational",
-          "text": "Mưa tầm tã thế này cánh tài xế nghỉ hết rồi. Ngồi một mình trong buồng bê tông từ khuya tới sáng đúng là buồn ngủ ríu mắt."
-        }
-      ]
-    },
-    {
-      "id": 5,
       "environment": "weigh_control_console",
       "camera_shot": "slow_push_in",
       "transition": "crossfade",
-      "weather": "mist",
-      "bgm_mood": "tense",
-      "sfx": "radio_burst",
+      "weather": "rain",
       "radio_static_fx": true,
-      "lead_pause": 0.25,
-      "tail_pause": 0.35,
+      "sfx": "stinger",
+      "lead_pause": 0.9,
+      "rule_card": {
+        "number": 1,
+        "kind": "rule",
+        "text": "KHÔNG MỞ KHÓA KẸP CHÌ CONTAINER MANG BA SỐ KHÔNG"
+      },
       "actors": [
         {
           "char_id": "khanh",
@@ -229,25 +240,100 @@
         {
           "speaker": "bo_dam_can",
           "delivery": "radio_static",
-          "text": "Khánh nghe rõ không... Nhớ kỹ ba điều cấm ở cây số mười tám nhé! Gặp kẹp chì ba số không thì đừng mở khóa... đừng bước chân trần lên sàn cân... và xe rỗng sau nửa đêm chỉ bấm cân đúng một lần thôi!"
+          "text": "Khánh nghe rõ không... Quy tắc thứ nhất: gặp kẹp chì container mang ba số không thì tuyệt đối đừng mở khóa!"
         }
-      ]
+      ],
+      "bgm_mood": "tense",
+      "tail_pause": 0.35
+    },
+    {
+      "id": 5,
+      "environment": "weigh_control_console",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "rain",
+      "radio_static_fx": true,
+      "sfx": "stinger",
+      "lead_pause": 0.9,
+      "rule_card": {
+        "number": 2,
+        "kind": "rule",
+        "text": "KHÔNG BƯỚC CHÂN TRẦN LÊN BÀN CÂN THÉP"
+      },
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.3,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_can",
+          "delivery": "radio_static",
+          "text": "Điều thứ hai: đừng bao giờ bước chân trần lên bàn cân thép, dù chỉ một giây!"
+        }
+      ],
+      "bgm_mood": "tense",
+      "tail_pause": 0.35
     },
     {
       "id": 6,
-      "environment": "weigh_scale_pad",
-      "camera_shot": "wide_establishing",
-      "transition": "dip_black",
+      "environment": "weigh_control_console",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "rain",
+      "radio_static_fx": true,
+      "sfx": "stinger",
+      "lead_pause": 0.9,
+      "rule_card": {
+        "number": 3,
+        "kind": "rule",
+        "text": "KHÔNG CÂN LẠI XE RỖNG LẦN THỨ HAI SAU NỬA ĐÊM"
+      },
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_can",
+          "delivery": "radio_static",
+          "text": "Điều cuối cùng: xe rỗng sau nửa đêm chỉ được bấm cân đúng một lần. Cân lại lần hai là coi như xong đời!"
+        }
+      ],
+      "bgm_mood": "tense",
+      "tail_pause": 0.35
+    },
+    {
+      "id": 7,
+      "environment": "weigh_booth_window",
+      "camera_shot": "medium_left",
+      "transition": "cut",
       "weather": "rain",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
-      "actors": [],
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.3,
+          "facing": 1
+        }
+      ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi ậm ừ đáp lại qua bộ đàm cho xong chuyện rồi ngó ra bàn cân thép mười tám tấn ngoài trời. Mặt thép ướt loáng phản chiếu ánh đèn vàng vọt của cột cao áp, còn bảng LED treo cao đỏ rực chỉ hiện đúng con số không không chấm không không không ki lô gam."
+          "text": "Tôi ậm ừ đáp lại qua bộ đàm cho xong chuyện rồi bước tới bên ô kính, ngó xuống bàn cân thép mười tám tấn ngoài trời. Mặt thép ướt loáng phản chiếu ánh đèn vàng vọt của cột cao áp, còn bảng LED treo cao đỏ rực chỉ hiện đúng con số không không chấm không không không ki lô gam."
         },
         {
           "speaker": "khanh",
@@ -257,11 +343,11 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "environment": "weigh_control_console",
       "camera_shot": "closeup_center",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "bgm_mood": "tense",
       "lead_pause": 0.22,
       "tail_pause": 0.32,
@@ -277,7 +363,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Nhưng khi mở cuốn sổ bàn giao sờn rách trong ngăn kéo, nụ cười trên mặt tôi tắt lịm. Trang nào cũng ghi run rẩy một biển số xe: năm mươi mốt C, tám trăm linh bốn chấm mười chín."
+          "text": "Tôi quay lại bàn điều khiển cho đỡ sốt ruột. Nhưng khi mở cuốn sổ bàn giao sờn rách trong ngăn kéo, nụ cười trên mặt tôi tắt lịm. Trang nào cũng ghi run rẩy một biển số xe: năm mươi mốt C, tám trăm linh bốn chấm mười chín."
         },
         {
           "speaker": "khanh",
@@ -287,7 +373,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": 9,
       "environment": "weigh_highway_night",
       "camera_shot": "medium_right",
       "transition": "flash_white",
@@ -312,7 +398,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Kim đồng hồ vừa nhích sang đúng một giờ mười tám phút sáng. Ngoài làn đường tối đen, một tia chớp rạch ngang nền trời soi rõ chiếc đầu kéo container cũ kỹ lừ lừ tiến vào làn cân."
+          "text": "Kim đồng hồ treo tường vừa nhích sang đúng một giờ mười tám phút sáng. Qua ô kính buồng cân, ngoài làn đường tối đen, một tia chớp rạch ngang nền trời soi rõ chiếc đầu kéo container cũ kỹ lừ lừ tiến vào làn cân."
         },
         {
           "speaker": "narrator",
@@ -322,10 +408,10 @@
       ]
     },
     {
-      "id": 9,
+      "id": 10,
       "environment": "weigh_scale_pad",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "rain",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -352,7 +438,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi chạy ra sàn cân kiểm tra giấy tờ. Ông tài xế trạc ngoài năm mươi tuổi, tóc bạc cắt ngắn, quầng mắt sâu hoắm nhỏ nước tong tỏng giữa màn mưa."
+          "text": "Tôi vớ vội chiếc áo mưa chạy ra sàn cân kiểm tra giấy tờ. Ông tài xế trạc ngoài năm mươi tuổi, tóc bạc cắt ngắn, quầng mắt sâu hoắm, nhỏ nước tong tỏng giữa màn mưa."
         },
         {
           "speaker": "tai_xe_hoan",
@@ -367,11 +453,47 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
+      "environment": "weigh_booth_entry",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.46,
+          "facing": -1,
+          "through_door": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi hất nước mưa trên tóc, xô cửa sắt lao vào buồng điều khiển để đọc số máy cân."
+        },
+        {
+          "speaker": "khanh",
+          "delivery": "conversational",
+          "text": "Phiếu cân đâu rồi... để xem máy báo bao nhiêu."
+        }
+      ]
+    },
+    {
+      "id": 12,
       "environment": "weigh_control_console",
       "camera_shot": "closeup_center",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "bgm_mood": "tense",
       "sfx": "stinger",
       "lead_pause": 0.25,
@@ -381,14 +503,15 @@
           "char_id": "khanh",
           "action": "tremble",
           "expression": "shocked",
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi quay vào buồng điều khiển, mắt dán chặt lên màn hình cảm biến đỏ chói. Con số nhấp nháy loạn xạ rồi khựng phắt lại, khóa cứng ở mức mười tám nghìn bốn trăm sáu mươi hai ki lô gam!"
+          "text": "Mắt tôi dán chặt lên màn hình cảm biến đỏ chói. Con số nhấp nháy loạn xạ rồi khựng phắt lại, khóa cứng ở mức mười tám nghìn bốn trăm sáu mươi hai ki lô gam!"
         },
         {
           "speaker": "khanh",
@@ -398,7 +521,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 13,
       "environment": "weigh_booth_window",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -413,7 +536,8 @@
           "action": "idle",
           "expression": "shocked",
           "x_pct": 0.68,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         },
         {
           "char_id": "tai_xe_hoan",
@@ -429,7 +553,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ba tiếng gõ cửa kính cộc cộc vang lên khô khốc. Ngoài trời mưa tạt ướt đẫm, tài xế Hoan đang áp sát khuôn mặt tái nhợt vào ô kính, mắt đục ngầu không hề chớp."
+          "text": "Ba tiếng gõ cửa kính cộc cộc vang lên khô khốc làm tôi giật mình. Ngoài trời mưa tạt ướt đẫm, tài xế Hoan đang áp sát khuôn mặt tái nhợt vào ô kính, mắt đục ngầu không hề chớp."
         },
         {
           "speaker": "tai_xe_hoan",
@@ -439,11 +563,11 @@
       ]
     },
     {
-      "id": 12,
+      "id": 14,
       "environment": "weigh_booth_entry",
       "camera_shot": "medium_left",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "door_open": "opening",
       "bgm_mood": "tense",
       "sfx": "creak",
@@ -456,14 +580,15 @@
           "expression": "worried",
           "x_start_pct": 0.32,
           "x_end_pct": 0.48,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Nước mưa sao nặng tới sáu mươi hai ký được? Tôi đẩy cánh cửa sắt buồng cân kẽo kẹt mở ra, quyết định kiểm tra lại cảm biến bàn cân ngoài sân."
+          "text": "Nước mưa sao nặng tới sáu mươi hai ký được? Tôi quên bẵng lời dặn trong bộ đàm, đẩy cánh cửa sắt buồng cân kẽo kẹt mở ra để kiểm tra lại cảm biến ngoài sân."
         },
         {
           "speaker": "khanh",
@@ -473,10 +598,10 @@
       ]
     },
     {
-      "id": 13,
+      "id": 15,
       "environment": "weigh_scale_pad",
       "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
+      "transition": "flash_white",
       "weather": "rain",
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -503,17 +628,23 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Nghe tôi đề nghị cân lại lần hai, khóe môi ông tài xế ướt sũng bỗng nhếch lên nụ cười kỳ quái. Ông ta gật đầu đồng ý ngay tắp lự."
+          "text": "Nghe tôi đòi cân lại lần hai, khóe môi ông tài xế ướt sũng bỗng nhếch lên nụ cười kỳ quái. Ông ta gật đầu ngay tắp lự."
         },
         {
           "speaker": "tai_xe_hoan",
           "delivery": "whisper_eerie",
           "text": "Là chính cậu đòi cân lại lần hai đấy nhé... Nhớ kỹ lấy điều đó, mai này đừng trách tôi không nhắc trước."
         }
-      ]
+      ],
+      "sfx": "stinger",
+      "rule_card": {
+        "number": 3,
+        "kind": "violation",
+        "text": "Cân lại xe rỗng lần hai - điều cấm thứ ba đã bị phá"
+      }
     },
     {
-      "id": 14,
+      "id": 16,
       "environment": "weigh_highway_night",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",
@@ -537,14 +668,14 @@
       ]
     },
     {
-      "id": 15,
+      "id": 17,
       "environment": "weigh_control_console",
       "camera_shot": "medium_right",
       "transition": "crossfade",
-      "weather": "mist",
+      "weather": "rain",
+      "radio_static_fx": true,
       "bgm_mood": "tense",
       "sfx": "radio_burst",
-      "radio_static_fx": true,
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -553,14 +684,15 @@
           "action": "look_around",
           "expression": "terrified",
           "x_pct": 0.62,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi chạy ùa vào buồng trực thì bộ đàm lại rẹt lên tiếng nhiễu sóng méo mó. Giọng người bên kia run rẩy như hét lên từ đáy giếng sâu."
+          "text": "Tôi chạy ùa vào buồng trực, xô cửa đóng sầm lại sau lưng thì bộ đàm lại rẹt lên tiếng nhiễu sóng méo mó. Giọng người bên kia run rẩy như hét lên từ đáy giếng sâu."
         },
         {
           "speaker": "bo_dam_can",
@@ -570,7 +702,7 @@
       ]
     },
     {
-      "id": 16,
+      "id": 18,
       "environment": "weigh_booth_window",
       "camera_shot": "medium_left",
       "transition": "flash_white",
@@ -585,7 +717,8 @@
           "action": "tremble",
           "expression": "terrified",
           "x_pct": 0.66,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         },
         {
           "char_id": "be_lien_am",
@@ -601,7 +734,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Hai tiếng gõ kính nhẹ hẫng vang lên sau lưng làm tôi quay phắt lại. Ngoài hiên mưa ướt đẫm không còn là tài xế Hoan nữa... mà là bóng người mặc áo vải trắng bệch, tóc dài rũ rượi che kín nửa mặt!"
+          "text": "Tôi chưa kịp cúi xuống nhìn gầm ghế thì hai tiếng gõ kính nhẹ hẫng vang lên sau lưng làm tôi quay phắt lại. Ngoài hiên mưa ướt đẫm không còn là tài xế Hoan nữa... mà là bóng người mặc áo vải trắng bệch, tóc dài rũ rượi che kín nửa mặt!"
         },
         {
           "speaker": "be_lien_am",
@@ -611,10 +744,10 @@
       ]
     },
     {
-      "id": 17,
+      "id": 19,
       "environment": "weigh_scale_pad",
-      "camera_shot": "medium_left",
-      "transition": "cut",
+      "camera_shot": "medium_right",
+      "transition": "flash_white",
       "weather": "rain",
       "lightning": true,
       "bgm_mood": "tense",
@@ -635,21 +768,26 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Một tia chớp sáng lòa kèm tiếng sấm nổ rung chuyển mặt đất! Tôi hoảng loạn lao ra sân cân dưới mưa xối xả, nhưng trước cửa kính hoàn toàn trống không."
+          "text": "Một tia chớp sáng lòa kèm tiếng sấm nổ rung chuyển mặt đất! Tôi hoảng loạn xô cửa lao ra sân cân, vấp ngưỡng cửa, đôi ủng văng khỏi chân... và bàn chân trần của tôi dẫm thẳng lên mặt thép lạnh buốt của bàn cân."
         },
         {
           "speaker": "khanh",
           "delivery": "urgent",
-          "text": "Quái lạ... Bác Hoan biến đâu mất rồi? Cửa buồng lái mở toang thế kia mà chẳng thấy bóng người nào ở trong cả!"
+          "text": "Chết rồi... chân trần giẫm lên sàn cân thép mất rồi! Mà bác Hoan biến đâu mất vậy, cửa buồng lái mở toang thế kia!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 2,
+        "kind": "violation",
+        "text": "Chân trần dẫm lên bàn cân thép - điều cấm thứ hai đã bị phá"
+      }
     },
     {
-      "id": 18,
+      "id": 20,
       "environment": "weigh_truck_cargo",
       "camera_shot": "wide_establishing",
       "transition": "crossfade",
-      "weather": "mist",
+      "weather": "rain",
       "bgm_mood": "tense",
       "sfx": "creak",
       "lead_pause": 0.25,
@@ -659,7 +797,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi run rẩy vòng ra phía đuôi chiếc container dài ngoằng. Hai cánh cửa sắt khóa chặt bằng sợi kẹp chì thép bấm ba con số không lạnh ngắt."
+          "text": "Tôi run rẩy vòng ra phía đuôi chiếc container dài ngoằng đang đậu trên bàn cân. Hai cánh cửa sắt khóa chặt bằng sợi kẹp chì thép bấm ba con số không lạnh ngắt."
         },
         {
           "speaker": "narrator",
@@ -669,11 +807,11 @@
       ]
     },
     {
-      "id": 19,
+      "id": 21,
       "environment": "weigh_truck_cargo",
       "camera_shot": "medium_right",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "bgm_mood": "silence",
       "sfx": "knock_3",
       "lead_pause": 0.25,
@@ -681,18 +819,28 @@
       "actors": [
         {
           "char_id": "khanh",
-          "action": "tremble",
+          "action": "walk",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.62,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.62,
           "facing": -1
+        },
+        {
+          "char_id": "be_lien_am",
+          "action": "idle",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.3,
+          "facing": 1
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi vừa áp tai lại gần khe cửa sắt lạnh buốt thì tiếng cào im bặt. Ngay sát lớp tôn mỏng, một giọng nói thì thầm ướt át vang thẳng vào tai tôi."
+          "text": "Tôi vừa áp tai lại gần khe cửa sắt lạnh buốt thì tiếng cào im bặt. Một bóng áo vải trắng ướt át từ từ trồi ra khỏi lớp tôn mỏng, giọng thì thầm vang thẳng vào tai tôi."
         },
         {
           "speaker": "be_lien_am",
@@ -702,11 +850,11 @@
       ]
     },
     {
-      "id": 20,
+      "id": 22,
       "environment": "weigh_booth_entry",
-      "camera_shot": "medium_right",
-      "transition": "cut",
-      "weather": "mist",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
       "door_open": "opening",
       "bgm_mood": "tense",
       "lead_pause": 0.22,
@@ -727,7 +875,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi co giò chạy thục mạng ngược vào buồng cân rồi đóng sầm chốt sắt lại. Người tôi ướt sũng từ đầu xuống chân, hai hàm răng va vào nhau lập cập."
+          "text": "Tôi co giò chạy thục mạng về buồng cân rồi đóng sầm chốt sắt lại. Người tôi ướt sũng từ đầu xuống chân, hai hàm răng va vào nhau lập cập."
         },
         {
           "speaker": "khanh",
@@ -737,11 +885,11 @@
       ]
     },
     {
-      "id": 21,
+      "id": 23,
       "environment": "weigh_control_console",
       "camera_shot": "slow_push_in",
       "transition": "crossfade",
-      "weather": "mist",
+      "weather": "rain",
       "clue_revealed": true,
       "bgm_mood": "tense",
       "sfx": "stinger",
@@ -771,11 +919,12 @@
       ]
     },
     {
-      "id": 22,
+      "id": 24,
       "environment": "weigh_control_console",
       "camera_shot": "closeup_center",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
+      "clue_revealed": true,
       "bgm_mood": "silence",
       "sfx": "heartbeat",
       "lead_pause": 0.25,
@@ -803,7 +952,7 @@
       ]
     },
     {
-      "id": 23,
+      "id": 25,
       "environment": "weigh_booth_window",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -844,11 +993,11 @@
       ]
     },
     {
-      "id": 24,
+      "id": 26,
       "environment": "weigh_booth_entry",
-      "camera_shot": "two_shot_dialogue",
+      "camera_shot": "medium_left",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "door_open": "opening",
       "bgm_mood": "tense",
       "sfx": "creak",
@@ -888,7 +1037,7 @@
       ]
     },
     {
-      "id": 25,
+      "id": 27,
       "environment": "weigh_scale_pad",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
@@ -920,7 +1069,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi bước theo ông ta ra bàn cân thép ngoài trời mưa. Chiếc đầu kéo không có ai ngồi trên buồng lái nhưng động cơ vẫn nổ rì rì đều đặn."
+          "text": "Tôi miễn cưỡng bước theo ông ta qua ngưỡng cửa ra bàn cân thép ngoài trời mưa. Chiếc đầu kéo không có ai ngồi trên buồng lái nhưng động cơ vẫn nổ rì rì đều đặn."
         },
         {
           "speaker": "khanh",
@@ -930,28 +1079,28 @@
       ]
     },
     {
-      "id": 26,
-      "environment": "weigh_truck_cargo",
-      "camera_shot": "two_shot_dialogue",
-      "transition": "cut",
-      "weather": "mist",
+      "id": 28,
+      "environment": "weigh_scale_pad",
+      "camera_shot": "medium_right",
+      "transition": "flash_white",
+      "weather": "rain",
       "bgm_mood": "tense",
-      "sfx": "creak",
+      "sfx": "stinger",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
         {
-          "char_id": "khanh",
-          "action": "point",
-          "expression": "terrified",
+          "char_id": "tai_xe_hoan",
+          "action": "idle",
+          "expression": "eerie_smile",
           "wet": true,
           "x_pct": 0.3,
           "facing": 1
         },
         {
-          "char_id": "tai_xe_hoan",
-          "action": "idle",
-          "expression": "eerie_smile",
+          "char_id": "khanh",
+          "action": "point",
+          "expression": "terrified",
           "wet": true,
           "x_pct": 0.68,
           "facing": -1
@@ -961,21 +1110,26 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Bàn tay tôi run lên bần bật khi dùng kìm bẻ gãy sợi kẹp chì ba số không, rồi gồng sức kéo mạnh cánh cửa thép container nặng trịch sang một bên."
+          "text": "Ra tới đuôi chiếc container, bàn tay tôi run lên bần bật khi dùng kìm bẻ gãy sợi kẹp chì ba số không, rồi gồng sức kéo mạnh cánh cửa thép nặng trịch sang một bên."
         },
         {
           "speaker": "khanh",
           "delivery": "urgent",
           "text": "Mở rồi... Nhưng bên trong tối đen thế này làm gì có kiện hàng nào đâu!"
         }
-      ]
+      ],
+      "rule_card": {
+        "number": 1,
+        "kind": "violation",
+        "text": "Kẹp chì ba số không bị bẻ gãy - điều cấm thứ nhất đã bị phá"
+      }
     },
     {
-      "id": 27,
+      "id": 29,
       "environment": "weigh_truck_cargo",
       "camera_shot": "medium_left",
       "transition": "flash_white",
-      "weather": "mist",
+      "weather": "rain",
       "crimson_twist": true,
       "bgm_mood": "tense",
       "sfx": "stinger",
@@ -987,15 +1141,15 @@
           "action": "idle",
           "expression": "ghost_stare",
           "wet": true,
-          "x_pct": 0.36,
-          "facing": 1
+          "x_pct": 0.7,
+          "facing": -1
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ánh đèn đỏ quạch trên trần thùng xe tự bật sáng. Trên sàn tôn lạnh hoàn toàn trống không... chỉ có một vệt nước hình người nằm dài, và bóng người áo vải trắng ướt đẫm đứng lặng ở góc thùng!"
+          "text": "Nhìn qua khe cửa vừa mở, ánh đèn đỏ quạch trên trần thùng xe tự bật sáng. Trên sàn tôn lạnh hoàn toàn trống không... chỉ có một vệt nước hình người nằm dài, và bóng người áo vải trắng ướt đẫm đứng lặng ở góc thùng!"
         },
         {
           "speaker": "be_lien_am",
@@ -1005,27 +1159,149 @@
       ]
     },
     {
-      "id": 28,
+      "id": 30,
       "environment": "weigh_truck_cargo",
       "camera_shot": "two_shot_dialogue",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "crimson_twist": true,
       "bgm_mood": "tense",
       "lead_pause": 0.25,
       "tail_pause": 0.38,
       "actors": [
         {
+          "char_id": "khanh",
+          "action": "walk",
+          "expression": "terrified",
+          "wet": true,
+          "x_start_pct": 0.14,
+          "x_end_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tai_xe_hoan",
+          "action": "walk",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_start_pct": 0.34,
+          "x_end_pct": 0.46,
+          "facing": 1
+        },
+        {
           "char_id": "be_lien_am",
           "action": "point",
           "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.72,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi bất giác bước lên mép sàn thùng xe, Hoan lừ lừ theo sau, còn bóng áo trắng chậm rãi xoay mặt về phía hai chúng tôi."
+        },
+        {
+          "speaker": "be_lien_am",
+          "delivery": "ghost",
+          "text": "Mười năm trước... cũng một giờ mười tám phút sáng... Hãy nhìn cho kỹ đêm hôm đó đi, anh Khánh..."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "weigh_control_console",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 01:05",
+      "actors": [
+        {
+          "char_id": "trong_xua",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.3,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Mười năm trước, cũng một đêm bão như đêm nay. Trong buồng cân cũ ở cây số mười tám, anh Trọng, hai mươi bốn tuổi, nhân viên trực đêm, đứng bên bàn điều khiển nhâm nhi cốc trà nóng chờ hết ca."
+        }
+      ],
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35
+    },
+    {
+      "id": 32,
+      "environment": "weigh_booth_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 01:12",
+      "sfx": "knock_3",
+      "actors": [
+        {
+          "char_id": "trong_xua",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.68,
+          "facing": -1
+        },
+        {
+          "char_id": "hoan_xua",
+          "action": "knock",
+          "expression": "worried",
+          "behind_window": true,
+          "win_x_pct": 0.5,
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một giờ mười hai phút, có tiếng gõ kính. Tài xế Hoan kéo chiếc container rỗng chạy muộn chuyến, đứng ngoài mưa gõ cửa kính buồng cân."
+        },
+        {
+          "speaker": "hoan_xua",
+          "delivery": "urgent",
+          "text": "Cân giùm tôi cái xe rỗng, cho tôi qua trạm cho kịp chuyến!"
+        }
+      ],
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35
+    },
+    {
+      "id": 33,
+      "environment": "weigh_scale_pad",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "flash_white",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 01:18",
+      "lightning": true,
+      "sfx": "thunder_crack",
+      "actors": [
+        {
+          "char_id": "trong_xua",
+          "action": "look_around",
+          "expression": "shocked",
           "wet": true,
           "x_pct": 0.3,
           "facing": 1
         },
         {
-          "char_id": "khanh",
-          "action": "tremble",
+          "char_id": "hoan_xua",
+          "action": "reach",
           "expression": "terrified",
           "wet": true,
           "x_pct": 0.68,
@@ -1034,21 +1310,139 @@
       ],
       "lines": [
         {
-          "speaker": "be_lien_am",
-          "delivery": "ghost",
-          "text": "Mười năm trước ngay tại cây số mười tám này... vào một đêm mưa bão lúc một giờ mười tám phút sáng, chiếc container mất phanh này đã đâm sập buồng cân cũ! Người trực đêm tên Trọng nặng đúng sáu mươi hai ký bị thùng xe đè nát bên dưới sàn thép lạnh..."
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một giờ mười tám phút. Tia chớp đánh thẳng vào cột cao áp ngay trên bàn cân, đèn vụt tắt. Đầu kéo chưa kịp kéo phanh tay, thùng container mười tám tấn bắt đầu trôi xuống dốc, lao thẳng về phía buồng cân. Trọng không chạy ra, anh quay vào buồng, định giật chuông báo động."
         },
         {
-          "speaker": "be_lien_am",
-          "delivery": "ghost",
-          "text": "Còn ông tài xế sau lưng anh kia... đã bỏ mặc người chết để tháo chạy... rồi tự lật xe bốc cháy ngay khúc cua phía trước!"
+          "speaker": "hoan_xua",
+          "delivery": "urgent",
+          "text": "Xe trôi rồi! Trọng ơi, đừng vào trong đó!"
         }
-      ]
+      ],
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35
     },
     {
-      "id": 29,
+      "id": 34,
+      "environment": "weigh_control_console",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 01:18",
+      "lightning": true,
+      "sfx": "glass_shatter",
+      "actors": [
+        {
+          "char_id": "trong_xua",
+          "action": "tremble",
+          "expression": "terrified",
+          "wet": true,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cả khối thùng sắt đâm sập vách bê tông, kính vỡ tung tóe. Anh Trọng chỉ kịp quay lại... rồi bị thùng xe đè nát bên dưới sàn thép lạnh. Sáu mươi hai ký người, vĩnh viễn nằm lại đó."
+        }
+      ],
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35
+    },
+    {
+      "id": 35,
       "environment": "weigh_scale_pad",
-      "camera_shot": "two_shot_dialogue",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 01:20",
+      "sfx": "heartbeat",
+      "actors": [
+        {
+          "char_id": "hoan_xua",
+          "action": "walk",
+          "expression": "terrified",
+          "wet": true,
+          "x_start_pct": 0.44,
+          "x_end_pct": 0.8,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hoan đứng chết lặng nhìn đống đổ nát. Ông ta không gọi cấp cứu, không gọi ai cả."
+        },
+        {
+          "speaker": "hoan_xua",
+          "delivery": "urgent",
+          "text": "Không phải lỗi của tôi... tôi chưa thấy gì hết!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Rồi ông ta quay lưng tháo chạy vào bóng tối. Chưa đầy mười phút sau, ông cũng chết cháy ở khúc cua phía trước."
+        }
+      ],
+      "bgm_mood": "silence",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35
+    },
+    {
+      "id": 36,
+      "environment": "weigh_truck_cargo",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "rain",
+      "crimson_twist": true,
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "idle",
+          "expression": "shocked",
+          "wet": true,
+          "x_pct": 0.18,
+          "facing": 1
+        },
+        {
+          "char_id": "tai_xe_hoan",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "wet": true,
+          "x_pct": 0.42,
+          "facing": 1
+        },
+        {
+          "char_id": "be_lien_am",
+          "action": "point",
+          "expression": "ghost_stare",
+          "wet": true,
+          "x_pct": 0.72,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "khanh",
+          "delivery": "urgent",
+          "text": "Tôi chợt hiểu ra rồi... Sáu mươi hai ký ấy chính là anh Trọng, còn ông... ông đã bỏ mặc anh ấy giữa mưa mà chạy!"
+        }
+      ],
+      "bgm_mood": "tense",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35
+    },
+    {
+      "id": 37,
+      "environment": "weigh_truck_cargo",
+      "camera_shot": "shake_horror",
       "transition": "flash_white",
       "weather": "rain",
       "lightning": true,
@@ -1079,7 +1473,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Một tia chớp kèm tiếng sét đánh đinh tai rọi thẳng xuống khoảng sân đỏ rực! Trong ánh sáng chói lòa, nửa mặt trái của tài xế Hoan cháy đen thui, áo khoác ướt sũng rách toạc lộ lồng ngực gãy gập!"
+          "text": "Một tia chớp kèm tiếng sét đánh đinh tai xé toạc màn đêm, rọi thẳng qua cánh cửa thùng xe xuống khoảng sân đỏ rực! Bóng áo trắng tan biến trong ánh sáng chói lòa, còn nửa mặt trái của tài xế Hoan cháy đen thui, áo khoác ướt sũng rách toạc lộ lồng ngực gãy gập!"
         },
         {
           "speaker": "khanh",
@@ -1089,54 +1483,57 @@
       ]
     },
     {
-      "id": 30,
-      "environment": "weigh_control_console",
-      "camera_shot": "shake_horror",
-      "transition": "cut",
-      "weather": "mist",
-      "clue_revealed": true,
+      "id": 38,
+      "environment": "weigh_booth_entry",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "opening",
       "crimson_twist": true,
       "bgm_mood": "tense",
-      "sfx": "heartbeat",
+      "sfx": "creak",
       "lead_pause": 0.25,
       "tail_pause": 0.4,
       "actors": [
         {
           "char_id": "khanh",
-          "action": "tremble",
+          "action": "walk",
           "expression": "terrified",
           "wet": true,
-          "x_pct": 0.3,
-          "facing": 1
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.5,
+          "facing": -1,
+          "through_door": true
         },
         {
           "char_id": "be_lien_am",
           "action": "idle",
           "expression": "ghost_stare",
           "wet": true,
-          "x_pct": 0.68,
-          "facing": -1
+          "x_pct": 0.22,
+          "facing": 1
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi chạy giật lùi vào buồng cân thì thấy bóng áo trắng ướt đẫm đã đứng sừng sững ngay cạnh bảng điều khiển đỏ lòm!"
+          "text": "Tôi chạy giật lùi dưới mưa, xô cửa lao vào buồng cân thì thấy bóng áo trắng ướt đẫm đã đứng sừng sững giữa buồng điều khiển đỏ lòm!"
         },
         {
           "speaker": "be_lien_am",
           "delivery": "ghost",
-          "text": "Trên ghế trực của anh giờ đang nặng đúng sáu mươi hai ký... Anh phá cả hai quy tắc rồi, vậy ai sẽ ở lại giữ ghế thay cho anh đây?"
+          "text": "Trên ghế trực của anh giờ đang nặng đúng sáu mươi hai ký... Anh phá cả ba quy tắc rồi, vậy ai sẽ ở lại giữ ghế thay cho anh đây?"
         }
       ]
     },
     {
-      "id": 31,
+      "id": 39,
       "environment": "weigh_control_console",
       "camera_shot": "two_shot_dialogue",
       "transition": "crossfade",
-      "weather": "mist",
+      "weather": "rain",
+      "clue_revealed": true,
       "crimson_twist": true,
       "bgm_mood": "tense",
       "lead_pause": 0.25,
@@ -1163,7 +1560,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tài xế Hoan đứng cạnh khung cửa, gương mặt cháy sém cúi gằm xuống sàn. Giọng ông ta nặng trĩu như sắt rỉ cọ vào nhau."
+          "text": "Bóng áo trắng chợt tan vào vách tường, nhường chỗ cho tiếng bước chân nặng nề. Tài xế Hoan đã lừ lừ theo tôi vào buồng điều khiển từ lúc nào, gương mặt cháy sém cúi gằm xuống sàn. Giọng ông ta nặng trĩu như sắt rỉ cọ vào nhau."
         },
         {
           "speaker": "tai_xe_hoan",
@@ -1173,15 +1570,15 @@
       ]
     },
     {
-      "id": 32,
+      "id": 40,
       "environment": "weigh_booth_window",
       "camera_shot": "closeup_center",
       "transition": "cut",
       "weather": "rain",
       "crimson_twist": true,
+      "radio_static_fx": true,
       "bgm_mood": "tense",
       "sfx": "radio_burst",
-      "radio_static_fx": true,
       "lead_pause": 0.25,
       "tail_pause": 0.38,
       "actors": [
@@ -1197,7 +1594,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Chiếc bộ đàm trên bàn bỗng tự bật lên lần cuối. Qua lớp nhiễu sóng, giọng người điều phối tổng đài vang lên gấp gáp."
+          "text": "Bóng tài xế Hoan vừa tan vào bóng tối thì chiếc bộ đàm đặt trên bệ kính bỗng tự bật lên lần cuối. Qua lớp nhiễu sóng, giọng người điều phối tổng đài vang lên gấp gáp."
         },
         {
           "speaker": "bo_dam_can",
@@ -1207,11 +1604,11 @@
       ]
     },
     {
-      "id": 33,
+      "id": 41,
       "environment": "weigh_control_console",
       "camera_shot": "two_shot_dialogue",
       "transition": "cut",
-      "weather": "mist",
+      "weather": "rain",
       "clue_revealed": true,
       "crimson_twist": true,
       "bgm_mood": "tense",
@@ -1239,7 +1636,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi giật phăng cuốn sổ trực, viết vội dòng xác nhận tự trọng mười tám tấn bốn trăm ki lô gam cho xe năm mươi mốt C, rồi đặt mạnh lên bàn điều khiển."
+          "text": "Tôi giật phăng cuốn sổ trực, viết vội dòng xác nhận tự trọng mười tám tấn bốn trăm ki lô gam cho xe năm mươi mốt C, rồi đặt mạnh lên bàn điều khiển trước mặt bóng áo trắng vừa hiện ra bên kia bàn."
         },
         {
           "speaker": "khanh",
@@ -1249,21 +1646,30 @@
       ]
     },
     {
-      "id": 34,
-      "environment": "weigh_truck_cargo",
+      "id": 42,
+      "environment": "weigh_control_console",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",
-      "weather": "mist",
+      "weather": "rain",
+      "clue_revealed": true,
       "bgm_mood": "silence",
       "sfx": "bell",
       "lead_pause": 0.3,
       "tail_pause": 0.45,
-      "actors": [],
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "idle",
+          "expression": "tired",
+          "wet": true,
+          "facing": 1
+        }
+      ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Một tiếng chuông cân điện tử vang lên khô khốc rồi tắt ngấm. Ánh sáng đỏ rực vụt tắt, mùi dầu khét và hơi lạnh buốt xương từ từ tan biến."
+          "text": "Một tiếng chuông cân điện tử vang lên khô khốc rồi tắt ngấm. Ánh sáng đỏ rực vụt tắt, bóng áo trắng cùng mùi dầu khét và hơi lạnh buốt xương từ từ tan biến."
         },
         {
           "speaker": "narrator",
@@ -1273,7 +1679,7 @@
       ]
     },
     {
-      "id": 35,
+      "id": 43,
       "environment": "weigh_booth_entry",
       "camera_shot": "medium_left",
       "transition": "crossfade",
@@ -1290,7 +1696,8 @@
           "expression": "tired",
           "x_start_pct": 0.28,
           "x_end_pct": 0.48,
-          "facing": 1
+          "facing": 1,
+          "wet": true
         }
       ],
       "lines": [
@@ -1307,10 +1714,10 @@
       ]
     },
     {
-      "id": 36,
+      "id": 44,
       "environment": "weigh_scale_pad",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.22,
@@ -1321,42 +1728,27 @@
           "action": "look_around",
           "expression": "relieved",
           "x_pct": 0.62,
-          "facing": -1
+          "facing": -1,
+          "wet": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Trên bàn cân thép không còn dấu vết chiếc container nào nữa. Bảng đèn LED hiển thị ngay ngắn dãy số không không chấm không không không ki lô gam, còn kim cân dưới chân ghế xoay cũng về vạch số không."
+          "text": "Trên bàn cân thép không còn dấu vết container nào, chỉ sót vài vệt nước mưa. Bảng đèn LED hiển thị ngay ngắn dãy số không, chỉ còn một vệt dầu đen loang hình bánh xe tải dừng ngay trước vạch sơn vàng."
         }
       ]
     },
     {
-      "id": 37,
-      "environment": "weigh_highway_night",
-      "camera_shot": "wide_establishing",
+      "id": 45,
+      "environment": "weigh_booth_entry",
+      "camera_shot": "medium_left",
       "transition": "crossfade",
       "weather": "mist",
+      "door_open": "opening",
       "bgm_mood": "normal",
-      "lead_pause": 0.25,
-      "tail_pause": 0.35,
-      "actors": [],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "delivery": "storyteller",
-          "text": "Thế nhưng khi nhìn dọc mặt đường nhựa xám xịt trước lúc mặt trời lên, sống lưng tôi vẫn khẽ ớn lạnh. Giữa làn sương mù bảng lảng chỉ còn sót lại vệt dầu đen loang hình bánh xe tải lớn, dừng ngay ngắn trước vạch sơn vàng dẫn lên bàn cân."
-        }
-      ]
-    },
-    {
-      "id": 38,
-      "environment": "weigh_dawn_highway",
-      "camera_shot": "medium_left",
-      "transition": "dip_black",
-      "weather": "mist",
-      "bgm_mood": "normal",
+      "sfx": "creak",
       "lead_pause": 0.25,
       "tail_pause": 0.35,
       "actors": [
@@ -1364,24 +1756,26 @@
           "char_id": "khanh",
           "action": "walk",
           "expression": "tired",
-          "x_start_pct": 0.28,
-          "x_end_pct": 0.48,
-          "facing": 1
+          "wet": true,
+          "x_start_pct": 0.73,
+          "x_end_pct": 0.46,
+          "facing": -1,
+          "through_door": true
         }
       ],
       "lines": [
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ánh bình minh vàng nhạt nhuộm sáng dải quốc lộ cây số mười tám. Tôi thu dọn ba lô, gọi báo cáo tổng đài trước khi rời khỏi trạm."
+          "text": "Ánh bình minh vàng nhạt bắt đầu nhuộm sáng dải quốc lộ cây số mười tám. Tôi quay vào buồng trực thu dọn ba lô, chuẩn bị gọi báo cáo tổng đài trước khi rời khỏi trạm."
         }
       ]
     },
     {
-      "id": 39,
+      "id": 46,
       "environment": "weigh_control_console",
       "camera_shot": "medium_right",
-      "transition": "cut",
+      "transition": "crossfade",
       "weather": "mist",
       "bgm_mood": "normal",
       "sfx": "radio_burst",
@@ -1392,11 +1786,17 @@
           "char_id": "khanh",
           "action": "idle",
           "expression": "skeptical",
+          "wet": true,
           "x_pct": 0.62,
           "facing": -1
         }
       ],
       "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Kim cân cơ dưới chân ghế xoay cũng đã về vạch không. Tôi cầm bộ đàm lên gọi báo cáo tổng đài."
+        },
         {
           "speaker": "khanh",
           "delivery": "conversational",
@@ -1410,7 +1810,7 @@
       ]
     },
     {
-      "id": 40,
+      "id": 47,
       "environment": "weigh_control_console",
       "camera_shot": "closeup_center",
       "transition": "cut",
@@ -1424,6 +1824,7 @@
           "char_id": "khanh",
           "action": "idle",
           "expression": "shocked",
+          "wet": true,
           "facing": 1
         }
       ],
@@ -1431,20 +1832,50 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi đánh rơi ống nghe bộ đàm xuống bàn. Lật tập hồ sơ tai nạn cũ trong tủ sắt, tôi thấy bản báo cáo ố vàng lập từ mười năm trước."
-        },
-        {
-          "speaker": "narrator",
-          "delivery": "storyteller",
-          "text": "Đêm mưa năm ấy, chiếc đầu kéo biển số năm mươi mốt C tám trăm linh bốn chấm mười chín do tài xế Hoan lái đã đâm sập trạm cân cũ khiến nhân viên Trọng tử vong với trọng lượng ghi trên hồ sơ đúng sáu mươi hai ki lô gam."
+          "text": "Tôi đánh rơi ống nghe xuống bàn. Lật tập hồ sơ tai nạn cũ trong tủ sắt, tôi thấy bản báo cáo ố vàng ghi đúng những gì tôi vừa thấy: xe năm mươi mốt C, tài xế Hoan, nhân viên Trọng tử vong, sáu mươi hai ki lô gam."
         }
       ]
     },
     {
-      "id": 41,
+      "id": 48,
+      "environment": "weigh_booth_entry",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "khanh",
+          "action": "walk",
+          "expression": "worried",
+          "wet": true,
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.48,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tôi gom vội ba lô, đẩy cửa sắt bước ra đường nhựa, không dám ngoái nhìn chiếc ghế xoay lần nào nữa."
+        },
+        {
+          "speaker": "khanh",
+          "delivery": "whisper_eerie",
+          "text": "Thôi... mình đi ngay, trước khi có thứ gì đó kịp gọi tên mình thêm lần nữa."
+        }
+      ]
+    },
+    {
+      "id": 49,
       "environment": "weigh_dawn_highway",
       "camera_shot": "medium_right",
-      "transition": "crossfade",
+      "transition": "dip_black",
       "weather": "mist",
       "bgm_mood": "normal",
       "lead_pause": 0.25,
@@ -1472,10 +1903,10 @@
       ]
     },
     {
-      "id": 42,
+      "id": 50,
       "environment": "weigh_booth_window",
       "camera_shot": "slow_push_in",
-      "transition": "crossfade",
+      "transition": "dip_black",
       "weather": "mist",
       "bgm_mood": "tense",
       "sfx": "heartbeat",
@@ -1499,7 +1930,7 @@
       ]
     },
     {
-      "id": 43,
+      "id": 51,
       "environment": "weigh_control_console",
       "camera_shot": "closeup_center",
       "transition": "flash_white",
@@ -1531,7 +1962,7 @@
       ]
     },
     {
-      "id": 44,
+      "id": 52,
       "environment": "weigh_dawn_highway",
       "camera_shot": "wide_establishing",
       "transition": "dip_black",
