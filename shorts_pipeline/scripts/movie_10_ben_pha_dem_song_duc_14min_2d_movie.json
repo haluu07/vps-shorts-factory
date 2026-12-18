@@ -88,7 +88,7 @@
       "scale": 1.03
     },
     "ba_nam_ben_pha": {
-      "name": "Bà Năm",
+      "name": "Bà Mận",
       "skin": "#9da5ae",
       "eye_color": "#1c222a",
       "hair_color": "#26282e",
@@ -121,7 +121,7 @@
       "scale": 1.03
     },
     "ba_nam_xua": {
-      "name": "Năm (28 năm trước)",
+      "name": "Mận (28 năm trước)",
       "skin": "#d2a98f",
       "eye_color": "#2a1c18",
       "hair_color": "#2a1f1c",
@@ -735,7 +735,7 @@
         {
           "speaker": "narrator",
           "delivery": "whisper_eerie",
-          "text": "Từ màn sương, bà Năm lững thững bước ra, đôi tay xanh xao run rẩy chìa về phía tủ áo phao. Thương bà lạnh run, Lộc vô thức đưa luôn chiếc áo phao trước khi kịp rọi đèn xuống chân bà... Chùm sáng đèn bão quét xuống: sàn thép in đầy bùn sông đặc quánh, mà dưới ánh đèn cao áp bà ta không có lấy một vệt bóng!"
+          "text": "Từ màn sương, bà Mận lững thững bước ra, đôi tay xanh xao run rẩy chìa về phía tủ áo phao. Thương bà lạnh run, Lộc vô thức đưa luôn chiếc áo phao trước khi kịp rọi đèn xuống chân bà... Chùm sáng đèn bão quét xuống: sàn thép in đầy bùn sông đặc quánh, mà dưới ánh đèn cao áp bà ta không có lấy một vệt bóng!"
         },
         {
           "speaker": "loc",
@@ -944,7 +944,7 @@
         {
           "speaker": "tu_xua",
           "delivery": "conversational",
-          "text": "Bà Năm bán hương đấy à? Lên nhanh đi bà, sắp nhổ neo rồi!"
+          "text": "Bà Mận bán hương đấy à? Lên nhanh đi bà, sắp nhổ neo rồi!"
         },
         {
           "speaker": "ba_nam_xua",
@@ -1023,7 +1023,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Dưới hầm máy, nước lạnh đã ngập đến đầu gối. Bà Năm bị thùng nhang đè kẹt, tay bám vách thép. Tư lao xuống kéo bà, nhưng thân phà lại nghiêng thêm."
+          "text": "Dưới hầm máy, nước lạnh đã ngập đến đầu gối. Bà Mận bị thùng nhang đè kẹt, tay bám vách thép. Tư lao xuống kéo bà, nhưng thân phà lại nghiêng thêm."
         },
         {
           "speaker": "ba_nam_xua",
@@ -1069,7 +1069,7 @@
         {
           "speaker": "tu_xua",
           "delivery": "whisper_eerie",
-          "text": "Xin lỗi bà Năm... tôi phải cứu lấy con phà này... Tôi sẽ quay lại ngay..."
+          "text": "Xin lỗi bà Mận... tôi phải cứu lấy con phà này... Tôi sẽ quay lại ngay..."
         }
       ],
       "door_open": "closed",
@@ -1100,7 +1100,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Phà lết được vào bờ lúc rạng sương. Sáu hành khách ngơ ngác nhảy lên bến, riêng bà Năm không bao giờ trở lên. Tư run run mở cuốn sổ bến, ghi dòng mực đỏ rồi giấu sổ vào ngăn kéo phòng máy."
+          "text": "Phà lết được vào bờ lúc rạng sương. Sáu hành khách ngơ ngác nhảy lên bến, riêng bà Mận không bao giờ trở lên. Tư run run mở cuốn sổ bến, ghi dòng mực đỏ rồi giấu sổ vào ngăn kéo phòng máy."
         },
         {
           "speaker": "tu_xua",
@@ -1140,7 +1140,7 @@
         {
           "speaker": "bac_tu_lai_pha",
           "delivery": "stern",
-          "text": "Chỉ vì một phút hoảng sợ, bác khóa nhầm cửa hầm khi bà Năm còn kẹt bên dưới... rồi im lặng suốt hai mươi tám năm."
+          "text": "Chỉ vì một phút hoảng sợ, bác khóa nhầm cửa hầm khi bà Mận còn kẹt bên dưới... rồi im lặng suốt hai mươi tám năm."
         },
         {
           "speaker": "loc",
@@ -1230,7 +1230,7 @@
         {
           "speaker": "narrator",
           "delivery": "hook_dramatic",
-          "text": "Một luồng nước xoáy lạnh buốt cuốn tuột Lộc xuống khoang hầm dưới, bác Tư lật đật chạy theo sau. Nước sông đục ngầu tràn lên ngập mắt cá chân, bóng đèn trần nổ tách rồi tắt lịm. Giữa màn nước lênh láng, bà Năm đứng im lìm bên vách thép đầy bùn, trên tay cầm ba nén nhang ướt nước nhưng đầu nhang lại đỏ rực như than!"
+          "text": "Một luồng nước xoáy lạnh buốt cuốn tuột Lộc xuống khoang hầm dưới, bác Tư lật đật chạy theo sau. Nước sông đục ngầu tràn lên ngập mắt cá chân, bóng đèn trần nổ tách rồi tắt lịm. Giữa màn nước lênh láng, bà Mận đứng im lìm bên vách thép đầy bùn, trên tay cầm ba nén nhang ướt nước nhưng đầu nhang lại đỏ rực như than!"
         },
         {
           "speaker": "ba_nam_ben_pha",
@@ -1278,7 +1278,7 @@
         {
           "speaker": "bac_tu_lai_pha",
           "delivery": "stern",
-          "text": "Bà Năm ơi... thằng Lộc nó vô tội! Năm đó là tôi sai, tôi khóa nhầm cửa hầm khiến bà không kịp thoát ra... Nếu cần một người ở lại nghe lời xin lỗi, tôi chịu trách nhiệm với bà!"
+          "text": "Bà Mận ơi... thằng Lộc nó vô tội! Năm đó là tôi sai, tôi khóa nhầm cửa hầm khiến bà không kịp thoát ra... Nếu cần một người ở lại nghe lời xin lỗi, tôi chịu trách nhiệm với bà!"
         }
       ]
     },
@@ -1385,7 +1385,7 @@
         {
           "speaker": "narrator",
           "delivery": "whisper_eerie",
-          "text": "Bà Năm bỗng hạ ba nén nhang xuống, đôi mắt đục ngầu nhìn vào bức vách sắt nơi khắc một dòng tên mờ nhòe bằng móng tay năm xưa. Bà ta không hề muốn kéo bác Tư chết chìm... mà chỉ cần người còn sống đưa hài cốt bà rời khỏi lớp bùn dưới hầm đáy này!"
+          "text": "Bà Mận bỗng hạ ba nén nhang xuống, đôi mắt đục ngầu nhìn vào bức vách sắt nơi khắc một dòng tên mờ nhòe bằng móng tay năm xưa. Bà ta không hề muốn kéo bác Tư chết chìm... mà chỉ cần người còn sống đưa hài cốt bà rời khỏi lớp bùn dưới hầm đáy này!"
         },
         {
           "speaker": "ba_nam_ben_pha",
@@ -1433,7 +1433,7 @@
         {
           "speaker": "bac_tu_lai_pha",
           "delivery": "stern",
-          "text": "Lộc! Giúp bác cài chặt cửa hầm lại một lát... Đợi phà cập bờ bên kia an toàn, bác sẽ đích thân gọi đội trục vớt mở đáy khoang đưa bà Năm lên hương khói đàng hoàng!"
+          "text": "Lộc! Giúp bác cài chặt cửa hầm lại một lát... Đợi phà cập bờ bên kia an toàn, bác sẽ đích thân gọi đội trục vớt mở đáy khoang đưa bà Mận lên hương khói đàng hoàng!"
         }
       ]
     },
@@ -1468,7 +1468,7 @@
         {
           "speaker": "loc",
           "delivery": "conversational",
-          "text": "Qua được khúc xoáy rồi... Sắp chạm bến bờ Bắc rồi bà Năm ơi... Cháu hứa sáng mai sẽ thắp nhang đưa bà lên bờ sạch sẽ!"
+          "text": "Qua được khúc xoáy rồi... Sắp chạm bến bờ Bắc rồi bà Mận ơi... Cháu hứa sáng mai sẽ thắp nhang đưa bà lên bờ sạch sẽ!"
         }
       ]
     },
@@ -1571,7 +1571,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Bác Tư bước xuống cầu dốc, đứng lặng cạnh Lộc. Khi Lộc chớp mắt nhìn lại băng ghế, bà Năm đã tan vào làn sương đêm, chỉ còn lại chiếc nón lá cũ sũng bùn sông và ba nén nhang chưa kịp tàn nằm ngay ngắn trên mặt thép."
+          "text": "Bác Tư bước xuống cầu dốc, đứng lặng cạnh Lộc. Khi Lộc chớp mắt nhìn lại băng ghế, bà Mận đã tan vào làn sương đêm, chỉ còn lại chiếc nón lá cũ sũng bùn sông và ba nén nhang chưa kịp tàn nằm ngay ngắn trên mặt thép."
         },
         {
           "speaker": "bac_tu_lai_pha",

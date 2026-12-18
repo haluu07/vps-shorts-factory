@@ -14,7 +14,7 @@ export interface SceneLayout {
   env: string;
   footY: number;
   behindDesk: boolean;
-  windowRect: { x: number; y: number; w: number; h: number } | null;
+  windowRect: { x: number; y: number; w: number; h: number; shape?: "rect" | "circle" | "arch"; rx?: number } | null;
   doorRect?: { x: number; y: number; w: number; h: number; slideMode?: boolean } | null;
   isTitleCard: boolean;
 }
@@ -288,13 +288,25 @@ export const SceneBackdropLayer: React.FC<{
         </linearGradient>
         {layout.windowRect && (
           <clipPath id={`winClip-${scene.id}`}>
-            <rect
-              x={layout.windowRect.x}
-              y={layout.windowRect.y}
-              width={layout.windowRect.w}
-              height={layout.windowRect.h}
-              rx={env === "train_carriage_interior" ? 14 : 0}
-            />
+            {layout.windowRect.shape === "circle" ? (
+              <circle
+                cx={layout.windowRect.x + layout.windowRect.w * 0.5}
+                cy={layout.windowRect.y + layout.windowRect.h * 0.5}
+                r={Math.min(layout.windowRect.w, layout.windowRect.h) * 0.5}
+              />
+            ) : layout.windowRect.shape === "arch" ? (
+              <path
+                d={`M ${layout.windowRect.x} ${layout.windowRect.y + layout.windowRect.h} L ${layout.windowRect.x} ${layout.windowRect.y + layout.windowRect.w * 0.34} A ${layout.windowRect.w * 0.5} ${layout.windowRect.w * 0.34} 0 0 1 ${layout.windowRect.x + layout.windowRect.w} ${layout.windowRect.y + layout.windowRect.w * 0.34} L ${layout.windowRect.x + layout.windowRect.w} ${layout.windowRect.y + layout.windowRect.h} Z`}
+              />
+            ) : (
+              <rect
+                x={layout.windowRect.x}
+                y={layout.windowRect.y}
+                width={layout.windowRect.w}
+                height={layout.windowRect.h}
+                rx={layout.windowRect.rx ?? (env === "train_carriage_interior" ? 14 : 0)}
+              />
+            )}
           </clipPath>
         )}
       </defs>

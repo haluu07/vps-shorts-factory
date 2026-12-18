@@ -83,7 +83,7 @@
       "scale": 1.0
     },
     "chu_bay": {
-      "name": "Chú Bảy",
+      "name": "Chú Tùng",
       "skin": "#b68e74",
       "eye_color": "#251c17",
       "hair_color": "#747c85",
@@ -148,7 +148,7 @@
       "scale": 1.0
     },
     "bay_xua": {
-      "name": "Bảy thợ phụ (20 tuổi)",
+      "name": "Tùng thợ phụ (20 tuổi)",
       "skin": "#c4977c",
       "eye_color": "#251c17",
       "hair_color": "#17151a",
@@ -285,12 +285,12 @@
         {
           "speaker": "chu_bay",
           "delivery": "stern",
-          "text": "Cậu là Long mới tới thay ca phải không? Khách đã về hết, cửa cuốn ngoài sảnh khóa rồi. Tôi là Bảy, thợ bảo trì máy bơm ở đây. Trước khi về, tôi dẫn cậu đi một vòng kiểm tra van lọc kẻo nửa đêm lại luống cuống."
+          "text": "Cậu là Long mới tới thay ca phải không? Khách đã về hết, cửa cuốn ngoài sảnh khóa rồi. Tôi là Tùng, thợ bảo trì máy bơm ở đây. Trước khi về, tôi dẫn cậu đi một vòng kiểm tra van lọc kẻo nửa đêm lại luống cuống."
         },
         {
           "speaker": "long",
           "delivery": "conversational",
-          "text": "Dạ, cháu chào chú Bảy. Cánh cửa phòng thay đồ này vừa mở ra là nghe mùi clo nồng quá, cứ như nước dưới bể mới được sục lại vậy chú?"
+          "text": "Dạ, cháu chào chú Tùng. Cánh cửa phòng thay đồ này vừa mở ra là nghe mùi clo nồng quá, cứ như nước dưới bể mới được sục lại vậy chú?"
         }
       ]
     },
@@ -461,7 +461,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Chú Bảy dẫn Long ra khu bể chính rồi tách đi kiểm tra van lọc. Dưới ánh đèn tuýp xanh tái có một bà cụ mặc áo mưa mỏng đang còng lưng lau gạch sát mép làn bơi số sáu. Gấu áo mưa của bà nhỏ nước tong tỏng xuống nền đá."
+          "text": "Chú Tùng dẫn Long ra khu bể chính rồi tách đi kiểm tra van lọc. Dưới ánh đèn tuýp xanh tái có một bà cụ mặc áo mưa mỏng đang còng lưng lau gạch sát mép làn bơi số sáu. Gấu áo mưa của bà nhỏ nước tong tỏng xuống nền đá."
         },
         {
           "speaker": "co_tam",
@@ -495,7 +495,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Hai mươi ba giờ mười phút, chú Bảy khóa cổng chính ra về, cô Tám cũng xách xô biến mất cuối hành lang, cả hồ bơi chỉ còn lại mình Long sau ô kính phòng trực. Hai mươi ba giờ ba mươi, cậu sang phòng bơm kiểm tra cầu dao thì chiếc loa cảm biến trên bảng điều khiển bỗng rè lên một tràng nhiễu sóng khô khốc."
+          "text": "Hai mươi ba giờ mười phút, chú Tùng khóa cổng chính ra về, cô Tám cũng xách xô biến mất cuối hành lang, cả hồ bơi chỉ còn lại mình Long sau ô kính phòng trực. Hai mươi ba giờ ba mươi, cậu sang phòng bơm kiểm tra cầu dao thì chiếc loa cảm biến trên bảng điều khiển bỗng rè lên một tràng nhiễu sóng khô khốc."
         },
         {
           "speaker": "loa_ho_boi",
@@ -765,7 +765,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Long quay về phòng trực gọi chú Bảy nhưng chỉ nghe tiếng tút dài. Bỗng một tia chớp xanh rờn từ sảnh trước hắt qua ô kính."
+          "text": "Long quay về phòng trực gọi chú Tùng nhưng chỉ nghe tiếng tút dài. Bỗng một tia chớp xanh rờn từ sảnh trước hắt qua ô kính."
         },
         {
           "speaker": "long",
@@ -836,7 +836,7 @@
         {
           "speaker": "narrator",
           "delivery": "hook_dramatic",
-          "text": "Long vừa chạy ngược từ sảnh về phòng trực, nhấc máy bàn gọi lại cho chú Bảy thì... CỐP! CỐP! Tiếng gõ vang lên ngay mặt kính ngoài hiên phòng trực nhìn sang khu bể. Một bóng người phủ tấm vải trắng bệch nhỏ nước tong tỏng đang áp sát mặt kính, cổ họng khò khè phát ra âm thanh sục nước đặc quánh mùi clo."
+          "text": "Long vừa chạy ngược từ sảnh về phòng trực, nhấc máy bàn gọi lại cho chú Tùng thì... CỐP! CỐP! Tiếng gõ vang lên ngay mặt kính ngoài hiên phòng trực nhìn sang khu bể. Một bóng người phủ tấm vải trắng bệch nhỏ nước tong tỏng đang áp sát mặt kính, cổ họng khò khè phát ra âm thanh sục nước đặc quánh mùi clo."
         },
         {
           "speaker": "bong_lan_6",
@@ -984,7 +984,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Cửa thoát hiểm phía sau bật tung, chú Bảy ướt sũng mưa lao vào khu bể."
+          "text": "Cửa thoát hiểm phía sau bật tung, chú Tùng ướt sũng mưa lao vào khu bể."
         },
         {
           "speaker": "chu_bay",
@@ -994,7 +994,7 @@
         {
           "speaker": "long",
           "delivery": "urgent",
-          "text": "Không hề chú Bảy ơi! Cháu còn chưa kịp chạm vào tủ điện mà van đã tự xoay rồi, ngoài kính hồi nãy còn có bóng người ướt sũng gõ đòi tắt bơm nữa!"
+          "text": "Không hề chú Tùng ơi! Cháu còn chưa kịp chạm vào tủ điện mà van đã tự xoay rồi, ngoài kính hồi nãy còn có bóng người ướt sũng gõ đòi tắt bơm nữa!"
         }
       ]
     },
@@ -1070,7 +1070,7 @@
         {
           "speaker": "narrator",
           "delivery": "hook_dramatic",
-          "text": "Hai chú cháu chạy lại mép khu vực sâu ba mét, chú Bảy soi thẳng chùm sáng xuống đáy. Lần này, nắp lưới cống bằng thép không còn nằm phẳng nữa... Một góc nắp đã bị bẩy kênh lên gần một gang tay, và từ khe tối ngòm bên dưới có một gương mặt trắng dã đang ngửa cổ nhìn thẳng lên mặt nước, hai lỗ mũi phun từng chuỗi bọt đều đặn!"
+          "text": "Hai chú cháu chạy lại mép khu vực sâu ba mét, chú Tùng soi thẳng chùm sáng xuống đáy. Lần này, nắp lưới cống bằng thép không còn nằm phẳng nữa... Một góc nắp đã bị bẩy kênh lên gần một gang tay, và từ khe tối ngòm bên dưới có một gương mặt trắng dã đang ngửa cổ nhìn thẳng lên mặt nước, hai lỗ mũi phun từng chuỗi bọt đều đặn!"
         }
       ]
     },
@@ -1137,7 +1137,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Long lao vào phòng điều khiển định kéo cầu dao phụ cho Máy Bơm Số Hai chạy ổn định, để chú Bảy canh ngoài mép bể. Bóng đèn trần nổ tách, thủy tinh rơi lả tả, trong bóng tối cậu vớ nhầm cần gạt tổng... Máy Bơm Số Hai tắt lịm! Bộ đàm chú Bảy bỏ trên bàn cũng cạn pin tắt ngúm, chỉ còn cái loa hành lang rít lên giọng đếm nhịp."
+          "text": "Long lao vào phòng điều khiển định kéo cầu dao phụ cho Máy Bơm Số Hai chạy ổn định, để chú Tùng canh ngoài mép bể. Bóng đèn trần nổ tách, thủy tinh rơi lả tả, trong bóng tối cậu vớ nhầm cần gạt tổng... Máy Bơm Số Hai tắt lịm! Bộ đàm chú Tùng bỏ trên bàn cũng cạn pin tắt ngúm, chỉ còn cái loa hành lang rít lên giọng đếm nhịp."
         },
         {
           "speaker": "loa_ho_boi",
@@ -1224,7 +1224,7 @@
         {
           "speaker": "co_tam",
           "delivery": "urgent",
-          "text": "Long ơi! Chú Bảy bị trượt ngã sát mép làn sáu rồi! Tuyệt đối đừng tháo giày, đừng để da chân trần chạm vào vũng nước tràn làn sáu nếu không nó sẽ nhận nhầm nhịp thở của cậu đó!"
+          "text": "Long ơi! Chú Tùng bị trượt ngã sát mép làn sáu rồi! Tuyệt đối đừng tháo giày, đừng để da chân trần chạm vào vũng nước tràn làn sáu nếu không nó sẽ nhận nhầm nhịp thở của cậu đó!"
         }
       ]
     },
@@ -1262,7 +1262,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Long lao ra kéo chú Bảy dậy khỏi rãnh thoát tràn rồi xô chú chạy về phòng máy bơm. Nhưng nền gạch láng nước clo quá trơn, một chiếc giày vải của Long tuột phăng khỏi gót... đúng lúc gót chân trần của cậu vừa chạm nhẹ xuống vũng nước làn số sáu thì mặt nước dựng sóng tách làm đôi, bóng trắng lướt thẳng tới trước mặt!"
+          "text": "Long lao ra kéo chú Tùng dậy khỏi rãnh thoát tràn rồi xô chú chạy về phòng máy bơm. Nhưng nền gạch láng nước clo quá trơn, một chiếc giày vải của Long tuột phăng khỏi gót... đúng lúc gót chân trần của cậu vừa chạm nhẹ xuống vũng nước làn số sáu thì mặt nước dựng sóng tách làm đôi, bóng trắng lướt thẳng tới trước mặt!"
         }
       ],
       "rule_card": {
@@ -1369,7 +1369,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Chú Bảy khập khiễng lao vào phòng máy bơm, cô Tám chạy theo."
+          "text": "Chú Tùng khập khiễng lao vào phòng máy bơm, cô Tám chạy theo."
         },
         {
           "speaker": "chu_bay",
@@ -1379,7 +1379,7 @@
         {
           "speaker": "co_tam",
           "delivery": "urgent",
-          "text": "Nhanh lên chú Bảy! Ngoài kia nó sắp kéo thằng Long xuống vùng sâu ba mét rồi kìa!"
+          "text": "Nhanh lên chú Tùng! Ngoài kia nó sắp kéo thằng Long xuống vùng sâu ba mét rồi kìa!"
         }
       ]
     },
@@ -1454,7 +1454,7 @@
         {
           "speaker": "long",
           "delivery": "urgent",
-          "text": "Tôi co chân còn lại đang đi giày đạp thẳng vào móc thép neo dây phao, dùng hết sức bình sinh giật bung dây phao quấn ngang cổ tay ướt sũng kia rồi gào lên hết cỡ: Chú Bảy ơi! Bật Bơm Số Hai ngay đi!"
+          "text": "Tôi co chân còn lại đang đi giày đạp thẳng vào móc thép neo dây phao, dùng hết sức bình sinh giật bung dây phao quấn ngang cổ tay ướt sũng kia rồi gào lên hết cỡ: Chú Tùng ơi! Bật Bơm Số Hai ngay đi!"
         }
       ]
     },
@@ -1488,7 +1488,7 @@
         {
           "speaker": "narrator",
           "delivery": "hook_dramatic",
-          "text": "Chú Bảy dập mạnh cầu dao đồng! Cả khối động cơ Máy Bơm Số Hai gầm lên rung chuyển sàn bê tông, tạo thành một lực hút xoáy khủng khiếp dội ngược xuống đường ống đáy làn số sáu."
+          "text": "Chú Tùng dập mạnh cầu dao đồng! Cả khối động cơ Máy Bơm Số Hai gầm lên rung chuyển sàn bê tông, tạo thành một lực hút xoáy khủng khiếp dội ngược xuống đường ống đáy làn số sáu."
         }
       ]
     },
@@ -1628,7 +1628,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Long theo cô Tám vào phòng trực, nơi chú Bảy ngồi xoa cổ chân sưng."
+          "text": "Long theo cô Tám vào phòng trực, nơi chú Tùng ngồi xoa cổ chân sưng."
         },
         {
           "speaker": "chu_bay",
@@ -1673,7 +1673,7 @@
         {
           "speaker": "tho_lan_xua",
           "delivery": "conversational",
-          "text": "Chú Bảy, em xuống kiểm tra van nắp cống đáy làn sáu nhé. Máy Bơm Số Hai cứ để sục xả, tuyệt đối đừng ngắt giữa chừng."
+          "text": "Chú Tùng, em xuống kiểm tra van nắp cống đáy làn sáu nhé. Máy Bơm Số Hai cứ để sục xả, tuyệt đối đừng ngắt giữa chừng."
         },
         {
           "speaker": "bay_xua",
@@ -1855,7 +1855,7 @@
         {
           "speaker": "long",
           "delivery": "conversational",
-          "text": "Tôi chợt hiểu ra... vì sao suốt đêm chú Bảy cứ dặn tôi đừng tắt Bơm Số Hai. Chú đã từng tắt nó."
+          "text": "Tôi chợt hiểu ra... vì sao suốt đêm chú Tùng cứ dặn tôi đừng tắt Bơm Số Hai. Chú đã từng tắt nó."
         },
         {
           "speaker": "chu_bay",
@@ -1888,7 +1888,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Nói xong, chú Bảy lê chân sang phòng bơm, mở cuốn sổ kỹ thuật ố vàng trên mặt bàn điều khiển. Trang nào cũng ghi cùng một con số kỳ quặc sau mỗi lần kiểm tra lúc nửa đêm: lượng nước tăng thêm đúng sáu mươi tám lít — tương đương thể tích một thân xác người trưởng thành chìm trong ống."
+          "text": "Nói xong, chú Tùng lê chân sang phòng bơm, mở cuốn sổ kỹ thuật ố vàng trên mặt bàn điều khiển. Trang nào cũng ghi cùng một con số kỳ quặc sau mỗi lần kiểm tra lúc nửa đêm: lượng nước tăng thêm đúng sáu mươi tám lít — tương đương thể tích một thân xác người trưởng thành chìm trong ống."
         }
       ]
     },
@@ -1998,7 +1998,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Chú Bảy ra cổng đón đội kỹ thuật, còn Long và cô Tám đứng lặng bên mép hồ khi ánh bình minh vàng dịu tràn qua khung cửa kính lớn xuống mặt nước. Sau nhiều năm lạnh lẽo, buổi sáng hôm ấy mặt nước trong nhà bỗng phẳng lặng và nhẹ nhõm đến lạ thường."
+          "text": "Chú Tùng ra cổng đón đội kỹ thuật, còn Long và cô Tám đứng lặng bên mép hồ khi ánh bình minh vàng dịu tràn qua khung cửa kính lớn xuống mặt nước. Sau nhiều năm lạnh lẽo, buổi sáng hôm ấy mặt nước trong nhà bỗng phẳng lặng và nhẹ nhõm đến lạ thường."
         }
       ]
     },

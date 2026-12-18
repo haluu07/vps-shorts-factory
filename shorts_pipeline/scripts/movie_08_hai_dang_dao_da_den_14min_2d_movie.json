@@ -70,7 +70,7 @@
       "scale": 1.0
     },
     "thuyen_truong_nam": {
-      "name": "Thuyền Trưởng Năm",
+      "name": "Thuyền Trưởng Khoát",
       "skin": "#b1876e",
       "eye_color": "#231a15",
       "hair_color": "#646972",
@@ -104,7 +104,7 @@
       "scale": 0.97
     },
     "nam_xua": {
-      "name": "Năm (42 năm trước)",
+      "name": "Khoát (42 năm trước)",
       "skin": "#c39a80",
       "eye_color": "#231a15",
       "hair_color": "#17151a",
@@ -248,7 +248,7 @@
         {
           "speaker": "quang_huy",
           "delivery": "conversational",
-          "text": "Dạ cháu cảm ơn chú Năm! Thuyền trưởng Năm là cựu gác đèn kiêm ngư dân lâu năm nhất vùng đảo này mà vẫn ra bàn giao trực tiếp tận khuya thế ạ?"
+          "text": "Dạ cháu cảm ơn chú Khoát! Thuyền trưởng Khoát là cựu gác đèn kiêm ngư dân lâu năm nhất vùng đảo này mà vẫn ra bàn giao trực tiếp tận khuya thế ạ?"
         }
       ]
     },
@@ -282,7 +282,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Bên bàn trực đặt cạnh cầu thang xoắn ốc bằng gang, ông Năm đẩy về phía tôi cuốn sổ nhật ký hải trình bọc da nặng trịch cùng chiếc máy bộ đàm VHF luôn mở tần số khẩn cấp."
+          "text": "Bên bàn trực đặt cạnh cầu thang xoắn ốc bằng gang, ông Khoát đẩy về phía tôi cuốn sổ nhật ký hải trình bọc da nặng trịch cùng chiếc máy bộ đàm VHF luôn mở tần số khẩn cấp."
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -367,7 +367,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ông Năm dẫn tôi xuống chân tháp, dùng mũi giày gõ lên nắp cửa sập sắt phủ đầy rêu xanh khóa chặt lối cầu thang dẫn xuống hang đá ngầm bên dưới."
+          "text": "Ông Khoát dẫn tôi xuống chân tháp, dùng mũi giày gõ lên nắp cửa sập sắt phủ đầy rêu xanh khóa chặt lối cầu thang dẫn xuống hang đá ngầm bên dưới."
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -457,7 +457,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Thuyền trưởng Năm chỉ lắc đầu không nói thêm nửa lời. Ông trùm nón lá, đẩy cửa sắt bước ra cầu đá, nhảy lên xuồng máy giữa làn mưa tạt ướt sũng rồi nổ máy hướng về đất liền."
+          "text": "Thuyền trưởng Khoát chỉ lắc đầu không nói thêm nửa lời. Ông trùm nón lá, đẩy cửa sắt bước ra cầu đá, nhảy lên xuồng máy giữa làn mưa tạt ướt sũng rồi nổ máy hướng về đất liền."
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -767,7 +767,7 @@
         {
           "speaker": "quang_huy",
           "delivery": "whisper_eerie",
-          "text": "Gió bão ngoài kia đang giật cấp tám mà nước biển lại rút cạn sạch dưới hang đá... đúng hệt điều chú Năm cảnh báo!"
+          "text": "Gió bão ngoài kia đang giật cấp tám mà nước biển lại rút cạn sạch dưới hang đá... đúng hệt điều chú Khoát cảnh báo!"
         }
       ]
     },
@@ -836,12 +836,12 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi quay lại bàn trực cạy đáy giả ngăn kéo bọc da... lôi ra trang nhật ký ố vàng ngày mười hai tháng mười một năm tám mươi tư! Góc giấy dính mực ký tên người trực đêm khi ấy: Trần Văn Năm!"
+          "text": "Tôi quay lại bàn trực cạy đáy giả ngăn kéo bọc da... lôi ra trang nhật ký ố vàng ngày mười hai tháng mười một năm tám mươi tư! Góc giấy dính mực ký tên người trực đêm khi ấy: Trần Văn Khoát!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
-          "text": "Chú Năm chính là nhân viên gác đèn trực ca đêm con tàu Hải Âu bị đắm! Nhưng tại sao ở dòng ghi chú cuối trang lại xé mất phần nguyên nhân mất điện?!"
+          "text": "Chú Khoát chính là nhân viên gác đèn trực ca đêm con tàu Hải Âu bị đắm! Nhưng tại sao ở dòng ghi chú cuối trang lại xé mất phần nguyên nhân mất điện?!"
         }
       ]
     },
@@ -1022,7 +1022,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Đêm mười hai tháng Mười Một năm một chín tám tư, gió mùa Đông Bắc đang nổi. Người gác đèn Trần Văn Năm mới ba mươi tuổi, đứng trong phòng đèn lăng kính trông chừng ngọn đèn đang sáng đủ một trăm phần trăm."
+          "text": "Đêm mười hai tháng Mười Một năm một chín tám tư, gió mùa Đông Bắc đang nổi. Người gác đèn Trần Văn Khoát mới ba mươi tuổi, đứng trong phòng đèn lăng kính trông chừng ngọn đèn đang sáng đủ một trăm phần trăm."
         },
         {
           "speaker": "nam_xua",
@@ -1090,7 +1090,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Một tia chớp xanh rạch ngang trời, ngón tay Năm run run kéo sập cần gạt. Khối lăng kính pha lê tắt lịm, cả bãi Đá Đen chìm vào bóng tối."
+          "text": "Một tia chớp xanh rạch ngang trời, ngón tay Khoát run run kéo sập cần gạt. Khối lăng kính pha lê tắt lịm, cả bãi Đá Đen chìm vào bóng tối."
         },
         {
           "speaker": "nam_xua",
@@ -1289,7 +1289,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi chạy xuống bàn trực bật loa ngoài bộ đàm cầm tay. Tín hiệu tầm ngắn từ ngay dưới chân vách đá vọng lên rõ mồn một tiếng máy nổ vừa tắt lịm và giọng gắt gỏng của thuyền trưởng Năm!"
+          "text": "Tôi chạy xuống bàn trực bật loa ngoài bộ đàm cầm tay. Tín hiệu tầm ngắn từ ngay dưới chân vách đá vọng lên rõ mồn một tiếng máy nổ vừa tắt lịm và giọng gắt gỏng của thuyền trưởng Khoát!"
         },
         {
           "speaker": "may_bo_dam_bien",
@@ -1334,7 +1334,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Tôi ôm tờ nhật ký năm tám mươi tư chạy xuống chân tháp thì một tia sét đánh xé toạc bầu trời ngoài vách đá! Cánh cửa sắt bật mở tung, ông Năm mặc đồ bà ba ướt sũng nước biển lao xộc vào, mắt trợn ngược khi thấy tờ nhật ký trên tay tôi!"
+          "text": "Tôi ôm tờ nhật ký năm tám mươi tư chạy xuống chân tháp thì một tia sét đánh xé toạc bầu trời ngoài vách đá! Cánh cửa sắt bật mở tung, ông Khoát mặc đồ bà ba ướt sũng nước biển lao xộc vào, mắt trợn ngược khi thấy tờ nhật ký trên tay tôi!"
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -1376,12 +1376,12 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ông Năm lao lên phòng đèn đỉnh tháp, tôi đuổi sát theo sau. Ông định giật cần chiết áp tắt phụt ngọn đèn lăng kính chính! Nhưng vừa chạm tay vào cần gạt, toàn bộ lồng kính pha lê khổng lồ bỗng chuyển màu đỏ rực như máu!"
+          "text": "Ông Khoát lao lên phòng đèn đỉnh tháp, tôi đuổi sát theo sau. Ông định giật cần chiết áp tắt phụt ngọn đèn lăng kính chính! Nhưng vừa chạm tay vào cần gạt, toàn bộ lồng kính pha lê khổng lồ bỗng chuyển màu đỏ rực như máu!"
         },
         {
           "speaker": "quang_huy",
           "delivery": "urgent",
-          "text": "Chú Năm dừng lại! Chú định lặp lại tội ác tắt đèn năm tám mươi tư để giết người bịt miệng sao?!"
+          "text": "Chú Khoát dừng lại! Chú định lặp lại tội ác tắt đèn năm tám mươi tư để giết người bịt miệng sao?!"
         }
       ]
     },
@@ -1418,7 +1418,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Ông Năm lùi xuống tầng ba, nhìn qua ô cửa sổ tròn ánh đỏ rồi khuỵu gối run bần bật! Sát ngoài mặt kính cao ba tầng lầu, mũi tàu thép rỉ sét Hải Âu lù lù chĩa thẳng vào tháp, còn cô Liên ướt đẫm chỉ ngón tay trắng bệch vào ngực ông ta!"
+          "text": "Ông Khoát lùi xuống tầng ba, nhìn qua ô cửa sổ tròn ánh đỏ rồi khuỵu gối run bần bật! Sát ngoài mặt kính cao ba tầng lầu, mũi tàu thép rỉ sét Hải Âu lù lù chĩa thẳng vào tháp, còn cô Liên ướt đẫm chỉ ngón tay trắng bệch vào ngực ông ta!"
         },
         {
           "speaker": "thuyen_truong_nam",
@@ -1501,7 +1501,7 @@
         {
           "speaker": "quang_huy",
           "delivery": "stern",
-          "text": "Chú Năm, tôi đã giữ nút phát sóng VHF nối thẳng về trạm kiểm soát duyên hải suốt mười phút nay rồi. Toàn bộ lời thú nhận về vụ tàu Hải Âu năm một nghìn chín trăm tám mươi tư và tang vật dưới hang biển đều đã được ghi âm đầy đủ!"
+          "text": "Chú Khoát, tôi đã giữ nút phát sóng VHF nối thẳng về trạm kiểm soát duyên hải suốt mười phút nay rồi. Toàn bộ lời thú nhận về vụ tàu Hải Âu năm một nghìn chín trăm tám mươi tư và tang vật dưới hang biển đều đã được ghi âm đầy đủ!"
         }
       ]
     },
@@ -1539,7 +1539,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Trước khi thủy triều dâng lấp kín cửa hang, tôi bắt ông Năm cùng trèo xuống bê chiếc chuông đồng khắc tên tàu và ống thép niêm phong bản kê khai thủy thủ đoàn năm xưa lên."
+          "text": "Trước khi thủy triều dâng lấp kín cửa hang, tôi bắt ông Khoát cùng trèo xuống bê chiếc chuông đồng khắc tên tàu và ống thép niêm phong bản kê khai thủy thủ đoàn năm xưa lên."
         }
       ],
       "door_open": "opening"
@@ -1645,7 +1645,7 @@
         {
           "speaker": "narrator",
           "delivery": "storyteller",
-          "text": "Vừa tờ mờ sáng, tàu tuần tra cảnh sát biển cập cầu đá ngoài đảo. Tôi áp giải thuyền trưởng Năm xuống chân tháp, ông lặng lẽ bước qua cánh cửa sắt ra bến mà không hề phản kháng."
+          "text": "Vừa tờ mờ sáng, tàu tuần tra cảnh sát biển cập cầu đá ngoài đảo. Tôi áp giải thuyền trưởng Khoát xuống chân tháp, ông lặng lẽ bước qua cánh cửa sắt ra bến mà không hề phản kháng."
         }
       ]
     },
