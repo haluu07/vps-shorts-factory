@@ -20,27 +20,33 @@ MOOD_LEVELS = {
 }
 
 
-def _smooth_lowpass(x: np.ndarray, alpha: float) -> np.ndarray:
-    """Single-pole IIR low-pass filter on 1D signal (vectorized via simple chunk/loop)."""
-    # Fast approximate smoothing via multi-pass convolution for pure numpy speed
-    k = max(3, int(round(1.0 / max(alpha, 1e-4))))
-    k = min(k, 2001)
+def _boxcar_smooth(x: np.ndarray, k: int) -> np.ndarray:
+    """O(N) exact edge-padded moving average via float64 prefix sums."""
+    if len(x) == 0 or k <= 1:
+        return x.astype(np.float32)
+    k = max(3, int(k))
     if k % 2 == 0:
         k += 1
-    win = np.hanning(k).astype(np.float32)
-    win /= win.sum()
-    return np.convolve(x, win, mode="same").astype(np.float32)
+    pad = k // 2
+    padded = np.pad(x.astype(np.float64), pad, mode="edge")
+    cs = np.empty(len(padded) + 1, dtype=np.float64)
+    cs[0] = 0.0
+    np.cumsum(padded, out=cs[1:])
+    return ((cs[k:] - cs[:-k]) / float(k)).astype(np.float32)
+
+
+def _smooth_lowpass(x: np.ndarray, alpha: float) -> np.ndarray:
+    """O(N) double-pass triangular low-pass filter (safe for 10+ minute audio)."""
+    k = max(3, int(round(1.0 / max(alpha, 1e-4))))
+    k2 = max(3, k // 2)
+    return _boxcar_smooth(_boxcar_smooth(x, k2), k2)
 
 
 def _envelope_smooth(env: np.ndarray, smooth_sec: float, sr: int) -> np.ndarray:
-    """Smooth a step envelope with a Hann window to avoid sudden gain jumps."""
+    """O(N) smooth step envelope via double moving average (no sudden gain jumps)."""
     k = max(3, int(round(smooth_sec * sr)))
-    if k % 2 == 0:
-        k += 1
-    win = np.hanning(k).astype(np.float32)
-    win /= win.sum()
-    padded = np.pad(env, k // 2, mode="edge")
-    return np.convolve(padded, win, mode="valid")[: len(env)].astype(np.float32)
+    k2 = max(3, k // 2)
+    return _boxcar_smooth(_boxcar_smooth(env, k2), k2)
 
 
 def generate_horror_bgm(
