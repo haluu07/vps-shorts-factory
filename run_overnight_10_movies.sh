@@ -97,7 +97,7 @@ for REL_SCRIPT in "${SCRIPTS[@]}"; do
   IDX=$((IDX + 1))
   BASENAME="$(basename "$REL_SCRIPT" .json)"
   SLUG="${BASENAME}_${ASPECT_SUFFIX}"
-  OUT_MP4="$PIPELINE_DIR/output/${BASENAME}_${ASPECT_SUFFIX}.mp4"
+  OUT_MP4="$("$ROOT_DIR/venvs/shorts/bin/python" -c "import json, pathlib, sys; p=pathlib.Path(json.load(open(sys.argv[1], encoding='utf-8'))['output_file']); p=p.with_stem(p.stem+'_'+sys.argv[2]); print(p if p.is_absolute() else (pathlib.Path.cwd()/p))" "$PIPELINE_DIR/$REL_SCRIPT" "$ASPECT_SUFFIX")"
   BUILD_DIR="$PIPELINE_DIR/build/${SLUG}"
 
   echo ""
