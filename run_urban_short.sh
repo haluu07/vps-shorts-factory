@@ -10,6 +10,7 @@ set -euo pipefail
 #   GPU_ID=0 ./run_urban_short.sh scripts/urban_shorts/m1_ep01_de_che_ca_map_9x16.json
 
 SCRIPT_ARG="${1:-scripts/urban_shorts/m1_ep02_banh_ve_tai_cau_truc_9x16.json}"
+SCRIPT_ARG="${SCRIPT_ARG#shorts_pipeline/}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-0}"
