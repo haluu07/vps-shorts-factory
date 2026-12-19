@@ -1,9 +1,9 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { URBAN_CHIBI_FOOT_Y, UrbanChibiRig } from "./components/UrbanChibiRig";
-import { getUrbanLayout, UrbanBackdropLayer, UrbanForegroundLayer } from "./components/UrbanBackdrops";
+import { getUrbanLayout, UrbanBackdropLayer, UrbanForegroundLayer, UrbanMidgroundLayer } from "./components/UrbanBackdrops";
 import { SubtitlesOverlay } from "./components/SubtitlesOverlay";
-import type { ActorSpec, MovieTimeline, SceneSpec } from "./types";
+import type { ActorOverride, ActorSpec, MovieTimeline, SceneSpec } from "./types";
 
 function smoothstep(x: number): number {
   const t = Math.max(0, Math.min(1, x));
@@ -59,7 +59,7 @@ const EmphasisPopOverlay: React.FC<{
         position: "absolute",
         left: isVertical ? Math.round(W * 0.08) : Math.round(W * 0.25),
         right: isVertical ? Math.round(W * 0.08) : Math.round(W * 0.25),
-        top: isVertical ? Math.round(H * 0.22) : Math.round(H * 0.15),
+        top: isVertical ? Math.round(H * 0.13) : Math.round(H * 0.15),
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -116,15 +116,15 @@ const PhoneAlertOverlay: React.FC<{
     <div
       style={{
         position: "absolute",
-        left: isVertical ? Math.round(W * 0.07) : Math.round(W * 0.24),
-        right: isVertical ? Math.round(W * 0.07) : Math.round(W * 0.24),
-        top: isVertical ? Math.round(H * 0.19) : Math.round(H * 0.14),
+        left: isVertical ? Math.round(W * 0.06) : Math.round(W * 0.24),
+        right: isVertical ? Math.round(W * 0.06) : Math.round(W * 0.24),
+        top: isVertical ? Math.round(H * 0.14) : Math.round(H * 0.14),
         transform: `scale(${(0.7 + 0.3 * pop).toFixed(3)}) translateY(${((1 - pop) * -40).toFixed(1)}px)`,
         opacity: Math.min(1, pop * 1.4),
         background: "rgba(18, 22, 34, 0.94)",
         border: `5px solid ${borderCol}`,
         borderRadius: 24,
-        padding: isVertical ? "22px 26px" : "20px 28px",
+        padding: isVertical ? "18px 24px" : "20px 28px",
         boxShadow: "0 14px 36px rgba(0,0,0,0.65)",
         fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
         pointerEvents: "none",
@@ -241,9 +241,49 @@ const UrbanSceneFrameView: React.FC<{
 
   const activeSpeakersFromLines = new Set<string>();
   const sceneRelSec = localFrame / fps;
+  const speechOriginRel = Math.max(0, (scene.lead_pause ?? 0.22) - (scene.j_cut_sec ?? 0));
+  const speechRelSec = sceneRelSec - speechOriginRel;
+
+  // Resolve cumulative per-line state (stage_slide, actor_overrides, line-level emphasis_pop / phone_alert)
+  const cumulativeOverrides: Record<string, ActorOverride & { startFrame: number }> = {};
+  let activeStageSlide = scene.stage_slide;
+  let activeEmphasisPop = scene.emphasis_pop;
+  let activeEmphasisStartFrame = 0;
+  let activePhoneAlert = scene.phone_alert;
+  let activePhoneAlertStartFrame = 0;
+
   for (const lt of scene.line_timings || []) {
-    if (sceneRelSec >= lt.rel_start && sceneRelSec <= lt.rel_start + lt.dur) {
+    const ls = speechOriginRel + lt.rel_start;
+    const le = ls + Math.max(0.2, lt.dur);
+    const lStartFrame = Math.max(0, Math.round(ls * fps));
+
+    if (sceneRelSec >= ls && sceneRelSec <= le) {
       activeSpeakersFromLines.add(lt.speaker);
+    }
+
+    if (speechRelSec >= lt.rel_start - 0.02) {
+      if (lt.stage_slide) activeStageSlide = lt.stage_slide;
+      if (lt.actor_overrides) {
+        for (const [cid, ov] of Object.entries(lt.actor_overrides)) {
+          if (!ov) continue;
+          const prev = cumulativeOverrides[cid];
+          const actionChanged = ov.action !== undefined && ov.action !== prev?.action;
+          cumulativeOverrides[cid] = {
+            ...(prev || {}),
+            ...ov,
+            startFrame: actionChanged ? lStartFrame : (prev?.startFrame ?? lStartFrame),
+          };
+        }
+      }
+      if (lt.phone_alert) {
+        activePhoneAlert = lt.phone_alert;
+        activePhoneAlertStartFrame = lStartFrame;
+      }
+    }
+
+    if (lt.emphasis_pop && sceneRelSec >= ls && sceneRelSec <= le + 0.65) {
+      activeEmphasisPop = lt.emphasis_pop;
+      activeEmphasisStartFrame = lStartFrame;
     }
   }
 
@@ -257,6 +297,23 @@ const UrbanSceneFrameView: React.FC<{
     const totalScale = charScale * actorScale;
 
     let x = stageW * 0.5;
+    const hasMovement =
+      a.x_start_pct !== undefined &&
+      a.x_end_pct !== undefined &&
+      Math.abs(Number(a.x_end_pct) - Number(a.x_start_pct)) > 0.005;
+
+    const ov = cumulativeOverrides[a.char_id];
+    let resolvedAction = ov?.action ?? a.action ?? "idle";
+    const resolvedExpression = ov?.expression ?? a.expression ?? "neutral";
+    const resolvedFacing = ov?.facing ?? a.facing ?? 1;
+    const resolvedProp = ov?.prop !== undefined ? ov.prop : a.prop;
+    const resolvedActionFrame = ov ? Math.max(0, localFrame - ov.startFrame) : localFrame;
+
+    // Walk auto-guard: NEVER moonwalk or run in place!
+    if ((resolvedAction === "walk" || resolvedAction === "run_panic") && (!hasMovement || p >= 0.96)) {
+      resolvedAction = "idle";
+    }
+
     if (a.x_start_pct !== undefined && a.x_end_pct !== undefined) {
       const moveT = a.action === "run_panic" ? p : smoothstep(p);
       x = stageW * (Number(a.x_start_pct) + (Number(a.x_end_pct) - Number(a.x_start_pct)) * moveT);
@@ -266,15 +323,35 @@ const UrbanSceneFrameView: React.FC<{
 
     const targetFootY = a.foot_y_pct !== undefined ? stageH * Number(a.foot_y_pct) : layout.footY;
     const y = a.y_pct !== undefined ? stageH * Number(a.y_pct) : targetFootY - URBAN_CHIBI_FOOT_Y * totalScale;
-    const facing = a.facing ?? 1;
 
     let mouthOpen = frameLipsync[a.char_id] || 0;
     if (mouthOpen <= 0.01 && activeSpeakersFromLines.has(a.char_id)) {
       mouthOpen = Math.max(0, Math.sin(t * 17 + idx) * 0.45 + Math.sin(t * 29) * 0.25 + 0.35);
     }
+    const isSpeaking = mouthOpen > 0.08 || activeSpeakersFromLines.has(a.char_id);
+    const isBackLayer = a.depth_layer === "back" || (a.foot_y_pct !== undefined && Number(a.foot_y_pct) < 0.81);
 
-    return { ...a, charDef, x, y, actorScale, facing, mouthOpen };
+    return {
+      ...a,
+      charDef,
+      x,
+      y,
+      targetFootY,
+      actorScale,
+      facing: resolvedFacing,
+      action: resolvedAction,
+      expression: resolvedExpression,
+      propOverride: resolvedProp,
+      actionFrame: resolvedActionFrame,
+      mouthOpen,
+      isSpeaking,
+      isBackLayer,
+      idx,
+    };
   });
+
+  const backActors = placed.filter((a) => a.isBackLayer).sort((a, b) => a.targetFootY - b.targetFootY);
+  const frontActors = placed.filter((a) => !a.isBackLayer).sort((a, b) => a.targetFootY - b.targetFootY);
 
   // Rock-steady 9:16 vertical camera viewBox:
   // NEVER let a running/entering actor drag the background sideways and NEVER shove seated actors off props!
@@ -323,65 +400,78 @@ const UrbanSceneFrameView: React.FC<{
       >
         {isVertical && (
           <defs>
-            <linearGradient id={`uTopFade-${scene.id}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={layout.topBg} stopOpacity="1" />
-              <stop offset="72%" stopColor={layout.topBg} stopOpacity="0.96" />
-              <stop offset="100%" stopColor={layout.topBg} stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id={`uBotFade-${scene.id}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={layout.botBg} stopOpacity="0" />
-              <stop offset="22%" stopColor={layout.botBg} stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#141118" stopOpacity="0.92" />
+            <linearGradient id={`uBotVignette-${scene.id}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0c0a12" stopOpacity="0" />
+              <stop offset="100%" stopColor="#0c0a12" stopOpacity="0.34" />
             </linearGradient>
           </defs>
         )}
 
-        {isVertical && (
-          <g>
-            <rect x={-400} y={vbY - 100} width={stageW + 800} height={Math.abs(vbY) + 200} fill={layout.topBg} />
-            <rect x={-400} y={stageH - 60} width={stageW + 800} height={vbH - stageH - vbY + 200} fill={layout.botBg} />
-          </g>
-        )}
+        {/* Layer 1: Full-Height Vietnamese Urban Set Backdrop */}
+        <UrbanBackdropLayer scene={scene} W={stageW} H={stageH} camX={camX} stageSlide={activeStageSlide} />
 
-        {/* Layered Vibrant Vietnamese Urban Set */}
-        <UrbanBackdropLayer scene={scene} W={stageW} H={stageH} camX={camX} />
+        {/* Layer 2: Back-Depth Actors (e.g. Cô Mai standing cleanly BEHIND tea table!) */}
+        {backActors.map((a) => (
+          <UrbanChibiRig
+            key={`${a.char_id}-back-${a.idx}`}
+            charDef={a.charDef}
+            x={a.x}
+            y={a.y}
+            scale={a.actorScale}
+            facing={a.facing}
+            expression={a.expression}
+            action={a.action}
+            chairColor={a.chair_color}
+            mouthOpen={a.mouthOpen}
+            isSpeaking={a.isSpeaking}
+            propOverride={a.propOverride}
+            actionFrame={a.actionFrame}
+            dimmed={false}
+            stickerOutline={true}
+            phase={a.idx * 1.35}
+            sceneFrame={localFrame}
+          />
+        ))}
 
-        {/* Articulated Skeletal Urban Chibi Actors */}
-        {placed.map((a, idx) => {
-          const isDimmed =
-            shot === "two_shot_dialogue" &&
-            (hasActiveSpeaker || activeSpeakersFromLines.size > 0) &&
-            a.mouthOpen <= 0.08 &&
-            placed.length > 1;
+        {/* Layer 3: Midground Set Props (e.g. Tea Table + Pitcher + Điếu Cày) */}
+        <UrbanMidgroundLayer scene={scene} W={stageW} H={stageH} />
 
-          return (
-            <UrbanChibiRig
-              key={`${a.char_id}-${idx}`}
-              charDef={a.charDef}
-              x={a.x}
-              y={a.y}
-              scale={a.actorScale}
-              facing={a.facing}
-              expression={a.expression || "neutral"}
-              action={a.action || "idle"}
-              chairColor={a.chair_color}
-              mouthOpen={a.mouthOpen}
-              dimmed={isDimmed}
-              stickerOutline={true}
-              phase={idx * 1.35}
-              sceneFrame={localFrame}
-            />
-          );
-        })}
+        {/* Layer 4: Front-Depth Actors (sorted naturally by foot Y, never dimmed!) */}
+        {frontActors.map((a) => (
+          <UrbanChibiRig
+            key={`${a.char_id}-front-${a.idx}`}
+            charDef={a.charDef}
+            x={a.x}
+            y={a.y}
+            scale={a.actorScale}
+            facing={a.facing}
+            expression={a.expression}
+            action={a.action}
+            chairColor={a.chair_color}
+            mouthOpen={a.mouthOpen}
+            isSpeaking={a.isSpeaking}
+            propOverride={a.propOverride}
+            actionFrame={a.actionFrame}
+            dimmed={false}
+            stickerOutline={true}
+            phase={a.idx * 1.35}
+            sceneFrame={localFrame}
+          />
+        ))}
 
-        {/* Foreground Set Props */}
+        {/* Layer 5: Foreground Set Props (motorbike yếm xe, audience silhouettes) */}
         <UrbanForegroundLayer scene={scene} W={stageW} H={stageH} />
 
+        {/* Subtle bottom 12% vignette for crisp boxless subtitle legibility — zero harsh edge bands! */}
         {isVertical && !layout.isTitleCard && (
-          <g pointerEvents="none">
-            <rect x={-400} y={vbY - 80} width={stageW + 800} height={Math.abs(vbY) + 120} fill={`url(#uTopFade-${scene.id})`} />
-            <rect x={-400} y={stageH - 80} width={stageW + 800} height={vbH - stageH - vbY + 180} fill={`url(#uBotFade-${scene.id})`} />
-          </g>
+          <rect
+            x={-400}
+            y={vbY + vbH * 0.86}
+            width={stageW + 800}
+            height={vbH * 0.16}
+            fill={`url(#uBotVignette-${scene.id})`}
+            pointerEvents="none"
+          />
         )}
       </svg>
 
@@ -436,8 +526,14 @@ const UrbanSceneFrameView: React.FC<{
         </div>
       )}
 
-      {/* Scene Location Tag (16:9 top-left, or 9:16 below header when flashback/location set) */}
-      {scene.title_sub && !layout.isTitleCard && (
+      {/* Scene Location Tag (hidden when EmphasisPopOverlay or PhoneAlertOverlay is visibly showing!) */}
+      {scene.title_sub &&
+        !layout.isTitleCard &&
+        !(
+          activeEmphasisPop &&
+          localFrame >= activeEmphasisStartFrame + Math.round((activeEmphasisPop.delay_sec ?? 0.6) * fps)
+        ) &&
+        !activePhoneAlert && (
         <div
           style={{
             position: "absolute",
@@ -460,18 +556,30 @@ const UrbanSceneFrameView: React.FC<{
         </div>
       )}
 
-      {/* Phone Alert / Open Ending Ride Booking Card */}
-      {scene.phone_alert && (
-        <PhoneAlertOverlay alert={scene.phone_alert} W={W} H={H} localFrame={localFrame} fps={fps} />
+      {/* Phone Alert / Open Ending Card */}
+      {activePhoneAlert && (
+        <PhoneAlertOverlay
+          alert={activePhoneAlert}
+          W={W}
+          H={H}
+          localFrame={Math.max(0, localFrame - activePhoneAlertStartFrame)}
+          fps={fps}
+        />
       )}
 
       {/* Punchy Comic Emphasis Stamp on Key Twists / Numbers */}
-      {scene.emphasis_pop && (
-        <EmphasisPopOverlay popSpec={scene.emphasis_pop} W={W} H={H} localFrame={localFrame} fps={fps} />
+      {activeEmphasisPop && (
+        <EmphasisPopOverlay
+          popSpec={activeEmphasisPop}
+          W={W}
+          H={H}
+          localFrame={Math.max(0, localFrame - activeEmphasisStartFrame)}
+          fps={fps}
+        />
       )}
 
-      {/* Subtitles Overlay */}
-      <SubtitlesOverlay scene={scene} width={W} height={H} />
+      {/* Boxless CapCut Pro Subtitles Overlay */}
+      <SubtitlesOverlay scene={scene} width={W} height={H} styleMode="urban_capcut" />
 
       {/* Snappy Diagonal Comic Wipe Transition */}
       {wipeProgress < 1 && (

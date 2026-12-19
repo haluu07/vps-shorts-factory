@@ -16,12 +16,36 @@ export interface CharacterDef {
   rive_src?: string;
 }
 
+export interface ActorOverride {
+  action?: string;
+  expression?: string;
+  facing?: number;
+  prop?: string | null;
+}
+
+export interface EmphasisPopSpec {
+  text: string;
+  sub?: string;
+  color?: "red" | "yellow" | "green";
+  delay_sec?: number;
+}
+
+export interface PhoneAlertSpec {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  note?: string;
+  theme?: "red" | "vip_k" | "green";
+}
+
 export interface ActorSpec {
   char_id: string;
   action?: string;
   expression?: string;
   facing?: number;
   chair_color?: string;
+  depth_layer?: "back" | "front";
+  prop?: string | null;
   wet?: boolean;
   behind_window?: boolean;
   through_door?: boolean;
@@ -42,6 +66,10 @@ export interface LineTiming {
   dur: number;
   label?: string;
   subtitle_color?: string;
+  actor_overrides?: Record<string, ActorOverride>;
+  stage_slide?: string;
+  emphasis_pop?: EmphasisPopSpec;
+  phone_alert?: PhoneAlertSpec;
 }
 
 export interface SceneSpec {
@@ -49,13 +77,9 @@ export interface SceneSpec {
   environment: string;
   camera_shot?: string;
   camera_x_pct?: number;
+  stage_slide?: string;
   hide_tea_table?: boolean;
-  emphasis_pop?: {
-    text: string;
-    sub?: string;
-    color?: "red" | "yellow" | "green";
-    delay_sec?: number;
-  };
+  emphasis_pop?: EmphasisPopSpec;
   transition?: string;
   weather?: string;
   lightning?: boolean;
@@ -76,13 +100,7 @@ export interface SceneSpec {
   title_sub?: string;
   title_theme?: string;
   backdrop_fallen?: boolean;
-  phone_alert?: {
-    badge?: string;
-    title: string;
-    subtitle?: string;
-    note?: string;
-    theme?: "red" | "vip_k" | "green";
-  };
+  phone_alert?: PhoneAlertSpec;
   lead_pause?: number;
   j_cut_sec?: number;
   frame_start: number;
@@ -92,7 +110,14 @@ export interface SceneSpec {
   actors?: ActorSpec[];
   actor_actions?: Record<string, Omit<ActorSpec, "char_id">>;
   line_timings?: LineTiming[];
-  lines?: Array<{ speaker?: string; text: string }>;
+  lines?: Array<{
+    speaker?: string;
+    text: string;
+    actor_overrides?: Record<string, ActorOverride>;
+    stage_slide?: string;
+    emphasis_pop?: EmphasisPopSpec;
+    phone_alert?: PhoneAlertSpec;
+  }>;
 }
 
 export interface LipsyncSegment {

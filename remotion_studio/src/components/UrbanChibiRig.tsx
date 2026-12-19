@@ -21,6 +21,21 @@ function shadeHex(hex: string | undefined, factor: number): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
+function warmShadeHex(hex: string | undefined, amount = 0.9): string {
+  const clean = (hex || "#ffd3b0").replace("#", "");
+  const full = clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean;
+  const num = parseInt(full, 16) || 0;
+  const rBase = (num >> 16) & 255;
+  const gBase = (num >> 8) & 255;
+  const bBase = num & 255;
+  // Shift slightly warmer/rosier instead of muddy gray for skin shadows
+  const k = Math.max(0, Math.min(1, 1 - amount));
+  const r = Math.max(0, Math.min(255, Math.round(rBase * (1 - k * 0.48))));
+  const g = Math.max(0, Math.min(255, Math.round(gBase * (1 - k * 1.18))));
+  const b = Math.max(0, Math.min(255, Math.round(bBase * (1 - k * 1.32))));
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
 export interface UrbanChibiRigProps {
   charDef: CharacterDef;
   x: number;
@@ -31,6 +46,9 @@ export interface UrbanChibiRigProps {
   action: string;
   chairColor?: string;
   mouthOpen: number;
+  isSpeaking?: boolean;
+  propOverride?: string | null;
+  actionFrame?: number;
   dimmed: boolean;
   stickerOutline?: boolean;
   phase: number;
@@ -60,18 +78,28 @@ interface JointAngles {
   fElbow: number;
 }
 
-function solvePose(action: string, t: number, phase: number, enterSpring: number, mouthOpen: number): JointAngles {
+function solvePose(
+  action: string,
+  t: number,
+  phase: number,
+  enterSpring: number,
+  mouthOpen: number,
+  talkEnergy: number,
+  isSpeaking: boolean,
+): JointAngles {
   const breath = Math.sin(t * 2.8 + phase);
-  const speakBounce = mouthOpen > 0.1 ? -mouthOpen * 4.5 : 0;
+  const speakBounce = talkEnergy > 0.2 ? -Math.max(mouthOpen, talkEnergy * 0.35) * 4.2 : 0;
+  const jab = Math.sin(t * 7.8 + phase);
+  const gesture = Math.min(1, Math.max(0, (talkEnergy - 0.12) / 0.6));
 
   const pose: JointAngles = {
-    pelvisY: breath * 2.5 + speakBounce * 0.5,
+    pelvisY: breath * 2.2 + speakBounce * 0.45,
     pelvisX: 0,
     pelvisTilt: 0,
-    squashX: 1 + breath * 0.012,
-    squashY: 1 - breath * 0.012,
-    spineRot: breath * 1.4,
-    headRot: -breath * 1.8 + (mouthOpen > 0.12 ? Math.sin(t * 14 + phase) * 3.5 : 0),
+    squashX: 1 + breath * 0.011,
+    squashY: 1 - breath * 0.011,
+    spineRot: breath * 1.3,
+    headRot: -breath * 1.5 + (talkEnergy > 0.2 ? Math.sin(t * 9.5 + phase) * 3.0 * gesture : Math.sin(t * 1.9 + phase) * 1.4),
     headY: speakBounce,
     lThigh: -4,
     lKnee: 6,
@@ -79,10 +107,10 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     rThigh: 4,
     rKnee: 6,
     rAnkle: -10,
-    bShoulder: 14 + breath * 2.5,
+    bShoulder: 14 + breath * 2.2,
     bElbow: -18,
-    fShoulder: -14 - breath * 2.5,
-    fElbow: -20,
+    fShoulder: -14 - breath * 2.2 - gesture * (22 + jab * 10),
+    fElbow: -20 - gesture * (34 + jab * 12),
   };
 
   if (action === "walk") {
@@ -97,7 +125,6 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     pose.spineRot = 6 + s * 2.5;
     pose.headRot = -4 - s * 3.5;
 
-    // Articulated 2-bone stride: thigh swings forward/back, knee bends during swing phase
     pose.lThigh = s * 32;
     pose.lKnee = Math.max(4, -c * 38 + 12);
     pose.lAnkle = -pose.lThigh * 0.45 - pose.lKnee * 0.35;
@@ -106,7 +133,6 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     pose.rKnee = Math.max(4, c * 38 + 12);
     pose.rAnkle = -pose.rThigh * 0.45 - pose.rKnee * 0.35;
 
-    // Opposing arm swing with bent elbows
     pose.bShoulder = -s * 34;
     pose.bElbow = -26 - Math.max(0, s) * 28;
     pose.fShoulder = s * 34;
@@ -132,69 +158,71 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
 
     pose.bShoulder = -s * 54 - 14;
     pose.bElbow = -74;
-    pose.fShoulder = -42 + s * 18; // clutching phone while running!
+    pose.fShoulder = -42 + s * 18;
     pose.fElbow = -68;
-  } else if (action === "sit_stool") {
-    pose.pelvisY = 26 + breath * 1.8;
-    pose.spineRot = 4 + breath * 1.5;
-    pose.headRot = Math.sin(t * 2.1 + phase) * 3.5;
-    pose.lThigh = -76;
-    pose.lKnee = 78;
+  } else if (action === "sit_stool" || action === "sit_talk") {
+    // Exact floor grounding: hip y=26+39=65, thigh 54 @ -74° -> knee y=80, calf 56 @ +74° -> ankle y=136, sole +16 = 152!
+    pose.pelvisY = 39 + breath * 1.4;
+    pose.spineRot = 3 + breath * 1.2 + gesture * 3.0;
+    pose.headRot = -1.5 + (gesture > 0.15 ? jab * 3.2 * gesture : Math.sin(t * 2.0 + phase) * 2.2);
+    pose.lThigh = -70;
+    pose.lKnee = 72;
     pose.lAnkle = -2;
-    pose.rThigh = -64;
-    pose.rKnee = 68;
-    pose.rAnkle = -4;
+    pose.rThigh = -60;
+    pose.rKnee = 62;
+    pose.rAnkle = -2;
+    // Calm seated listening pose when silent; expressive conversational lift only when speaking
     pose.bShoulder = 18;
-    pose.bElbow = -44;
-    pose.fShoulder = -28 + Math.sin(t * 3.2 + phase) * 8;
-    pose.fElbow = -58;
+    pose.bElbow = -46;
+    pose.fShoulder = -24 - gesture * (24 + jab * 10);
+    pose.fElbow = -50 - gesture * (16 + jab * 12);
   } else if (action === "smoke_dieu_cay") {
     const puffCycle = (t * 0.55 + phase) % 1;
     const inhale = puffCycle < 0.45 ? Math.sin((puffCycle / 0.45) * Math.PI) : 0;
-    pose.pelvisY = 26 + inhale * 3;
-    pose.spineRot = 8 + inhale * 10;
-    pose.headRot = -4 - inhale * 10;
-    pose.lThigh = -78;
-    pose.lKnee = 80;
+    pose.pelvisY = 39 + inhale * 1.8;
+    pose.spineRot = 6 + inhale * 7;
+    pose.headRot = -2 - inhale * 7;
+    pose.lThigh = -70;
+    pose.lKnee = 72;
     pose.lAnkle = -2;
-    pose.rThigh = -66;
-    pose.rKnee = 68;
+    pose.rThigh = -60;
+    pose.rKnee = 62;
     pose.rAnkle = -2;
-    pose.bShoulder = -32 - inhale * 18;
-    pose.bElbow = -58 - inhale * 22;
-    pose.fShoulder = -52 - inhale * 24;
-    pose.fElbow = -68 - inhale * 18;
+    pose.bShoulder = 14;
+    pose.bElbow = -48;
+    pose.fShoulder = -44 - inhale * 18;
+    pose.fElbow = -64 - inhale * 16;
   } else if (action === "drink_tra_da") {
-    const sip = Math.max(0, Math.sin(t * 2.4 + phase));
-    pose.pelvisY = 26 + breath * 1.6;
-    pose.spineRot = 3 - sip * 4;
-    pose.headRot = -sip * 12;
-    pose.lThigh = -76;
-    pose.lKnee = 78;
+    const sip = isSpeaking ? 0 : Math.max(0, Math.sin(t * 1.85 + phase) - 0.35) / 0.65;
+    pose.pelvisY = 39 + breath * 1.4;
+    pose.spineRot = 3 - sip * 3;
+    pose.headRot = -sip * 10 + gesture * jab * 2.5;
+    pose.lThigh = -70;
+    pose.lKnee = 72;
     pose.lAnkle = -2;
-    pose.rThigh = -64;
-    pose.rKnee = 66;
+    pose.rThigh = -60;
+    pose.rKnee = 62;
     pose.rAnkle = -2;
     pose.bShoulder = 16;
-    pose.bElbow = -38;
-    pose.fShoulder = -38 - sip * 44 * enterSpring;
-    pose.fElbow = -62 - sip * 36 * enterSpring;
+    pose.bElbow = -40;
+    pose.fShoulder = -32 - sip * 38 * enterSpring - gesture * (14 + jab * 6);
+    pose.fElbow = -56 - sip * 34 * enterSpring - gesture * 8;
   } else if (action === "check_phone") {
-    const tremble = Math.sin(t * 34) * 1.4;
-    pose.pelvisY = 18 + breath * 2;
+    const tremble = Math.sin(t * 34) * 1.2;
+    pose.pelvisY = 39 + breath * 1.4;
     pose.pelvisX = tremble;
-    pose.spineRot = 12;
-    pose.headRot = 14 + Math.sin(t * 6) * 2;
-    pose.lThigh = -72;
-    pose.lKnee = 76;
-    pose.lAnkle = -4;
-    pose.rThigh = -58;
-    pose.rKnee = 62;
-    pose.rAnkle = -4;
-    pose.bShoulder = -44;
-    pose.bElbow = -68;
-    pose.fShoulder = -48;
-    pose.fElbow = -74;
+    pose.spineRot = 10;
+    pose.headRot = 12 + Math.sin(t * 5) * 1.8;
+    pose.lThigh = -74;
+    pose.lKnee = 74;
+    pose.lAnkle = 0;
+    pose.rThigh = -64;
+    pose.rKnee = 64;
+    pose.rAnkle = 0;
+    pose.bShoulder = -34;
+    pose.bElbow = -64;
+    pose.fShoulder = -42;
+    pose.fElbow = -70;
   } else if (action === "sit_floor_panic") {
     const shake = Math.sin(t * 38) * 2.2;
     pose.pelvisY = 34;
@@ -212,74 +240,107 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     pose.fShoulder = -48;
     pose.fElbow = -74;
   } else if (action === "point_argue") {
-    const jab = Math.sin(t * 10 + phase);
-    pose.pelvisY = -Math.abs(jab) * 4;
-    pose.spineRot = 8 + jab * 3;
-    pose.headRot = -4 + jab * 4;
-    pose.lThigh = -12;
-    pose.lKnee = 14;
-    pose.rThigh = 14;
-    pose.rKnee = 10;
-    pose.bShoulder = 28;
-    pose.bElbow = -66;
-    pose.fShoulder = (-84 + jab * 14) * enterSpring;
-    pose.fElbow = (-18 + jab * 12) * enterSpring;
+    // Only jab sharply when speaking; relax into alert listening stance when silent
+    pose.pelvisY = -Math.abs(jab) * 3.5 * gesture;
+    pose.spineRot = 4 + gesture * (4 + jab * 3);
+    pose.headRot = -2 + gesture * (jab * 4);
+    pose.lThigh = -10;
+    pose.lKnee = 12;
+    pose.rThigh = 12;
+    pose.rKnee = 8;
+    pose.bShoulder = 24;
+    pose.bElbow = -62;
+    pose.fShoulder = (-32 - gesture * (52 - jab * 14)) * enterSpring;
+    pose.fElbow = (-44 + gesture * (26 + jab * 12)) * enterSpring;
+  } else if (action === "point_slide") {
+    const sway = Math.sin(t * 4.8 + phase);
+    pose.pelvisY = breath * 1.8 - gesture * 2.5;
+    pose.spineRot = -2 - gesture * 2.5 + sway * 1.2 * gesture;
+    pose.headRot = -3 + sway * 2.5 * gesture;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    pose.bShoulder = 20;
+    pose.bElbow = -62;
+    const activeLift = gesture > 0.12 ? -116 + sway * 6 : -76 + Math.sin(t * 2.2) * 3;
+    const activeElbow = gesture > 0.12 ? -14 + sway * 5 : -38;
+    pose.fShoulder = -18 + (activeLift + 18) * enterSpring;
+    pose.fElbow = -20 + (activeElbow + 20) * enterSpring;
+  } else if (action === "mic_preach") {
+    const wave = Math.sin(t * 6.2 + phase);
+    pose.pelvisY = breath * 1.8 - gesture * 3;
+    pose.spineRot = 3 + wave * 3 * gesture;
+    pose.headRot = -2 + wave * 3.5 * gesture;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    pose.bShoulder = -32 - gesture * 12;
+    pose.bElbow = -68 - gesture * 10;
+    pose.fShoulder = (-36 - gesture * (38 + wave * 12)) * enterSpring;
+    pose.fElbow = (-46 - gesture * (18 - wave * 10)) * enterSpring;
   } else if (action === "hand_over") {
     const sway = Math.sin(t * 3.4 + phase);
-    pose.spineRot = 6 + sway * 2;
-    pose.headRot = -3 + sway * 3;
-    pose.lThigh = -8;
-    pose.lKnee = 8;
-    pose.rThigh = 10;
-    pose.rKnee = 8;
+    pose.spineRot = 4 + sway * 2;
+    pose.headRot = -2 + sway * 2.5;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
     pose.bShoulder = 24;
     pose.bElbow = -74;
     pose.fShoulder = (-64 + sway * 6) * enterSpring;
     pose.fElbow = -24 * enterSpring;
   } else if (action === "shock_recoil") {
-    const sh = Math.sin(t * 42) * 3.0;
+    const sh = Math.sin(t * 38) * 2.4 * Math.max(0.25, 1 - enterSpring * 0.45);
     pose.pelvisX = sh;
-    pose.pelvisY = -8 * enterSpring;
+    pose.pelvisY = -10 * enterSpring;
     pose.spineRot = -11 * enterSpring;
-    pose.headRot = -8 * enterSpring + Math.sin(t * 28) * 3;
+    pose.headRot = -8 * enterSpring + Math.sin(t * 24) * 2.5;
     pose.squashX = 0.94;
     pose.squashY = 1.06;
     pose.lThigh = -16;
     pose.lKnee = 20;
     pose.rThigh = 14;
     pose.rKnee = 16;
-    pose.bShoulder = -118 * enterSpring;
-    pose.bElbow = -56 * enterSpring;
-    pose.fShoulder = -126 * enterSpring;
-    pose.fElbow = -52 * enterSpring;
+    pose.bShoulder = -112 * enterSpring;
+    pose.bElbow = -58 * enterSpring;
+    pose.fShoulder = -120 * enterSpring;
+    pose.fElbow = -54 * enterSpring;
   } else if (action === "livestream_flex") {
-    const groove = Math.sin(t * 5.2 + phase);
-    pose.pelvisY = 18 + Math.abs(groove) * -5;
-    pose.spineRot = groove * 5;
-    pose.headRot = -groove * 6;
+    // Charismatic bent-elbow gesture (replaces awkward wide T-pose!)
+    const groove = Math.sin(t * 5.2 + phase) * Math.max(0.25, gesture);
+    pose.pelvisY = 39 + Math.abs(groove) * -3;
+    pose.spineRot = groove * 4;
+    pose.headRot = -groove * 4.5;
     pose.lThigh = -74;
-    pose.lKnee = 76;
-    pose.lAnkle = -2;
-    pose.rThigh = -58;
-    pose.rKnee = 62;
-    pose.rAnkle = -2;
-    pose.bShoulder = 64 + groove * 12;
-    pose.bElbow = 42 - groove * 10;
-    pose.fShoulder = -72 - groove * 12;
+    pose.lKnee = 74;
+    pose.lAnkle = 0;
+    pose.rThigh = -64;
+    pose.rKnee = 64;
+    pose.rAnkle = 0;
+    pose.bShoulder = 22 + groove * 8;
+    pose.bElbow = -68 - groove * 8;
+    pose.fShoulder = -56 - groove * 12;
     pose.fElbow = -44 + groove * 10;
   } else if (action === "ride_driver") {
     const roadBump = Math.sin(t * 20) * 2.4;
     pose.pelvisY = 26 + roadBump;
     pose.spineRot = 10;
     pose.headRot = -6 + Math.sin(t * 3.5) * 2;
-    // Legs tucked neatly INSIDE the scooter leg-shield floorboard!
     pose.lThigh = -72;
     pose.lKnee = 78;
     pose.lAnkle = -6;
     pose.rThigh = -64;
     pose.rKnee = 72;
     pose.rAnkle = -6;
-    // Arms reaching cleanly onto the scooter handlebar grip (not past the headlight!)
     pose.bShoulder = -56;
     pose.bElbow = -22;
     pose.fShoulder = -60;
@@ -289,7 +350,6 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     pose.pelvisY = 24 + roadBump;
     pose.spineRot = 9;
     pose.headRot = -4 + Math.sin(t * 4.5) * 2.5;
-    // Legs tucked comfortably on rear passenger footpeg!
     pose.lThigh = -62;
     pose.lKnee = 76;
     pose.lAnkle = -10;
@@ -410,46 +470,54 @@ const LegBone: React.FC<{
 };
 
 const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
-  if (prop === "phone") {
-    const pulse = 0.72 + Math.sin(t * 10) * 0.28;
+  if (prop === "pointer_stick") {
     return (
-      <g transform="translate(8, 6) rotate(-18)">
-        <rect x={-16} y={-28} width={32} height={54} rx={7} fill="#1d2430" stroke={INK} strokeWidth={3.5} />
-        <rect x={-12} y={-22} width={24} height={40} rx={3} fill="#ff4d5a" opacity={pulse} />
-        <polygon points="0,-16 -7,-2 7,-2" fill="#ffe156" />
-        <rect x={-1.5} y={-12} width={3} height={6} fill="#1e1613" />
-        <circle cx={0} cy={-4} r={1.6} fill="#1e1613" />
-        <line x1={-8} y1={6} x2={8} y2={12} stroke="#ffffff" strokeWidth={3} strokeLinecap="round" />
+      <g transform="translate(2, 2) rotate(12)">
+        {/* Telescopic metallic presenter pointer extending neatly along hand axis */}
+        <rect x={-16} y={-5} width={28} height={10} rx={4} fill="#2b2d42" stroke={INK} strokeWidth={2.8} />
+        <line x1={10} y1={0} x2={122} y2={0} stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
+        <line x1={10} y1={0} x2={122} y2={0} stroke="#e2e8f0" strokeWidth={4.2} strokeLinecap="round" />
+        <circle cx={124} cy={0} r={6} fill="#ffd166" stroke={INK} strokeWidth={2.8} />
+      </g>
+    );
+  }
+  if (prop === "phone") {
+    const pulse = 0.78 + Math.sin(t * 9) * 0.22;
+    return (
+      <g transform="translate(6, 2) rotate(-14)">
+        <rect x={-14} y={-24} width={28} height={48} rx={6} fill="#1d2430" stroke={INK} strokeWidth={3.4} />
+        <rect x={-10} y={-19} width={20} height={36} rx={3} fill="#3a86ff" opacity={pulse} />
+        <rect x={-7} y={-12} width={14} height={4} rx={2} fill="#ffd166" />
+        <rect x={-7} y={-4} width={10} height={4} rx={2} fill="#ffffff" />
+        <circle cx={0} cy={8} r={5} fill="#06d6a0" />
       </g>
     );
   }
   if (prop === "tra_da") {
     return (
-      <g transform="translate(8, 2) rotate(10)">
-        <polygon points="-14,-22 14,-22 11,22 -11,22" fill="#e89a25" stroke={INK} strokeWidth={3.4} />
-        <polygon points="-13,-14 13,-14 11,22 -11,22" fill="#d97b16" opacity={0.55} />
-        <rect x={-8} y={-15} width={9} height={9} rx={2} fill="#fff7dc" opacity={0.85} transform="rotate(14 -4 -10)" />
-        <rect x={2} y={-12} width={8} height={8} rx={2} fill="#fff7dc" opacity={0.8} transform="rotate(-12 6 -8)" />
-        <line x1={4} y1={-22} x2={12} y2={-42} stroke="#ff4d4d" strokeWidth={4} strokeLinecap="round" />
+      <g transform="translate(6, -2) rotate(4)">
+        <polygon points="-13,-20 13,-20 10,20 -10,20" fill="#e89a25" stroke={INK} strokeWidth={3.2} />
+        <polygon points="-12,-12 12,-12 10,20 -10,20" fill="#d97b16" opacity={0.55} />
+        <rect x={-7} y={-14} width={8} height={8} rx={2} fill="#fff7dc" opacity={0.88} transform="rotate(14 -3 -10)" />
+        <rect x={2} y={-11} width={7} height={7} rx={2} fill="#fff7dc" opacity={0.82} transform="rotate(-12 5 -8)" />
+        <line x1={3} y1={-20} x2={9} y2={-36} stroke="#ff4d4d" strokeWidth={3.6} strokeLinecap="round" />
       </g>
     );
   }
   if (prop === "dieu_cay") {
-    const puff = (t * 0.8) % 1;
+    const puff = (t * 0.72) % 1;
     return (
-      <g transform="translate(10, 4) rotate(-26)">
-        {/* Vietnamese bamboo water pipe (điếu cày tre) */}
-        <rect x={-10} y={-58} width={20} height={116} rx={7} fill="#c49552" stroke={INK} strokeWidth={3.8} />
-        <line x1={-10} y1={-20} x2={10} y2={-20} stroke="#8f6630" strokeWidth={4} />
-        <line x1={-10} y1={22} x2={10} y2={22} stroke="#8f6630" strokeWidth={4} />
-        <rect x={-12} y={50} width={24} height={12} rx={4} fill="#7d5626" stroke={INK} strokeWidth={3.4} />
-        {/* Nõ điếu */}
-        <path d="M 8 28 L 28 14 L 34 20 L 10 38 Z" fill="#a87a3d" stroke={INK} strokeWidth={3.2} />
-        <circle cx={32} cy={15} r={5} fill="#ff6b35" opacity={0.85} />
-        {/* Subtle stylized comic smoke puff */}
-        <g opacity={Math.sin(puff * Math.PI) * 0.72}>
-          <circle cx={38 + puff * 16} cy={4 - puff * 28} r={7 + puff * 6} fill="#f4f2ec" />
-          <circle cx={46 + puff * 22} cy={-6 - puff * 36} r={5 + puff * 5} fill="#f4f2ec" />
+      <g transform="translate(6, 2) rotate(-22)">
+        {/* Vietnamese bamboo water pipe (điếu cày tre) gripped securely by hand */}
+        <rect x={-9} y={-50} width={18} height={104} rx={7} fill="#c49552" stroke={INK} strokeWidth={3.6} />
+        <line x1={-9} y1={-16} x2={9} y2={-16} stroke="#8f6630" strokeWidth={3.8} />
+        <line x1={-9} y1={22} x2={9} y2={22} stroke="#8f6630" strokeWidth={3.8} />
+        <rect x={-11} y={46} width={22} height={10} rx={4} fill="#7d5626" stroke={INK} strokeWidth={3.2} />
+        <path d="M 7 24 L 25 12 L 30 18 L 9 34 Z" fill="#a87a3d" stroke={INK} strokeWidth={3.2} />
+        <circle cx={29} cy={13} r={4.5} fill="#ff6b35" opacity={0.85} />
+        <g opacity={Math.sin(puff * Math.PI) * 0.68}>
+          <circle cx={35 + puff * 14} cy={2 - puff * 26} r={6 + puff * 5} fill="#f4f2ec" />
+          <circle cx={42 + puff * 20} cy={-8 - puff * 34} r={4.5 + puff * 4.5} fill="#f4f2ec" />
         </g>
       </g>
     );
@@ -526,9 +594,20 @@ const ArmBone: React.FC<{
 
         {/* Wrist / Hand Bone */}
         <g transform="translate(0, 46)">
-          <circle cx={0} cy={4} r={14} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3.8} />
-          <circle cx={9} cy={0} r={5.5} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3} />
-          {prop && <HandProp prop={prop} t={t} />}
+          {prop && prop !== "pointer_stick" ? (
+            <>
+              <circle cx={0} cy={4} r={13} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3.8} />
+              <HandProp prop={prop} t={t} />
+              {/* Subtle gripping thumb wrapping cleanly in front of held prop */}
+              <circle cx={8} cy={1} r={5.8} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3} />
+            </>
+          ) : (
+            <>
+              {prop === "pointer_stick" && <HandProp prop={prop} t={t} />}
+              <circle cx={0} cy={4} r={13.5} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3.8} />
+              <circle cx={8.5} cy={0} r={5.5} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3} />
+            </>
+          )}
         </g>
       </g>
     </g>
@@ -545,6 +624,9 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   action,
   chairColor,
   mouthOpen,
+  isSpeaking = false,
+  propOverride,
+  actionFrame,
   dimmed,
   stickerOutline = true,
   phase,
@@ -555,7 +637,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   const t = frame / fps;
 
   const enterSpring = spring({
-    frame: sceneFrame,
+    frame: actionFrame !== undefined ? actionFrame : sceneFrame,
     fps,
     config: { damping: 13, stiffness: 170, mass: 0.75 },
   });
@@ -579,13 +661,14 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
       ? "dep_to_ong"
       : outfitStyle === "bao_thu" || outfitStyle === "co_mai"
         ? "slides"
-        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k"
+        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k" || outfitStyle === "shark_suit"
           ? "loafer"
           : "sneaker";
   const sleeveStripe =
     outfitStyle === "grab_driver" || outfitStyle === "xanh_sm_driver" ? "#ffffff" : undefined;
 
-  const pose = solvePose(action, t, phase, enterSpring, mouthOpen);
+  const talkEnergy = Math.max(mouthOpen > 0.08 ? 0.55 + mouthOpen * 0.45 : 0, isSpeaking ? 0.72 : 0);
+  const pose = solvePose(action, t, phase, enterSpring, mouthOpen, talkEnergy, isSpeaking);
   const totalScale = (charDef.scale || 1.0) * scale;
   const dir = facing === -1 ? -1 : 1;
 
@@ -600,16 +683,20 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   const pupilShift = expression === "skeptical" || expression === "smug" ? 4.5 : 3.0;
   const jitter = expression === "panicked" || expression === "shocked" ? Math.sin(t * 42) * 1.8 : 0;
 
-  // Assign prop to front hand (or back hand if dual)
-  const frontProp = charDef.prop || null;
-  const backProp = action === "smoke_dieu_cay" && frontProp !== "dieu_cay" ? "dieu_cay" : null;
+  // Standing straight leg gap (avoid pinched X-legs!)
+  const legSpreadExtra = action === "point_slide" || action === "mic_preach" || action === "idle" || action === "hand_over" || action === "point_argue" ? 6 : 0;
+
+  // Assign prop cleanly (respecting per-line propOverride including explicit null)
+  const resolvedProp = propOverride !== undefined ? propOverride : (charDef.prop || null);
+  const frontProp = action === "shock_recoil" && resolvedProp !== "debt_paper" ? null : resolvedProp;
+  const backProp = null;
 
   // Lightweight GPU/Skia-friendly CSS white sticker rim (avoids heavy SVG feMorphology bitmap crashes on Linux VPS)
   const rigFilter = [
     stickerOutline
       ? "drop-shadow(3.5px 0px 0px #fffdf7) drop-shadow(-3.5px 0px 0px #fffdf7) drop-shadow(0px 3.5px 0px #fffdf7) drop-shadow(0px -3.5px 0px #fffdf7) drop-shadow(0px 5px 3px rgba(24,18,14,0.22))"
       : "",
-    dimmed ? "brightness(0.78) saturate(0.86)" : "",
+    dimmed ? "brightness(0.92)" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -617,8 +704,10 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   // Built-in grounded Vietnamese plastic stool for seated actions -> NEVER drifts away from character!
   const isSeatedOnStool =
     action === "sit_stool" ||
+    action === "sit_talk" ||
     action === "smoke_dieu_cay" ||
     action === "drink_tra_da" ||
+    action === "check_phone" ||
     action === "livestream_flex";
   const resolvedChair =
     chairColor === "none"
@@ -632,26 +721,26 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
       {/* Ground Contact Shadow (hidden on scooter since scooter casts its own shadow) */}
       {action !== "ride_driver" && action !== "ride_passenger" && (
         <ellipse
-          cx={0}
+          cx={isSeatedOnStool ? -2 : 0}
           cy={URBAN_CHIBI_FOOT_Y}
-          rx={Math.max(40, 62 - Math.abs(pose.pelvisY) * 0.45)}
+          rx={isSeatedOnStool ? 66 : Math.max(40, 62 - Math.abs(pose.pelvisY) * 0.45)}
           ry={13}
           fill="rgba(34, 24, 18, 0.28)"
         />
       )}
 
-      {/* Grounded Plastic Stool locked directly beneath pelvis when seated! */}
+      {/* Grounded Plastic Stool centered directly beneath pelvis, legs touching exact floor y=152! */}
       {isSeatedOnStool && resolvedChair && (
-        <g transform={`translate(-8, 62)`}>
+        <g transform="translate(0, 68)">
           <path
-            d="M -38 10 L -45 88 L -29 88 L -24 24 L 24 24 L 29 88 L 45 88 L 38 10 Z"
+            d="M -46 10 L -52 84 L -34 84 L -28 24 L 28 24 L 34 84 L 52 84 L 46 10 Z"
             fill={resolvedChair}
             stroke={INK}
             strokeWidth={4.2}
             strokeLinejoin="round"
           />
-          <rect x={-44} y={-2} width={88} height={18} rx={7} fill={resolvedChair} stroke={INK} strokeWidth={4.2} />
-          <line x1={-28} y1={5} x2={28} y2={5} stroke="rgba(255,255,255,0.45)" strokeWidth={3.2} strokeLinecap="round" />
+          <rect x={-56} y={-2} width={112} height={18} rx={7} fill={resolvedChair} stroke={INK} strokeWidth={4.2} />
+          <line x1={-36} y1={5} x2={36} y2={5} stroke="rgba(255,255,255,0.45)" strokeWidth={3.2} strokeLinecap="round" />
         </g>
       )}
 
@@ -662,7 +751,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
       >
         {/* 1. Back Leg Bone */}
         <LegBone
-          hipX={-24}
+          hipX={-24 - legSpreadExtra}
           thighRot={pose.lThigh}
           kneeRot={pose.lKnee}
           ankleRot={pose.lAnkle}
@@ -677,7 +766,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
 
         {/* 2. Front Leg Bone */}
         <LegBone
-          hipX={24}
+          hipX={24 + legSpreadExtra}
           thighRot={pose.rThigh}
           kneeRot={pose.rKnee}
           ankleRot={pose.rAnkle}
@@ -692,6 +781,26 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
 
         {/* 3. Spine / Torso Pivot (parent of Arms + Neck/Head!) */}
         <g transform={`translate(0, 24) rotate(${pose.spineRot})`}>
+          {/* Sleek Steel-Blue Shark Dorsal Fin behind shoulders (bobs naturally with breathing/gestures!) */}
+          {outfitStyle === "shark_suit" && (
+            <g transform="translate(-44, -64)">
+              <path
+                d="M 8 28 C -28 24 -76 28 -96 42 C -84 12 -64 -26 -24 -42 C -2 -48 16 -26 22 10 Z"
+                fill="#4a7c9b"
+                stroke={INK}
+                strokeWidth={4.5}
+                strokeLinejoin="round"
+              />
+              <path
+                d="M -68 24 C -58 2 -40 -20 -16 -30"
+                fill="none"
+                stroke="#8cbcd9"
+                strokeWidth={5.2}
+                strokeLinecap="round"
+              />
+            </g>
+          )}
+
           {/* 3a. Back Arm Bone */}
           <ArmBone
             shoulderX={-54}
@@ -854,12 +963,29 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 <circle cx={-28} cy={-10} r={5} fill="#06d6a0" stroke={INK} strokeWidth={2} />
               </g>
             )}
+
+            {outfitStyle === "shark_suit" && (
+              <g>
+                {/* Tailored Charcoal Suit + Crisp White Shirt + Royal-Blue Power Tie + Gold Lapel Pin */}
+                <polygon points="-24,-46 0,30 24,-46" fill="#ffffff" stroke={INK} strokeWidth={3.2} />
+                <polygon points="-7,-44 7,-44 11,16 0,28 -11,16" fill="#1d63dc" stroke={INK} strokeWidth={2.9} />
+                <polygon points="-24,-46 -44,-4 -4,32" fill="#32394a" stroke={INK} strokeWidth={3.2} />
+                <polygon points="24,-46 44,-4 4,32" fill="#32394a" stroke={INK} strokeWidth={3.2} />
+                {/* Pocket square */}
+                <polygon points="22,-14 38,-14 36,-4 22,-4" fill="#90e0ef" stroke={INK} strokeWidth={2} />
+                {/* Gold lapel badge */}
+                <circle cx={-26} cy={-8} r={4.8} fill="#ffd166" stroke={INK} strokeWidth={2} />
+                {/* Jacket buttons */}
+                <circle cx={0} cy={40} r={4.5} fill="#ffd166" stroke={INK} strokeWidth={2.2} />
+                <circle cx={0} cy={55} r={4.2} fill="#1b1f29" stroke={INK} strokeWidth={2} />
+              </g>
+            )}
           </g>
 
           {/* 3c. Neck & Squircle-Head Bone (Distinct from Horror round head!) */}
           <g transform={`translate(0, ${-104 + pose.headY}) rotate(${pose.headRot})`}>
             {/* Neck */}
-            <rect x={-16} y={-8} width={32} height={24} rx={10} fill={shadeHex(skin, 0.88)} stroke={INK} strokeWidth={3.8} />
+            <rect x={-16} y={-8} width={32} height={24} rx={10} fill={warmShadeHex(skin, 0.86)} stroke={INK} strokeWidth={3.8} />
 
             {/* Back Hair (for mullet / auntie bun) */}
             {hairStyle === "mullet_blonde" && (
@@ -881,8 +1007,8 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
             {/* Cute Ears */}
             {[-98, 98].map((ex) => (
               <g key={ex} transform={`translate(${ex}, -46)`}>
-                <ellipse cx={0} cy={0} rx={16} ry={20} fill={shadeHex(skin, 0.94)} stroke={INK} strokeWidth={4.2} />
-                <path d={ex < 0 ? "M 4 -6 Q -5 0 4 6" : "M -4 -6 Q 5 0 -4 6"} fill="none" stroke={shadeHex(skin, 0.65)} strokeWidth={3} strokeLinecap="round" />
+                <ellipse cx={0} cy={0} rx={16} ry={20} fill={warmShadeHex(skin, 0.94)} stroke={INK} strokeWidth={4.2} />
+                <path d={ex < 0 ? "M 4 -6 Q -5 0 4 6" : "M -4 -6 Q 5 0 -4 6"} fill="none" stroke={warmShadeHex(skin, 0.72)} strokeWidth={3} strokeLinecap="round" />
               </g>
             ))}
 
@@ -893,11 +1019,11 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
               stroke={INK}
               strokeWidth={4.8}
             />
-            {/* Warm 2-Tone Cel-Shading Crescent along right/bottom cheek */}
+            {/* Warm Rosy 2-Tone Cel-Shading Crescent along right/bottom cheek */}
             <path
               d="M 74 -112 C 98 -88 98 -42 92 -12 C 82 6 48 12 -20 12 C 36 8 72 -4 80 -34 C 86 -64 84 -92 74 -112 Z"
-              fill={shadeHex(skin, 0.9)}
-              opacity={0.7}
+              fill={warmShadeHex(skin, 0.88)}
+              opacity={0.72}
             />
             {/* Warm Cheek Blushes */}
             <ellipse cx={-62} cy={-26} rx={15} ry={8} fill="#ff8577" opacity={0.32} />
@@ -951,29 +1077,42 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
               );
             })}
 
-            {/* Thick Expressive Cartoon Eyebrows */}
+            {/* Smooth Curved Cartoon Eyebrows */}
             {(() => {
-              let lAng = -4, rAng = 4, ly = -78, ry = -78;
+              let lAng = -4, rAng = 4, ly = -79, ry = -79;
               if (expression === "skeptical") {
-                lAng = -14; rAng = 12; ly = -84; ry = -73;
+                lAng = -13; rAng = 12; ly = -84; ry = -73;
               } else if (expression === "smug" || expression === "angry" || expression === "wicked") {
-                lAng = 16; rAng = -16; ly = -76; ry = -76;
+                lAng = 14; rAng = -14; ly = -77; ry = -77;
               } else if (expression === "panicked" || expression === "worried" || expression === "shocked") {
-                lAng = -18; rAng = 18; ly = -84; ry = -84;
+                lAng = -17; rAng = 17; ly = -84; ry = -84;
               } else if (expression === "chill") {
-                lAng = 4; rAng = -4; ly = -74; ry = -74;
+                lAng = 3; rAng = -3; ly = -75; ry = -75;
               }
               return (
                 <>
                   <g transform={`translate(-38, ${ly}) rotate(${lAng})`}>
-                    <rect x={-19} y={-4} width={38} height={8} rx={4} fill={INK} />
+                    <path d="M -20 2 Q 0 -7 20 2" fill="none" stroke={INK} strokeWidth={7.8} strokeLinecap="round" />
                   </g>
                   <g transform={`translate(38, ${ry}) rotate(${rAng})`}>
-                    <rect x={-19} y={-4} width={38} height={8} rx={4} fill={INK} />
+                    <path d="M -20 2 Q 0 -7 20 2" fill="none" stroke={INK} strokeWidth={7.8} strokeLinecap="round" />
                   </g>
                 </>
               );
             })()}
+
+            {/* Thin-Rimmed Rectangular Businessman Glasses (eyes & brows stay 100% readable!) */}
+            {feats.has("thin_glasses") && (
+              <g transform="translate(0, -52)">
+                <rect x={-64} y={-20} width={52} height={38} rx={7} fill="rgba(220, 240, 255, 0.22)" stroke={INK} strokeWidth={3.4} />
+                <rect x={12} y={-20} width={52} height={38} rx={7} fill="rgba(220, 240, 255, 0.22)" stroke={INK} strokeWidth={3.4} />
+                <line x1={-12} y1={-4} x2={12} y2={-4} stroke={INK} strokeWidth={3.6} />
+                <line x1={-96} y1={-8} x2={-64} y2={-8} stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
+                <line x1={64} y1={-8} x2={96} y2={-8} stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
+                <line x1={-54} y1={-12} x2={-40} y2={6} stroke="#ffffff" strokeWidth={2.8} opacity={0.58} strokeLinecap="round" />
+                <line x1={22} y1={-12} x2={36} y2={6} stroke="#ffffff" strokeWidth={2.8} opacity={0.58} strokeLinecap="round" />
+              </g>
+            )}
 
             {/* Sunglasses (yellow aviator for loan shark, sleek dark shades for fake chairman) */}
             {feats.has("aviator_gold") && (
@@ -996,7 +1135,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
             )}
 
             {/* Cute Little Nose */}
-            <path d="M -3 -30 Q 2 -26 6 -30" fill="none" stroke={shadeHex(skin, 0.6)} strokeWidth={3.2} strokeLinecap="round" />
+            <path d="M -3 -30 Q 2 -25 6 -30" fill="none" stroke={warmShadeHex(skin, 0.72)} strokeWidth={3.2} strokeLinecap="round" />
 
             {/* Expressive Mouth + Lip-sync */}
             <g transform="translate(0, -10)">
@@ -1078,11 +1217,13 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
             )}
             {(hairStyle === "helmet_green" || hairStyle === "helmet_cyan") && (
               <g>
+                {/* Soft inner shadow beneath helmet peak */}
+                <path d="M -98 -86 Q 0 -106 98 -86 Q 0 -70 -98 -86 Z" fill={warmShadeHex(skin, 0.84)} opacity={0.45} />
                 {/* Small hair tufts peeking cleanly above eyebrows */}
                 <path d="M -94 -84 Q -52 -102 -10 -92 Q 30 -106 94 -84 L 94 -104 L -94 -104 Z" fill={hair} stroke={INK} strokeWidth={3.5} />
                 {/* Iconic Vietnamese Ride-Hailing Open-Face Helmet (raised clear of brows!) */}
                 <path
-                  d="M -114 -88 C -118 -164 -68 -196 0 -196 C 68 -196 118 -164 114 -88 Q 0 -106 -114 -88 Z"
+                  d="M -112 -88 C -116 -164 -66 -196 0 -196 C 66 -196 116 -164 112 -88 Q 0 -106 -112 -88 Z"
                   fill={hairStyle === "helmet_green" ? "#00b14f" : "#00c4b4"}
                   stroke={INK}
                   strokeWidth={4.8}
@@ -1090,11 +1231,11 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 {/* Crisp white center racing stripe */}
                 <path d="M -18 -194 Q 0 -198 18 -194 L 22 -98 Q 0 -100 -22 -98 Z" fill="#ffffff" stroke={INK} strokeWidth={3.4} />
                 {/* Dark sun peak / brim */}
-                <path d="M -110 -90 Q 0 -118 110 -90 Q 0 -78 -110 -90 Z" fill="#232931" stroke={INK} strokeWidth={4.2} />
-                {/* Helmet chin strap */}
-                <path d="M -96 -68 Q -84 14 0 16 Q 84 14 96 -68" fill="none" stroke="#232931" strokeWidth={5.2} />
+                <path d="M -108 -90 Q 0 -116 108 -90 Q 0 -78 -108 -90 Z" fill="#232931" stroke={INK} strokeWidth={4.2} />
+                {/* Tight jaw-hugging chin strap (never juts outside cheeks!) */}
+                <path d="M -92 -66 C -88 -8 -66 10 -22 13 L 22 13 C 66 10 88 -8 92 -66" fill="none" stroke="#232931" strokeWidth={4.6} strokeLinecap="round" />
                 {/* Gloss highlight */}
-                <path d="M -78 -148 Q -58 -168 -36 -170" fill="none" stroke="rgba(255,255,255,0.65)" strokeWidth={6} strokeLinecap="round" />
+                <path d="M -76 -148 Q -56 -168 -34 -170" fill="none" stroke="rgba(255,255,255,0.65)" strokeWidth={6} strokeLinecap="round" />
               </g>
             )}
             {hairStyle === "auntie_bun" && (
@@ -1137,12 +1278,15 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
         </g>
       </g>
 
-      {/* Comic Shock / Anger FX floating beside head */}
+      {/* Thick Outline Shock Lines (floated clearly ABOVE helmet peak!) */}
       {expression === "shocked" && (
-        <g transform="translate(0, -198)" stroke="#ff4d4d" strokeWidth={5} strokeLinecap="round">
-          <line x1={-68} y1={-12} x2={-88} y2={-30} />
-          <line x1={0} y1={-20} x2={0} y2={-44} />
-          <line x1={68} y1={-12} x2={88} y2={-30} />
+        <g transform="translate(0, -252)" strokeLinecap="round">
+          <line x1={-68} y1={-12} x2={-88} y2={-32} stroke="#ffffff" strokeWidth={9} />
+          <line x1={0} y1={-22} x2={0} y2={-46} stroke="#ffffff" strokeWidth={9} />
+          <line x1={68} y1={-12} x2={88} y2={-32} stroke="#ffffff" strokeWidth={9} />
+          <line x1={-68} y1={-12} x2={-88} y2={-32} stroke="#ff4d4d" strokeWidth={5} />
+          <line x1={0} y1={-22} x2={0} y2={-46} stroke="#ff4d4d" strokeWidth={5} />
+          <line x1={68} y1={-12} x2={88} y2={-32} stroke="#ff4d4d" strokeWidth={5} />
         </g>
       )}
     </g>

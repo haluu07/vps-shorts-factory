@@ -17,11 +17,26 @@ function splitWordBeats(text: string, maxWords = 5): string[][] {
         beats.push(words.slice(i));
         break;
       }
-      beats.push(words.slice(i, i + maxWords));
-      i += maxWords;
+      // Avoid 1-word orphan beats (e.g. split 6 words into 3 + 3!)
+      if (rem === maxWords + 1) {
+        const half = Math.ceil(rem / 2);
+        beats.push(words.slice(i, i + half));
+        i += half;
+      } else {
+        beats.push(words.slice(i, i + maxWords));
+        i += maxWords;
+      }
     }
   }
   return beats;
+}
+
+function normalizeSubColor(raw?: string): string {
+  if (!raw) return "#ffffff";
+  const s = raw.trim();
+  if (s.startsWith("&H") || s.startsWith("&h")) return "#ffffff";
+  if (/^#[0-9a-fA-F]{3,8}$/.test(s)) return s;
+  return "#ffffff";
 }
 
 const SPEAKER_COLORS: Record<string, string> = {
@@ -38,10 +53,16 @@ const SPEAKER_COLORS: Record<string, string> = {
   loa_tau: "#9ef0c8",
 };
 
-export const SubtitlesOverlay: React.FC<{ scene: SceneSpec; width: number; height: number }> = ({
+export const SubtitlesOverlay: React.FC<{
+  scene: SceneSpec;
+  width: number;
+  height: number;
+  styleMode?: "horror" | "urban_capcut";
+}> = ({
   scene,
   width,
   height,
+  styleMode = "horror",
 }) => {
   const localFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -62,7 +83,7 @@ export const SubtitlesOverlay: React.FC<{ scene: SceneSpec; width: number; heigh
       const ls = speechOrigin + lt.rel_start;
       const le = ls + Math.max(0.25, lt.dur);
       if (tSec >= ls && tSec <= le) {
-        activeColor = lt.subtitle_color || SPEAKER_COLORS[lt.speaker] || "#ffffff";
+        activeColor = normalizeSubColor(lt.subtitle_color || SPEAKER_COLORS[lt.speaker] || "#ffffff");
         const beats = splitWordBeats(lt.text, 5);
         const totalW = beats.reduce((acc, b) => acc + b.length, 0);
         if (totalW > 0) {
@@ -95,6 +116,64 @@ export const SubtitlesOverlay: React.FC<{ scene: SceneSpec; width: number; heigh
   if (!activeText) return null;
 
   const isVertical = height > width;
+  if (styleMode === "urban_capcut") {
+    const capFontSize = Math.round(isVertical ? width * 0.056 : height * 0.046);
+    const activeWordColor =
+      activeColor.toLowerCase() === "#ffd166" || activeColor.toLowerCase() === "#ffd700"
+        ? "#72efdd"
+        : "#ffd166";
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: Math.round(width * (isVertical ? 0.065 : 0.08)),
+          right: Math.round(width * (isVertical ? 0.065 : 0.08)),
+          bottom: Math.round(height * (isVertical ? 0.145 : 0.07)),
+          display: "flex",
+          justifyContent: "center",
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "baseline",
+            columnGap: isVertical ? 22 : 16,
+            rowGap: 8,
+            fontFamily: '"Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif',
+            fontWeight: 900,
+            fontSize: capFontSize,
+            lineHeight: 1.18,
+            textAlign: "center",
+            letterSpacing: 0.3,
+          }}
+        >
+          {activeWords.map((w, idx) => {
+            const isAct = idx === activeIdx;
+            return (
+              <span
+                key={idx}
+                style={{
+                  color: isAct ? activeWordColor : activeColor,
+                  display: "inline-block",
+                  transform: isAct ? "scale(1.09)" : "scale(1)",
+                  transformOrigin: "center bottom",
+                  WebkitTextStroke: `${isVertical ? 11 : 8}px #140f0c`,
+                  paintOrder: "stroke fill",
+                  textShadow: "0 5px 0 #140f0c, 0 10px 20px rgba(0, 0, 0, 0.48)",
+                }}
+              >
+                {w}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
   const fontSize = Math.round(isVertical ? width * 0.052 : height * 0.042);
 
   return (

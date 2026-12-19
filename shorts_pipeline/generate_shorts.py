@@ -437,6 +437,9 @@ def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voi
                 "sfx_at": ln.get("sfx_at", "before"),
                 "label": ln.get("label") if "label" in ln else spk_cfg.get("label", ""),
                 "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "&H00FFFFFF&",
+                **(
+                    {k: ln[k] for k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert") if k in ln}
+                ),
             }
         )
     return normalized

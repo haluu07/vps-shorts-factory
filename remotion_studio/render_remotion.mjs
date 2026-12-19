@@ -103,6 +103,50 @@ async function main() {
     });
 
     const scenes = timeline.scenes || [];
+    if (compId === "UrbanMovie2D") {
+      // Render EVERY scene + early/late pairs whenever mid-scene overrides/slides/alerts occur!
+      for (let idx = 0; idx < Math.min(scenes.length, 16); idx++) {
+        const sc = scenes[idx];
+        const fStart = Number(sc.frame_start || 1) - 1;
+        const fEnd = Number(sc.frame_end || fStart + 96) - 1;
+        const hasMidChange = (sc.line_timings || sc.lines || []).some(
+          (ln) => ln && (ln.actor_overrides || ln.stage_slide || ln.phone_alert),
+        );
+        if (hasMidChange) {
+          for (const [tag, frac] of [["early", 0.22], ["late", 0.82]]) {
+            const checkFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * frac)));
+            const outPng = path.join(
+              previewDir,
+              `remotion_s${String(idx + 1).padStart(2, "0")}_${sc.environment || "scene"}_${tag}.png`,
+            );
+            await renderStill({
+              composition,
+              serveUrl,
+              output: outPng,
+              frame: checkFrame,
+              inputProps: { timeline },
+            });
+            console.log(`[remotion-preview] Wrote ${outPng}`);
+          }
+        } else {
+          const targetFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * 0.55)));
+          const outPng = path.join(
+            previewDir,
+            `remotion_s${String(idx + 1).padStart(2, "0")}_${sc.environment || "scene"}.png`,
+          );
+          await renderStill({
+            composition,
+            serveUrl,
+            output: outPng,
+            frame: targetFrame,
+            inputProps: { timeline },
+          });
+          console.log(`[remotion-preview] Wrote ${outPng}`);
+        }
+      }
+      return;
+    }
+
     const wantedIndices = new Set([0]);
     const seenEnvs = new Set();
     for (let idx = 0; idx < scenes.length; idx++) {
@@ -176,13 +220,15 @@ async function main() {
     });
 
     const concurrency = Math.max(1, Number(process.env.REMOTION_CONCURRENCY || 2));
+    const isUrban = compId === "UrbanMovie2D";
     await renderMedia({
       composition,
       serveUrl,
       codec: "h264",
       outputLocation: path.resolve(args.out),
       inputProps: { timeline },
-      crf: 18,
+      imageFormat: isUrban ? "png" : "jpeg",
+      crf: isUrban ? 15 : 18,
       concurrency,
       onProgress: ({ progress, renderedFrames }) => {
         if (renderedFrames % 120 === 0 || progress >= 0.999) {

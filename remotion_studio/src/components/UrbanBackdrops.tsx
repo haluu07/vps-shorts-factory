@@ -15,6 +15,12 @@ export interface UrbanLayout {
 
 export function getUrbanLayout(scene: SceneSpec, W: number, H: number): UrbanLayout {
   const env = scene.environment || "vn_sidewalk_trada";
+  if (env === "vn_shark_stage") {
+    return { env, footY: H * 0.838, bgColor: "#0c1428", topBg: "#0a1122", botBg: "#0b1224" };
+  }
+  if (env === "vn_apax_center_closed") {
+    return { env, footY: H * 0.845, bgColor: "#e6b89c", topBg: "#4a6fa5", botBg: "#8d8a86" };
+  }
   if (env === "vn_title_card_urban") {
     return { env, footY: H * 0.85, bgColor: "#f7c948", topBg: "#f7c948", botBg: "#1e1613", isTitleCard: true };
   }
@@ -42,7 +48,7 @@ export function getUrbanLayout(scene: SceneSpec, W: number, H: number): UrbanLay
   if (env === "vn_alley_camdo_night") {
     return { env, footY: H * 0.835, bgColor: "#2b1e4a", topBg: "#2b1e4a", botBg: "#3b334f" };
   }
-  return { env, footY: H * 0.83, bgColor: "#fce7b2", topBg: "#6ec6ff", botBg: "#e7d6b8" };
+  return { env, footY: H * 0.855, bgColor: "#fce7b2", topBg: "#6ec6ff", botBg: "#e7d6b8" };
 }
 
 /**
@@ -195,16 +201,353 @@ const PlasticStool: React.FC<{ x: number; y: number; color: string; w?: number; 
   </g>
 );
 
-export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: number; camX: number }> = ({
+export const UrbanBackdropLayer: React.FC<{
+  scene: SceneSpec;
+  W: number;
+  H: number;
+  camX: number;
+  stageSlide?: string;
+}> = ({
   scene,
   W,
   H,
   camX,
+  stageSlide,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const env = scene.environment || "vn_sidewalk_trada";
+
+  if (env === "vn_shark_stage") {
+    const activeSlide = stageSlide || scene.stage_slide || "magic_32_962";
+    const beamSway1 = Math.sin(t * 0.85) * 9;
+    const beamSway2 = Math.cos(t * 0.72) * 8;
+    const chartGrow = Math.min(1, Math.max(0.2, (frame % Math.max(90, fps * 4)) / Math.max(24, fps * 0.9) + 0.35));
+    const displayGrow = activeSlide === "magic_32_962" ? Math.min(1, chartGrow) : 1;
+    const spinDeg = (t * 220) % 360;
+    const pulse = 0.82 + Math.sin(t * 6.5) * 0.18;
+    const bar962H = 246 * displayGrow;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="sharkWallBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#091022" />
+            <stop offset="52%" stopColor="#122142" />
+            <stop offset="100%" stopColor="#0c152b" />
+          </linearGradient>
+          <linearGradient id="spotGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffe18d" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#ffe18d" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="spotCyan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#64dfdf" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#64dfdf" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="stagePool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffd166" stopOpacity="0.42" />
+            <stop offset="65%" stopColor="#4cc9f0" stopOpacity="0.10" />
+            <stop offset="100%" stopColor="#0c1428" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="goldBarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffe169" />
+            <stop offset="48%" stopColor="#06d6a0" />
+            <stop offset="100%" stopColor="#00a878" />
+          </linearGradient>
+        </defs>
+
+        {/* Full-height Deep Auditorium Backdrop (extends edge-to-edge on 9:16!) */}
+        <rect x={-400} y={-450} width={W + 800} height={2100} fill="url(#sharkWallBg)" />
+
+        {/* Subtle Acoustic Wall Panels */}
+        {[460, 620, 780, 940, 1100, 1260, 1420].map((px) => (
+          <line key={px} x1={px} y1={-400} x2={px} y2={780} stroke="#1d325c" strokeWidth={2} opacity={0.55} />
+        ))}
+
+        {/* Flanking Stage Velvet Curtains */}
+        <path d="M 380 -450 L 520 -450 L 495 810 L 380 810 Z" fill="#0d1730" stroke="#080e1f" strokeWidth={4} />
+        <path d="M 1400 -450 L 1540 -450 L 1540 810 L 1425 810 Z" fill="#0d1730" stroke="#080e1f" strokeWidth={4} />
+        {[415, 455, 488, 1435, 1475, 1510].map((cx) => (
+          <line key={cx} x1={cx} y1={-420} x2={cx} y2={805} stroke="#192a52" strokeWidth={3} opacity={0.7} />
+        ))}
+
+        {/* Overhead Steel Lighting Truss */}
+        <g transform="translate(0, 6)">
+          <rect x={360} y={-28} width={1200} height={18} rx={4} fill="#1b263b" stroke="#0a0f1c" strokeWidth={3.5} />
+          <rect x={360} y={8} width={1200} height={12} rx={3} fill="#1b263b" stroke="#0a0f1c" strokeWidth={3} />
+          {Array.from({ length: 18 }).map((_, i) => (
+            <line key={i} x1={400 + i * 64} y1={-16} x2={432 + i * 64} y2={12} stroke="#334155" strokeWidth={3} />
+          ))}
+        </g>
+
+        {/* Sweeping Volumetric Stage Spotlights */}
+        <g pointerEvents="none">
+          <g transform={`translate(560, 18) rotate(${-14 + beamSway1})`}>
+            <polygon points="-24,0 24,0 210,980 -180,980" fill="url(#spotGold)" />
+          </g>
+          <g transform={`translate(1360, 18) rotate(${14 - beamSway1})`}>
+            <polygon points="-24,0 24,0 180,980 -210,980" fill="url(#spotGold)" />
+          </g>
+          <g transform={`translate(760, 18) rotate(${-6 + beamSway2})`}>
+            <polygon points="-18,0 18,0 150,940 -140,940" fill="url(#spotCyan)" />
+          </g>
+          <g transform={`translate(1160, 18) rotate(${6 - beamSway2})`}>
+            <polygon points="-18,0 18,0 140,940 -150,940" fill="url(#spotCyan)" />
+          </g>
+        </g>
+
+        {/* Truss Lamp Housings */}
+        {[560, 760, 960, 1160, 1360].map((lx, idx) => (
+          <g key={lx} transform={`translate(${lx}, 24)`}>
+            <rect x={-18} y={-8} width={36} height={24} rx={5} fill="#0f172a" stroke="#475569" strokeWidth={2.8} />
+            <ellipse cx={0} cy={16} rx={13} ry={5} fill={idx % 2 === 0 ? "#ffe18d" : "#64dfdf"} />
+          </g>
+        ))}
+
+        {/* Curved Illuminated Stage Deck extending seamlessly to bottom */}
+        <path d="M -400 760 Q 960 695 2320 760 L 2320 1650 L -400 1650 Z" fill="#17233f" stroke="#2c3e66" strokeWidth={4} />
+        <path d="M 420 965 Q 960 1005 1500 965" fill="none" stroke="#ffd166" strokeWidth={4} opacity={0.48} />
+        <ellipse cx={960} cy={900} rx={360} ry={66} fill="url(#stagePool)" />
+        {/* Dark foreground auditorium pit floor beneath stage */}
+        <rect x={-400} y={1020} width={W + 800} height={660} fill="#0a0f1f" />
+        <line x1={-400} y1={1020} x2={W + 400} y2={1020} stroke="#334a78" strokeWidth={4} opacity={0.5} />
+
+        {/* Giant Gold-Bezel LED Presentation Screen raised cleanly ABOVE Cá Mập's head (y=75..505)! */}
+        <g transform="translate(510, 75)">
+          {/* Screen Glow */}
+          <rect x={-10} y={-10} width={920} height={450} rx={24} fill="rgba(255, 209, 102, 0.14)" />
+          {/* Outer Metallic Gold Frame */}
+          <rect x={0} y={0} width={900} height={430} rx={18} fill="#0c1528" stroke="#ffd166" strokeWidth={9} />
+          <rect x={14} y={14} width={872} height={402} rx={12} fill="#101d36" stroke="#334a78" strokeWidth={2.5} />
+
+          {/* Subtle grid lines on screen */}
+          {[95, 175, 255, 335].map((gy) => (
+            <line key={gy} x1={48} y1={gy} x2={852} y2={gy} stroke="#1f345e" strokeWidth={2} opacity={0.6} />
+          ))}
+
+          {activeSlide === "intro" && (
+            <g>
+              <text x={450} y={84} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={36} letterSpacing={1.5}>
+                BÀI HỌC KHỞI NGHIỆP 3 PHÚT
+              </text>
+              <rect x={165} y={120} width={570} height={116} rx={20} fill="#192f59" stroke="#06d6a0" strokeWidth={5} />
+              <text x={450} y={194} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={44}>
+                ZERO ➔ NGHÌN TỶ
+              </text>
+              <text x={450} y={310} textAnchor="middle" fill="#72efdd" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={32}>
+                “CHỈ CẦN MỘT CÚ GÕ BÀN PHÍM!”
+              </text>
+              <circle cx={108} cy={178} r={22} fill="#ffd166" opacity={pulse} />
+              <circle cx={792} cy={178} r={22} fill="#ffd166" opacity={pulse} />
+            </g>
+          )}
+
+          {activeSlide === "ecosystem" && (
+            <g>
+              <text x={450} y={76} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={38} letterSpacing={1.5}>
+                HỆ SINH THÁI GIÁO DỤC
+              </text>
+              {[
+                { x: 58, title: "ANH NGỮ", sub: "Thu trước 2 năm", col: "#3a86ff" },
+                { x: 332, title: "MẦM NON", sub: "Sáng loáng phố lớn", col: "#06d6a0" },
+                { x: 606, title: "GÓI ĐẦU TƯ", sub: "Lãi 15% / năm", col: "#ffbe0b" },
+              ].map((card, i) => (
+                <g key={card.title} transform={`translate(${card.x}, 126)`}>
+                  <rect x={0} y={0} width={236} height={198} rx={18} fill="#16294d" stroke={card.col} strokeWidth={5} />
+                  <rect x={28} y={24} width={180} height={48} rx={10} fill={card.col} />
+                  <text x={118} y={58} textAnchor="middle" fill={i === 2 ? "#1e1613" : "#ffffff"} fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={27}>
+                    {card.title}
+                  </text>
+                  <text x={118} y={128} textAnchor="middle" fill="#f1f5f9" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={23}>
+                    {card.sub}
+                  </text>
+                  <circle cx={118} cy={166} r={10} fill={card.col} opacity={pulse} />
+                </g>
+              ))}
+              {/* Connecting golden arrows */}
+              <path d="M 298 225 L 326 225" stroke="#ffd166" strokeWidth={7} strokeLinecap="round" />
+              <polygon points="330,225 316,214 316,236" fill="#ffd166" />
+              <path d="M 572 225 L 600 225" stroke="#ffd166" strokeWidth={7} strokeLinecap="round" />
+              <polygon points="604,225 590,214 590,236" fill="#ffd166" />
+              <rect x={190} y={348} width={520} height={48} rx={24} fill="#e63946" opacity={pulse} />
+              <text x={450} y={381} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={24}>
+                LẤY NGƯỜI SAU ĐẮP LÃI NGƯỜI TRƯỚC?
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "balance_404" && (
+            <g>
+              <rect x={18} y={18} width={864} height={68} rx={8} fill="#e63946" />
+              <text x={450} y={64} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={36} letterSpacing={2}>
+                BẢNG CÂN ĐỐI KẾ TOÁN
+              </text>
+              <text x={450} y={222} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={106} opacity={pulse}>
+                ERROR 404
+              </text>
+              <text x={450} y={294} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={34}>
+                KHÔNG TÌM THẤY DÒNG TIỀN!
+              </text>
+              {/* Spinning Loading Ring */}
+              <g transform={`translate(450, 355) rotate(${spinDeg})`}>
+                <circle cx={0} cy={0} r={26} fill="none" stroke="#334a78" strokeWidth={7} />
+                <path d="M 0 -26 A 26 26 0 0 1 26 0" fill="none" stroke="#ff4d5a" strokeWidth={7} strokeLinecap="round" />
+              </g>
+            </g>
+          )}
+
+          {activeSlide !== "intro" && activeSlide !== "ecosystem" && activeSlide !== "balance_404" && (
+            <g>
+              <text x={450} y={70} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={34} letterSpacing={1}>
+                BÀI HỌC KHỞI NGHIỆP <tspan fill="#ffd166">3 PHÚT</tspan>
+              </text>
+              {/* Axes */}
+              <line x1={96} y1={374} x2={804} y2={374} stroke="#94a3b8" strokeWidth={4} strokeLinecap="round" />
+              <line x1={96} y1={108} x2={96} y2={374} stroke="#94a3b8" strokeWidth={4} strokeLinecap="round" />
+
+              {/* Left Small Blue Bar: 32 TỶ */}
+              <rect x={156} y={322} width={150} height={52} rx={8} fill="#3a86ff" stroke="#1e1613" strokeWidth={4} />
+              <text x={231} y={300} textAnchor="middle" fill="#e2e8f0" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={34}>
+                32 TỶ
+              </text>
+
+              {/* Right Tall Glowing Bar: 962 TỶ (never collides with header!) */}
+              <rect x={575} y={374 - Math.min(204, bar962H * 0.83)} width={170} height={Math.min(204, bar962H * 0.83)} rx={10} fill="url(#goldBarGrad)" stroke="#1e1613" strokeWidth={4} />
+              <text x={660} y={374 - Math.min(204, bar962H * 0.83) - 18} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={40}>
+                962 TỶ
+              </text>
+
+              {/* Sweeping Golden Upward Arrow */}
+              <polyline points="260,256 385,204 426,232 548,162" fill="none" stroke="#ffd166" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+              <polygon points="568,148 520,152 550,192" fill="#ffd166" />
+
+              {/* Pulsing x30 Multiplier Badge */}
+              <g transform={`translate(435, 314) scale(${0.95 + pulse * 0.06})`}>
+                <rect x={-94} y={-26} width={188} height={48} rx={24} fill="#e63946" stroke="#fff3b0" strokeWidth={3.5} />
+                <text x={0} y={7} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={25}>
+                  x30 LẦN!
+                </text>
+              </g>
+            </g>
+          )}
+        </g>
+      </g>
+    );
+  }
+
+  if (env === "vn_apax_center_closed") {
+    const cloudDrift = ((t * 14) % 1200) - 200;
+    const signFlicker = Math.sin(t * 11) > -0.78 ? 1 : 0.72;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#355070" />
+            <stop offset="48%" stopColor="#847996" />
+            <stop offset="100%" stopColor="#f2b880" />
+          </linearGradient>
+          <radialGradient id="duskLamp" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffe18d" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#ffe18d" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Warm Dusk Sky extending full 9:16 height */}
+        <rect x={-400} y={-450} width={W + 800} height={1300} fill="url(#duskSky)" />
+
+        {/* Soft Drifting Dusk Clouds */}
+        <g transform={`translate(${cloudDrift}, 0)`} opacity={0.35} fill="#fce4d6">
+          <ellipse cx={680} cy={-30} rx={110} ry={34} />
+          <ellipse cx={745} cy={-44} rx={72} ry={28} />
+          <ellipse cx={1160} cy={35} rx={130} ry={36} />
+          <ellipse cx={1230} cy={18} rx={84} ry={28} />
+        </g>
+
+        {/* Flanking Dusk Streetlamp */}
+        <g transform="translate(505, 85)">
+          <circle cx={68} cy={18} r={160} fill="url(#duskLamp)" />
+          <rect x={-8} y={0} width={16} height={700} fill="#3d405b" stroke={INK} strokeWidth={3.5} />
+          <path d="M 0 36 Q 36 -8 74 16" fill="none" stroke="#3d405b" strokeWidth={10} strokeLinecap="round" />
+          <ellipse cx={70} cy={22} rx={18} ry={8} fill="#fff3b0" stroke={INK} strokeWidth={3} />
+        </g>
+
+        {/* Modern Center Building Facade (x=540..1380) */}
+        <rect x={540} y={130} width={840} height={640} fill="#d8dbe2" stroke={INK} strokeWidth={5} />
+        {/* Rooftop trim */}
+        <rect x={520} y={108} width={880} height={28} rx={6} fill="#1b263b" stroke={INK} strokeWidth={4.5} />
+        {/* Side Columns */}
+        <rect x={540} y={295} width={64} height={475} fill="#b8c0cc" stroke={INK} strokeWidth={4} />
+        <rect x={1316} y={295} width={64} height={475} fill="#b8c0cc" stroke={INK} strokeWidth={4} />
+
+        {/* Fascia Signboard: ANH NGỮ CÁ MẬP */}
+        <g transform="translate(520, 148)" opacity={signFlicker}>
+          <rect x={0} y={0} width={880} height={152} rx={12} fill="#102542" stroke="#ffd166" strokeWidth={7} />
+          {/* Stylized shark fin badge on left */}
+          <path d="M 60 112 C 74 68 98 34 128 24 C 118 62 128 96 144 112 Z" fill="#4cc9f0" stroke="#ffffff" strokeWidth={3.5} strokeLinejoin="round" />
+          <text x={492} y={78} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={54} letterSpacing={2}>
+            ANH NGỮ CÁ MẬP
+          </text>
+          <text x={492} y={120} textAnchor="middle" fill="#cbd5e1" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={22} letterSpacing={2.5}>
+            HỆ SINH THÁI GIÁO DỤC QUỐC TẾ
+          </text>
+        </g>
+
+        {/* Heavy Corrugated Metal Roller Shutter PULLED COMPLETELY SHUT */}
+        <g transform="translate(604, 304)">
+          <rect x={0} y={0} width={712} height={466} fill="#8d99ae" stroke={INK} strokeWidth={5} />
+          {Array.from({ length: 14 }).map((_, i) => (
+            <g key={i}>
+              <line x1={0} y1={32 + i * 32} x2={712} y2={32 + i * 32} stroke="#5c677d" strokeWidth={4} />
+              <line x1={0} y1={36 + i * 32} x2={712} y2={36 + i * 32} stroke="#b8c1d1" strokeWidth={1.8} opacity={0.65} />
+            </g>
+          ))}
+          {/* Shutter Lock Handle & Chunky Brass Padlock at bottom center */}
+          <rect x={324} y={404} width={64} height={42} rx={6} fill="#495057" stroke={INK} strokeWidth={3.5} />
+          <path d="M 342 428 L 342 414 A 14 14 0 0 1 370 414 L 370 428" fill="none" stroke="#ced4da" strokeWidth={6} />
+          <rect x={334} y={426} width={44} height={36} rx={7} fill="#f4b942" stroke={INK} strokeWidth={3.8} />
+          <circle cx={356} cy={444} r={5} fill={INK} />
+
+          {/* Crookedly Taped White Closure Notice Paper */}
+          <g transform="translate(356, 108) rotate(-3)">
+            <rect x={-196} y={-82} width={392} height={164} rx={6} fill="#fffdf7" stroke={INK} strokeWidth={4} />
+            {/* Yellow Masking Tape corners */}
+            <rect x={-188} y={-96} width={68} height={24} rx={3} fill="#ffe599" opacity={0.9} transform="rotate(-16 -154 -84)" stroke={INK} strokeWidth={2} />
+            <rect x={120} y={-96} width={68} height={24} rx={3} fill="#ffe599" opacity={0.9} transform="rotate(14 154 -84)" stroke={INK} strokeWidth={2} />
+            <rect x={-174} y={-60} width={348} height={42} rx={6} fill="#e63946" />
+            <text x={0} y={-30} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28} letterSpacing={2}>
+              THÔNG BÁO
+            </text>
+            <text x={0} y={18} textAnchor="middle" fill="#1e1613" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={26}>
+              TẠM NGỪNG HOẠT ĐỘNG
+            </text>
+            <text x={0} y={56} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={22}>
+              ĐỂ “TÁI CẤU TRÚC”
+            </text>
+          </g>
+        </g>
+
+        {/* Tiled Dusk Sidewalk extending full height to bottom */}
+        <rect x={-400} y={766} width={W + 800} height={890} fill="#9e9892" stroke={INK} strokeWidth={4.5} />
+        {[830, 915, 1015, 1135, 1275].map((ty) => (
+          <line key={ty} x1={-350} y1={ty} x2={W + 350} y2={ty} stroke="#7f7a74" strokeWidth={3} />
+        ))}
+        {[520, 740, 960, 1180, 1400].map((tx) => (
+          <line key={tx} x1={tx} y1={766} x2={tx + (tx - 960) * 0.25} y2={1600} stroke="#7f7a74" strokeWidth={2.8} opacity={0.75} />
+        ))}
+        {/* Scattered fallen English flyers on pavement */}
+        <rect x={630} y={962} width={52} height={32} rx={3} fill="#fff3c4" stroke={INK} strokeWidth={2.5} transform="rotate(14 656 978)" />
+        <rect x={1225} y={982} width={48} height={30} rx={3} fill="#caf0f8" stroke={INK} strokeWidth={2.5} transform="rotate(-18 1249 997)" />
+
+        {/* Parked Scooters tucked cleanly on outer curb clear of 3 actors */}
+        <g transform="translate(495, 760) scale(0.72)">
+          <ChibiScooter x={0} y={0} color="#00b14f" />
+        </g>
+        <g transform="translate(1425, 760) scale(0.72)">
+          <ChibiScooter x={0} y={0} color="#00c4b4" flip />
+        </g>
+      </g>
+    );
+  }
 
   if (env === "vn_ngatu_chieu") {
     const countdown = Math.max(12, 29 - Math.floor(t));
@@ -397,8 +740,8 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
           <text x={0} y={-40} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={74}>
             {scene.title_main || "CUỐC XE 0 ĐỒNG"}
           </text>
-          <rect x={-320} y={24} width={640} height={68} rx={14} fill="#ffd166" stroke="#1e1613" strokeWidth={5} />
-          <text x={0} y={70} textAnchor="middle" fill="#1e1613" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={38}>
+          <rect x={-350} y={24} width={700} height={68} rx={14} fill="#ffd166" stroke="#1e1613" strokeWidth={5} />
+          <text x={0} y={69} textAnchor="middle" fill="#1e1613" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={32}>
             {scene.title_sub || "◀ 18 TIẾNG TRƯỚC..."}
           </text>
         </g>
@@ -540,69 +883,91 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
 
   if (env === "vn_sidewalk_trada") {
     const leafSway = Math.sin(t * 1.8) * 6;
-    const distantBikeX = ((t * 150) % (W + 420)) - 220;
+    const cloudDrift = ((t * 16) % 1400) - 200;
+    const distantBikeX = ((t * 145) % (W + 460)) - 230;
+    const megaphonePulse = Math.sin(t * 5) > 0.25 ? 0.55 : 0.0;
     return (
       <g>
         <defs>
           <linearGradient id="vnSunnySky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6ec6ff" />
-            <stop offset="55%" stopColor="#ffe5a3" />
+            <stop offset="0%" stopColor="#58b9ff" />
+            <stop offset="48%" stopColor="#bfe6ff" />
+            <stop offset="82%" stopColor="#ffe8b3" />
             <stop offset="100%" stopColor="#ffd180" />
           </linearGradient>
           <linearGradient id="vnSunRay" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#fff8d6" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#fff8d6" stopOpacity="0.42" />
             <stop offset="100%" stopColor="#ffd166" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* Warm Sunny Afternoon Sky */}
-        <rect x={-200} y={-120} width={W + 400} height={H + 240} fill="url(#vnSunnySky)" />
+        {/* Full-Height Sunny Vietnamese Afternoon Sky */}
+        <rect x={-400} y={-450} width={W + 800} height={1160} fill="url(#vnSunnySky)" />
 
-        {/* Far Vietnamese Tube Houses (Nhà Ống) Silhouette */}
-        <g transform={`translate(${-camX * 0.12}, 0)`}>
+        {/* Stylized Drifting Fluffy Vector Clouds */}
+        <g transform={`translate(${cloudDrift}, 0)`} fill="#ffffff" opacity={0.82}>
+          <g transform="translate(520, -140)">
+            <ellipse cx={0} cy={0} rx={82} ry={28} />
+            <ellipse cx={-34} cy={-16} rx={44} ry={26} />
+            <ellipse cx={28} cy={-20} rx={52} ry={30} />
+          </g>
+          <g transform="translate(1060, -60)">
+            <ellipse cx={0} cy={0} rx={96} ry={30} />
+            <ellipse cx={-40} cy={-18} rx={48} ry={28} />
+            <ellipse cx={36} cy={-22} rx={56} ry={32} />
+          </g>
+          <g transform="translate(1480, -170)">
+            <ellipse cx={0} cy={0} rx={70} ry={24} />
+            <ellipse cx={16} cy={-14} rx={40} ry={22} />
+          </g>
+        </g>
+
+        {/* Soft Low-Contrast Distant Hanoi Tube Houses (Nhà Ống) */}
+        <g transform={`translate(${-camX * 0.1}, 0)`}>
           {[
-            { x: 1120, y: 210, w: 170, h: 460, c: "#f4d19b" },
-            { x: 1290, y: 140, w: 190, h: 530, c: "#f7e0b5" },
-            { x: 1480, y: 250, w: 160, h: 420, c: "#f0b97a" },
-            { x: 1640, y: 170, w: 220, h: 500, c: "#f8d89e" },
+            { x: 1080, y: 210, w: 165, h: 480, c: "#f1cfa0" },
+            { x: 1245, y: 145, w: 185, h: 545, c: "#f6dfba" },
+            { x: 1430, y: 245, w: 160, h: 445, c: "#ebbc85" },
           ].map((b, i) => (
             <g key={i}>
-              <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={b.c} stroke="#b68754" strokeWidth={3} />
-              <rect x={b.x + 28} y={b.y + 48} width={44} height={64} rx={4} fill="#5c8a72" opacity={0.7} />
-              <rect x={b.x + 96} y={b.y + 48} width={44} height={64} rx={4} fill="#5c8a72" opacity={0.7} />
-              <rect x={b.x + 28} y={b.y + 150} width={112} height={46} rx={4} fill="#e76f51" opacity={0.45} />
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={b.c} stroke="#c89e72" strokeWidth={2.5} />
+              <rect x={b.x + 26} y={b.y + 46} width={42} height={60} rx={4} fill="#88b09a" opacity={0.55} />
+              <rect x={b.x + 92} y={b.y + 46} width={42} height={60} rx={4} fill="#88b09a" opacity={0.55} />
+              <rect x={b.x + 26} y={b.y + 146} width={108} height={42} rx={4} fill="#e89a84" opacity={0.35} />
             </g>
           ))}
         </g>
 
-        {/* Road & Patterned Vietnamese Sidewalk */}
-        <polygon points={`-200,670 ${W + 200},670 ${W + 200},${H + 100} -200,${H + 100}`} fill="#9aa0a6" />
-        {/* Moving distant moped on road */}
-        <g transform={`translate(${distantBikeX}, 675) scale(0.45)`} opacity={0.72}>
+        {/* Asphalt Road & Moving Distant Scooter */}
+        <rect x={-400} y={655} width={W + 800} height={85} fill="#8e97a1" />
+        <g transform={`translate(${distantBikeX}, 675) scale(0.45)`} opacity={0.78}>
           <ChibiScooter x={0} y={0} color="#ef476f" />
         </g>
-        {/* Sidewalk slab with curb */}
-        <polygon points={`-200,720 1560,720 1320,${H + 100} -200,${H + 100}`} fill="#e7d6b8" stroke={INK} strokeWidth={4} />
-        {/* Curb edge */}
-        <polygon points={`1560,720 1595,720 1355,${H + 100} 1320,${H + 100}`} fill="#c9b491" stroke={INK} strokeWidth={3.5} />
-        {/* Sidewalk tile grid lines */}
-        {[780, 860, 950, 1040].map((ty) => (
-          <line key={ty} x1={-150} y1={ty} x2={1460} y2={ty} stroke="#cbb694" strokeWidth={3} />
+
+        {/* Sidewalk slab extending seamlessly down to y=1650 */}
+        <polygon points={`-400,720 ${W + 400},720 ${W + 400},1650 -400,1650`} fill="#e9d8ba" stroke={INK} strokeWidth={4} />
+        {/* Sidewalk Curb Lip */}
+        <line x1={-400} y1={720} x2={W + 400} y2={720} stroke="#bfaa86" strokeWidth={12} />
+        <line x1={-400} y1={720} x2={W + 400} y2={720} stroke={INK} strokeWidth={3.5} />
+        {/* Sidewalk Tile Grid */}
+        {[785, 865, 955, 1060, 1185, 1330].map((ty) => (
+          <line key={ty} x1={-350} y1={ty} x2={W + 350} y2={ty} stroke="#ccb694" strokeWidth={2.8} />
         ))}
-        {[80, 260, 440, 620, 800, 980, 1160, 1340].map((tx) => (
-          <line key={tx} x1={tx} y1={720} x2={tx - 160} y2={H + 60} stroke="#cbb694" strokeWidth={2.8} />
+        {[240, 440, 640, 840, 1040, 1240, 1440, 1640].map((tx) => (
+          <line key={tx} x1={tx} y1={720} x2={tx + (tx - 960) * 0.28} y2={1600} stroke="#ccb694" strokeWidth={2.5} opacity={0.8} />
         ))}
 
         {/* Iconic Weathered Ochre Yellow Colonial Vietnamese Wall */}
-        <g transform={`translate(${-camX * 0.25}, 0)`}>
-          <rect x={160} y={90} width={1040} height={630} fill="#f2c96b" stroke={INK} strokeWidth={5} />
+        <g transform={`translate(${-camX * 0.22}, 0)`}>
+          <rect x={280} y={70} width={880} height={650} fill="#f2c96b" stroke={INK} strokeWidth={5} />
           {/* Plaster wear patches */}
-          <path d="M 210 540 Q 250 510 295 548 Q 275 588 220 578 Z" fill="#d9a84e" opacity={0.55} />
-          <path d="M 1020 390 Q 1080 370 1120 420 Q 1070 445 1015 430 Z" fill="#d9a84e" opacity={0.55} />
-          {/* Roof cornice & upstairs green railing */}
-          <rect x={140} y={76} width={1080} height={28} rx={6} fill="#c48a3a" stroke={INK} strokeWidth={4.5} />
-          {/* Classic Vietnamese Green Louvered Window (Cửa chớp xanh) */}
-          <g transform="translate(360, 210)">
+          <path d="M 330 560 Q 370 530 415 568 Q 395 608 340 598 Z" fill="#d9a84e" opacity={0.55} />
+          <path d="M 1010 420 Q 1060 398 1098 448 Q 1052 472 1002 456 Z" fill="#d9a84e" opacity={0.52} />
+          {/* Roof cornice & subtle top awning */}
+          <rect x={262} y={56} width={916} height={28} rx={6} fill="#c48a3a" stroke={INK} strokeWidth={4.5} />
+
+          {/* Classic Vietnamese Green Louvered Window + Terracotta Flower Box */}
+          <g transform="translate(555, 220)">
             <rect x={0} y={0} width={170} height={210} fill="#365c47" stroke={INK} strokeWidth={4.5} />
             <rect x={14} y={14} width={64} height={182} fill="#4b8564" stroke={INK} strokeWidth={3.5} />
             <rect x={92} y={14} width={64} height={182} fill="#4b8564" stroke={INK} strokeWidth={3.5} />
@@ -613,74 +978,117 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
               </g>
             ))}
             <rect x={-14} y={-20} width={198} height={22} rx={4} fill="#d9a84e" stroke={INK} strokeWidth={4} />
+            {/* Small terracotta flower box on sill */}
+            <rect x={18} y={208} width={134} height={26} rx={5} fill="#c96a4a" stroke={INK} strokeWidth={3.5} />
+            <circle cx={48} cy={204} r={14} fill="#4caf50" stroke={INK} strokeWidth={2.5} />
+            <circle cx={85} cy={198} r={16} fill="#66bb6a" stroke={INK} strokeWidth={2.5} />
+            <circle cx={122} cy={204} r={14} fill="#4caf50" stroke={INK} strokeWidth={2.5} />
+            <circle cx={58} cy={198} r={5} fill="#ffd166" />
+            <circle cx={102} cy={194} r={5} fill="#ef476f" />
           </g>
 
-          {/* Bold Red & Cream "TRÀ ĐÁ" Signboard */}
-          <g transform="translate(690, 200)">
-            {/* Striped awning above */}
-            <polygon points="-40,-10 380,-10 410,56 -70,56" fill="#00a896" stroke={INK} strokeWidth={4.5} />
-            {[-20, 60, 140, 220, 300].map((ax) => (
-              <polygon key={ax} points={`${ax},-10 ${ax + 40},-10 ${ax + 52},56 ${ax + 12},56`} fill="#f4f8f7" opacity={0.85} />
+          {/* Striped Awning + Bold Red & Cream "TRÀ ĐÁ" Signboard */}
+          <g transform="translate(805, 195)">
+            <polygon points="-24,-10 326,-10 348,54 -48,54" fill="#00a896" stroke={INK} strokeWidth={4.5} />
+            {[-6, 68, 142, 216, 286].map((ax) => (
+              <polygon key={ax} points={`${ax},-10 ${ax + 34},-10 ${ax + 44},54 ${ax + 10},54`} fill="#f4f8f7" opacity={0.86} />
             ))}
-            <rect x={12} y={70} width={316} height={116} rx={12} fill="#fff4d2" stroke="#c1121f" strokeWidth={7} />
+            <rect x={0} y={76} width={300} height={106} rx={12} fill="#fff4d2" stroke="#c1121f" strokeWidth={7} />
             <text
-              x={170}
-              y={148}
+              x={150}
+              y={149}
               textAnchor="middle"
               fill="#c1121f"
               fontFamily='"Segoe UI", "Arial", sans-serif'
               fontWeight={900}
-              fontSize={72}
-              letterSpacing={4}
+              fontSize={58}
+              letterSpacing={2}
             >
               TRÀ ĐÁ
             </text>
           </g>
 
-          {/* Parked Emerald Green & Cyan-Teal Chibi Scooters */}
-          <ChibiScooter x={1090} y={670} color="#00b14f" />
-          <ChibiScooter x={1275} y={690} color="#00c4b4" />
-
-          {/* Concrete Utility Pole + Flyers + Tangled Vietnamese Overhead Power Lines */}
-          <g transform="translate(1390, 60)">
-            <rect x={-22} y={0} width={44} height={680} fill="#b8b5ad" stroke={INK} strokeWidth={4.5} />
-            <rect x={-48} y={60} width={96} height={16} rx={4} fill="#8d8b84" stroke={INK} strokeWidth={3.5} />
-            {/* Street Flyers: Khoan cắt bê tông / Vay nhanh */}
-            <rect x={-20} y={360} width={40} height={54} fill="#ffe156" stroke={INK} strokeWidth={2.5} />
-            <rect x={-16} y={368} width={32} height={8} fill="#e63946" />
-            <rect x={-20} y={430} width={40} height={46} fill="#ffffff" stroke={INK} strokeWidth={2.5} />
-            <rect x={-14} y={442} width={28} height={6} fill="#1d3557" />
-            <rect x={-14} y={454} width={22} height={6} fill="#e63946" />
+          {/* Parked Emerald & Cyan Chibi Scooters behind sidewalk line */}
+          <g transform="translate(1070, 668) scale(0.86)">
+            <ChibiScooter x={0} y={0} color="#00b14f" />
           </g>
-          {/* Tangled Power Wires */}
-          <g fill="none" stroke={INK} strokeWidth={3.5} opacity={0.88}>
-            <path d="M -100 60 Q 650 180 1390 120 Q 1680 165 2050 90" />
-            <path d="M -100 95 Q 690 230 1390 138 Q 1690 210 2050 135" />
-            <path d="M -100 125 Q 720 195 1390 156 Q 1700 185 2050 165" />
-            <circle cx={1378} cy={175} r={22} strokeWidth={3} />
-            <circle cx={1382} cy={178} r={16} strokeWidth={2.5} />
+          <g transform="translate(1228, 678) scale(0.86)">
+            <ChibiScooter x={0} y={0} color="#00c4b4" />
+          </g>
+
+          {/* Concrete Utility Pole at x=1285 (cleanly INSIDE 9:16 safe corridor!) + Iconic Dual Loa Phường */}
+          <g transform="translate(1285, 50)">
+            <rect x={-20} y={0} width={40} height={685} fill="#b8b5ad" stroke={INK} strokeWidth={4.5} />
+            <rect x={-44} y={62} width={88} height={14} rx={4} fill="#8d8b84" stroke={INK} strokeWidth={3.5} />
+            {/* Iconic Dual Vietnamese Megaphone Loa Phường */}
+            <g transform="translate(0, 128)">
+              <polygon points="-14,-8 -52,-30 -52,22 -14,6" fill="#e9ecef" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+              <ellipse cx={-52} cy={-4} rx={8} ry={26} fill="#ced4da" stroke={INK} strokeWidth={3} />
+              <polygon points="14,-8 52,-30 52,22 14,6" fill="#e9ecef" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+              <ellipse cx={52} cy={-4} rx={8} ry={26} fill="#ced4da" stroke={INK} strokeWidth={3} />
+              {/* Subtle pulsing sound arc */}
+              <path d="M 66 -18 Q 80 -4 66 10" fill="none" stroke="#ff6b35" strokeWidth={3.5} strokeLinecap="round" opacity={megaphonePulse} />
+              <path d="M -66 -18 Q -80 -4 -66 10" fill="none" stroke="#ff6b35" strokeWidth={3.5} strokeLinecap="round" opacity={megaphonePulse} />
+            </g>
+            {/* Electric meter box */}
+            <rect x={-26} y={248} width={52} height={64} rx={6} fill="#ced4da" stroke={INK} strokeWidth={3.5} />
+            <rect x={-14} y={260} width={28} height={20} rx={3} fill="#495057" />
+            {/* Street Flyers */}
+            <rect x={-18} y={370} width={36} height={48} fill="#ffe156" stroke={INK} strokeWidth={2.5} />
+            <rect x={-14} y={378} width={28} height={7} fill="#e63946" />
+            <rect x={-18} y={432} width={36} height={44} fill="#ffffff" stroke={INK} strokeWidth={2.5} />
+            <rect x={-12} y={444} width={24} height={6} fill="#1d3557" />
+          </g>
+          {/* Gracefully Drooping Overhead Power Lines */}
+          <g fill="none" stroke={INK} strokeWidth={3.2} opacity={0.86}>
+            <path d="M 220 45 Q 760 155 1285 112 Q 1580 148 1960 80" />
+            <path d="M 220 82 Q 790 198 1285 130 Q 1590 185 1960 120" />
+            <path d="M 220 118 Q 810 175 1285 148 Q 1600 170 1960 152" />
+            <circle cx={1276} cy={176} r={19} strokeWidth={2.8} />
+            <circle cx={1280} cy={178} r={13} strokeWidth={2.4} />
           </g>
         </g>
 
-        {/* Left Banyan Tree Trunk & Swaying Canopy */}
-        <g transform={`translate(${-camX * 0.32}, 0)`}>
+        {/* Lush Left Banyan Tree Trunk & Multi-Tone Swaying Canopy */}
+        <g transform={`translate(${-camX * 0.28}, 0)`}>
           <path
-            d="M -60 760 C -20 560 0 360 -20 160 L 145 140 C 125 360 150 560 225 760 Z"
+            d="M 380 730 C 415 560 420 350 405 110 L 535 90 C 520 340 538 560 595 730 Z"
             fill="#8c5a32"
             stroke={INK}
             strokeWidth={5}
           />
-          <path d="M 35 280 Q 45 480 28 690" fill="none" stroke="#633c1e" strokeWidth={5} strokeLinecap="round" />
+          <path d="M 455 240 Q 465 450 448 670" fill="none" stroke="#633c1e" strokeWidth={4.5} strokeLinecap="round" />
           <g transform={`translate(${leafSway}, 0)`}>
-            <circle cx={30} cy={60} r={185} fill="#4caf50" stroke={INK} strokeWidth={5} />
-            <circle cx={210} cy={20} r={145} fill="#66bb6a" stroke={INK} strokeWidth={5} />
-            <circle cx={360} cy={-20} r={115} fill="#81c784" stroke={INK} strokeWidth={5} />
-            <circle cx={140} cy={120} r={96} fill="#388e3c" stroke={INK} strokeWidth={4.5} />
+            <circle cx={435} cy={35} r={168} fill="#388e3c" stroke={INK} strokeWidth={5} />
+            <circle cx={600} cy={-10} r={138} fill="#4caf50" stroke={INK} strokeWidth={5} />
+            <circle cx={730} cy={-55} r={108} fill="#66bb6a" stroke={INK} strokeWidth={5} />
+            <circle cx={520} cy={100} r={96} fill="#66bb6a" stroke={INK} strokeWidth={4.5} />
           </g>
         </g>
 
-        {/* Warm Sunbeams (seated actors carry their own locked stools so they never drift!) */}
-        <polygon points="1050,-60 1580,-60 920,980 420,980" fill="url(#vnSunRay)" pointerEvents="none" />
+        {/* 4 Gently Drifting Golden Banyan Leaves */}
+        {[0, 1, 2, 3].map((li) => {
+          const lp = ((t * (0.14 + li * 0.03) + li * 0.27) % 1);
+          const lx = 490 + li * 165 + Math.sin(t * 2.4 + li * 2) * 38;
+          const ly = 40 + lp * 760;
+          return (
+            <ellipse
+              key={li}
+              cx={lx}
+              cy={ly}
+              rx={11}
+              ry={5.5}
+              fill={li % 2 === 0 ? "#ffd166" : "#a3d977"}
+              stroke={INK}
+              strokeWidth={1.8}
+              opacity={Math.sin(lp * Math.PI) * 0.9}
+              transform={`rotate(${(t * 70 + li * 60) % 360} ${lx} ${ly})`}
+            />
+          );
+        })}
+
+        {/* Warm Diagonal Afternoon Sunbeam */}
+        <polygon points="1050,-260 1580,-260 920,980 420,980" fill="url(#vnSunRay)" pointerEvents="none" />
       </g>
     );
   }
@@ -1034,6 +1442,58 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
   );
 };
 
+export const UrbanMidgroundLayer: React.FC<{ scene: SceneSpec; W: number; H: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const env = scene.environment || "vn_sidewalk_trada";
+
+  if (env === "vn_sidewalk_trada" && !scene.hide_tea_table) {
+    // Low Blue Sidewalk Plastic Table sitting cleanly on floor y=923 (805 + 118 = 923)
+    // Placed in MIDGROUND so Cô Mai stands naturally BEHIND it while Hùng & Tuấn flank it!
+    const puff = (t * 0.72) % 1;
+    return (
+      <g transform="translate(960, 805)">
+        <PlasticStool x={0} y={0} color="#219ebc" w={184} h={114} />
+        {/* Clear glass iced-tea pitcher with amber tea & ice cubes */}
+        <g transform="translate(-32, -56)">
+          <rect x={-22} y={0} width={44} height={54} rx={7} fill="#f4a236" stroke={INK} strokeWidth={3.6} />
+          <rect x={-20} y={2} width={40} height={14} rx={4} fill="#fffdf5" opacity={0.45} />
+          <path d="M 22 10 Q 38 14 36 32 Q 34 44 22 42" fill="none" stroke={INK} strokeWidth={4} />
+          <rect x={-13} y={12} width={10} height={10} rx={2} fill="#fffdf2" opacity={0.85} transform="rotate(14 -8 17)" />
+          <rect x={3} y={16} width={9} height={9} rx={2} fill="#fffdf2" opacity={0.8} transform="rotate(-12 7 20)" />
+        </g>
+        {/* 2 Small Iced Tea Glasses */}
+        {[-68, 12].map((gx) => (
+          <g key={gx} transform={`translate(${gx}, -26)`}>
+            <polygon points="-10,0 10,0 8,24 -8,24" fill="#f4a236" stroke={INK} strokeWidth={2.8} />
+            <rect x={-5} y={4} width={6} height={6} rx={1.5} fill="#fffdf2" opacity={0.85} />
+          </g>
+        ))}
+        {/* Clear Sunflower Seeds Jar with Red Lid */}
+        <g transform="translate(56, -42)">
+          <rect x={-20} y={6} width={40} height={36} rx={8} fill="#fff6e0" stroke={INK} strokeWidth={3.4} />
+          <rect x={-16} y={16} width={32} height={22} rx={4} fill="#6c584c" opacity={0.82} />
+          <rect x={-22} y={-2} width={44} height={12} rx={4} fill="#e63946" stroke={INK} strokeWidth={3.2} />
+        </g>
+        {/* Traditional Bamboo Water Pipe (Điếu Cày) leaning cleanly against right table leg */}
+        <g transform="translate(96, 56) rotate(-18)">
+          <rect x={-10} y={-64} width={20} height={126} rx={7} fill="#c49552" stroke={INK} strokeWidth={3.8} />
+          <line x1={-10} y1={-20} x2={10} y2={-20} stroke="#8f6630" strokeWidth={4} />
+          <line x1={-10} y1={24} x2={10} y2={24} stroke="#8f6630" strokeWidth={4} />
+          <path d="M 9 32 L 32 16 L 38 22 L 11 42 Z" fill="#a87a3d" stroke={INK} strokeWidth={3.4} />
+          <g opacity={Math.sin(puff * Math.PI) * 0.62}>
+            <circle cx={40 + puff * 14} cy={4 - puff * 26} r={6.5 + puff * 5.5} fill="#ffffff" />
+            <circle cx={48 + puff * 20} cy={-8 - puff * 34} r={4.5 + puff * 4.5} fill="#ffffff" />
+          </g>
+        </g>
+      </g>
+    );
+  }
+
+  return null;
+};
+
 export const UrbanForegroundLayer: React.FC<{ scene: SceneSpec; W: number; H: number }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -1049,41 +1509,40 @@ export const UrbanForegroundLayer: React.FC<{ scene: SceneSpec; W: number; H: nu
     return <HeroMotorbikeFront x={965} y={815 + bounce} color="#00b14f" />;
   }
 
-  if (env === "vn_sidewalk_trada" && !scene.hide_tea_table) {
-    // Low Blue Sidewalk Plastic Table + Iced Tea + Sunflower Seeds + Bamboo Điếu Cày placed cleanly at center x=960
-    const puff = (t * 0.7) % 1;
+  if (env === "vn_shark_stage") {
+    // Foreground dark auditorium audience silhouettes holding glowing phones (safely below Cá Mập's feet!)
+    const phoneGlow = 0.78 + Math.sin(t * 4.5) * 0.22;
+    const heads = [470, 565, 650, 745, 845, 960, 1065, 1165, 1265, 1365, 1455];
+    const phoneHolders = new Set([1, 3, 6, 8, 9]);
     return (
-      <g transform="translate(960, 795)">
-        <PlasticStool x={0} y={0} color="#219ebc" w={150} h={108} />
-        {/* Iced tea pitcher */}
-        <g transform="translate(22, -52)">
-          <rect x={-22} y={0} width={44} height={52} rx={6} fill="#e89a25" stroke={INK} strokeWidth={3.8} />
-          <path d="M 22 10 Q 38 14 36 32 Q 34 44 22 42" fill="none" stroke={INK} strokeWidth={4} />
-          <rect x={-14} y={8} width={10} height={10} rx={2} fill="#fff7d6" opacity={0.8} />
-        </g>
-        {/* Sunflower seeds red tray */}
-        <g transform="translate(-38, -20)">
-          <polygon points="-30,0 30,0 24,18 -24,18" fill="#e63946" stroke={INK} strokeWidth={3.5} />
-          <ellipse cx={0} cy={0} rx={24} ry={7} fill="#3d352e" />
-        </g>
-        {/* Traditional Bamboo Water Pipe (Điếu Cày) leaning neatly against table! */}
-        <g transform="translate(76, 56) rotate(-18)">
-          <rect x={-11} y={-68} width={22} height={134} rx={7} fill="#c49552" stroke={INK} strokeWidth={4} />
-          <line x1={-11} y1={-22} x2={11} y2={-22} stroke="#8f6630" strokeWidth={4.5} />
-          <line x1={-11} y1={24} x2={11} y2={24} stroke="#8f6630" strokeWidth={4.5} />
-          <path d="M 10 34 L 34 18 L 40 24 L 12 44 Z" fill="#a87a3d" stroke={INK} strokeWidth={3.6} />
-          <g opacity={Math.sin(puff * Math.PI) * 0.65}>
-            <circle cx={42 + puff * 14} cy={6 - puff * 26} r={7 + puff * 6} fill="#ffffff" />
-          </g>
-        </g>
+      <g pointerEvents="none">
+        {heads.map((hx, idx) => {
+          const hy = 1138 + (idx % 3) * 18;
+          const bob = Math.sin(t * 2.1 + idx * 1.1) * 3;
+          return (
+            <g key={hx} transform={`translate(${hx}, ${hy + bob})`}>
+              {/* Shoulders */}
+              <ellipse cx={0} cy={56} rx={58} ry={48} fill="#0b132b" />
+              {/* Head */}
+              <circle cx={0} cy={0} r={34} fill="#0f172a" />
+              {/* Raised glowing phone recording the Shark! */}
+              {phoneHolders.has(idx) && (
+                <g transform={`translate(${idx % 2 === 0 ? 34 : -34}, -36) rotate(${idx % 2 === 0 ? 12 : -12})`}>
+                  <rect x={-12} y={-20} width={24} height={40} rx={4} fill="#1e293b" stroke="#090e1c" strokeWidth={2.5} />
+                  <rect x={-9} y={-16} width={18} height={32} rx={2} fill={idx % 3 === 0 ? "#ffe18d" : "#72efdd"} opacity={phoneGlow} />
+                </g>
+              )}
+            </g>
+          );
+        })}
       </g>
     );
   }
 
   if (env === "vn_xuong_lua_ga") {
-    // Foreground Ring-Light & Livestream Phone Tripod placed cleanly on far left (x=545) clear of actors!
+    // Foreground Ring-Light & Livestream Phone Tripod shifted far left clear of actors!
     return (
-      <g transform="translate(545, 620)">
+      <g transform="translate(485, 635) scale(0.84)">
         <line x1={0} y1={95} x2={0} y2={420} stroke="#22252e" strokeWidth={12} />
         <line x1={0} y1={310} x2={-95} y2={440} stroke="#22252e" strokeWidth={10} strokeLinecap="round" />
         <line x1={0} y1={310} x2={95} y2={440} stroke="#22252e" strokeWidth={10} strokeLinecap="round" />

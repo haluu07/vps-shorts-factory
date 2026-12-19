@@ -593,6 +593,116 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
     return errors, warnings
 
 
+URBAN_VALID_ENVS = {
+    "vn_title_card_urban",
+    "vn_sidewalk_trada",
+    "vn_shark_stage",
+    "vn_apax_center_closed",
+    "vn_ngatu_chieu",
+    "vn_cong_dai_hoc",
+    "vn_cafe_hoithao",
+    "vn_street_ride",
+    "vn_sep_k_office",
+    "vn_phong_tro_scam",
+    "vn_xuong_lua_ga",
+    "vn_alley_camdo_night",
+}
+URBAN_VALID_SFX = {
+    "none",
+    "app_ting",
+    "dieu_cay",
+    "dieu_cay_rit",
+    "cash_ting",
+    "record_scratch",
+    "vine_boom",
+    "comic_pop",
+    "motorbike_hum",
+    "comic_crash",
+    "phone_buzz",
+    "siren_far",
+    "impact_twist",
+    "slide_click",
+}
+
+
+def validate_urban_script(cfg: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """Validate UrbanMovie2D ('Tổ Dân Phố Số 9') scripts for actors, SFX, overlaps, and anti-moonwalk."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    cast = cfg.get("cast") or {}
+    characters = cfg.get("characters") or {}
+    scenes = cfg.get("scenes") or []
+    if not scenes:
+        return ["Script has zero scenes."], warnings
+
+    for spk, sdef in cast.items():
+        cid = sdef.get("char_id")
+        if cid and cid not in characters:
+            errors.append(f"Cast '{spk}': references missing character '{cid}'.")
+        voice = (sdef.get("voice") or "").strip()
+        if voice in DISALLOWED_VOICES:
+            errors.append(f"Cast '{spk}': voice '{voice}' is disallowed (no Central Vietnamese voices).")
+
+    for idx, sc in enumerate(scenes, start=1):
+        sid = sc.get("id", idx)
+        env = sc.get("environment", "")
+        if env not in URBAN_VALID_ENVS:
+            errors.append(f"Scene {sid}: unknown urban environment '{env}'.")
+
+        sfx = str(sc.get("sfx") or "none").strip()
+        if sfx and sfx not in URBAN_VALID_SFX:
+            errors.append(f"Scene {sid}: unknown urban sfx '{sfx}'.")
+
+        actors = sc.get("actors") or []
+        present_ids: set[str] = set()
+        front_positions: list[tuple[str, float, float]] = []
+        for a in actors:
+            cid = a.get("char_id", "")
+            if cid not in characters:
+                errors.append(f"Scene {sid}: actor '{cid}' missing from characters map.")
+            present_ids.add(cid)
+
+            act = a.get("action", "idle")
+            if act in ("walk", "run_panic"):
+                xs = a.get("x_start_pct")
+                xe = a.get("x_end_pct")
+                if xs is None or xe is None or abs(float(xe) - float(xs)) <= 0.005:
+                    errors.append(
+                        f"Scene {sid}: actor '{cid}' uses '{act}' without moving (x_start_pct != x_end_pct)."
+                    )
+
+            xp = float(a.get("x_pct", a.get("x_end_pct", 0.5)))
+            fy = float(a.get("foot_y_pct", 0.855))
+            is_back = a.get("depth_layer") == "back" or (a.get("foot_y_pct") is not None and fy < 0.81)
+            if not is_back:
+                front_positions.append((cid, xp, fy))
+
+        for i in range(len(front_positions)):
+            for j in range(i + 1, len(front_positions)):
+                c1, x1, f1 = front_positions[i]
+                c2, x2, f2 = front_positions[j]
+                if abs(f1 - f2) < 0.04 and abs(x1 - x2) < 0.145:
+                    errors.append(
+                        f"Scene {sid}: front actors '{c1}' and '{c2}' too close horizontally (dx={abs(x1-x2):.3f} < 0.145)."
+                    )
+
+        for l_i, ln in enumerate(sc.get("lines") or [], start=1):
+            spk = ln.get("speaker", "")
+            if cast and spk and spk not in cast:
+                errors.append(f"Scene {sid} line {l_i}: speaker '{spk}' missing from cast.")
+            lsfx = str(ln.get("sfx") or "").strip()
+            if lsfx and lsfx not in URBAN_VALID_SFX:
+                errors.append(f"Scene {sid} line {l_i}: unknown urban sfx '{lsfx}'.")
+            for ov_cid in (ln.get("actor_overrides") or {}).keys():
+                if ov_cid not in present_ids:
+                    errors.append(
+                        f"Scene {sid} line {l_i}: actor_overrides references '{ov_cid}' who is not in scene actors."
+                    )
+
+    return errors, warnings
+
+
 def audit_tts_loudness(tts_dir: Path, timeline: list[dict[str, Any]]) -> dict[str, float]:
     """Measure active 20ms-frame speech RMS (dBFS) per speaker across synthesized TTS lines."""
     speaker_samples: dict[str, list[np.ndarray]] = {}

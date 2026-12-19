@@ -614,6 +614,21 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         stereo = np.stack([mono * 0.8, np.roll(mono, 60)], axis=1)
         return (stereo * 0.44).astype(np.float32)
 
+    if name == "slide_click":
+        # Crisp presentation clicker "TÁCH!" + slick upward tonal slide swish
+        n = int(0.35 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        click_hi = 0.72 * np.sin(2.0 * np.pi * 2450.0 * t) * np.exp(-t * 115.0)
+        click_lo = 0.45 * np.sin(2.0 * np.pi * 920.0 * t) * np.exp(-t * 85.0)
+        dt = np.maximum(0.0, t - 0.04)
+        gate = (t >= 0.04).astype(np.float32)
+        f_sw = 420.0 + 980.0 * (1.0 - np.exp(-dt * 12.0))
+        ph_sw = 2.0 * np.pi * np.cumsum(f_sw) / float(sample_rate)
+        swish = 0.24 * np.sin(ph_sw) * np.minimum(1.0, dt / 0.015) * np.exp(-dt * 14.0) * gate
+        mono = click_hi + click_lo + swish
+        stereo = np.stack([mono, np.roll(mono, 12) * 0.94], axis=1)
+        return (stereo * 0.58).astype(np.float32)
+
     if name == "impact_twist":
         # Crisp cinematic cliffhanger bass drop for Open Ending
         n = int(1.4 * sample_rate)

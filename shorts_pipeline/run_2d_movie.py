@@ -25,7 +25,7 @@ from generate_shorts import (
     synthesize_dialogue_scenes,
 )
 from sound_design import SAMPLE_RATE, decode_audio_to_stereo_f32, mix_master_audio
-from validate_2d_movie import audit_tts_loudness, validate_movie_script
+from validate_2d_movie import audit_tts_loudness, validate_movie_script, validate_urban_script
 
 ASPECT_SIZES: dict[str, tuple[int, int]] = {
     "16:9": (1920, 1080),
@@ -65,24 +65,65 @@ def _compute_lipsync_rms_curve(audio_path: Path, frame_count: int, fps: int) -> 
 
 def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> dict[str, Any]:
     fps = int(cfg.get("fps", 24))
+    cast = cfg.get("cast", {})
     timeline_scenes: list[dict[str, Any]] = []
     lipsync_segments: list[dict[str, Any]] = []
     cur = 0
     for sc in cfg["scenes"]:
-        fc = fps * 4
+        raw_lines = sc.get("lines") or []
+        scene_sec = max(4.0, len(raw_lines) * 3.0) if raw_lines else 4.0
+        fc = int(round(fps * scene_sec))
         f_start = cur + 1
         f_end = cur + fc
         cur = f_end
-        actors = sc.get("actors", [])
-        if actors and isinstance(actors, list):
-            first_cid = actors[0].get("char_id")
-            if first_cid:
-                lipsync_segments.append(
-                    {"char_id": first_cid, "frame_start": f_start + 12, "rms_curve": [0.45] * 24}
-                )
+
+        lead_pause = float(sc.get("lead_pause", 0.22))
+        tail_pause = float(sc.get("tail_pause", 0.32))
+        speech_window = max(1.0, scene_sec - lead_pause - tail_pause)
+        line_timings: list[dict[str, Any]] = []
+
+        if raw_lines:
+            per_line = speech_window / float(len(raw_lines))
+            cursor_rel = 0.0
+            for ln in raw_lines:
+                spk = ln.get("speaker", "narrator")
+                spk_cfg = cast.get(spk) or {}
+                cid = spk_cfg.get("char_id") or spk_cfg.get("rig_role")
+                l_dur = max(0.5, per_line - 0.12)
+                lt: dict[str, Any] = {
+                    "speaker": spk,
+                    "text": ln.get("text", ""),
+                    "rel_start": round(cursor_rel, 3),
+                    "dur": round(l_dur, 3),
+                    "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "#ffffff",
+                }
+                for extra_k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert"):
+                    if extra_k in ln:
+                        lt[extra_k] = ln[extra_k]
+                line_timings.append(lt)
+                if cid:
+                    l_f_start = f_start + int(round((lead_pause + cursor_rel) * fps))
+                    l_frames = max(1, int(round(l_dur * fps)))
+                    curve = [round(0.28 + 0.36 * abs(np.sin(i * 0.45)), 3) for i in range(l_frames)]
+                    lipsync_segments.append(
+                        {"char_id": cid, "frame_start": l_f_start, "rms_curve": curve}
+                    )
+                cursor_rel += per_line
+        else:
+            actors = sc.get("actors", [])
+            if actors and isinstance(actors, list):
+                first_cid = actors[0].get("char_id")
+                if first_cid:
+                    lipsync_segments.append(
+                        {"char_id": first_cid, "frame_start": f_start + 12, "rms_curve": [0.45] * 24}
+                    )
+
         timeline_scenes.append(
             {
                 **sc,
+                "line_timings": line_timings,
+                "lead_pause": lead_pause,
+                "tail_pause": tail_pause,
                 "frame_start": f_start,
                 "frame_end": f_end,
                 "start_sec": (f_start - 1) / float(fps),
@@ -132,6 +173,14 @@ def render_2d_movie(
             for e in qa_errors:
                 print(f"[QA ERROR]   {e}", file=sys.stderr)
             raise ValueError(f"QA Linter blocked render with {len(qa_errors)} error(s). Fix script or pass --skip-validate.")
+    elif not skip_validate and remotion_comp == "UrbanMovie2D":
+        qa_errors, qa_warnings = validate_urban_script(cfg)
+        for w in qa_warnings:
+            print(f"[URBAN QA WARNING] {w}")
+        if qa_errors:
+            for e in qa_errors:
+                print(f"[URBAN QA ERROR]   {e}", file=sys.stderr)
+            raise ValueError(f"Urban QA Linter blocked render with {len(qa_errors)} error(s). Fix script or pass --skip-validate.")
 
     root_dir = Path.cwd()
     repo_root = Path(__file__).resolve().parent.parent
