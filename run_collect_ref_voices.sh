@@ -16,6 +16,8 @@ TARGET_MINUTES="${TARGET_MINUTES:-10}"
 TOP_K="${TOP_K:-3}"
 SEPARATE="${SEPARATE:-auto}"
 FAST_EXISTING="${FAST_EXISTING:-0}"
+CLEAN_WORK="${CLEAN_WORK:-0}"
+ALLOW_SEARCH="${ALLOW_SEARCH:-0}"
 SKIP_PIP="${SKIP_PIP:-0}"
 SKIP_TTS_TEST="${SKIP_TTS_TEST:-0}"
 
@@ -47,6 +49,12 @@ fi
 EXTRA_FLAGS=()
 if [ "$FAST_EXISTING" = "1" ]; then
   EXTRA_FLAGS+=(--skip-download)
+fi
+if [ "$CLEAN_WORK" = "1" ]; then
+  EXTRA_FLAGS+=(--clean-work)
+fi
+if [ "$ALLOW_SEARCH" = "1" ]; then
+  EXTRA_FLAGS+=(--allow-search)
 fi
 
 IS_DRY=0

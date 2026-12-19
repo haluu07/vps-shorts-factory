@@ -55,6 +55,7 @@ EXCLUDE_KEYWORDS: list[str] = [
 SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     "domixi": {
         "display_name": "Độ Mixi",
+        "allowed_channels": ["mixigaming", "độ mixi", "do mixi"],
         "urls": [
             "https://www.youtube.com/watch?v=p5pxFbaMxSY",
             "https://www.youtube.com/watch?v=ngmDWcSAL1s",
@@ -68,6 +69,7 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "nhism": {
         "display_name": "Nhism Refund Gaming",
+        "allowed_channels": ["nhism"],
         "urls": [
             "https://www.youtube.com/watch?v=ojfzLah0zfI",
             "https://www.youtube.com/watch?v=VjTib-j3PmA",
@@ -82,19 +84,20 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "rambo": {
         "display_name": "Rambo Refund Gaming",
+        "allowed_channels": ["tui tên bô", "tui ten bo", "rambo", "lâm đình khoa", "lam dinh khoa"],
         "urls": [
             "https://www.youtube.com/watch?v=AOlWcShBLhA",
             "https://www.youtube.com/watch?v=SehOuvXKu_s",
         ],
         "queries": [
+            "TUI TÊN BÔ talkshow",
             "Rambo stream solo tâm sự",
             "Rambo nói chuyện một mình",
-            "Rambo kể chuyện đời thường",
-            "Rambo phỏng vấn",
         ],
     },
     "qnt": {
         "display_name": "QNT Refund Gaming",
+        "allowed_channels": ["qnt"],
         "urls": [
             "https://www.youtube.com/watch?v=SJ93IvO4jo0",
             "https://www.youtube.com/watch?v=eS5xlQYT63c",
@@ -108,6 +111,7 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "snake": {
         "display_name": "Snake Refund Gaming",
+        "allowed_channels": ["snake"],
         "urls": [
             "https://www.youtube.com/watch?v=SMmrhWXY0TQ",
             "https://www.youtube.com/watch?v=vbXx076v1pc",
@@ -120,6 +124,110 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
         ],
     },
 }
+
+DONATE_TTS_PATTERNS: list[str] = [
+    "donate", "đô nết", "đô nát", "playerduo", "wescan", "đã gửi", "cảm ơn bạn đã",
+    "nghìn đồng", "ngàn đồng", "triệu đồng", "vnđ", "vnd",
+    "anh bô ơi", "chú bô ơi", "chào anh bô", "em chào anh bô",
+    "anh độ ơi", "chú độ ơi", "chào anh độ", "em chào anh độ",
+    "anh nhím ơi", "chú nhím ơi", "chào anh nhím",
+    "anh qnt ơi", "chào anh qnt",
+    "đăng ký kênh", "nhấn chuông", "subscribe", "like và share",
+]
+
+
+def _is_donate_or_tts_transcript(text: str | None) -> bool:
+    if not text:
+        return False
+    tl = re.sub(r"\s+", " ", text.lower()).strip()
+    return any(pat in tl for pat in DONATE_TTS_PATTERNS)
+
+
+def _compute_voice_fingerprint(samples: np.ndarray, sr: int) -> np.ndarray:
+    """Pure-NumPy L2-normalized 20-band log-magnitude spectral envelope + log spectral centroid."""
+    n_fft = 1024
+    hop = 512
+    n_bands = 20
+    if len(samples) < n_fft:
+        return np.zeros(n_bands + 1, dtype=np.float32)
+
+    window = np.hanning(n_fft).astype(np.float32)
+    freqs = np.fft.rfftfreq(n_fft, d=1.0 / float(sr))
+    edges = np.geomspace(100.0, min(6500.0, sr * 0.45), n_bands + 1)
+    band_masks = [(freqs >= edges[i]) & (freqs < edges[i + 1]) for i in range(n_bands)]
+
+    # Keep only active speech frames
+    rms_all = []
+    frames = []
+    for pos in range(0, len(samples) - n_fft + 1, hop):
+        fr = samples[pos : pos + n_fft]
+        r = float(np.sqrt(np.mean(fr ** 2)))
+        rms_all.append(r)
+        frames.append(fr)
+    if not frames:
+        return np.zeros(n_bands + 1, dtype=np.float32)
+    rms_arr = np.array(rms_all, dtype=np.float32)
+    thr = max(0.01, float(np.percentile(rms_arr, 55)) * 0.65)
+    active = [fr for fr, r in zip(frames, rms_arr) if r >= thr]
+    if not active:
+        active = frames
+
+    band_acc = np.zeros(n_bands, dtype=np.float64)
+    cent_acc = 0.0
+    for fr in active:
+        mag = np.abs(np.fft.rfft(fr * window)) + 1e-7
+        for bi, mask in enumerate(band_masks):
+            if np.any(mask):
+                band_acc[bi] += float(np.log(np.mean(mag[mask]) + 1e-7))
+        denom = float(np.sum(mag))
+        cent = float(np.sum(freqs * mag) / max(denom, 1e-7))
+        cent_acc += math.log(max(cent, 50.0))
+
+    n_act = float(len(active))
+    vec = np.empty(n_bands + 1, dtype=np.float32)
+    vec[:n_bands] = (band_acc / n_act).astype(np.float32)
+    vec[n_bands] = float(cent_acc / n_act)
+    # Center band energies so loudness never affects timbre similarity
+    vec[:n_bands] -= float(np.mean(vec[:n_bands]))
+    # Scale centroid moderately to balance with spectral envelope shape
+    vec[n_bands] = (vec[n_bands] - math.log(900.0)) * 0.65
+    norm = float(np.linalg.norm(vec))
+    return (vec / norm) if norm > 1e-7 else vec
+
+
+def _filter_dominant_speaker(candidates: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """Keep clips spectrally consistent with the median (dominant host) voice; drops donate TTS & guests."""
+    if len(candidates) < 5:
+        for c in candidates:
+            c["host_similarity"] = 1.0
+        return candidates, 0
+
+    fps = np.stack([c["fingerprint"] for c in candidates], axis=0)
+    median_fp = np.median(fps, axis=0)
+    m_norm = float(np.linalg.norm(median_fp))
+    if m_norm > 1e-7:
+        median_fp = median_fp / m_norm
+
+    sims = fps @ median_fp
+    med_sim = float(np.median(sims))
+    mad = float(np.median(np.abs(sims - med_sim)))
+    thr = max(0.88, min(0.95, med_sim - 2.5 * max(mad, 0.015)))
+
+    kept: list[dict[str, Any]] = []
+    dropped = 0
+    for c, s in zip(candidates, sims):
+        sv = round(float(s), 4)
+        c["host_similarity"] = sv
+        if sv >= thr:
+            kept.append(c)
+        else:
+            dropped += 1
+
+    # Safety: never drop everything if audio set is naturally varied
+    if len(kept) < min(3, len(candidates)):
+        ranked = sorted(candidates, key=lambda x: x["host_similarity"], reverse=True)
+        return ranked, 0
+    return kept, dropped
 
 
 def _sha256_short(path: Path) -> str:
@@ -282,18 +390,24 @@ def clip_passes_acoustic_filter(m: dict[str, Any], min_sec: float, max_sec: floa
     return True, "ok"
 
 
-def score_ref_candidate(m: dict[str, Any], transcript: str | None = None) -> float:
-    """Compute 0..100 quality score for a VieNeu-TTS zero-shot reference clip."""
-    snr_score = min(35.0, max(0.0, float(m["snr_db"]) - 8.0)) / 27.0 * 36.0
+def score_ref_candidate(m: dict[str, Any], transcript: str | None = None, host_similarity: float = 1.0) -> float:
+    """Compute quality score for a VieNeu-TTS zero-shot reference clip.
+
+    Caps SNR reward at 28 dB so sterile synthetic desktop donate-TTS alerts never outrank real mic speech.
+    """
+    snr_score = min(28.0, max(0.0, float(m["snr_db"]) - 8.0)) / 20.0 * 30.0
     sr_diff = abs(float(m["speech_ratio"]) - 0.78)
-    speech_score = max(0.0, 1.0 - sr_diff / 0.30) * 18.0
+    speech_score = max(0.0, 1.0 - sr_diff / 0.30) * 16.0
     dur_diff = abs(float(m["duration_sec"]) - IDEAL_REF_SEC)
-    dur_score = max(0.0, 1.0 - dur_diff / 2.6) * 16.0
+    dur_score = max(0.0, 1.0 - dur_diff / 2.6) * 14.0
     edge_score = float(m["edge_clean"]) * 12.0
+    host_score = max(0.0, min(1.0, (float(host_similarity) - 0.75) / 0.25)) * 18.0
     clip_penalty = min(30.0, float(m["clipping_ratio"]) * 10000.0)
-    score = snr_score + speech_score + dur_score + edge_score - clip_penalty
+    score = snr_score + speech_score + dur_score + edge_score + host_score - clip_penalty
 
     if transcript is not None:
+        if _is_donate_or_tts_transcript(transcript):
+            return -100.0
         words = [w for w in transcript.strip().split() if w]
         n_words = len(words)
         wps = n_words / max(0.5, float(m["duration_sec"]))
@@ -363,6 +477,15 @@ def segment_audio_to_windows(
 def _is_excluded_title(title: str) -> bool:
     tl = (title or "").lower()
     return any(kw in tl for kw in EXCLUDE_KEYWORDS)
+
+
+def _matches_allowed_channel(entry: dict[str, Any], allowed_channels: list[str]) -> bool:
+    if not allowed_channels:
+        return True
+    uploader = str(entry.get("channel") or entry.get("uploader") or "").lower().strip()
+    if not uploader:
+        return False
+    return any(tok in uploader for tok in allowed_channels)
 
 
 def _has_yt_dlp_python() -> bool:
@@ -679,10 +802,18 @@ def _collect_speaker(
     cookies_from_browser: str | None,
     transcriber: ViTranscriber,
     dry_run: bool,
+    allow_search: bool = False,
+    clean_work: bool = False,
 ) -> dict[str, Any]:
-    spec = SPEAKER_CATALOG.get(speaker) or {"display_name": speaker, "urls": [], "queries": [f"{speaker} tâm sự một mình"]}
+    spec = SPEAKER_CATALOG.get(speaker) or {
+        "display_name": speaker,
+        "allowed_channels": [speaker],
+        "urls": [],
+        "queries": [f"{speaker} tâm sự một mình"],
+    }
     urls = list(dict.fromkeys(extra_urls + list(spec.get("urls") or [])))
     queries = list(spec.get("queries") or [])
+    allowed_channels = [c.lower() for c in spec.get("allowed_channels") or []]
 
     rvc_dataset_dir = (rvc_dir / "dataset" / speaker) if (rvc_dir and rvc_dir.is_dir()) else None
     raw_dir = work_dir / "raw" / speaker
@@ -690,25 +821,32 @@ def _collect_speaker(
     sep_dir = work_dir / "separated" / speaker
     cand_dir = work_dir / "candidates" / speaker
 
+    if clean_work and not dry_run:
+        for d in (raw_dir, chunk_dir, sep_dir, cand_dir):
+            if d.exists():
+                shutil.rmtree(d, ignore_errors=True)
+        print(f"  [clean] Cleared cached work dirs for '{speaker}'")
+
     existing_rvc_min = _sum_dir_wav_minutes(rvc_dataset_dir) if rvc_dataset_dir else 0.0
     existing_chunk_min = _sum_dir_wav_minutes(chunk_dir)
     print(
         f"\n=== [{speaker}] ({spec['display_name']}) | existing RVC dataset={existing_rvc_min:.2f}m | "
-        f"chunks={existing_chunk_min:.2f}m | target={target_minutes:.1f}m ==="
+        f"chunks={existing_chunk_min:.2f}m | target={target_minutes:.1f}m | clean_work={clean_work} | allow_search={allow_search} ==="
     )
 
     if dry_run:
-        print(f"  [dry-run] urls ({len(urls)}): {urls}")
-        print(f"  [dry-run] queries ({len(queries)}): {queries}")
+        print(f"  [dry-run] official urls ({len(urls)}): {urls}")
+        print(f"  [dry-run] allowed_channels: {allowed_channels}")
+        print(f"  [dry-run] queries ({len(queries)}, enabled={allow_search or not urls}): {queries}")
         print(f"  [dry-run] out -> {out_dir}/{speaker}_top1..top{top_k}.wav (+ .txt)")
         return {"speaker": speaker, "dry_run": True, "existing_rvc_min": round(existing_rvc_min, 2)}
 
-    # 1) Fetch more audio from YouTube if below target_minutes
+    # 1) Fetch more audio from verified official URLs first (only touch ytsearch if explicitly allowed or no URLs)
     source_files: list[tuple[str, Path]] = []
     if rvc_dataset_dir and rvc_dataset_dir.is_dir():
         for p in sorted(rvc_dataset_dir.glob("*.wav")):
             source_files.append(("rvc_dataset", p))
-    if out_dir.is_dir():
+    if not clean_work and out_dir.is_dir():
         for p in sorted(out_dir.glob(f"{speaker}_top*.wav")):
             source_files.append(("existing_ref", p))
 
@@ -724,11 +862,11 @@ def _collect_speaker(
             vid = _extract_yt_id(url)
             dl = _download_yt_audio(url, vid, raw_dir, cookies_from_browser=cookies_from_browser)
             if dl:
-                sliced = _slice_raw_to_chunks(dl, chunk_dir, vid, max_chunks=min(3, max_new_chunks - done_chunks))
+                sliced = _slice_raw_to_chunks(dl, chunk_dir, vid, max_chunks=min(6, max_new_chunks - done_chunks))
                 done_chunks += len(sliced)
-                print(f"  [fetch] {vid} -> {len(sliced)} chunk(s) (3 min each)")
+                print(f"  [official-fetch] {vid} -> {len(sliced)} chunk(s) (3 min each)")
 
-        if done_chunks < max_new_chunks:
+        if done_chunks < max_new_chunks and (allow_search or not urls):
             for q in queries:
                 if done_chunks >= max_new_chunks:
                     break
@@ -742,11 +880,14 @@ def _collect_speaker(
                     url = h.get("url") or (f"https://www.youtube.com/watch?v={vid}" if vid else "")
                     if not vid or not url or _is_excluded_title(title):
                         continue
+                    if not _matches_allowed_channel(h, allowed_channels):
+                        print(f"  [skip-non-official] {vid} ({h.get('channel') or h.get('uploader') or '?'}) - {title[:44]}")
+                        continue
                     if dur and (dur < 90 or dur > 7200):
                         continue
                     dl = _download_yt_audio(url, vid, raw_dir, cookies_from_browser=cookies_from_browser)
                     if dl:
-                        sliced = _slice_raw_to_chunks(dl, chunk_dir, vid, max_chunks=min(2, max_new_chunks - done_chunks))
+                        sliced = _slice_raw_to_chunks(dl, chunk_dir, vid, max_chunks=min(3, max_new_chunks - done_chunks))
                         done_chunks += len(sliced)
                         print(f"  [search-fetch] {vid} ({title[:46]}) -> {len(sliced)} chunk(s)")
 
@@ -756,11 +897,10 @@ def _collect_speaker(
             clean_p = separate_vocals_if_available(cp, sep_dir, mode=separate_mode)
             source_files.append(("fetched", clean_p))
 
-    # 3) Segment into candidate ref windows (5.0-7.5s) & score acoustically
+    # 3) Segment into candidate ref windows (5.0-7.5s) & score acoustically + fingerprint
     cand_dir.mkdir(parents=True, exist_ok=True)
     candidates: list[dict[str, Any]] = []
     seen_hashes: set[str] = set()
-    rvc_synced = 0
 
     for origin, sp in source_files:
         if not sp.is_file() or sp.stat().st_size < 10_000:
@@ -780,7 +920,7 @@ def _collect_speaker(
         else:
             windows = segment_audio_to_windows(samples, sr, min_sec=min_ref_sec, max_sec=max_ref_sec)
 
-        for wi, (t0, t1, seg) in enumerate(windows):
+        for _wi, (t0, t1, seg) in enumerate(windows):
             metrics = measure_clip_metrics(seg, sr)
             ok, _reason = clip_passes_acoustic_filter(metrics, min_ref_sec, max_ref_sec)
             if not ok:
@@ -793,7 +933,7 @@ def _collect_speaker(
             c_wav = cand_dir / f"{speaker}_{sig}.wav"
             if not c_wav.is_file():
                 write_wav_pcm16(c_wav, seg_norm, sr)
-            ac_score = score_ref_candidate(metrics, transcript=None)
+            fp = _compute_voice_fingerprint(seg_norm, sr)
             candidates.append(
                 {
                     "speaker": speaker,
@@ -801,55 +941,90 @@ def _collect_speaker(
                     "source_file": sp.name,
                     "start_sec": round(t0, 2),
                     "end_sec": round(t1, 2),
+                    "sig": sig,
                     "wav_path": c_wav,
                     "metrics": metrics,
-                    "acoustic_score": ac_score,
-                    "final_score": ac_score,
+                    "fingerprint": fp,
+                    "host_similarity": 1.0,
+                    "acoustic_score": 0.0,
+                    "final_score": 0.0,
                     "transcript": None,
                 }
             )
 
-            # Sync clean fetched clip into ai_film_rvc/dataset/<speaker>/ at 40kHz
-            if sync_rvc and rvc_dataset_dir is not None and origin == "fetched":
-                dst = rvc_dataset_dir / f"collected_{sig}.wav"
-                if not dst.is_file():
-                    try:
-                        rvc_samples, rvc_sr = load_audio_mono(c_wav, target_sr=RVC_SR)
-                        write_wav_pcm16(dst, rvc_samples, rvc_sr)
-                        rvc_synced += 1
-                    except Exception:
-                        pass
+    # Filter out spectral outlier voices (stream donate Google TTS alerts & guest voices!)
+    candidates, dropped_outliers = _filter_dominant_speaker(candidates)
+    rvc_synced = 0
+    for item in candidates:
+        item["acoustic_score"] = score_ref_candidate(
+            item["metrics"], transcript=None, host_similarity=item["host_similarity"]
+        )
+        item["final_score"] = item["acoustic_score"]
+        if sync_rvc and rvc_dataset_dir is not None and item["origin"] == "fetched":
+            dst = rvc_dataset_dir / f"collected_{item['sig']}.wav"
+            if not dst.is_file():
+                try:
+                    rvc_samples, rvc_sr = load_audio_mono(item["wav_path"], target_sr=RVC_SR)
+                    write_wav_pcm16(dst, rvc_samples, rvc_sr)
+                    rvc_synced += 1
+                except Exception:
+                    pass
 
     candidates.sort(key=lambda x: x["acoustic_score"], reverse=True)
-    print(f"  [score] {len(candidates)} passing clean candidate(s) (5.0-7.5s); synced {rvc_synced} new clip(s) to RVC dataset")
+    print(
+        f"  [score] {len(candidates)} consistent host candidate(s) (dropped {dropped_outliers} outlier/TTS-like clip(s)); "
+        f"synced {rvc_synced} clean clip(s) to RVC dataset"
+    )
 
     if not candidates:
         print(f"  [WARNING] No clean ref candidate found for '{speaker}'!")
-        return {"speaker": speaker, "selected": [], "candidate_count": 0, "rvc_synced": rvc_synced}
+        return {"speaker": speaker, "selected": [], "candidate_count": 0, "dropped_outliers": dropped_outliers, "rvc_synced": rvc_synced}
 
-    # 4) Transcribe top N candidates and re-rank by combined acoustic + transcript quality
-    to_asr = candidates[: min(len(candidates), max(top_k * 4, 8))]
+    # 4) Transcribe top N candidates, drop donate/TTS transcripts, and re-rank
+    to_asr = candidates[: min(len(candidates), max(top_k * 6, 15))]
+    filtered_asr: list[dict[str, Any]] = []
+    dropped_donate = 0
     for item in to_asr:
         txt = transcriber.transcribe(item["wav_path"])
         if txt:
+            if _is_donate_or_tts_transcript(txt):
+                dropped_donate += 1
+                print(f"  [drop-donate-tts] {item['source_file']}@{item['start_sec']:.0f}s -> {txt[:64]!r}")
+                continue
             item["transcript"] = txt
-            item["final_score"] = score_ref_candidate(item["metrics"], transcript=txt)
-    to_asr.sort(key=lambda x: x["final_score"], reverse=True)
+            item["final_score"] = score_ref_candidate(
+                item["metrics"], transcript=txt, host_similarity=item["host_similarity"]
+            )
+        filtered_asr.append(item)
 
+    if dropped_donate:
+        print(f"  [filter] Dropped {dropped_donate} donate/TTS-alert candidate(s) by transcript.")
+    pool = filtered_asr if filtered_asr else to_asr
+    pool.sort(key=lambda x: x["final_score"], reverse=True)
+
+    # Back up previous refs before overwriting
     out_dir.mkdir(parents=True, exist_ok=True)
+    backup_dir = out_dir / "_backup"
+    for old_p in list(out_dir.glob(f"{speaker}_top*.wav")) + list(out_dir.glob(f"{speaker}_top*.txt")):
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(old_p, backup_dir / old_p.name)
+
     selected: list[dict[str, Any]] = []
-    for rank, item in enumerate(to_asr[:top_k], start=1):
+    for rank, item in enumerate(pool[:top_k], start=1):
         dst_wav = out_dir / f"{speaker}_top{rank}.wav"
         dst_txt = out_dir / f"{speaker}_top{rank}.txt"
         shutil.copy2(item["wav_path"], dst_wav)
         if item["transcript"]:
             dst_txt.write_text(item["transcript"], encoding="utf-8")
+        elif dst_txt.is_file():
+            dst_txt.unlink(missing_ok=True)
         info = {
             "rank": rank,
             "file": dst_wav.name,
             "txt_file": dst_txt.name if item["transcript"] else "",
             "score": item["final_score"],
             "acoustic_score": item["acoustic_score"],
+            "host_similarity": item["host_similarity"],
             "origin": item["origin"],
             "source_file": item["source_file"],
             "metrics": item["metrics"],
@@ -857,9 +1032,9 @@ def _collect_speaker(
         }
         selected.append(info)
         print(
-            f"  [TOP {rank}] {dst_wav.name} | score={info['score']:.1f} | "
+            f"  [TOP {rank}] {dst_wav.name} | score={info['score']:.1f} | host_sim={info['host_similarity']:.3f} | "
             f"dur={item['metrics']['duration_sec']:.2f}s | snr={item['metrics']['snr_db']:.1f}dB | "
-            f"sr={item['metrics']['speech_ratio']:.2f} | txt={info['transcript'][:56]!r}"
+            f"src={item['source_file']} | txt={info['transcript'][:64]!r}"
         )
 
     total_rvc_min = _sum_dir_wav_minutes(rvc_dataset_dir) if rvc_dataset_dir else 0.0
@@ -867,6 +1042,8 @@ def _collect_speaker(
         "speaker": speaker,
         "display_name": spec["display_name"],
         "candidate_count": len(candidates),
+        "dropped_outliers": dropped_outliers,
+        "dropped_donate": dropped_donate,
         "rvc_synced": rvc_synced,
         "total_rvc_minutes": round(total_rvc_min, 2),
         "selected": selected,
@@ -889,6 +1066,8 @@ def main() -> int:
     parser.add_argument("--no-sync-rvc", action="store_true", help="Do not sync clean clips into ai_film_rvc/dataset/")
     parser.add_argument("--extra-url", action="append", default=[], help="Extra source URL as speaker=url (repeatable)")
     parser.add_argument("--cookies-from-browser", help="Optional browser name for yt-dlp cookies")
+    parser.add_argument("--allow-search", action="store_true", help="Allow YouTube search fallback (strictly filtered by official channel)")
+    parser.add_argument("--clean-work", action="store_true", help="Purge cached work dirs & ignore old ref_voices_vieneu/<speaker>_top*.wav before collecting")
     parser.add_argument("--dry-run", action="store_true", help="Print plan without downloading or writing audio")
     args = parser.parse_args()
 
@@ -934,6 +1113,8 @@ def main() -> int:
             cookies_from_browser=args.cookies_from_browser,
             transcriber=transcriber,
             dry_run=args.dry_run,
+            allow_search=args.allow_search,
+            clean_work=args.clean_work,
         )
         results.append(res)
 
