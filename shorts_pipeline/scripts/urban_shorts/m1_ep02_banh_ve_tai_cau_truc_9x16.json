@@ -54,6 +54,15 @@
       "delivery": "urban_natural",
       "pan": 0.0,
       "subtitle_color": "#ffffff"
+    },
+    "cong_an": {
+      "char_id": "cong_an",
+      "voice": "Đức Trí",
+      "fx": "none",
+      "rate": 1.0,
+      "delivery": "urban_natural",
+      "pan": -0.18,
+      "subtitle_color": "#ffffff"
     }
   },
   "characters": {
@@ -131,6 +140,21 @@
       "face_features": ["thin_glasses"],
       "prop": "appliance_box",
       "scale": 0.98
+    },
+    "cong_an": {
+      "name": "Cán bộ điều tra",
+      "outfit_style": "police_vn",
+      "hair_style": "police_cap",
+      "hair_color": "#1e1d1c",
+      "outfit_color": "#869657",
+      "inner_color": "#e8efd2",
+      "accent_color": "#c1121f",
+      "pants_color": "#6b7944",
+      "shoe_color": "#1b1d24",
+      "skin": "#f8c9a4",
+      "face_features": [],
+      "prop": "warrant_doc",
+      "scale": 1.0
     }
   },
   "scenes": [
@@ -639,6 +663,8 @@
           "speaker": "tuan",
           "text": "Lần này hết đường gán bếp từ với nồi chiên rồi... vì người gõ cửa trụ sở lần này không phải khách đòi tiền đâu em!",
           "pause_after": 0.24,
+          "sfx": "knock_3",
+          "sfx_at": "before",
           "actor_overrides": {
             "tuan": {
               "action": "point_argue",
@@ -650,6 +676,96 @@
     },
     {
       "id": 9,
+      "environment": "vn_shark_hq_lobby",
+      "stage_slide": "police_warrant",
+      "hide_tea_table": true,
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "climax",
+      "title_sub": "ĐẠI SẢNH • CÔNG AN CÓ MẶT",
+      "sfx": "siren_far",
+      "lead_pause": 0.26,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "cong_an",
+          "action": "walk",
+          "prop": "warrant_doc",
+          "expression": "stern",
+          "facing": 1,
+          "x_start_pct": 0.29,
+          "x_end_pct": 0.34,
+          "foot_y_pct": 0.855,
+          "scale": 0.96
+        },
+        {
+          "char_id": "nv_tu_van",
+          "action": "shock_recoil",
+          "prop": "appliance_box",
+          "expression": "panicked",
+          "facing": -1,
+          "x_pct": 0.52,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        },
+        {
+          "char_id": "co_mai",
+          "action": "worried_clutch",
+          "prop": "debt_paper",
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.69,
+          "foot_y_pct": 0.855,
+          "scale": 0.93
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "cong_an",
+          "text": "Chào mọi người, chúng tôi thuộc cơ quan điều tra! Đề nghị đại diện tập đoàn phối hợp niêm phong hồ sơ, kiểm tra dòng tiền tám nghìn bốn trăm năm mươi chín tỷ ngay lập tức!",
+          "pause_after": 0.24,
+          "actor_overrides": {
+            "cong_an": {
+              "action": "show_warrant",
+              "expression": "stern"
+            }
+          },
+          "emphasis_pop": {
+            "text": "NIÊM PHONG HỒ SƠ!",
+            "sub": "KIỂM TRA DÒNG TIỀN 8.459 TỶ",
+            "color": "red",
+            "delay_sec": 0.15
+          }
+        },
+        {
+          "speaker": "nv_tu_van",
+          "text": "Ối cán bộ ơi! Em chỉ đứng quầy giới thiệu bếp từ với nồi chiên thôi, chủ tịch vừa rút phích cắm chạy cửa sau mất tiêu rồi!",
+          "pause_after": 0.24,
+          "sfx": "vine_boom",
+          "sfx_at": "before",
+          "actor_overrides": {
+            "nv_tu_van": {
+              "action": "shock_recoil",
+              "expression": "panicked"
+            }
+          }
+        },
+        {
+          "speaker": "co_mai",
+          "text": "Cán bộ ơi, đây là hợp đồng chín nghìn không trăm linh chín của tôi! Nhờ các anh làm rõ giúp hơn mười nghìn người dân chúng tôi với!",
+          "pause_after": 0.24,
+          "actor_overrides": {
+            "co_mai": {
+              "action": "panic_wave",
+              "expression": "worried"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
       "environment": "vn_sidewalk_trada",
       "transition": "wipe_left",
       "camera_shot": "slow_push_in",

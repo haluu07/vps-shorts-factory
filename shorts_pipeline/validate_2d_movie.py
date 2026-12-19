@@ -626,6 +626,7 @@ URBAN_VALID_SFX = {
     "siren_far",
     "impact_twist",
     "slide_click",
+    "knock_3",
 }
 
 
@@ -708,7 +709,19 @@ def validate_urban_script(cfg: dict[str, Any]) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-DOC_VALID_ENVS = {"chapter_card", "doc_scene"}
+DOC_VALID_ENVS = {
+    "chapter_card",
+    "bo_cao_lanh_river",
+    "bo_flower_stall_dongthap",
+    "bo_net_cafe_2017",
+    "bo_pubg_erangel",
+    "bo_esports_lan_stage",
+    "bo_stream_studio_rgb",
+    "bo_refund_hangout",
+    "bo_saigon_banh_trang",
+    "bo_park_hyatt_wedding",
+    "bo_world_travel_outro",
+}
 DOC_VALID_TRANSITIONS = {"crossfade", "wipe_gold", "wipe_crimson", "zoom_punch", "flash_white", "cut"}
 DOC_VALID_PARTICLES = {"none", "dust_gold", "sparks_red", "hearts", "confetti", "snow_bokeh"}
 DOC_VALID_ACTIONS = {"idle", "walk", "enter_left", "enter_right", "celebrate", "laugh_shake", "bow_thanks"}
@@ -754,9 +767,7 @@ def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = N
         env = sc.get("environment", "")
         if env not in DOC_VALID_ENVS:
             errors.append(f"Scene {sid}: unknown doc environment '{env}'.")
-        if env == "doc_scene":
-            if not sc.get("bg_src"):
-                errors.append(f"Scene {sid}: doc_scene requires 'bg_src'.")
+        if sc.get("bg_src"):
             _check_asset(sc.get("bg_src"), f"Scene {sid} bg_src")
 
         trans = sc.get("transition")
@@ -775,7 +786,7 @@ def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = N
 
         actors = sc.get("actors") or []
         present_ids: set[str] = set()
-        xs: list[tuple[str, float]] = []
+        positions: list[tuple[str, float, float]] = []
         for a in actors:
             cid = a.get("char_id", "")
             if cid not in characters:
@@ -785,19 +796,28 @@ def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = N
             if act not in DOC_VALID_ACTIONS:
                 errors.append(f"Scene {sid}: actor '{cid}' has invalid action '{act}'.")
             xp = float(a.get("x_pct", a.get("x_end_pct", 0.5)))
+            fy = float(a.get("foot_y_pct", 0.875))
             if not (0.08 <= xp <= 0.92):
                 errors.append(f"Scene {sid}: actor '{cid}' x_pct={xp:.2f} outside safe range [0.08..0.92].")
-            xs.append((cid, xp))
+            positions.append((cid, xp, fy))
             if pcard and pcard.get("position") == "right" and xp > 0.50:
                 errors.append(f"Scene {sid}: actor '{cid}' at x={xp:.2f} overlaps right photo_card.")
             if pcard and pcard.get("position") == "left" and xp < 0.50:
                 errors.append(f"Scene {sid}: actor '{cid}' at x={xp:.2f} overlaps left photo_card.")
 
-        for i in range(len(xs)):
-            for j in range(i + 1, len(xs)):
-                if abs(xs[i][1] - xs[j][1]) < 0.14:
+        for i in range(len(positions)):
+            for j in range(i + 1, len(positions)):
+                c1, x1, f1 = positions[i]
+                c2, x2, f2 = positions[j]
+                dx = abs(x1 - x2)
+                if abs(f1 - f2) < 0.04:
+                    if dx < 0.14:
+                        errors.append(
+                            f"Scene {sid}: same-row actors '{c1}' and '{c2}' too close horizontally (dx={dx:.3f} < 0.14)."
+                        )
+                elif dx < 0.06:
                     errors.append(
-                        f"Scene {sid}: actors '{xs[i][0]}' and '{xs[j][0]}' too close horizontally (dx={abs(xs[i][1]-xs[j][1]):.3f} < 0.14)."
+                        f"Scene {sid}: staggered actors '{c1}' and '{c2}' overlap faces across rows (dx={dx:.3f} < 0.06)."
                     )
 
         total_pauses += float(sc.get("lead_pause", 0.25)) + float(sc.get("tail_pause", 0.35))
@@ -893,7 +913,8 @@ def main() -> int:
     envs = len({sc.get("bg_src") or sc.get("environment") for sc in scenes})
     tempo = float(cfg.get("tts_tempo", 0.96))
     pauses = sum(float(sc.get("lead_pause", 0.25)) + float(sc.get("tail_pause", 0.35)) + sum(float(ln.get("pause_after", 0.22)) for ln in (sc.get("lines") or [])) for sc in scenes)
-    est_min = (words / max(150.0, 215.0 * (tempo / 0.96))) + (pauses / 60.0)
+    wpm = 255.0 * tempo if comp == "UrbanMovie2D" else 215.0 * (tempo / 0.96)
+    est_min = (words / max(150.0, wpm)) + (pauses / 60.0)
     print(f"[QA SUMMARY] Comp={comp} | Scenes={len(scenes)} | UniqueBGs={envs} | Words={words} | EstRuntime={est_min:.2f}min | Errors={len(errors)} | Warnings={len(warnings)}")
     return 1 if errors else 0
 

@@ -452,7 +452,7 @@ def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voi
                 "label": ln.get("label") if "label" in ln else spk_cfg.get("label", ""),
                 "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "&H00FFFFFF&",
                 **(
-                    {k: ln[k] for k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert") if k in ln}
+                    {k: ln[k] for k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert", "photo_card") if k in ln}
                 ),
             }
         )
@@ -476,7 +476,7 @@ async def synthesize_dialogue_scenes(
     scene_lines_list = [_normalize_scene_lines(sc, cast, default_voice) for sc in scenes]
     sig_payload = json.dumps(
         {
-            "v": "v9_cinematic_voice",
+            "v": "v10_noclip_chunks",
             "engine": tts_engine,
             "voice": default_voice,
             "lang": lang,
@@ -498,7 +498,7 @@ async def synthesize_dialogue_scenes(
     )
     sig_hash = hashlib.sha256(sig_payload.encode("utf-8")).hexdigest()[:24]
     marker_file = tts_dir / ".engine"
-    marker_val = f"v9:{sig_hash}"
+    marker_val = f"v10:{sig_hash}"
     if marker_file.exists() and marker_file.read_text(encoding="utf-8").strip() != marker_val:
         for stale in tts_dir.glob("*.mp3"):
             stale.unlink(missing_ok=True)

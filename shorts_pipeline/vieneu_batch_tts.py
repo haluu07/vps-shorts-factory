@@ -22,12 +22,13 @@ except ImportError:  # Allows importing chunking/WAV helpers on hosts without vi
 
 _BEAT_RE = re.compile(r".+?(?:\.\.\.|…|[.!?:;])(?=\s|$)|.+$")
 _COMMA_SPLIT_RE = re.compile(r"(?<=,)\s+")
+_VN_PAUSE_WORDS_RE = re.compile(r"\s+(?=(?:nhưng|mà|chứ|nên|vì|để|thì|rồi|còn)\s+)", re.IGNORECASE)
 
 
 def _pause_for_chunk(chunk: str, pause_scale: float) -> float:
     s = chunk.strip()
     if s.endswith("...") or s.endswith("…"):
-        base = 0.42
+        base = 0.34
     elif s.endswith(":"):
         base = 0.34
     elif s.endswith("!") or s.endswith("?"):
@@ -37,16 +38,70 @@ def _pause_for_chunk(chunk: str, pause_scale: float) -> float:
     elif s.endswith(","):
         base = 0.14
     else:
-        base = 0.20
+        base = 0.10
     return round(base * max(0.5, min(1.5, float(pause_scale))), 3)
+
+
+def _sanitize_infer_text(chunk: str, is_final: bool) -> str:
+    """Replace trailing ellipsis so VieNeu-TTS never stalls or truncates words before '...'."""
+    s = re.sub(r"\s+", " ", (chunk or "")).strip()
+    if s.endswith("...") or s.endswith("…"):
+        s = re.sub(r"(?:\.\.\.|…)+$", "." if is_final else ",", s).strip()
+    return s
+
+
+def _split_long_clause(text: str, max_chars: int) -> list[str]:
+    """Recursively split any comma-free clause exceeding max_chars on VN pause conjunctions or word midpoints."""
+    s = text.strip()
+    if len(s) <= max_chars:
+        return [s] if s else []
+
+    # First try splitting on natural Vietnamese pause words
+    conj_parts = [p.strip() for p in _VN_PAUSE_WORDS_RE.split(s) if p.strip()]
+    if len(conj_parts) > 1:
+        packed: list[str] = []
+        buf = ""
+        for part in conj_parts:
+            cand = f"{buf} {part}".strip() if buf else part
+            if len(cand) <= max_chars:
+                buf = cand
+            else:
+                if buf:
+                    packed.append(buf)
+                buf = part
+        if buf:
+            packed.append(buf)
+        if len(packed) > 1:
+            out: list[str] = []
+            for p in packed:
+                out.extend(_split_long_clause(p, max_chars))
+            return out
+
+    # Fallback: split cleanly near midpoint on a word boundary
+    words = s.split()
+    if len(words) <= 1:
+        return [s]
+    mid_char = len(s) // 2
+    best_i = 1
+    best_dist = len(s)
+    acc = 0
+    for i in range(1, len(words)):
+        acc += len(words[i - 1]) + (1 if i > 1 else 0)
+        dist = abs(acc - mid_char)
+        if dist < best_dist:
+            best_dist = dist
+            best_i = i
+    left = " ".join(words[:best_i]).strip()
+    right = " ".join(words[best_i:]).strip()
+    return _split_long_clause(left, max_chars) + _split_long_clause(right, max_chars)
 
 
 def split_dramatic_chunks(
     text: str,
-    max_chars: int = 135,
+    max_chars: int = 88,
     pause_scale: float = 1.0,
 ) -> list[tuple[str, float]]:
-    """Split Vietnamese narration/dialogue into expressive beats with pause timings."""
+    """Split Vietnamese narration/dialogue into expressive beats strictly <= max_chars with pause timings."""
     cleaned = re.sub(r"\s+", " ", (text or "")).strip()
     if not cleaned:
         return []
@@ -67,10 +122,14 @@ def split_dramatic_chunks(
                 buf = cand
             else:
                 if buf:
-                    final_beats.append(buf)
-                buf = part
+                    final_beats.extend(_split_long_clause(buf, max_chars))
+                if len(part) > max_chars:
+                    final_beats.extend(_split_long_clause(part, max_chars))
+                    buf = ""
+                else:
+                    buf = part
         if buf:
-            final_beats.append(buf)
+            final_beats.extend(_split_long_clause(buf, max_chars))
 
     out: list[tuple[str, float]] = []
     for idx, b in enumerate(final_beats):
@@ -84,7 +143,7 @@ def trim_edge_silence(
     sr: int,
     thresh: float = 0.008,
 ) -> np.ndarray:
-    """Trim dead leading/trailing silence while keeping 35ms cushion + 10ms micro-fades."""
+    """Trim dead leading/trailing silence adaptively while protecting quiet Vietnamese ending syllables."""
     if len(wav_f32) == 0 or sr <= 0:
         return wav_f32
 
@@ -94,27 +153,36 @@ def trim_edge_silence(
     if len(mono) <= win * 2:
         return wav_f32
 
+    peak = float(np.max(mono))
+    eff_thresh = min(0.0035, max(0.0012, peak * 0.018))
+
     active_starts: list[int] = []
     for pos in range(0, len(mono) - win + 1, hop):
         rms = float(np.sqrt(np.mean(mono[pos : pos + win] ** 2)))
-        if rms >= thresh:
+        if rms >= eff_thresh:
             active_starts.append(pos)
 
     if not active_starts:
         return wav_f32
 
-    cushion = int(0.035 * sr)
-    start_idx = max(0, active_starts[0] - cushion)
-    end_idx = min(len(wav_f32), active_starts[-1] + win + cushion)
+    lead_cushion = int(0.045 * sr)
+    tail_cushion = int(0.115 * sr)
+    start_idx = max(0, active_starts[0] - lead_cushion)
+    end_idx = min(len(wav_f32), active_starts[-1] + win + tail_cushion)
     trimmed = wav_f32[start_idx:end_idx].copy()
 
-    fade_n = min(int(0.010 * sr), len(trimmed) // 4)
-    if fade_n > 1:
-        ramp = np.linspace(0.0, 1.0, fade_n, dtype=np.float32)
+    lead_fade = min(int(0.008 * sr), len(trimmed) // 6)
+    tail_fade = min(int(0.015 * sr), len(trimmed) // 4)
+    if lead_fade > 1:
+        ramp_l = np.linspace(0.0, 1.0, lead_fade, dtype=np.float32)
         if trimmed.ndim > 1:
-            ramp = ramp[:, None]
-        trimmed[:fade_n] *= ramp
-        trimmed[-fade_n:] *= ramp[::-1]
+            ramp_l = ramp_l[:, None]
+        trimmed[:lead_fade] *= ramp_l
+    if tail_fade > 1:
+        ramp_r = np.linspace(1.0, 0.0, tail_fade, dtype=np.float32)
+        if trimmed.ndim > 1:
+            ramp_r = ramp_r[:, None]
+        trimmed[-tail_fade:] *= ramp_r
 
     return trimmed
 
@@ -146,6 +214,73 @@ def _write_wav_f32_mono(path: Path, samples: np.ndarray, sr: int) -> None:
         wf.setsampwidth(2)
         wf.setframerate(sr)
         wf.writeframes(pcm16.tobytes())
+
+
+def _split_midpoint_pair(text: str) -> tuple[str, str]:
+    """Split text cleanly near its midpoint (preferring a comma, otherwise word boundary)."""
+    s = text.strip()
+    comma_hits = [m.start() for m in re.finditer(r",\s+", s)]
+    if comma_hits:
+        mid = len(s) // 2
+        best_c = min(comma_hits, key=lambda idx: abs(idx - mid))
+        left = s[: best_c + 1].strip()
+        right = s[best_c + 1 :].strip()
+        if left and right:
+            return left, right
+    words = s.split()
+    if len(words) <= 1:
+        return s, ""
+    mid_i = max(1, len(words) // 2)
+    return " ".join(words[:mid_i]).strip(), " ".join(words[mid_i:]).strip()
+
+
+def _infer_chunk_safe(
+    tts: Any,
+    chunk_text: str,
+    is_final: bool,
+    base_kwargs: dict[str, Any],
+    tmp_base: Path,
+    tmp_paths: list[Path],
+    depth: int = 0,
+) -> tuple[np.ndarray, int]:
+    """Synthesize a chunk with ellipsis sanitization and automatic split-retry if cutoff is detected."""
+    infer_text = _sanitize_infer_text(chunk_text, is_final=is_final)
+    tmp_wav = tmp_base.with_name(f"{tmp_base.stem}.d{depth}.wav")
+    tmp_paths.append(tmp_wav)
+    try:
+        audio = tts.infer(text=infer_text, **base_kwargs)
+    except TypeError:
+        audio = tts.infer(infer_text, **base_kwargs)
+    tts.save(audio, str(tmp_wav))
+
+    arr, sr = _read_wav_f32(tmp_wav)
+    dur = len(arr) / float(max(1, sr))
+    n_words = len(infer_text.split())
+    tail_n = max(1, int(0.035 * sr))
+    tail_rms = float(np.sqrt(np.mean(arr[-tail_n:] ** 2))) if len(arr) > 0 else 0.0
+
+    suspected_cutoff = (
+        depth < 2
+        and n_words >= 7
+        and (dur < n_words * 0.145 or (tail_rms > 0.045 and dur > 3.2))
+    )
+    if suspected_cutoff:
+        left, right = _split_midpoint_pair(chunk_text)
+        if left and right:
+            print(
+                f"[vieneu_batch] WARNING: detected possible cutoff "
+                f"(dur={dur:.2f}s, words={n_words}, tail_rms={tail_rms:.3f}) -> splitting & retrying"
+            )
+            a_l, sr_l = _infer_chunk_safe(
+                tts, left, False, base_kwargs, tmp_base.with_name(f"{tmp_base.stem}_L"), tmp_paths, depth + 1
+            )
+            a_r, sr_r = _infer_chunk_safe(
+                tts, right, is_final, base_kwargs, tmp_base.with_name(f"{tmp_base.stem}_R"), tmp_paths, depth + 1
+            )
+            gap = np.zeros(int(round(0.08 * sr_l)), dtype=np.float32)
+            return np.concatenate([a_l, gap, a_r]), sr_r
+
+    return trim_edge_silence(arr, sr), sr
 
 
 def main() -> int:
@@ -207,7 +342,7 @@ def main() -> int:
         if "temperature" in infer_params and item.get("temperature") is not None:
             base_kwargs["temperature"] = float(item["temperature"])
 
-        chunks = split_dramatic_chunks(text, max_chars=135, pause_scale=pause_scale)
+        chunks = split_dramatic_chunks(text, max_chars=88, pause_scale=pause_scale)
         if not chunks:
             chunks = [(text, 0.0)]
 
@@ -221,17 +356,10 @@ def main() -> int:
 
         try:
             for c_i, (chunk_text, pause_sec) in enumerate(chunks):
-                tmp_wav = out_wav.with_name(f"{out_wav.stem}.chk{c_i:02d}.wav")
-                tmp_paths.append(tmp_wav)
-                try:
-                    audio = tts.infer(text=chunk_text, **base_kwargs)
-                except TypeError:
-                    audio = tts.infer(chunk_text, **base_kwargs)
-                tts.save(audio, str(tmp_wav))
-
-                arr, sr = _read_wav_f32(tmp_wav)
+                tmp_base = out_wav.with_name(f"{out_wav.stem}.chk{c_i:02d}.wav")
+                is_final = c_i == len(chunks) - 1
+                arr, sr = _infer_chunk_safe(tts, chunk_text, is_final, base_kwargs, tmp_base, tmp_paths, depth=0)
                 native_sr = sr
-                arr = trim_edge_silence(arr, sr)
                 stitched_parts.append(arr)
                 if pause_sec > 0.01:
                     stitched_parts.append(np.zeros(int(round(pause_sec * sr)), dtype=np.float32))

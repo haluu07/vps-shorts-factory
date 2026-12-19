@@ -383,6 +383,20 @@ function solvePose(
     // Front arm urgently waving debt paper!
     pose.fShoulder = (-72 + wave * (gesture > 0.15 ? 20 : 12)) * enterSpring;
     pose.fElbow = (-36 + Math.cos(t * 9.2 + phase) * (gesture > 0.15 ? 18 : 10)) * enterSpring;
+  } else if (action === "show_warrant") {
+    pose.pelvisY = breath * 1.8 - gesture * 2.0;
+    pose.spineRot = 2 + gesture * 2.5;
+    pose.headRot = -1 + gesture * jab * 2.8;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    pose.bShoulder = 18 + breath * 2;
+    pose.bElbow = 22;
+    pose.fShoulder = (-68 - gesture * 12 + jab * 6 * gesture) * enterSpring;
+    pose.fElbow = (-34 + gesture * 8) * enterSpring;
   } else if (action === "sit_shock") {
     const sh = Math.sin(t * 36) * 2.0 * Math.max(0.25, 1 - enterSpring * 0.45);
     pose.pelvisY = 39;
@@ -647,6 +661,22 @@ const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
       </g>
     );
   }
+  if (prop === "warrant_doc") {
+    return (
+      <g transform="translate(8, 2) rotate(96)">
+        <rect x={-22} y={-30} width={44} height={58} rx={4} fill="#fffdf4" stroke={INK} strokeWidth={3.4} />
+        <rect x={-18} y={-24} width={36} height={15} rx={2.5} fill="#c1121f" />
+        <text x={0} y={-12} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={12}>
+          LỆNH
+        </text>
+        <line x1={-14} y1={-1} x2={14} y2={-1} stroke="#2b2d42" strokeWidth={2.8} strokeLinecap="round" />
+        <line x1={-14} y1={7} x2={14} y2={7} stroke="#2b2d42" strokeWidth={2.8} strokeLinecap="round" />
+        <line x1={-14} y1={15} x2={4} y2={15} stroke="#2b2d42" strokeWidth={2.8} strokeLinecap="round" />
+        <circle cx={11} cy={17} r={6.5} fill="none" stroke="#c1121f" strokeWidth={2.6} />
+        <circle cx={11} cy={17} r={2.2} fill="#c1121f" />
+      </g>
+    );
+  }
   if (prop === "appliance_box") {
     return (
       <g transform="translate(8, -2) rotate(-6)">
@@ -804,7 +834,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
       ? "dep_to_ong"
       : outfitStyle === "bao_thu" || outfitStyle === "co_mai"
         ? "slides"
-        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k" || outfitStyle === "shark_suit" || outfitStyle === "pr_staff"
+        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k" || outfitStyle === "shark_suit" || outfitStyle === "pr_staff" || outfitStyle === "police_vn"
           ? "loafer"
           : "sneaker";
   const sleeveStripe =
@@ -841,7 +871,8 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
     action === "tea_host" ||
     action === "fan_chill" ||
     action === "worried_clutch" ||
-    action === "panic_wave"
+    action === "panic_wave" ||
+    action === "show_warrant"
       ? 6
       : 0;
 
@@ -1140,6 +1171,28 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
               </g>
             )}
 
+            {outfitStyle === "police_vn" && (
+              <g>
+                {/* Warm olive-khaki Vietnamese police uniform */}
+                <polygon points="-24,-46 0,24 24,-46" fill="#e8efd2" stroke={INK} strokeWidth={3.2} />
+                <polygon points="-6,-44 6,-44 8,14 0,26 -8,14" fill="#364d2d" stroke={INK} strokeWidth={2.6} />
+                {/* Red collar/epaulet shoulder patches with tiny gold stars */}
+                <path d="M -54 -40 L -22 -46 L -20 -34 L -50 -26 Z" fill="#c1121f" stroke={INK} strokeWidth={2.6} />
+                <path d="M 54 -40 L 22 -46 L 20 -34 L 50 -26 Z" fill="#c1121f" stroke={INK} strokeWidth={2.6} />
+                <circle cx={-38} cy={-36} r={3} fill="#ffd166" />
+                <circle cx={38} cy={-36} r={3} fill="#ffd166" />
+                {/* Chest uniform pockets */}
+                <rect x={-44} y={-8} width={28} height={20} rx={3} fill="#76854b" stroke={INK} strokeWidth={2.5} />
+                <rect x={16} y={-8} width={28} height={20} rx={3} fill="#76854b" stroke={INK} strokeWidth={2.5} />
+                {/* Metallic gold-rimmed chest badge on left chest */}
+                <rect x={20} y={-24} width={20} height={11} rx={3} fill="#c1121f" stroke="#ffd166" strokeWidth={2.2} />
+                <circle cx={30} cy={-18.5} r={2.8} fill="#ffd166" />
+                {/* Dark leather service belt + gold buckle */}
+                <rect x={-60} y={36} width={120} height={14} rx={3} fill="#2b241f" stroke={INK} strokeWidth={3} />
+                <rect x={-11} y={34} width={22} height={18} rx={3} fill="#ffd166" stroke={INK} strokeWidth={2.6} />
+              </g>
+            )}
+
             {outfitStyle === "shark_suit" && (
               <g>
                 {/* Tailored Charcoal Suit + Crisp White Shirt + Royal-Blue Power Tie + Gold Lapel Pin */}
@@ -1262,6 +1315,8 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 lAng = 14; rAng = -14; ly = -77; ry = -77;
               } else if (expression === "panicked" || expression === "worried" || expression === "shocked") {
                 lAng = -17; rAng = 17; ly = -84; ry = -84;
+              } else if (expression === "stern") {
+                lAng = 11; rAng = -11; ly = -78; ry = -78;
               } else if (expression === "chill") {
                 lAng = 3; rAng = -3; ly = -75; ry = -75;
               }
@@ -1334,6 +1389,8 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 <path d="M -22 6 Q -11 -4 0 4 Q 11 -4 22 6 Q 11 14 0 11 Q -11 14 -22 6 Z" fill="#ffffff" stroke={INK} strokeWidth={3.6} />
               ) : expression === "shocked" ? (
                 <ellipse cx={0} cy={2} rx={14} ry={16} fill="#5c1a22" stroke={INK} strokeWidth={3.8} />
+              ) : expression === "stern" ? (
+                <path d="M -16 1 Q 0 -2 16 1" fill="none" stroke={INK} strokeWidth={4.2} strokeLinecap="round" />
               ) : expression === "angry" ? (
                 <path d="M -18 6 Q 0 -8 18 6" fill="none" stroke={INK} strokeWidth={4.2} strokeLinecap="round" />
               ) : (
@@ -1421,6 +1478,33 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 stroke={INK}
                 strokeWidth={4.5}
               />
+            )}
+            {hairStyle === "police_cap" && (
+              <g>
+                {/* Neat short dark hair tufts peeking under cap peak */}
+                <path d="M -94 -84 Q -52 -102 -10 -92 Q 30 -106 94 -84 L 94 -104 L -94 -104 Z" fill={hair} stroke={INK} strokeWidth={3.5} />
+                {/* Olive-khaki peaked Vietnamese police kepi crown */}
+                <path
+                  d="M -118 -118 C -114 -176 -58 -198 0 -198 C 58 -198 114 -176 118 -118 L 100 -88 L -100 -88 Z"
+                  fill="#869657"
+                  stroke={INK}
+                  strokeWidth={4.8}
+                  strokeLinejoin="round"
+                />
+                {/* Top crown seam */}
+                <path d="M -110 -142 Q 0 -164 110 -142" fill="none" stroke="#6c7b43" strokeWidth={3.2} />
+                {/* Crimson red hatband */}
+                <path d="M -104 -112 Q 0 -124 104 -112 L 100 -88 Q 0 -98 -100 -88 Z" fill="#c1121f" stroke={INK} strokeWidth={4} />
+                {/* Glossy black front visor peak */}
+                <path d="M -100 -90 Q 0 -110 100 -90 Q 0 -70 -100 -90 Z" fill="#1b1f27" stroke={INK} strokeWidth={4.2} />
+                {/* Red & gold circular emblem badge centered on crown */}
+                <circle cx={0} cy={-148} r={20} fill="#c1121f" stroke="#ffd166" strokeWidth={4.2} />
+                <circle cx={0} cy={-148} r={20} fill="none" stroke={INK} strokeWidth={2.2} />
+                <polygon
+                  points="0,-160 3.5,-151 13,-151 5.5,-145 8.5,-136 0,-142 -8.5,-136 -5.5,-145 -13,-151 -3.5,-151"
+                  fill="#ffd166"
+                />
+              </g>
             )}
             {hairStyle === "cap_green" && (
               <g>

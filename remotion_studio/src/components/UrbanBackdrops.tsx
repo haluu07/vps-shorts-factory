@@ -358,7 +358,7 @@ export const UrbanBackdropLayer: React.FC<{
         </defs>
 
         <rect x={-400} y={-450} width={W + 800} height={1220} fill="url(#lobbyWall)" />
-        {activeSlide === "signal_lost" && (
+        {(activeSlide === "signal_lost" || activeSlide === "police_warrant") && (
           <g pointerEvents="none">
             <rect x={360} y={-450} width={600} height={820} fill="#ff3b4d" opacity={sirenRed} />
             <rect x={960} y={-450} width={600} height={820} fill="#3a86ff" opacity={sirenBlue} />
@@ -516,6 +516,32 @@ export const UrbanBackdropLayer: React.FC<{
                 <circle cx={0} cy={0} r={22} fill="none" stroke="#3b1d2a" strokeWidth={6} />
                 <path d="M 0 -22 A 22 22 0 0 1 22 0" fill="none" stroke="#ff4d5a" strokeWidth={6} strokeLinecap="round" />
               </g>
+            </g>
+          )}
+
+          {activeSlide === "police_warrant" && (
+            <g>
+              <rect x={18} y={18} width={864} height={68} rx={8} fill="#c1121f" />
+              <text x={450} y={62} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={32} letterSpacing={1.4}>
+                CƠ QUAN ĐIỀU TRA • THÔNG BÁO KHẨN
+              </text>
+              <rect x={68} y={114} width={764} height={184} rx={16} fill="#182a4d" stroke="#ffd166" strokeWidth={5} />
+              <text x={450} y={178} textAnchor="middle" fill="#ff595e" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={54} letterSpacing={1.2}>
+                NIÊM PHONG HỒ SƠ
+              </text>
+              <text x={450} y={228} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={29}>
+                TẬP ĐOÀN CÁ MẬP • 8.459 TỶ
+              </text>
+              <rect x={150} y={244} width={600} height={40} rx={20} fill="#c1121f" />
+              <text x={450} y={271} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={20}>
+                XÁC MINH 10.123 BỊ HẠI &amp; HỢP ĐỒNG #9.009
+              </text>
+              <rect x={80} y={328} width={740} height={54} rx={12} fill="#101828" stroke={Math.sin(t * 10) > 0 ? "#ff4d5a" : "#3a86ff"} strokeWidth={4} />
+              <circle cx={126} cy={355} r={11} fill="#ff4d5a" opacity={Math.sin(t * 10) > 0 ? 1 : 0.3} />
+              <circle cx={774} cy={355} r={11} fill="#3a86ff" opacity={Math.sin(t * 10) <= 0 ? 1 : 0.3} />
+              <text x={450} y={363} textAnchor="middle" fill="#72efdd" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={22}>
+                TRẠNG THÁI: CÁN BỘ ĐÃ CÓ MẶT TẠI ĐẠI SẢNH
+              </text>
             </g>
           )}
         </g>
