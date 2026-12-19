@@ -21,11 +21,20 @@ import numpy as np
 from generate_shorts import (
     _default_subtitle_font,
     build_shorts_ass_subtitles,
+    compute_vieneu_cache_key,
+    inspect_cast_voice_cloning,
+    probe_duration,
+    resolve_line_voice_config,
     slugify,
     synthesize_dialogue_scenes,
 )
 from sound_design import SAMPLE_RATE, decode_audio_to_stereo_f32, mix_master_audio
-from validate_2d_movie import audit_tts_loudness, validate_movie_script, validate_urban_script
+from validate_2d_movie import (
+    audit_tts_loudness,
+    validate_movie_script,
+    validate_streamer_doc_script,
+    validate_urban_script,
+)
 
 ASPECT_SIZES: dict[str, tuple[int, int]] = {
     "16:9": (1920, 1080),
@@ -97,7 +106,7 @@ def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> 
                     "dur": round(l_dur, 3),
                     "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "#ffffff",
                 }
-                for extra_k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert"):
+                for extra_k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert", "photo_card", "meme_intercut"):
                     if extra_k in ln:
                         lt[extra_k] = ln[extra_k]
                 line_timings.append(lt)
@@ -130,6 +139,8 @@ def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> 
                 "end_sec": f_end / float(fps),
             }
         )
+    default_header = f"{cfg.get('short_prefix', 'TUI TÊN BÔ')} · PHẦN 01/04" if out_h > out_w else ""
+    default_episode = cfg.get("short_title") or "HÀNH TRÌNH STREAMER TUI TÊN BÔ" if out_h > out_w else ""
     return {
         "fps": fps,
         "total_frames": cur,
@@ -138,9 +149,136 @@ def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> 
         "characters": cfg.get("characters", {}),
         "scenes": timeline_scenes,
         "lipsync_segments": lipsync_segments,
-        "short_header": cfg.get("short_header", ""),
-        "short_episode": cfg.get("short_episode", ""),
+        "short_header": cfg.get("short_header") or default_header,
+        "short_episode": cfg.get("short_episode") or default_episode,
     }
+
+
+def run_tts_speaker_test(
+    cfg: dict[str, Any],
+    script_path: Path,
+    build_dir: Path,
+    *,
+    repo_root: Path,
+    pipeline_dir: Path,
+    tts_engine: str,
+    ref_audio: str | None,
+    ref_text: str | None,
+    vieneu_python: str | None,
+    dry_run: bool = False,
+) -> Path:
+    """Synthesize (or dry-run) 1 short sample line per speaker and print resolved ref_audio paths."""
+    cast = cfg.get("cast") or {}
+    scenes = cfg.get("scenes") or []
+    default_voice = str(cfg.get("voice", "Thiện Minh"))
+    lang = str(cfg.get("lang", "vi"))
+    atempo = float(cfg.get("tts_tempo", 1.0))
+
+    print(f"[tts-test] Auditing cast voice cloning for: {script_path.name}")
+    inspect_cast_voice_cloning(
+        cfg,
+        root_dir=repo_root,
+        pipeline_dir=pipeline_dir,
+        script_dir=script_path.parent,
+        cli_ref_audio=ref_audio,
+        cli_ref_text=ref_text,
+    )
+
+    sample_by_speaker: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for sc in scenes:
+        for ln in sc.get("lines") or []:
+            spk = ln.get("speaker", "narrator")
+            if spk not in sample_by_speaker and (ln.get("text") or "").strip():
+                sample_by_speaker[spk] = (sc, ln)
+
+    ordered_speakers = list(cast.keys()) + [s for s in sample_by_speaker if s not in cast]
+    test_scenes: list[dict[str, Any]] = []
+    hash_cache: dict[str, str] = {}
+    warned_keys: set[str] = set()
+
+    print("[tts-test] Per-speaker sample resolution:")
+    for idx, spk in enumerate(ordered_speakers, start=1):
+        spk_cfg = cast.get(spk) or {}
+        if spk in sample_by_speaker:
+            src_sc, src_ln = sample_by_speaker[spk]
+            sample_ln = dict(src_ln)
+            env = src_sc.get("environment", "")
+        else:
+            sample_ln = {
+                "speaker": spk,
+                "text": f"Xin chào, đây là câu thoại thử nghiệm của {spk}.",
+                "pause_after": 0.15,
+            }
+            env = ""
+
+        # Keep test render short (first sentence/clause when long)
+        raw_txt = str(sample_ln["text"]).strip()
+        sample_ln["text"] = raw_txt
+        vcfg = resolve_line_voice_config(
+            sample_ln,
+            spk,
+            spk_cfg,
+            default_voice,
+            ref_audio,
+            ref_text,
+            root_dir=repo_root,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_path.parent,
+            hash_cache=hash_cache,
+            warned_keys=warned_keys,
+            scene_ctx=f"test #{idx}",
+        )
+        delivery = str(sample_ln.get("delivery") or spk_cfg.get("delivery") or "storyteller")
+        ckey = compute_vieneu_cache_key(
+            spk,
+            vcfg["mode"],
+            vcfg["voice"],
+            vcfg["ref_audio_hash"],
+            vcfg["ref_text"],
+            delivery,
+            raw_txt,
+        )
+        print(
+            f"  [{idx}/{len(ordered_speakers)}] speaker={spk:<10s} mode={vcfg['mode'].upper():<6s} "
+            f"source={vcfg['ref_source']:<6s} ref_audio={vcfg['ref_audio'] or 'NONE'} "
+            f"voice={vcfg['voice']} key={ckey[:12]} text={raw_txt[:52]!r}"
+        )
+        test_scenes.append(
+            {
+                "id": idx,
+                "environment": env,
+                "lead_pause": 0.1,
+                "tail_pause": 0.1,
+                "lines": [sample_ln],
+            }
+        )
+
+    tts_test_dir = build_dir / "tts_test"
+    results = asyncio.run(
+        synthesize_dialogue_scenes(
+            test_scenes,
+            cast,
+            tts_test_dir,
+            tts_engine=tts_engine,
+            default_voice=default_voice,
+            lang=lang,
+            atempo=atempo,
+            default_ref_audio=ref_audio,
+            default_ref_text=ref_text,
+            vieneu_python=vieneu_python,
+            root_dir=repo_root,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_path.parent,
+            dry_run=dry_run,
+        )
+    )
+    if not dry_run:
+        print(f"[tts-test] Synthesized samples saved under: {tts_test_dir}")
+        for idx, (spk, res) in enumerate(zip(ordered_speakers, results), start=1):
+            line_mp3 = tts_test_dir / f"line_{idx:02d}_01.mp3"
+            dur = float(res.get("speech_dur") or (probe_duration(line_mp3) if line_mp3.exists() else 0.0))
+            print(f"  [OK] speaker={spk:<10s} dur={dur:.2f}s -> {line_mp3}")
+    return tts_test_dir
 
 
 def render_2d_movie(
@@ -159,6 +297,10 @@ def render_2d_movie(
     engine: str = "canvas2d",
     skip_validate: bool = False,
     cache_only: bool = False,
+    auto_shorts: bool = False,
+    short_max_sec: float = 175.0,
+    test_tts: bool = False,
+    dry_run_tts: bool = False,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -181,12 +323,21 @@ def render_2d_movie(
             for e in qa_errors:
                 print(f"[URBAN QA ERROR]   {e}", file=sys.stderr)
             raise ValueError(f"Urban QA Linter blocked render with {len(qa_errors)} error(s). Fix script or pass --skip-validate.")
+    elif not skip_validate and remotion_comp == "StreamerDoc2D":
+        repo_root_tmp = Path(__file__).resolve().parent.parent
+        qa_errors, qa_warnings = validate_streamer_doc_script(cfg, repo_root_tmp)
+        for w in qa_warnings:
+            print(f"[DOC QA WARNING] {w}")
+        if qa_errors:
+            for e in qa_errors:
+                print(f"[DOC QA ERROR]   {e}", file=sys.stderr)
+            raise ValueError(f"StreamerDoc QA Linter blocked render with {len(qa_errors)} error(s). Fix script or pass --skip-validate.")
 
     root_dir = Path.cwd()
-    repo_root = Path(__file__).resolve().parent.parent
+    pipeline_dir = Path(__file__).resolve().parent
+    repo_root = pipeline_dir.parent
     render_mjs = repo_root / "cutout_2d" / "render_2d_movie.mjs"
     remotion_mjs = repo_root / "remotion_studio" / "render_remotion.mjs"
-    node_exe = _discover_node_bin()
 
     aspect = aspect_override or cfg.get("aspect_ratio", "16:9")
     if aspect not in ASPECT_SIZES:
@@ -207,6 +358,60 @@ def render_2d_movie(
     bg_dir = Path(bg_dir_override).resolve() if bg_dir_override else (build_dir / "bg")
     preview_dir = build_dir / "preview"
     build_dir.mkdir(parents=True, exist_ok=True)
+
+    scenes = cfg["scenes"]
+    cast = cfg.get("cast", {})
+    tts_engine = tts_engine_override or cfg.get("tts_engine", "vieneu")
+    default_voice = cfg.get("voice", "Thiện Minh")
+    lang = cfg.get("lang", "vi")
+    atempo = float(cfg.get("tts_tempo", 1.0))
+    ref_audio = ref_audio_override or cfg.get("ref_audio")
+    ref_text = cfg.get("ref_text")
+
+    if test_tts:
+        return run_tts_speaker_test(
+            cfg,
+            script_path,
+            build_dir,
+            repo_root=repo_root,
+            pipeline_dir=pipeline_dir,
+            tts_engine=tts_engine,
+            ref_audio=ref_audio,
+            ref_text=ref_text,
+            vieneu_python=vieneu_python,
+            dry_run=dry_run_tts,
+        )
+
+    if dry_run_tts:
+        inspect_cast_voice_cloning(
+            cfg,
+            root_dir=repo_root,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_path.parent,
+            cli_ref_audio=ref_audio,
+            cli_ref_text=ref_text,
+        )
+        asyncio.run(
+            synthesize_dialogue_scenes(
+                scenes,
+                cast,
+                tts_dir,
+                tts_engine=tts_engine,
+                default_voice=default_voice,
+                lang=lang,
+                atempo=atempo,
+                default_ref_audio=ref_audio,
+                default_ref_text=ref_text,
+                vieneu_python=vieneu_python,
+                root_dir=repo_root,
+                pipeline_dir=pipeline_dir,
+                script_dir=script_path.parent,
+                dry_run=True,
+            )
+        )
+        return tts_dir
+
+    node_exe = _discover_node_bin()
 
     if generate_bg:
         bg_script = Path(__file__).resolve().parent / "generate_bg_a4000.py"
@@ -266,16 +471,15 @@ def render_2d_movie(
         subprocess.run(cmd, check=True)
         return preview_dir
 
-    scenes = cfg["scenes"]
-    cast = cfg.get("cast", {})
-    tts_engine = tts_engine_override or cfg.get("tts_engine", "vieneu")
-    default_voice = cfg.get("voice", "Thiện Minh")
-    lang = cfg.get("lang", "vi")
-    atempo = float(cfg.get("tts_tempo", 1.0))
-    ref_audio = ref_audio_override or cfg.get("ref_audio")
-    ref_text = cfg.get("ref_text")
-
     print(f"[{slug}] 1/4 Synthesizing multi-voice Vietnamese dialogue ({tts_engine})...")
+    inspect_cast_voice_cloning(
+        cfg,
+        root_dir=repo_root,
+        pipeline_dir=pipeline_dir,
+        script_dir=script_path.parent,
+        cli_ref_audio=ref_audio,
+        cli_ref_text=ref_text,
+    )
     speech_results = asyncio.run(
         synthesize_dialogue_scenes(
             scenes,
@@ -288,6 +492,9 @@ def render_2d_movie(
             default_ref_audio=ref_audio,
             default_ref_text=ref_text,
             vieneu_python=vieneu_python,
+            root_dir=repo_root,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_path.parent,
         )
     )
 
@@ -479,6 +686,25 @@ def render_2d_movie(
             check=True,
         )
     print(f"[{slug}] DONE -> {out_video}")
+    if (
+        auto_shorts
+        and aspect == "16:9"
+        and not dry_preview
+        and not preview_only
+        and not cache_only
+        and out_video.exists()
+        and out_video.stat().st_size > 100_000
+    ):
+        print(f"[{slug}] 5/5 Full 16:9 complete -> auto-generating native 9:16 Shorts (<= {short_max_sec:.0f}s each)...")
+        from render_shorts_from_movie import render_movie_shorts
+
+        render_movie_shorts(
+            script_path,
+            max_sec=short_max_sec,
+            vieneu_python=vieneu_python,
+            tts_engine=tts_engine,
+            gpu_id=gpu_id,
+        )
     return out_video
 
 
@@ -500,6 +726,10 @@ def main() -> int:
     parser.add_argument("--engine", choices=["canvas2d", "remotion"], default="canvas2d", help="Render backend: canvas2d | remotion")
     parser.add_argument("--skip-validate", action="store_true", help="Bypass validate_2d_movie.py QA gate")
     parser.add_argument("--cache-only", action="store_true", help="Build TTS + mixed audio + timeline cache only (skip video render)")
+    parser.add_argument("--auto-shorts", action="store_true", help="After full 16:9 MP4 succeeds, automatically render native 9:16 Shorts parts (<3 min each)")
+    parser.add_argument("--short-max-sec", type=float, default=175.0, help="Max duration per auto-generated Short part in seconds (default: 175)")
+    parser.add_argument("--test-tts", action="store_true", help="Synthesize 1 short sample line per speaker to verify voice cloning & ref_audio paths")
+    parser.add_argument("--dry-run-tts", action="store_true", help="Resolve speaker voice-cloning paths, build vieneu_manifest.json, and log loaded ref_audio without running synthesis")
     args = parser.parse_args()
 
     targets: list[Path] = []
@@ -527,6 +757,10 @@ def main() -> int:
             engine=args.engine,
             skip_validate=args.skip_validate,
             cache_only=args.cache_only,
+            auto_shorts=args.auto_shorts,
+            short_max_sec=args.short_max_sec,
+            test_tts=args.test_tts,
+            dry_run_tts=args.dry_run_tts,
         )
     return 0
 

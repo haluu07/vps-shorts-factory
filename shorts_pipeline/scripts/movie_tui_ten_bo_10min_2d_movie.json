@@ -1,0 +1,1887 @@
+{
+  "title": "Tui Tên Bô — Từ Cậu Trai Cao Lãnh Đến Thanh Xuân Của Triệu Người",
+  "short_prefix": "TUI TÊN BÔ",
+  "short_title": "HÀNH TRÌNH STREAMER TUI TÊN BÔ",
+  "remotion_comp": "StreamerDoc2D",
+  "audio_style": "doc_warm",
+  "aspect_ratio": "16:9",
+  "fps": 30,
+  "tts_engine": "vieneu",
+  "tts_tempo": 1.0,
+  "output_file": "output/movie_tui_ten_bo_10min_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "char_id": null,
+      "voice": "Thiện Minh",
+      "fx": "clean",
+      "delivery": "storyteller",
+      "pan": 0.0,
+      "subtitle_color": "#ffffff"
+    },
+    "rambo": {
+      "char_id": "rambo",
+      "voice": "Thanh Bình",
+      "clone_from": "../ref_voices_vieneu/rambo_top1.wav",
+      "fx": "clean",
+      "delivery": "urban_natural",
+      "pan": -0.1,
+      "subtitle_color": "#ffd166"
+    },
+    "do_mixi": {
+      "char_id": "do_mixi",
+      "voice": "Đức Trí",
+      "clone_from": "../ref_voices_vieneu/domixi_top1.wav",
+      "fx": "clean",
+      "delivery": "urban_host",
+      "pan": 0.08,
+      "subtitle_color": "#ff8fa3"
+    },
+    "nhism": {
+      "char_id": "nhism",
+      "voice": "Hải Đăng",
+      "clone_from": "../ref_voices_vieneu/nhism_top1.wav",
+      "fx": "clean",
+      "delivery": "urban_natural",
+      "pan": 0.14,
+      "subtitle_color": "#72efdd"
+    },
+    "qnt": {
+      "char_id": "qnt",
+      "voice": "Quốc Tuấn",
+      "clone_from": "../ref_voices_vieneu/qnt_top1.wav",
+      "fx": "clean",
+      "delivery": "urban_natural",
+      "pan": 0.16,
+      "subtitle_color": "#c77dff"
+    },
+    "tran_meo": {
+      "char_id": "tran_meo",
+      "voice": "Ngọc Linh",
+      "fx": "clean",
+      "delivery": "urban_natural",
+      "pan": 0.12,
+      "subtitle_color": "#ffadad"
+    }
+  },
+  "characters": {
+    "rambo": {
+      "name": "Rambo (Tui Tên Bô)",
+      "sprite_src": "tui_ten_bo/chars/rambo_refund.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "rambo_evisu": {
+      "name": "Rambo (Tui Tên Bô)",
+      "sprite_src": "tui_ten_bo/chars/rambo_evisu.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "rambo_groom": {
+      "name": "Chú rể Lâm Đình Khoa",
+      "sprite_src": "tui_ten_bo/chars/rambo_groom.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "do_mixi": {
+      "name": "Độ Mixi",
+      "sprite_src": "tui_ten_bo/chars/do_mixi.png",
+      "no_flip": true,
+      "scale": 1.02
+    },
+    "nhism": {
+      "name": "Nhism",
+      "sprite_src": "tui_ten_bo/chars/nhism.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "qnt": {
+      "name": "QNT",
+      "sprite_src": "tui_ten_bo/chars/qnt.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "tran_meo": {
+      "name": "Trân Mèo",
+      "sprite_src": "tui_ten_bo/chars/tran_meo.png",
+      "no_flip": true,
+      "scale": 0.96
+    },
+    "tran_meo_bride": {
+      "name": "Cô dâu Bảo Trân",
+      "sprite_src": "tui_ten_bo/chars/tran_meo_bride.png",
+      "no_flip": true,
+      "scale": 0.98
+    },
+    "djchip": {
+      "name": "Chú Chip (DjChip)",
+      "sprite_src": "tui_ten_bo/chars/djchip.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "pino": {
+      "name": "Thầy Onip (Pino)",
+      "sprite_src": "tui_ten_bo/chars/pino.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "funkym": {
+      "name": "FunkyM",
+      "sprite_src": "tui_ten_bo/chars/funkym.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "snake": {
+      "name": "Snake",
+      "sprite_src": "tui_ten_bo/chars/snake.png",
+      "no_flip": true,
+      "scale": 1.0
+    },
+    "dev": {
+      "name": "Dev Nguyễn",
+      "sprite_src": "tui_ten_bo/chars/dev.png",
+      "no_flip": true,
+      "scale": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "bo_park_hyatt_wedding",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "particles": "confetti",
+      "bgm_mood": "wedding",
+      "sfx": "cash_ting",
+      "timeline_label": "22/12/2024 • 2,3 TRIỆU SUB & ĐÁM CƯỚI CỔ TÍCH",
+      "live_chat": {
+        "title": "LIVE CHAT • BỘ TỘC",
+        "viewers": "46.2K",
+        "position": "right",
+        "messages": [
+          {
+            "user": "MinhKhai_99",
+            "badge": "BOTOC",
+            "color": "#ff8fa3",
+            "text": "Đỉnh nóc kịch trần anh Bô ơi!! 🔥",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "LinhChi_SG",
+            "badge": "FAN",
+            "color": "#72efdd",
+            "text": "Chú rể Cao Lãnh bảnh nhất hội 😍",
+            "delay_sec": 1.4
+          },
+          {
+            "user": "TuanAnh_PUBG",
+            "badge": "VIP",
+            "color": "#ffd166",
+            "text": "Cả thanh xuân Refund hội tụ luôn ❤️",
+            "delay_sec": 2.4
+          }
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "rambo_groom",
+          "action": "celebrate",
+          "x_pct": 0.31,
+          "foot_y_pct": 0.835,
+          "scale": 1.02
+        },
+        {
+          "char_id": "tran_meo_bride",
+          "action": "wave_greet",
+          "x_pct": 0.52,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hơn hai phẩy ba triệu người đăng ký, lễ cưới cổ tích giữa Sài Gòn, và tiếng cười của cả một thanh xuân...",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "rambo",
+          "sfx": "record_scratch",
+          "text": "Khoan dừng lại hai giây! Mấy bạn có tin hồi xưa tui từng đứng bán từng bó hoa phụ mẹ ở quê không?",
+          "actor_overrides": {
+            "rambo_groom": {
+              "action": "talk_hype"
+            }
+          },
+          "pause_after": 0.2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "bo_flower_stall_dongthap",
+      "camera_shot": "wide_establishing",
+      "transition": "flash_white",
+      "particles": "dust_gold",
+      "bgm_mood": "emotional",
+      "sfx": "tape_rewind",
+      "flashback": true,
+      "timeline_label": "TUA NGƯỢC • CAO LÃNH 2016",
+      "rewind_fx": {
+        "from_year": 2025,
+        "to_year": 2016,
+        "label": "◀◀ REWIND • TUA NGƯỢC VỀ CAO LÃNH",
+        "duration_sec": 2.0
+      },
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "wave_greet",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.835,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ít ai biết, đằng sau những tràng cười triệu view mỗi tối là hành trình vươn lên từ hai bàn tay trắng ở quê nhà Đồng Tháp.",
+          "pause_after": 0.3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "bo_stream_studio_rgb",
+      "camera_shot": "slow_push_in",
+      "transition": "zoom_punch",
+      "particles": "dust_gold",
+      "bgm_mood": "normal",
+      "timeline_label": "MỞ ĐẦU • HÀNH TRÌNH TUI TÊN BÔ",
+      "sfx": "none",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_01_rambo_stream.jpg",
+        "caption": "Rambo — gương mặt mang lại tiếng cười cho triệu khán giả",
+        "year": "TUI TÊN BÔ",
+        "position": "right",
+        "rotate_deg": 2.1,
+        "delay_sec": 0.55
+      },
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "wave_greet",
+          "x_pct": 0.23,
+          "foot_y_pct": 0.835,
+          "scale": 1.04
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Giữa thế giới mạng nơi drama đến rồi đi chỉ sau một đêm, một chàng trai miền Tây đã giữ trọn tiếng cười của triệu người suốt gần thập kỷ.",
+          "pause_after": 0.35
+        },
+        {
+          "speaker": "narrator",
+          "text": "Người ta quen gọi anh bằng những cái tên đầy duyên dáng: Rambo, Bô Béo, Châu Tinh Bô, hay gần gũi nhất... Tui Tên Bô.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "rambo",
+          "text": "Ê ê, nhắc tới tui là phải nói thiệt nha, hồi xưa tui cũng từng là tay súng khét tiếng lắm chứ bộ!",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "narrator",
+          "text": "Hãy cùng nhìn lại hành trình gần một thập kỷ đưa chàng trai miền Tây chân chất này chạm tới trái tim hàng triệu khán giả.",
+          "pause_after": 0.4
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "chapter_card",
+      "chapter_num": "CHƯƠNG 01",
+      "chapter_title": "Cậu Trai Cao Lãnh & Ngã Rẽ Đam Mê",
+      "chapter_year": "1996 — 2017",
+      "title_sub": "Từ phụ mẹ bán hoa đến những đêm miệt mài nơi quán net",
+      "transition": "wipe_gold",
+      "particles": "dust_gold",
+      "bgm_mood": "normal",
+      "sfx": "slide_click",
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chương một: Cậu trai Cao Lãnh và ngã rẽ mang tên đam mê.",
+          "pause_after": 0.45
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "bo_cao_lanh_river",
+      "camera_shot": "pan_right",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "normal",
+      "timeline_label": "24/05/1996 • CAO LÃNH, ĐỒNG THÁP",
+      "sfx": "none",
+      "flashback": true,
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "walk",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.42,
+          "foot_y_pct": 0.835,
+          "scale": 0.98
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lâm Đình Khoa sinh ngày hai mươi tư tháng năm năm một nghìn chín trăm chín mươi sáu, tại thành phố Cao Lãnh, tỉnh Đồng Tháp.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Vùng đất sen hồng thấm sẵn vào tính cách anh: thẳng thắn, bộc trực nhưng luôn chân thành và ấm áp.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Thuở ấy chẳng ai ngờ cậu thanh niên hay cười này sẽ bước vào cộng đồng game thủ lớn nhất Việt Nam.",
+          "pause_after": 0.35
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "bo_flower_stall_dongthap",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "emotional",
+      "timeline_label": "TUỔI TRẺ Ở QUÊ • NHỮNG NGÀY CHƯA RÕ TƯƠNG LAI",
+      "flashback": true,
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "wave_greet",
+          "x_pct": 0.62,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trước ánh đèn sân khấu và hàng chục nghìn lượt xem, Khoa từng có quãng thời gian chênh vênh ở quê nhà.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Mỗi sáng anh phụ mẹ dọn hàng, bán từng bó hoa tươi. Người mẹ nào cũng chỉ mong con có nghề ổn định.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nhưng bên trong cậu thanh niên năm ấy, lại cháy lên một niềm đam mê rất khó gọi tên — niềm đam mê với những trận đấu căng thẳng trên màn hình máy tính.",
+          "pause_after": 0.35
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "bo_net_cafe_2017",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "none",
+      "bgm_mood": "normal",
+      "timeline_label": "2017 • BÉN DUYÊN CÙNG PUBG",
+      "flashback": true,
+      "actors": [
+        {
+          "char_id": "rambo",
+          "action": "talk_hype",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.835,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Năm hai nghìn không trăm mười bảy, cơn bão PUBG càn quét quán net Việt. Với Khoa, đó không chỉ là trò chơi.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Hàng giờ luyện phản xạ, nghe từng tiếng bước chân biến cậu trai tỉnh lẻ thành cái tên đáng gờm.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Và rồi, thành quả đầu tiên cũng đến khiến chính anh và bạn bè đều phải ngỡ ngàng.",
+          "pause_after": 0.3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "bo_pubg_erangel",
+      "camera_shot": "slow_push_in",
+      "transition": "zoom_punch",
+      "particles": "sparks_red",
+      "bgm_mood": "esports",
+      "timeline_label": "2017 — 2018 • TOP 1 SEA & EVOS ESPORTS",
+      "sfx": "impact_twist",
+      "emphasis_pop": {
+        "text": "TOP 1 SEA (FPP)",
+        "sub": "Vô địch PUBG Aorus Championship",
+        "color": "yellow",
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "rambo",
+          "action": "celebrate",
+          "x_pct": 0.34,
+          "foot_y_pct": 0.835,
+          "scale": 1.04
+        },
+        {
+          "char_id": "nhism",
+          "action": "laugh_shake",
+          "x_pct": 0.68,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Không lâu sau, cái tên Rambo leo thẳng lên vị trí Top một máy chủ Đông Nam Á ở chế độ góc nhìn thứ nhất.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Anh lần lượt khoác áo các đội tuyển chuyên nghiệp như The Fox, H2 Gaming, và đặc biệt là EVOS Esports — nơi anh cùng đồng đội nâng cao chiếc cúp vô địch PUBG Aorus Championship.",
+          "pause_after": 0.35
+        },
+        {
+          "speaker": "narrator",
+          "text": "Từ cậu trai phụ mẹ bán hoa ở Cao Lãnh, giờ đây Lâm Đình Khoa đã chính thức bước chân vào thế giới Esports chuyên nghiệp.",
+          "pause_after": 0.38
+        },
+        {
+          "speaker": "nhism",
+          "sfx": "record_scratch",
+          "meme_intercut": {
+            "tag": "🚨 GÓC BÓC PHỐT",
+            "headline": "SỐ LẦN BÔ GÁY SỚM",
+            "counter_from": 0,
+            "counter_to": 999,
+            "counter_suffix": "+ LẦN",
+            "accent": "red",
+            "shake": true
+          },
+          "text": "Khoan đã! Bắn thì khét thật, nhưng số lần anh Bô gáy sớm xong nằm sấp cũng tính bằng trăm nha!",
+          "pause_after": 0.22
+        },
+        {
+          "speaker": "rambo",
+          "text": "Ê Nhism, đó là chiến thuật câu view chứ bộ!",
+          "pause_after": 0.28
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "chapter_card",
+      "chapter_num": "CHƯƠNG 02",
+      "chapter_title": "Cú Đá Stream Định Mệnh & Mái Nhà Refund",
+      "chapter_year": "THÁNG 8/2018 — 2020",
+      "title_sub": "Khi Châu Tinh Bô gặp Tộc trưởng Độ Mixi",
+      "transition": "wipe_crimson",
+      "particles": "sparks_red",
+      "bgm_mood": "esports",
+      "sfx": "slide_click",
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chương hai: Cú đá stream định mệnh và mái nhà mang tên Refund Gaming.",
+          "pause_after": 0.42
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "bo_stream_studio_rgb",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "fun",
+      "timeline_label": "GIỮA 2018 • PHA 'ĐÁ STREAM' HUYỀN THOẠI",
+      "sfx": "comic_pop",
+      "actors": [
+        {
+          "char_id": "do_mixi",
+          "action": "talk_hype",
+          "x_pct": 0.36,
+          "foot_y_pct": 0.835,
+          "scale": 1.02
+        },
+        {
+          "char_id": "rambo_evisu",
+          "action": "laugh_shake",
+          "x_pct": 0.64,
+          "foot_y_pct": 0.835,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mùa hè năm hai nghìn không trăm mười tám, Refund Gaming vừa giành ngôi Á quân Đông Nam Á và sang tận Berlin thi đấu giải thế giới PGI. Thời điểm ấy, Rambo chưa phải thành viên của đội.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Thế nhưng, số phận lại sắp đặt một cuộc gặp gỡ vừa tình cờ vừa hài hước bậc nhất làng game Việt: Rambo thường xuyên vào đá stream, chơi chung trận cùng Độ Mixi.",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "do_mixi",
+          "sfx": "record_scratch",
+          "meme_intercut": {
+            "tag": "⚡ TẤU HÀI 7 GIÂY",
+            "headline": "ĐỘ ỒN MIC CAO LÃNH",
+            "counter_from": 0,
+            "counter_to": 200,
+            "counter_suffix": "%",
+            "accent": "yellow",
+            "shake": true
+          },
+          "text": "Hiền đâu không thấy, chỉ thấy ông miền Tây này mở mic lên cái là y như bật phim Châu Tinh Trì!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "rambo",
+          "text": "Hế lô đại ca! Cho đệ tử đi theo với, đệ tử bắn hay mà kể chuyện cũng vui lắm à nghen!",
+          "pause_after": 0.32
+        }
+      ],
+      "live_chat": {
+        "title": "LIVE CHAT • ĐỘ MIXI x BÔ",
+        "viewers": "54.8K",
+        "position": "right",
+        "messages": [
+          {
+            "user": "HuyHoang_CB",
+            "badge": "BOTOC",
+            "color": "#ff8fa3",
+            "text": "Cứu anh Độ!!",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "BoToctruong",
+            "badge": "FAN",
+            "color": "#ffd166",
+            "text": "Bô ơi gáy sớm ăn gì 😂",
+            "delay_sec": 1.6
+          },
+          {
+            "user": "NamKhanh_HN",
+            "badge": "VIP",
+            "color": "#72efdd",
+            "text": "Bật phim Châu Tinh Trì lên rồi anh em ơi!",
+            "delay_sec": 3.0
+          },
+          {
+            "user": "AnNhien_04",
+            "badge": "FAN",
+            "color": "#c77dff",
+            "text": "Cười tắt thở mất 🤣",
+            "delay_sec": 4.4
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "environment": "bo_esports_lan_stage",
+      "camera_shot": "slow_push_in",
+      "transition": "wipe_crimson",
+      "particles": "sparks_red",
+      "bgm_mood": "esports",
+      "timeline_label": "THÁNG 8/2018 • GIA NHẬP REFUND GAMING",
+      "sfx": "impact_twist",
+      "emphasis_pop": {
+        "text": "THÁNG 8/2018",
+        "sub": "Chính thức khoác áo Refund Gaming",
+        "color": "red",
+        "delay_sec": 0.4
+      },
+      "actors": [
+        {
+          "char_id": "pino",
+          "action": "clap_cheer",
+          "x_pct": 0.14,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "djchip",
+          "action": "clap_cheer",
+          "x_pct": 0.38,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "snake",
+          "action": "clap_cheer",
+          "x_pct": 0.62,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "funkym",
+          "action": "clap_cheer",
+          "x_pct": 0.86,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "do_mixi",
+          "action": "talk_hype",
+          "x_pct": 0.26,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        },
+        {
+          "char_id": "rambo",
+          "action": "enter_right",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        },
+        {
+          "char_id": "nhism",
+          "action": "wave_greet",
+          "x_pct": 0.74,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tháng tám năm hai nghìn không trăm mười tám, Lâm Đình Khoa chính thức khoác lên mình chiếc áo đấu đen đỏ biểu tượng của Refund Gaming.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Không lâu sau, đến tháng mười hai cùng năm, chàng tuyển thủ trẻ Nhism cũng gia nhập đại gia đình. Một tập thể không chỉ mạnh vì kỹ năng, mà còn gắn bó bằng tình anh em hiếm có đã thành hình.",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "nhism",
+          "text": "Từ lúc có anh Bô vào team, buổi tập nào cũng ồn như cái chợ nhưng mà vui không thể tả!",
+          "pause_after": 0.3
+        }
+      ],
+      "stage_slide": "refund_debut"
+    },
+    {
+      "id": 12,
+      "environment": "bo_esports_lan_stage",
+      "camera_shot": "pan_left",
+      "transition": "crossfade",
+      "particles": "sparks_red",
+      "bgm_mood": "esports",
+      "timeline_label": "2018 — 2019 • CHINH CHIẾN ĐẤU TRƯỜNG QUỐC TẾ",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_03_refund_pubg.jpg",
+        "caption": "Đội hình Refund Gaming trong màu áo đen đỏ tại giải quốc tế OGN",
+        "year": "2019",
+        "position": "left",
+        "rotate_deg": -2.0,
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "pino",
+          "action": "celebrate",
+          "x_pct": 0.54,
+          "foot_y_pct": 0.745,
+          "scale": 0.74
+        },
+        {
+          "char_id": "funkym",
+          "action": "celebrate",
+          "x_pct": 0.72,
+          "foot_y_pct": 0.745,
+          "scale": 0.74
+        },
+        {
+          "char_id": "snake",
+          "action": "celebrate",
+          "x_pct": 0.9,
+          "foot_y_pct": 0.745,
+          "scale": 0.74
+        },
+        {
+          "char_id": "rambo",
+          "action": "celebrate",
+          "x_pct": 0.63,
+          "foot_y_pct": 0.845,
+          "scale": 0.86
+        },
+        {
+          "char_id": "nhism",
+          "action": "clap_cheer",
+          "x_pct": 0.81,
+          "foot_y_pct": 0.845,
+          "scale": 0.86
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Suốt hai năm mười tám và mười chín, Rambo cùng anh em Refund đi qua hàng loạt giải đấu, từ JIB SEA Championship...",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "narrator",
+          "text": "Cho đến chức vô địch PUBG Vietnam Series Phase hai năm hai nghìn không trăm mười chín, hai mùa SEA Championship liên tiếp, và cả chuyến xuất ngoại tại Seoul Cup OGN Supermatch.",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "narrator",
+          "text": "Có trận thắng vỡ òa, có lần tiếc nuối. Nhưng đó mãi là thanh xuân rực rỡ của fan PUBG Việt.",
+          "pause_after": 0.36
+        }
+      ],
+      "stage_slide": "pvs_champion"
+    },
+    {
+      "id": 13,
+      "environment": "bo_refund_hangout",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "fun",
+      "timeline_label": "MÁI NHÀ REFUND • NHỮNG MẢNH GHÉP KHÔNG THỂ THIẾU",
+      "actors": [
+        {
+          "char_id": "pino",
+          "action": "wave_greet",
+          "x_pct": 0.12,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "djchip",
+          "action": "clap_cheer",
+          "x_pct": 0.34,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "funkym",
+          "action": "wave_greet",
+          "x_pct": 0.57,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "snake",
+          "action": "clap_cheer",
+          "x_pct": 0.79,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "do_mixi",
+          "action": "talk_hype",
+          "x_pct": 0.23,
+          "foot_y_pct": 0.845,
+          "scale": 0.9
+        },
+        {
+          "char_id": "rambo",
+          "action": "wave_greet",
+          "x_pct": 0.455,
+          "foot_y_pct": 0.845,
+          "scale": 0.9
+        },
+        {
+          "char_id": "nhism",
+          "action": "clap_cheer",
+          "x_pct": 0.68,
+          "foot_y_pct": 0.845,
+          "scale": 0.9
+        },
+        {
+          "char_id": "dev",
+          "action": "wave_greet",
+          "x_pct": 0.89,
+          "foot_y_pct": 0.845,
+          "scale": 0.9
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Điều đặc biệt nhất ở Refund Gaming chưa bao giờ chỉ là danh hiệu hay giải thưởng.",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "narrator",
+          "text": "Đó là gia đình thứ hai: anh em từ Cao Bằng, Hà Nội, Cao Lãnh, Sài Gòn luôn đỡ nhau đứng dậy.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "do_mixi",
+          "text": "Thắng thua trong game thì hết trận là quên, chứ cái tình anh em ngồi với nhau mới là thứ giữ lại được cả đời.",
+          "pause_after": 0.32
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "bo_refund_hangout",
+      "camera_shot": "pan_right",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "fun",
+      "timeline_label": "HỘI NGỘ GAMING HOUSE • QNT & ANH EM REFUND",
+      "actors": [
+        {
+          "char_id": "pino",
+          "action": "clap_cheer",
+          "x_pct": 0.18,
+          "foot_y_pct": 0.745,
+          "scale": 0.82
+        },
+        {
+          "char_id": "snake",
+          "action": "clap_cheer",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.745,
+          "scale": 0.82
+        },
+        {
+          "char_id": "dev",
+          "action": "wave_greet",
+          "x_pct": 0.82,
+          "foot_y_pct": 0.745,
+          "scale": 0.82
+        },
+        {
+          "char_id": "qnt",
+          "action": "enter_right",
+          "x_pct": 0.34,
+          "foot_y_pct": 0.845,
+          "scale": 0.94
+        },
+        {
+          "char_id": "rambo",
+          "action": "laugh_shake",
+          "x_pct": 0.66,
+          "foot_y_pct": 0.845,
+          "scale": 0.94
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Và trong những buổi hội ngộ đầy ắp tiếng cười ấy, không thể thiếu QNT — chàng rapper kiêm streamer tài năng với những giai điệu chill chạm đúng tâm trạng giới trẻ.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "qnt",
+          "text": "Anh em Refund tụ lại là khỏi cần kịch bản gì hết á, ngồi ăn cơm thôi cũng đủ cắt ra cả chục clip triệu view rồi!",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "rambo",
+          "text": "Chuẩn luôn Quang ơi, mà lần sau nhớ kéo Nhism theo để còn có người gánh kèo cà khịa nha!",
+          "pause_after": 0.34
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "chapter_card",
+      "chapter_num": "CHƯƠNG 03",
+      "chapter_title": "Bước Ngoặt & Kênh Tui Tên Bô 2,3 Triệu Sub",
+      "chapter_year": "2020 — 2023",
+      "title_sub": "Không cần tạo drama, chỉ cần sống đúng chất miền Tây",
+      "transition": "wipe_gold",
+      "particles": "dust_gold",
+      "bgm_mood": "upbeat",
+      "sfx": "slide_click",
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chương ba: Rời ghế tuyển thủ và hành trình đưa Tui Tên Bô vượt mốc hai phẩy ba triệu người đăng ký.",
+          "pause_after": 0.42
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "bo_stream_studio_rgb",
+      "camera_shot": "closeup_center",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "normal",
+      "timeline_label": "ĐẦU NĂM 2020 • RỜI GHẾ TUYỂN THỦ CHUYÊN NGHIỆP",
+      "actors": [
+        {
+          "char_id": "rambo",
+          "action": "talk_hype",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.835,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đầu năm hai nghìn không trăm hai mươi, Rambo rời sàn đấu PUBG để trở thành streamer toàn thời gian.",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "narrator",
+          "text": "Đó không phải bỏ cuộc, mà là lựa chọn đến gần hơn với khán giả mỗi tối.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "rambo",
+          "text": "Nghỉ thi đấu thì cũng buồn chút xíu, nhưng ngồi đây nói chuyện với anh em mỗi tối lại thấy vui và đúng là con người mình nhất.",
+          "pause_after": 0.35
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "bo_stream_studio_rgb",
+      "camera_shot": "slow_push_in",
+      "transition": "zoom_punch",
+      "particles": "confetti",
+      "bgm_mood": "fun",
+      "timeline_label": "2020 — NAY • THƯƠNG HIỆU 'TUI TÊN BÔ'",
+      "sfx": "cash_ting",
+      "emphasis_pop": {
+        "text": "2.3+ TRIỆU SUB",
+        "sub": "Kênh YouTube TUI TÊN BÔ",
+        "color": "yellow",
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "celebrate",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.835,
+          "scale": 1.06
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kênh YouTube mang cái tên rất đời — TUI TÊN BÔ — nhanh chóng trở thành điểm hẹn quen thuộc sau giờ học, giờ làm của biết bao bạn trẻ.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Từ những đêm tấu hài xuyên lục địa trong GTA V Roleplay, những pha lật kèo cười chảy nước mắt ở Goose Goose Duck, cho tới giải bóng chuyền, Mixi Cup rộn ràng tiếng reo hò.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Không chạy theo chiêu trò sốc nổi, kênh Tui Tên Bô cứ thế lớn lên từng ngày và vượt mốc hai phẩy ba triệu người đăng ký.",
+          "pause_after": 0.36
+        }
+      ],
+      "live_chat": {
+        "title": "LIVE CHAT • TUI TÊN BÔ",
+        "viewers": "38.6K",
+        "position": "right",
+        "messages": [
+          {
+            "user": "GiaBao_MT",
+            "badge": "FAN",
+            "color": "#ffd166",
+            "text": "Tui Tên Bô mãi đỉnh 🔥",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "ThuHa_98",
+            "badge": "MOD",
+            "color": "#06d6a0",
+            "text": "Đi làm về chỉ chờ anh Bô lên sóng ❤️",
+            "delay_sec": 1.5
+          },
+          {
+            "user": "PhatTai_96",
+            "badge": "VIP",
+            "color": "#c77dff",
+            "text": "Chúc mừng nút Vàng 2.3M sub!",
+            "delay_sec": 2.9
+          },
+          {
+            "user": "QuangVinh_SG",
+            "badge": "BOTOC",
+            "color": "#ff8fa3",
+            "text": "Hài không cần drama 10/10",
+            "delay_sec": 4.2
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "environment": "bo_refund_hangout",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "none",
+      "bgm_mood": "fun",
+      "timeline_label": "SỨC HÚT CỦA 'CHÂU TINH BÔ'",
+      "sfx": "comic_pop",
+      "actors": [
+        {
+          "char_id": "djchip",
+          "action": "laugh_shake",
+          "x_pct": 0.285,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "funkym",
+          "action": "clap_cheer",
+          "x_pct": 0.51,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "snake",
+          "action": "clap_cheer",
+          "x_pct": 0.73,
+          "foot_y_pct": 0.745,
+          "scale": 0.8
+        },
+        {
+          "char_id": "rambo_evisu",
+          "action": "laugh_shake",
+          "x_pct": 0.17,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        },
+        {
+          "char_id": "do_mixi",
+          "action": "talk_hype",
+          "x_pct": 0.4,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        },
+        {
+          "char_id": "nhism",
+          "action": "laugh_shake",
+          "x_pct": 0.62,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        },
+        {
+          "char_id": "qnt",
+          "action": "wave_greet",
+          "x_pct": 0.84,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu hỏi vì sao khán giả có thể xem Rambo từ năm này qua năm khác mà không chán, câu trả lời thật ra rất giản dị.",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bởi vì Rambo trên sóng và Lâm Đình Khoa ngoài đời gần như là một. Vui thì cười ha hả đến rung cả mic, bị anh em trêu Bô Béo thì giả giọng Châu Tinh Trì đáp trả ngay lập tức.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "nhism",
+          "text": "Ủa mà anh Bô ơi, sao đội cái mũ FC với đeo kính đen vô nhìn y chang dân chơi miền Tây đi dự tiệc vậy?",
+          "pause_after": 0.26
+        },
+        {
+          "speaker": "rambo",
+          "text": "Mấy cưng biết gì! Thời trang này là phong cách riêng của Cao Lãnh đó nha, đừng có mà ganh tỵ!",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "qnt",
+          "sfx": "record_scratch",
+          "meme_intercut": {
+            "tag": "🦆 BÁO ĐỘNG GGD",
+            "headline": "CHỈ SỐ BÓP ĐỒNG ĐỘI",
+            "counter_from": 0,
+            "counter_to": 100,
+            "counter_suffix": "%",
+            "accent": "purple",
+            "shake": true
+          },
+          "text": "Riêng bộ môn Goose Goose Duck thì anh em khỏi cần soi map, cứ vote anh Bô trước cho chắc kèo!",
+          "pause_after": 0.28
+        }
+      ],
+      "live_chat": {
+        "title": "LIVE CHAT • PHÒNG GGD",
+        "viewers": "41.5K",
+        "position": "right",
+        "messages": [
+          {
+            "user": "KietCaoLanh",
+            "badge": "BOTOC",
+            "color": "#ff8fa3",
+            "text": "Châu Tinh Bô nhập hồn 😂",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "MinhThu_02",
+            "badge": "FAN",
+            "color": "#72efdd",
+            "text": "Vote Bô trước khỏi cần soi map!",
+            "delay_sec": 1.6
+          },
+          {
+            "user": "DucManh_PT",
+            "badge": "VIP",
+            "color": "#ffd166",
+            "text": "Mũ FC boy phố Cao Lãnh quá uy tín",
+            "delay_sec": 3.0
+          },
+          {
+            "user": "HoangLong_DN",
+            "badge": "FAN",
+            "color": "#c77dff",
+            "text": "Gánh kèo tấu hài cả phòng 🤣",
+            "delay_sec": 4.4
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "environment": "bo_stream_studio_rgb",
+      "camera_shot": "pan_left",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "normal",
+      "timeline_label": "NGHỀ STREAM • PHÍA SAU ÁNH ĐÈN",
+      "actors": [
+        {
+          "char_id": "rambo",
+          "action": "talk_hype",
+          "x_pct": 0.48,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Làm người của công chúng không dễ. Đôi khi câu nói thẳng tính trên sóng cũng gây tranh luận nhỏ.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nhưng Rambo luôn chọn lắng nghe, rút kinh nghiệm rồi quay lại bằng năng lượng tích cực.",
+          "pause_after": 0.36
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "chapter_card",
+      "chapter_num": "CHƯƠNG 04",
+      "chapter_title": "10 Bịch Bánh Tráng Trộn & Bến Đỗ Bình Yên",
+      "chapter_year": "2020 — 22/12/2024",
+      "title_sub": "Từ câu nhắn 'Chị yêu a ko' đến đám cưới cổ tích tại Park Hyatt",
+      "transition": "flash_white",
+      "particles": "hearts",
+      "bgm_mood": "wedding",
+      "sfx": "slide_click",
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chương bốn: Mười bịch bánh tráng trộn và bến đỗ bình yên mang tên gia đình.",
+          "pause_after": 0.45
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "bo_saigon_banh_trang",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "hearts",
+      "bgm_mood": "fun",
+      "timeline_label": "DUYÊN NỢ • 10 BỊCH BÁNH TRÁNG TRỘN",
+      "sfx": "comic_pop",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_06_tan_gai_cao_lanh.jpg",
+        "caption": "Khoảnh khắc 'tán gái kiểu Cao Lãnh' khiến cả hai cười không ngớt",
+        "year": "KỶ NIỆM",
+        "position": "right",
+        "rotate_deg": 2.2,
+        "delay_sec": 0.5
+      },
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "wave_greet",
+          "x_pct": 0.19,
+          "foot_y_pct": 0.835,
+          "scale": 0.96
+        },
+        {
+          "char_id": "tran_meo",
+          "action": "wave_greet",
+          "x_pct": 0.39,
+          "foot_y_pct": 0.835,
+          "scale": 0.98
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu cuộc đời Rambo là một bộ phim, thì sự xuất hiện của Bảo Trân — tức Trân Mèo, cô hot girl bánh tráng trộn nổi tiếng từ thời Yahoo — chính là bước ngoặt ngọt ngào nhất.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Chẳng có những màn cầu kỳ kiểu phim ngôn tình. Chuyện tình chị em ấy bắt đầu rất duyên từ... mười bịch bánh tráng trộn và một màn nhắn tin thẳng như ruột ngựa đúng kiểu Cao Lãnh.",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "rambo",
+          "text": "Bánh tráng mèo gửi anh ăn hết rồi á... mà sẵn tiện cho hỏi thiệt nha, chị yêu anh không?",
+          "pause_after": 0.26
+        },
+        {
+          "speaker": "tran_meo",
+          "text": "Trời ơi, tán gái gì đâu mà lầy lội dễ sợ... vậy mà cuối cùng lại đổ mới ghê chứ!",
+          "pause_after": 0.34
+        }
+      ],
+      "live_chat": {
+        "title": "LIVE CHAT • CẶP ĐÔI BÔ - TRÂN",
+        "viewers": "62.4K",
+        "position": "left",
+        "messages": [
+          {
+            "user": "BanhTrang_SG",
+            "badge": "FAN",
+            "color": "#ffd166",
+            "text": "10 bịch bánh tráng chốt đơn! 🔥",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "NgocMai_03",
+            "badge": "VIP",
+            "color": "#ff8fa3",
+            "text": "Chị yêu anh không?? 😂",
+            "delay_sec": 1.7
+          },
+          {
+            "user": "TuanKiet_DT",
+            "badge": "BOTOC",
+            "color": "#72efdd",
+            "text": "Tán gái kiểu Cao Lãnh đỉnh nóc ❤️",
+            "delay_sec": 3.1
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "environment": "bo_refund_hangout",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "particles": "hearts",
+      "bgm_mood": "fun",
+      "timeline_label": "NHÀ LÀ PHẢI CÓ NÓC • BÔ & TRÂN MÈO",
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "laugh_shake",
+          "x_pct": 0.36,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        },
+        {
+          "char_id": "tran_meo",
+          "action": "talk_hype",
+          "x_pct": 0.64,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kể từ đó, cộng đồng mạng có thêm một cặp đôi siêu đáng yêu. Ngoài sóng stream thì anh Bô hô mưa gọi gió, cà khịa anh em tới bến.",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nhưng hễ chị nóc nhà bước qua cửa phòng là nét mặt chàng streamer quay xe một trăm tám mươi độ, ngoan hiền không khác gì học sinh tiểu học.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "tran_meo",
+          "sfx": "record_scratch",
+          "meme_intercut": {
+            "tag": "👑 QUYỀN LỰC NÓC NHÀ",
+            "headline": "TỐC ĐỘ QUAY XE CỦA BÔ",
+            "counter_from": 0,
+            "counter_to": 180,
+            "counter_suffix": "°",
+            "accent": "red",
+            "shake": true
+          },
+          "text": "Khoa ơi, nay stream xong sớm phụ vợ dọn đồ nha, đừng mải chém gió với mấy ông anh nữa đó!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "rambo",
+          "text": "Dạ dạ nghe vợ liền nè! Anh em thấy chưa, nhà là phải có nóc mới vững nha mấy ông!",
+          "pause_after": 0.34
+        }
+      ],
+      "live_chat": {
+        "title": "LIVE CHAT • NÓC NHÀ",
+        "viewers": "49.1K",
+        "position": "right",
+        "messages": [
+          {
+            "user": "MinhTam_97",
+            "badge": "BOTOC",
+            "color": "#ff8fa3",
+            "text": "Quay xe 180 độ mượt quá anh Bô 😂",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "BaoVy_01",
+            "badge": "FAN",
+            "color": "#72efdd",
+            "text": "Học sinh tiểu học Lâm Đình Khoa",
+            "delay_sec": 1.6
+          },
+          {
+            "user": "ThanhDat_SG",
+            "badge": "MOD",
+            "color": "#06d6a0",
+            "text": "Nhà có nóc uy tín 100 điểm ❤️",
+            "delay_sec": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "environment": "bo_cao_lanh_river",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "particles": "hearts",
+      "bgm_mood": "emotional",
+      "timeline_label": "01/2022 & 05/2024 • HAI THIÊN THẦN NHỎ",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_07_don_con_huy_anh.jpg",
+        "caption": "Vợ chồng bé Bô hạnh phúc đón thành viên thứ tư — bé Huy Anh",
+        "year": "05/2024",
+        "position": "left",
+        "rotate_deg": -1.8,
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "talk_hype",
+          "x_pct": 0.63,
+          "foot_y_pct": 0.835,
+          "scale": 0.98
+        },
+        {
+          "char_id": "tran_meo",
+          "action": "wave_greet",
+          "x_pct": 0.81,
+          "foot_y_pct": 0.835,
+          "scale": 0.96
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tháng một năm hai nghìn không trăm hai mươi hai, cậu con trai đầu lòng chào đời trong niềm hạnh phúc vỡ òa.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Đến tháng năm năm hai nghìn không trăm hai mươi tư, vợ chồng bé Bô tiếp tục đón thêm thiên thần nhỏ thứ hai — bé Huy Anh.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Cậu trai Cao Lãnh vô tư năm nào giờ chín chắn, dịu dàng bên hai thiên thần nhỏ.",
+          "pause_after": 0.36
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "bo_park_hyatt_wedding",
+      "camera_shot": "wide_establishing",
+      "transition": "flash_white",
+      "particles": "confetti",
+      "bgm_mood": "wedding",
+      "sfx": "cash_ting",
+      "timeline_label": "22/12/2024 • LỄ CƯỚI TẠI PARK HYATT SAIGON",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_08_dam_cuoi_park_hyatt.jpg",
+        "caption": "Ngày trọng đại của Lâm Đình Khoa & Bảo Trân tại TP.HCM",
+        "year": "22/12/2024",
+        "position": "right",
+        "rotate_deg": 2.0,
+        "delay_sec": 0.5
+      },
+      "actors": [
+        {
+          "char_id": "rambo_groom",
+          "action": "celebrate",
+          "x_pct": 0.21,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        },
+        {
+          "char_id": "tran_meo_bride",
+          "action": "wave_greet",
+          "x_pct": 0.39,
+          "foot_y_pct": 0.835,
+          "scale": 0.98
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngày hai mươi hai tháng mười hai năm hai nghìn không trăm hai mươi tư, tại khách sạn sang trọng Park Hyatt Saigon, giấc mơ trọn vẹn nhất của cặp đôi cuối cùng cũng thành hiện thực.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Sau nhiều năm đồng hành qua đủ buồn vui và có chung hai cậu con trai cứng cáp, chú rể Lâm Đình Khoa nắm chặt tay cô dâu Bảo Trân lộng lẫy như nàng công chúa bước lên lễ đường.",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "rambo",
+          "text": "Cảm ơn vợ vì đã luôn đồng hành bên anh, từ những ngày còn giản dị nhất cho tới hôm nay. Nhà mình mãi mãi hạnh phúc nha vợ ơi!",
+          "pause_after": 0.36
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "bo_park_hyatt_wedding",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "particles": "hearts",
+      "bgm_mood": "wedding",
+      "timeline_label": "22/12/2024 • CẢ THANH XUÂN HỘI TỤ",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_09_dam_cuoi_hon.jpg",
+        "caption": "Khoảnh khắc đẹp như cổ tích giữa ánh đèn xanh lung linh",
+        "year": "KHOA & TRÂN",
+        "position": "left",
+        "rotate_deg": -2.0,
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "pino",
+          "action": "clap_cheer",
+          "x_pct": 0.625,
+          "foot_y_pct": 0.745,
+          "scale": 0.74
+        },
+        {
+          "char_id": "djchip",
+          "action": "clap_cheer",
+          "x_pct": 0.8,
+          "foot_y_pct": 0.745,
+          "scale": 0.74
+        },
+        {
+          "char_id": "do_mixi",
+          "action": "talk_hype",
+          "x_pct": 0.54,
+          "foot_y_pct": 0.845,
+          "scale": 0.84
+        },
+        {
+          "char_id": "nhism",
+          "action": "celebrate",
+          "x_pct": 0.715,
+          "foot_y_pct": 0.845,
+          "scale": 0.84
+        },
+        {
+          "char_id": "qnt",
+          "action": "clap_cheer",
+          "x_pct": 0.89,
+          "foot_y_pct": 0.845,
+          "scale": 0.84
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đêm tiệc hôm ấy không chỉ là ngày vui của riêng Khoa và Trân, mà còn giống như một buổi họp mặt lớn của cả làng game Việt.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Streamer Mimosa cầm mic làm MC dẫn dắt đầy duyên dáng, còn phía dưới là Độ Mixi, Nhism, QNT cùng hàng loạt gương mặt quen thuộc đứng chung khung hình chúc phúc.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "do_mixi",
+          "text": "Chúc hai đứa trăm năm hạnh phúc nhé Bô ơi! Hôm nay nhìn chú bảnh nhất hội rồi đấy!",
+          "pause_after": 0.28
+        },
+        {
+          "speaker": "qnt",
+          "text": "Quá đẹp đôi luôn anh em ơi! Chúc gia đình nhỏ lúc nào cũng rộn ràng tiếng cười!",
+          "pause_after": 0.34
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "chapter_card",
+      "chapter_num": "CHƯƠNG 05",
+      "chapter_title": "Trưởng Thành Nhưng Không Quên Nơi Bắt Đầu",
+      "chapter_year": "2025 — HIỆN TẠI",
+      "title_sub": "Những chuyến đi xa và đường về Cao Lãnh thân thương",
+      "transition": "wipe_gold",
+      "particles": "snow_bokeh",
+      "bgm_mood": "outro",
+      "sfx": "slide_click",
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chương năm: Trưởng thành nhưng chưa bao giờ quên nơi mình bắt đầu.",
+          "pause_after": 0.42
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "bo_world_travel_outro",
+      "camera_shot": "pan_right",
+      "transition": "crossfade",
+      "particles": "snow_bokeh",
+      "bgm_mood": "upbeat",
+      "timeline_label": "2025 • NHỮNG CHUYẾN VLOG VƯƠN RA THẾ GIỚI",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_11_london_vlog.jpg",
+        "caption": "Chuỗi vlog du lịch nước ngoài cùng anh em luôn hút hàng triệu lượt xem",
+        "year": "LONDON",
+        "position": "right",
+        "rotate_deg": 2.1,
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "do_mixi",
+          "action": "wave_greet",
+          "x_pct": 0.21,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        },
+        {
+          "char_id": "rambo_evisu",
+          "action": "celebrate",
+          "x_pct": 0.41,
+          "foot_y_pct": 0.835,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bước sang năm hai nghìn không trăm hai mươi lăm và hai mươi sáu, người xem lại được đồng hành cùng anh Bô qua những chuyến du lịch thật xa — từ Mỹ đến châu Âu, rồi London cùng hội anh em thân thiết.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Chàng trai ngày nào chỉ ngồi trước màn hình cũ ở quê nhà, giờ đã có thể tự tin bước ra thế giới rộng lớn, mang theo chiếc máy quay để chia sẻ niềm vui ấy với hàng triệu người đang dõi theo.",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "do_mixi",
+          "sfx": "comic_pop",
+          "meme_intercut": {
+            "tag": "✈️ BOY PHỐ XUẤT NGOẠI",
+            "headline": "CHẤT MIỀN TÂY TẠI LONDON",
+            "counter_from": 0,
+            "counter_to": 100,
+            "counter_suffix": "%",
+            "accent": "yellow"
+          },
+          "text": "Sang tận London rồi mà mở miệng ra vẫn đậm đặc mùi phù sa Cao Lãnh!",
+          "pause_after": 0.22
+        },
+        {
+          "speaker": "rambo",
+          "text": "Đậm chất miền Tây mới độc quyền chứ anh Độ!",
+          "pause_after": 0.28
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "bo_flower_stall_dongthap",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "emotional",
+      "timeline_label": "TẾT 2025 • ĐƯỜNG VỀ NHÀ CAO LÃNH",
+      "photo_card": {
+        "src": "tui_ten_bo/photos/photo_10_ve_que_tet_2025.jpg",
+        "caption": "Cả gia đình nhỏ rạng rỡ về quê đón Tết 2025 giữa sắc hoa miền Tây",
+        "year": "TẾT 2025",
+        "position": "left",
+        "rotate_deg": -1.8,
+        "delay_sec": 0.45
+      },
+      "actors": [
+        {
+          "char_id": "rambo_evisu",
+          "action": "wave_greet",
+          "x_pct": 0.63,
+          "foot_y_pct": 0.835,
+          "scale": 0.98
+        },
+        {
+          "char_id": "tran_meo",
+          "action": "wave_greet",
+          "x_pct": 0.81,
+          "foot_y_pct": 0.835,
+          "scale": 0.96
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nhưng đi bao xa, đến bao nhiêu thành phố hoa lệ, điểm đến ấm áp nhất trong vlog của Tui Tên Bô vẫn luôn là đường về Cao Lãnh, Đồng Tháp mỗi dịp Tết đến xuân về.",
+          "pause_after": 0.32
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nơi có những chậu cúc vạn thọ vàng rực, có tiếng cười giòn của mẹ, của bà, và cả gia đình nhỏ quây quần bên nhau giữa nắng ấm miền Tây.",
+          "pause_after": 0.34
+        },
+        {
+          "speaker": "rambo",
+          "text": "Đi đâu thì đi, cứ về tới nhà thấy ba mẹ khỏe mạnh, vợ con vui vẻ là tui thấy đời này không còn gì quý bằng.",
+          "pause_after": 0.36
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "bo_cao_lanh_river",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "emotional",
+      "timeline_label": "NHÌN LẠI MỘT CHẶNG ĐƯỜNG",
+      "actors": [
+        {
+          "char_id": "rambo",
+          "action": "bow_thanks",
+          "x_pct": 0.5,
+          "foot_y_pct": 0.835,
+          "scale": 1.04
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nếu nhìn lại toàn bộ chặng đường từ năm hai nghìn không trăm mười bảy đến nay, thứ làm nên giá trị thật sự của cái tên Lâm Đình Khoa không chỉ nằm ở danh hiệu Top một máy chủ Đông Nam Á...",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Cũng không chỉ là nút Vàng YouTube hay những đám cưới xa hoa giữa lòng Sài Gòn.",
+          "pause_after": 0.3
+        },
+        {
+          "speaker": "narrator",
+          "text": "Đó là bài học về sự chân thành: dám sống với đam mê, trân trọng anh em và không quên nơi bắt đầu.",
+          "pause_after": 0.38
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "bo_world_travel_outro",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "particles": "dust_gold",
+      "bgm_mood": "outro",
+      "timeline_label": "LỜI CẢM ƠN • TUI TÊN BÔ",
+      "emphasis_pop": {
+        "text": "TUI TÊN BÔ",
+        "sub": "Cảm ơn vì nụ cười của cả một thanh xuân",
+        "color": "yellow",
+        "delay_sec": 0.65
+      },
+      "actors": [
+        {
+          "char_id": "pino",
+          "action": "wave_greet",
+          "x_pct": 0.1,
+          "foot_y_pct": 0.745,
+          "scale": 0.76
+        },
+        {
+          "char_id": "djchip",
+          "action": "bow_thanks",
+          "x_pct": 0.275,
+          "foot_y_pct": 0.745,
+          "scale": 0.76
+        },
+        {
+          "char_id": "funkym",
+          "action": "celebrate",
+          "x_pct": 0.45,
+          "foot_y_pct": 0.745,
+          "scale": 0.76
+        },
+        {
+          "char_id": "snake",
+          "action": "clap_cheer",
+          "x_pct": 0.625,
+          "foot_y_pct": 0.745,
+          "scale": 0.76
+        },
+        {
+          "char_id": "dev",
+          "action": "wave_greet",
+          "x_pct": 0.8,
+          "foot_y_pct": 0.745,
+          "scale": 0.76
+        },
+        {
+          "char_id": "do_mixi",
+          "action": "bow_thanks",
+          "x_pct": 0.19,
+          "foot_y_pct": 0.845,
+          "scale": 0.88
+        },
+        {
+          "char_id": "nhism",
+          "action": "celebrate",
+          "x_pct": 0.365,
+          "foot_y_pct": 0.845,
+          "scale": 0.88
+        },
+        {
+          "char_id": "rambo",
+          "action": "bow_thanks",
+          "x_pct": 0.54,
+          "foot_y_pct": 0.845,
+          "scale": 0.92
+        },
+        {
+          "char_id": "tran_meo",
+          "action": "wave_greet",
+          "x_pct": 0.715,
+          "foot_y_pct": 0.845,
+          "scale": 0.88
+        },
+        {
+          "char_id": "qnt",
+          "action": "celebrate",
+          "x_pct": 0.89,
+          "foot_y_pct": 0.845,
+          "scale": 0.88
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "rambo",
+          "text": "Cảm ơn tất cả anh em và khán giả đã luôn thương yêu, đồng hành cùng Bô suốt ngần ấy năm qua nha! Chúc mọi người lúc nào cũng vui vẻ, mạnh khỏe và thật nhiều năng lượng tích cực!",
+          "pause_after": 0.35
+        },
+        {
+          "speaker": "narrator",
+          "text": "Cảm ơn Lâm Đình Khoa, cảm ơn Tui Tên Bô — vì giữa bao biến động của thời gian, anh vẫn giữ nguyên nụ cười chân chất của cậu trai Đồng Tháp năm nào.",
+          "pause_after": 0.45
+        },
+        {
+          "speaker": "narrator",
+          "text": "Và cảm ơn bạn đã xem trọn vẹn câu chuyện hôm nay. Hẹn gặp lại trong những hành trình ý nghĩa tiếp theo!",
+          "pause_after": 0.5
+        }
+      ],
+      "live_chat": {
+        "title": "LIVE CHAT • CẢM ƠN BÔ",
+        "viewers": "58.9K",
+        "position": "right",
+        "messages": [
+          {
+            "user": "ThanhXuan_99",
+            "badge": "VIP",
+            "color": "#ffd166",
+            "text": "Cảm ơn anh Bô vì cả thanh xuân ❤️",
+            "delay_sec": 0.35
+          },
+          {
+            "user": "ThaoVy_00",
+            "badge": "FAN",
+            "color": "#ff8fa3",
+            "text": "Mãi bên gia đình Bô - Trân!",
+            "delay_sec": 1.7
+          },
+          {
+            "user": "RefundFan_VN",
+            "badge": "BOTOC",
+            "color": "#72efdd",
+            "text": "Refund Gaming & Bộ Tộc mãi đỉnh 🔥",
+            "delay_sec": 3.1
+          },
+          {
+            "user": "KhanhDuy_MT",
+            "badge": "MOD",
+            "color": "#06d6a0",
+            "text": "Hẹn gặp anh trên sóng tối nay!",
+            "delay_sec": 4.4
+          }
+        ]
+      }
+    }
+  ]
+}

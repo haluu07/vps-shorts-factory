@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import wave
 from pathlib import Path
 from typing import Any
 
@@ -227,6 +228,7 @@ def _postprocess_tts_audio(
     atempo: float = 1.0,
     delivery: str = "storyteller",
     pan: float = 0.0,
+    keep_raw: bool = False,
 ) -> None:
     fx_chain = VOICE_FX_FILTERS.get(fx, VOICE_FX_FILTERS["clean"])
     prof = DELIVERY_PROFILES.get(delivery, DELIVERY_PROFILES["storyteller"])
@@ -295,7 +297,8 @@ def _postprocess_tts_audio(
         str(final_mp3),
     ]
     subprocess.run(cmd_encode, input=normed.tobytes(), check=True)
-    raw_audio.unlink(missing_ok=True)
+    if not keep_raw:
+        raw_audio.unlink(missing_ok=True)
 
 
 def _concat_line_audios(
@@ -407,6 +410,328 @@ def _infer_line_pan(sc: dict[str, Any], spk: str, spk_cfg: dict[str, Any]) -> fl
     return 0.0
 
 
+_MIN_REF_AUDIO_BYTES = 4096
+_TOP_WAV_RE = re.compile(r"^(.+?)_top\d+\.wav$", re.IGNORECASE)
+
+
+def _natural_sort_key(p: Path) -> list[Any]:
+    return [int(tok) if tok.isdigit() else tok.lower() for tok in re.split(r"(\d+)", p.name)]
+
+
+def _is_valid_wav_file(path: Path) -> bool:
+    return path.is_file() and path.stat().st_size > _MIN_REF_AUDIO_BYTES
+
+
+def _is_valid_cached_wav(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size <= 8000:
+        return False
+    try:
+        with wave.open(str(path), "rb") as wf:
+            return wf.getnframes() > 800
+    except Exception:
+        return False
+
+
+def _sha256_file(path: Path, cache: dict[str, str]) -> str:
+    key = str(path.resolve())
+    if key in cache:
+        return cache[key]
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    cache[key] = digest
+    return digest
+
+
+def _load_companion_ref_text(ref_audio_path: Path) -> str:
+    txt_path = ref_audio_path.with_suffix(".txt")
+    if txt_path.is_file():
+        try:
+            return re.sub(r"\s+", " ", txt_path.read_text(encoding="utf-8")).strip()
+        except Exception:
+            return ""
+    return ""
+
+
+def _resolve_ref_candidates(
+    raw_path: str,
+    *,
+    root_dir: Path,
+    pipeline_dir: Path,
+    script_dir: Path | None = None,
+) -> list[Path]:
+    s = raw_path.strip()
+    if not s:
+        return []
+    p = Path(s).expanduser()
+    if p.is_absolute():
+        return [p]
+    bases = [pipeline_dir, root_dir, Path.cwd()]
+    if script_dir is not None:
+        bases.append(script_dir)
+    out: list[Path] = []
+    seen: set[str] = set()
+    for base in bases:
+        cand = (base / p).resolve()
+        ck = str(cand)
+        if ck not in seen:
+            seen.add(ck)
+            out.append(cand)
+    return out
+
+
+def resolve_ref_audio_path(
+    raw_path: str | None,
+    *,
+    root_dir: Path | None = None,
+    pipeline_dir: Path | None = None,
+    script_dir: Path | None = None,
+) -> tuple[Path | None, list[Path]]:
+    """Resolve a reference audio path from PIPELINE_DIR / ROOT_DIR / cwd / script_dir.
+
+    Supports exact paths, glob patterns (e.g. ``domixi_top*.wav``), and automatic fallback
+    from ``<prefix>_top<N>.wav`` to the first matching ``<prefix>_top*.wav`` in the same folder.
+    """
+    raw = str(raw_path or "").strip()
+    if not raw:
+        return None, []
+    p_dir = pipeline_dir or Path(__file__).resolve().parent
+    r_dir = root_dir or p_dir.parent
+    candidates = _resolve_ref_candidates(raw, root_dir=r_dir, pipeline_dir=p_dir, script_dir=script_dir)
+    attempted: list[Path] = []
+
+    for cand in candidates:
+        attempted.append(cand)
+        has_glob = any(ch in cand.name for ch in ("*", "?", "["))
+        if has_glob:
+            if cand.parent.is_dir():
+                matches = sorted(
+                    (m for m in cand.parent.glob(cand.name) if _is_valid_wav_file(m)),
+                    key=_natural_sort_key,
+                )
+                if matches:
+                    return matches[0].resolve(), attempted
+        elif _is_valid_wav_file(cand):
+            return cand.resolve(), attempted
+
+    m_top = _TOP_WAV_RE.match(Path(raw).name)
+    if m_top:
+        prefix = m_top.group(1)
+        seen_dirs: set[str] = set()
+        for cand in candidates:
+            dkey = str(cand.parent)
+            if dkey in seen_dirs:
+                continue
+            seen_dirs.add(dkey)
+            if cand.parent.is_dir():
+                matches = sorted(
+                    (m for m in cand.parent.glob(f"{prefix}_top*.wav") if _is_valid_wav_file(m)),
+                    key=_natural_sort_key,
+                )
+                if matches:
+                    return matches[0].resolve(), attempted
+
+    return None, attempted
+
+
+def scan_ref_voices_dir(root_dir: Path, pipeline_dir: Path) -> tuple[Path | None, list[Path]]:
+    """Locate ref_voices_vieneu/ and return naturally-sorted valid WAV files inside it."""
+    candidates = [
+        (root_dir / "ref_voices_vieneu").resolve(),
+        (pipeline_dir / "ref_voices_vieneu").resolve(),
+        (root_dir.parent / "ref_voices_vieneu").resolve(),
+    ]
+    seen: set[str] = set()
+    for d in candidates:
+        dk = str(d)
+        if dk in seen:
+            continue
+        seen.add(dk)
+        if d.is_dir():
+            wavs = sorted((p.resolve() for p in d.glob("*.wav") if _is_valid_wav_file(p)), key=_natural_sort_key)
+            return d, wavs
+    return None, []
+
+
+def _extract_raw_ref(obj: dict[str, Any]) -> str:
+    return str(obj.get("clone_from") or obj.get("ref_audio") or "").strip()
+
+
+def compute_vieneu_cache_key(
+    speaker: str,
+    mode: str,
+    voice: str,
+    ref_audio_hash: str,
+    ref_text: str,
+    delivery: str,
+    text: str,
+) -> str:
+    payload = json.dumps(
+        {
+            "v": "vieneu_v11_clone",
+            "speaker": speaker,
+            "mode": mode,
+            "voice": "" if mode == "clone" else voice,
+            "ref_audio_hash": ref_audio_hash,
+            "ref_text": ref_text,
+            "delivery": delivery,
+            "text": text,
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
+
+
+def resolve_line_voice_config(
+    ln: dict[str, Any],
+    spk: str,
+    spk_cfg: dict[str, Any],
+    default_voice: str,
+    default_ref_audio: str | None,
+    default_ref_text: str | None,
+    *,
+    root_dir: Path,
+    pipeline_dir: Path,
+    script_dir: Path | None = None,
+    hash_cache: dict[str, str] | None = None,
+    warned_keys: set[str] | None = None,
+    scene_ctx: str = "",
+) -> dict[str, Any]:
+    """Resolve per-line voice cloning config using strict priority order:
+    line.clone_from/ref_audio -> cast[speaker].clone_from/ref_audio -> CLI --ref-audio -> preset voice.
+    """
+    hcache = hash_cache if hash_cache is not None else {}
+    warned = warned_keys if warned_keys is not None else set()
+    preset_voice = str(ln.get("voice") or spk_cfg.get("voice") or default_voice).strip()
+
+    line_raw = _extract_raw_ref(ln)
+    cast_raw = _extract_raw_ref(spk_cfg)
+    cli_raw = str(default_ref_audio or "").strip()
+
+    sources = [
+        ("line", line_raw, str(ln.get("ref_text") or "").strip()),
+        ("cast", cast_raw, str(ln.get("ref_text") or spk_cfg.get("ref_text") or "").strip()),
+        ("cli", cli_raw, str(ln.get("ref_text") or spk_cfg.get("ref_text") or default_ref_text or "").strip()),
+    ]
+    configured_ref = line_raw or cast_raw or cli_raw
+
+    for src_name, raw_ref, explicit_ref_text in sources:
+        if not raw_ref:
+            continue
+        resolved_path, attempted = resolve_ref_audio_path(
+            raw_ref,
+            root_dir=root_dir,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_dir,
+        )
+        if resolved_path is not None:
+            eff_ref_text = explicit_ref_text or _load_companion_ref_text(resolved_path)
+            ref_hash = _sha256_file(resolved_path, hcache)
+            return {
+                "mode": "clone",
+                "ref_source": src_name,
+                "configured_ref": raw_ref,
+                "ref_audio": str(resolved_path),
+                "ref_audio_hash": ref_hash,
+                "ref_text": eff_ref_text,
+                "voice": preset_voice,
+            }
+        wkey = f"missing:{src_name}:{spk}:{raw_ref}"
+        if wkey not in warned:
+            warned.add(wkey)
+            tried_str = ", ".join(str(p) for p in attempted) if attempted else raw_ref
+            ctx_tag = f" ({scene_ctx})" if scene_ctx else ""
+            print(
+                f"[voice-clone] WARNING: speaker='{spk}'{ctx_tag} {src_name} ref '{raw_ref}' "
+                f"not found (checked: {tried_str}) -> falling back down priority chain (preset='{preset_voice}')."
+            )
+
+    return {
+        "mode": "preset",
+        "ref_source": "preset",
+        "configured_ref": configured_ref,
+        "ref_audio": "",
+        "ref_audio_hash": "",
+        "ref_text": "",
+        "voice": preset_voice,
+    }
+
+
+def inspect_cast_voice_cloning(
+    cfg: dict[str, Any],
+    *,
+    root_dir: Path,
+    pipeline_dir: Path,
+    script_dir: Path | None = None,
+    cli_ref_audio: str | None = None,
+    cli_ref_text: str | None = None,
+) -> list[dict[str, Any]]:
+    """Inspect ref_voices_vieneu/ and log clone/preset resolution status for every cast speaker."""
+    ref_dir, ref_wavs = scan_ref_voices_dir(root_dir, pipeline_dir)
+    if ref_dir is not None:
+        names = ", ".join(p.name for p in ref_wavs) if ref_wavs else "(no valid .wav files)"
+        print(f"[voice-clone] ref_voices_vieneu dir: {ref_dir} ({len(ref_wavs)} wav: {names})")
+    else:
+        print(
+            f"[voice-clone] WARNING: ref_voices_vieneu/ not found under {root_dir}, {pipeline_dir}, or {root_dir.parent} "
+            "-> speakers without valid ref_audio will fall back to preset voices."
+        )
+
+    cast = cfg.get("cast") or {}
+    default_voice = str(cfg.get("voice", "Thiện Minh"))
+    eff_cli_ref = cli_ref_audio or cfg.get("ref_audio")
+    eff_cli_text = cli_ref_text or cfg.get("ref_text")
+    hash_cache: dict[str, str] = {}
+    warned_keys: set[str] = set()
+    report: list[dict[str, Any]] = []
+
+    for spk, spk_cfg in cast.items():
+        info = resolve_line_voice_config(
+            {},
+            spk,
+            spk_cfg or {},
+            default_voice,
+            eff_cli_ref,
+            eff_cli_text,
+            root_dir=root_dir,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_dir,
+            hash_cache=hash_cache,
+            warned_keys=warned_keys,
+        )
+        entry = {"speaker": spk, **info}
+        report.append(entry)
+        if info["mode"] == "clone":
+            print(
+                f"[voice-clone] speaker={spk:<10s} mode=CLONE  source={info['ref_source']:<4s} "
+                f"ref_audio={info['ref_audio']} hash={info['ref_audio_hash'][:12]} "
+                f"ref_text={'yes' if info['ref_text'] else 'no'}"
+            )
+        elif info["configured_ref"]:
+            print(
+                f"[voice-clone] WARNING: speaker={spk:<10s} configured ref '{info['configured_ref']}' unavailable "
+                f"-> fallback PRESET voice='{info['voice']}'"
+            )
+        elif spk != "narrator":
+            spk_norm = spk.replace("_", "").lower()
+            has_match = any(spk_norm in p.stem.replace("_", "").lower() for p in ref_wavs)
+            if not has_match:
+                print(
+                    f"[voice-clone] WARNING: speaker={spk:<10s} has no ref_audio configured/found in ref_voices_vieneu/ "
+                    f"-> keeping PRESET voice='{info['voice']}'"
+                )
+            else:
+                print(
+                    f"[voice-clone] speaker={spk:<10s} mode=PRESET voice='{info['voice']}' (clone_from not configured)"
+                )
+        else:
+            print(f"[voice-clone] speaker={spk:<10s} mode=PRESET voice='{info['voice']}'")
+    return report
+
+
 def _discover_speaker_ref_wav(spk: str, spk_cfg: dict[str, Any]) -> str:
     char_id = str(spk_cfg.get("char_id") or "").strip()
     candidates = [spk] + ([char_id] if char_id and char_id != spk else [])
@@ -421,27 +746,73 @@ def _discover_speaker_ref_wav(spk: str, spk_cfg: dict[str, Any]) -> str:
     return ""
 
 
-def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voice: str) -> list[dict[str, Any]]:
+def _normalize_scene_lines(
+    sc: dict[str, Any],
+    cast: dict[str, Any],
+    default_voice: str,
+    *,
+    default_ref_audio: str | None = None,
+    default_ref_text: str | None = None,
+    root_dir: Path | None = None,
+    pipeline_dir: Path | None = None,
+    script_dir: Path | None = None,
+    hash_cache: dict[str, str] | None = None,
+    warned_keys: set[str] | None = None,
+) -> list[dict[str, Any]]:
     """Support both multi-speaker `lines` and legacy single-string `narration`."""
     raw_lines = sc.get("lines")
     if not raw_lines:
         raw_lines = [{"speaker": sc.get("speaker", "narrator"), "text": sc["narration"], "fx": sc.get("fx", "clean"), "pause_after": 0.0}]
 
+    p_dir = pipeline_dir or Path(__file__).resolve().parent
+    r_dir = root_dir or p_dir.parent
+    hcache = hash_cache if hash_cache is not None else {}
+    warned = warned_keys if warned_keys is not None else set()
+    scene_id = sc.get("id", "?")
+
     normalized: list[dict[str, Any]] = []
-    for ln in raw_lines:
+    for l_idx, ln in enumerate(raw_lines, start=1):
         spk = ln.get("speaker", "narrator")
         spk_cfg = cast.get(spk, {})
         fx = ln.get("fx") or spk_cfg.get("fx") or "clean"
         delivery = _infer_line_delivery(sc, ln, spk, spk_cfg, fx)
         pan = float(ln.get("pan", _infer_line_pan(sc, spk, spk_cfg)))
-        auto_ref = _discover_speaker_ref_wav(spk, spk_cfg)
+        text = ln["text"].strip()
+        vcfg = resolve_line_voice_config(
+            ln,
+            spk,
+            spk_cfg,
+            default_voice,
+            default_ref_audio,
+            default_ref_text,
+            root_dir=r_dir,
+            pipeline_dir=p_dir,
+            script_dir=script_dir,
+            hash_cache=hcache,
+            warned_keys=warned,
+            scene_ctx=f"scene {scene_id} line {l_idx}",
+        )
+        cache_key = compute_vieneu_cache_key(
+            spk,
+            vcfg["mode"],
+            vcfg["voice"],
+            vcfg["ref_audio_hash"],
+            vcfg["ref_text"],
+            delivery,
+            text,
+        )
         normalized.append(
             {
                 "speaker": spk,
-                "text": ln["text"].strip(),
-                "voice": ln.get("voice") or spk_cfg.get("voice") or default_voice,
-                "ref_audio": ln.get("ref_audio") or spk_cfg.get("ref_audio") or auto_ref,
-                "ref_text": ln.get("ref_text") or spk_cfg.get("ref_text") or "",
+                "text": text,
+                "mode": vcfg["mode"],
+                "ref_source": vcfg["ref_source"],
+                "configured_ref": vcfg["configured_ref"],
+                "voice": vcfg["voice"],
+                "ref_audio": vcfg["ref_audio"],
+                "ref_audio_hash": vcfg["ref_audio_hash"],
+                "ref_text": vcfg["ref_text"],
+                "cache_key": cache_key,
                 "fx": fx,
                 "delivery": delivery,
                 "rate": float(ln.get("rate", 1.0)),
@@ -452,7 +823,7 @@ def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voi
                 "label": ln.get("label") if "label" in ln else spk_cfg.get("label", ""),
                 "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "&H00FFFFFF&",
                 **(
-                    {k: ln[k] for k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert", "photo_card") if k in ln}
+                    {k: ln[k] for k in ("actor_overrides", "stage_slide", "emphasis_pop", "phone_alert", "photo_card", "meme_intercut") if k in ln}
                 ),
             }
         )
@@ -470,13 +841,36 @@ async def synthesize_dialogue_scenes(
     default_ref_audio: str | None,
     default_ref_text: str | None,
     vieneu_python: str | None,
+    *,
+    root_dir: Path | None = None,
+    pipeline_dir: Path | None = None,
+    script_dir: Path | None = None,
+    dry_run: bool = False,
 ) -> list[dict[str, Any]]:
     """Synthesize all lines (batch single-load for VieNeu-TTS) and stitch per-scene MP3s."""
     tts_dir.mkdir(parents=True, exist_ok=True)
-    scene_lines_list = [_normalize_scene_lines(sc, cast, default_voice) for sc in scenes]
+    p_dir = pipeline_dir or Path(__file__).resolve().parent
+    r_dir = root_dir or p_dir.parent
+    hash_cache: dict[str, str] = {}
+    warned_keys: set[str] = set()
+    scene_lines_list = [
+        _normalize_scene_lines(
+            sc,
+            cast,
+            default_voice,
+            default_ref_audio=default_ref_audio,
+            default_ref_text=default_ref_text,
+            root_dir=r_dir,
+            pipeline_dir=p_dir,
+            script_dir=script_dir,
+            hash_cache=hash_cache,
+            warned_keys=warned_keys,
+        )
+        for sc in scenes
+    ]
     sig_payload = json.dumps(
         {
-            "v": "v10_noclip_chunks",
+            "v": "v11_clone",
             "engine": tts_engine,
             "voice": default_voice,
             "lang": lang,
@@ -487,7 +881,18 @@ async def synthesize_dialogue_scenes(
             "cast": cast,
             "lines": [
                 [
-                    (ln["speaker"], ln["voice"], ln["fx"], ln["delivery"], ln["rate"], ln["pan"], ln["ref_audio"], ln["text"])
+                    (
+                        ln["speaker"],
+                        ln["mode"],
+                        ln["voice"],
+                        ln["fx"],
+                        ln["delivery"],
+                        ln["rate"],
+                        ln["pan"],
+                        ln["ref_audio_hash"],
+                        ln["ref_text"],
+                        ln["text"],
+                    )
                     for ln in sl
                 ]
                 for sl in scene_lines_list
@@ -498,17 +903,29 @@ async def synthesize_dialogue_scenes(
     )
     sig_hash = hashlib.sha256(sig_payload.encode("utf-8")).hexdigest()[:24]
     marker_file = tts_dir / ".engine"
-    marker_val = f"v10:{sig_hash}"
-    if marker_file.exists() and marker_file.read_text(encoding="utf-8").strip() != marker_val:
-        for stale in tts_dir.glob("*.mp3"):
-            stale.unlink(missing_ok=True)
-        for stale_w in tts_dir.glob("*.wav"):
-            stale_w.unlink(missing_ok=True)
-    marker_file.write_text(marker_val, encoding="utf-8")
+    marker_val = f"v11:{sig_hash}"
+    if not dry_run:
+        if marker_file.exists() and marker_file.read_text(encoding="utf-8").strip() != marker_val:
+            for stale in tts_dir.glob("line_*.mp3"):
+                stale.unlink(missing_ok=True)
+            for stale_sc in tts_dir.glob("scene_*.mp3"):
+                stale_sc.unlink(missing_ok=True)
+            for stale_w in tts_dir.glob("line_*.raw.wav"):
+                stale_w.unlink(missing_ok=True)
+        marker_file.write_text(marker_val, encoding="utf-8")
+
+    # Content-addressed caches persist across script edits so unchanged lines never re-render
+    vieneu_cache_dir = tts_dir / "vieneu_cache"
+    line_cache_dir = tts_dir / "line_cache"
+    vieneu_cache_dir.mkdir(parents=True, exist_ok=True)
+    line_cache_dir.mkdir(parents=True, exist_ok=True)
 
     # Pre-synthesize all uncached VieNeu lines in ONE subprocess call (loads model once!)
     vieneu_jobs: list[dict[str, Any]] = []
-    vieneu_pending: list[tuple[Path, Path, str, float, str, float]] = []
+    queued_raw_keys: set[str] = set()
+    postprocess_pending: list[tuple[Path, Path, Path, str, float, str, float]] = []
+    cached_hits = 0
+
     if tts_engine == "vieneu":
         for s_i, (sc, lines) in enumerate(zip(scenes, scene_lines_list)):
             if sc.get("audio"):
@@ -516,34 +933,106 @@ async def synthesize_dialogue_scenes(
             sid = sc.get("id", s_i + 1)
             for l_i, ln in enumerate(lines):
                 line_mp3 = tts_dir / f"line_{sid:02d}_{l_i + 1:02d}.mp3"
-                if line_mp3.exists() and line_mp3.stat().st_size > 1000:
-                    continue
-                raw_wav = tts_dir / f"line_{sid:02d}_{l_i + 1:02d}.raw.wav"
-                ref_a = ln["ref_audio"] or (default_ref_audio or "")
-                ref_t = ln["ref_text"] or (default_ref_text or "")
                 prof = DELIVERY_PROFILES.get(ln["delivery"], DELIVERY_PROFILES["storyteller"])
                 eff_tempo = min(1.14, max(0.84, atempo * float(prof["rate_mult"]) * float(ln["rate"])))
-                vieneu_jobs.append(
-                    {
-                        "text": ln["text"],
-                        "voice": ln["voice"],
-                        "ref_audio": ref_a,
-                        "ref_text": ref_t,
-                        "temperature": float(prof.get("temperature", 0.78)),
-                        "pause_scale": float(prof.get("pause_scale", 1.0)),
-                        "out_wav": str(raw_wav),
-                    }
-                )
-                vieneu_pending.append((raw_wav, line_mp3, ln["fx"], eff_tempo, ln["delivery"], ln["pan"]))
 
+                raw_cache_key = ln["cache_key"]
+                spk_slug = slugify(ln["speaker"])
+                cached_raw_wav = vieneu_cache_dir / f"{spk_slug}_{raw_cache_key}.wav"
+                mp3_key_payload = json.dumps(
+                    {
+                        "raw_key": raw_cache_key,
+                        "fx": ln["fx"],
+                        "tempo": round(eff_tempo, 3),
+                        "pan": round(ln["pan"], 3),
+                    },
+                    sort_keys=True,
+                )
+                mp3_cache_key = hashlib.sha256(mp3_key_payload.encode("utf-8")).hexdigest()[:24]
+                cached_mp3 = line_cache_dir / f"{spk_slug}_{mp3_cache_key}.mp3"
+
+                if not dry_run and cached_mp3.exists() and cached_mp3.stat().st_size > 1000:
+                    shutil.copy2(cached_mp3, line_mp3)
+                    cached_hits += 1
+                    continue
+
+                if dry_run or not _is_valid_cached_wav(cached_raw_wav):
+                    if raw_cache_key not in queued_raw_keys:
+                        queued_raw_keys.add(raw_cache_key)
+                        vieneu_jobs.append(
+                            {
+                                "speaker": ln["speaker"],
+                                "mode": ln["mode"],
+                                "ref_source": ln["ref_source"],
+                                "text": ln["text"],
+                                "voice": ln["voice"],
+                                "ref_audio": ln["ref_audio"],
+                                "ref_audio_hash": ln["ref_audio_hash"],
+                                "ref_text": ln["ref_text"],
+                                "delivery": ln["delivery"],
+                                "cache_key": raw_cache_key,
+                                "temperature": float(prof.get("temperature", 0.78)),
+                                "pause_scale": float(prof.get("pause_scale", 1.0)),
+                                "out_wav": str(cached_raw_wav),
+                            }
+                        )
+                postprocess_pending.append(
+                    (cached_raw_wav, cached_mp3, line_mp3, ln["fx"], eff_tempo, ln["delivery"], ln["pan"])
+                )
+
+        manifest_path = tts_dir / "vieneu_manifest.json"
+        manifest_path.write_text(json.dumps(vieneu_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        if dry_run:
+            print(f"[tts-dry-run] Manifest written -> {manifest_path} ({len(vieneu_jobs)} unique VieNeu job(s))")
+            for idx_j, job in enumerate(vieneu_jobs, start=1):
+                src_desc = (
+                    f"ref_audio={job['ref_audio']} hash={job['ref_audio_hash'][:12]}"
+                    if job["mode"] == "clone"
+                    else f"preset='{job['voice']}'"
+                )
+                print(
+                    f"[tts-dry-run] ({idx_j}/{len(vieneu_jobs)}) speaker={job['speaker']:<10s} "
+                    f"mode={job['mode'].upper():<6s} source={job['ref_source']:<6s} {src_desc} "
+                    f"key={job['cache_key'][:12]} text={job['text'][:52]!r}"
+                )
+            return [
+                {
+                    "scene_mp3": tts_dir / f"scene_{sc.get('id', s_i + 1):02d}.mp3",
+                    "speech_dur": 0.0,
+                    "line_timings": [{**ln, "rel_start": 0.0, "dur": 0.0} for ln in lines],
+                }
+                for s_i, (sc, lines) in enumerate(zip(scenes, scene_lines_list))
+            ]
+
+        if cached_hits:
+            print(f"[tts-cache] Reused {cached_hits} cached line MP3(s) from {line_cache_dir}")
         if vieneu_jobs:
-            manifest_path = tts_dir / "vieneu_manifest.json"
-            manifest_path.write_text(json.dumps(vieneu_jobs, ensure_ascii=False, indent=2), encoding="utf-8")
             py_exe = vieneu_python or _discover_venv_python("vieneu") or sys.executable
             batch_script = Path(__file__).resolve().parent / "vieneu_batch_tts.py"
             subprocess.run([py_exe, "-u", str(batch_script), "--manifest", str(manifest_path)], check=True)
-            for raw_wav, line_mp3, fx, eff_tempo, delivery, pan in vieneu_pending:
-                _postprocess_tts_audio(raw_wav, line_mp3, fx=fx, atempo=eff_tempo, delivery=delivery, pan=pan)
+        for cached_raw_wav, cached_mp3, line_mp3, fx, eff_tempo, delivery, pan in postprocess_pending:
+            if not (cached_mp3.exists() and cached_mp3.stat().st_size > 1000):
+                _postprocess_tts_audio(
+                    cached_raw_wav,
+                    cached_mp3,
+                    fx=fx,
+                    atempo=eff_tempo,
+                    delivery=delivery,
+                    pan=pan,
+                    keep_raw=True,
+                )
+            shutil.copy2(cached_mp3, line_mp3)
+
+    if dry_run:
+        return [
+            {
+                "scene_mp3": tts_dir / f"scene_{sc.get('id', s_i + 1):02d}.mp3",
+                "speech_dur": 0.0,
+                "line_timings": [{**ln, "rel_start": 0.0, "dur": 0.0} for ln in lines],
+            }
+            for s_i, (sc, lines) in enumerate(zip(scenes, scene_lines_list))
+        ]
 
     active_engine = tts_engine
     results: list[dict[str, Any]] = []

@@ -629,6 +629,29 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         stereo = np.stack([mono, np.roll(mono, 12) * 0.94], axis=1)
         return (stereo * 0.58).astype(np.float32)
 
+    if name == "tape_rewind":
+        # Snappy retro VHS / cassette fast-rewind zip + light tape hiss + mechanical stop click
+        dur = 0.88
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(2025)
+        u = np.clip(t / 0.78, 0.0, 1.0)
+        freq = 360.0 + 1880.0 * (u ** 1.35) + 190.0 * np.sin(2.0 * np.pi * 24.0 * t)
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+        sweep_gate = (t < 0.78).astype(np.float32)
+        env = np.minimum(1.0, t / 0.03) * np.minimum(1.0, np.maximum(0.0, (0.78 - t) / 0.04)) * sweep_gate
+        whir = (0.48 * np.sin(phase) + 0.22 * np.sin(2.0 * phase)) * env
+        hiss = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.18) * 0.42 * env
+        dt_c = np.maximum(0.0, t - 0.79)
+        click_gate = (t >= 0.79).astype(np.float32)
+        stop_click = (
+            0.55 * np.sin(2.0 * np.pi * 1450.0 * dt_c) * np.exp(-dt_c * 95.0)
+            + 0.42 * np.sin(2.0 * np.pi * 420.0 * dt_c) * np.exp(-dt_c * 70.0)
+        ) * click_gate
+        mono = whir + hiss + stop_click
+        stereo = np.stack([mono, np.roll(mono, 18) * 0.94], axis=1)
+        return (stereo * 0.56).astype(np.float32)
+
     if name == "impact_twist":
         # Crisp cinematic cliffhanger bass drop for Open Ending
         n = int(1.4 * sample_rate)
@@ -735,6 +758,127 @@ def generate_urban_bgm(
     pulse = np.sin(2.0 * np.pi * 110.0 * t) * (0.5 + 0.5 * np.sin(2.0 * np.pi * (bpm / 30.0) * t)) * 0.08 * tense_mask
     left = (left + pulse) * mood_gain
     right = (right + pulse) * mood_gain
+    return np.stack([left, right], axis=1).astype(np.float32)
+
+
+def generate_doc_warm_bgm(
+    total_sec: float,
+    scene_audio_specs: list[dict[str, Any]],
+    sample_rate: int = SAMPLE_RATE,
+) -> np.ndarray:
+    """Warm, nostalgic felt-piano & soft lush pad score for streamer biography documentaries."""
+    n = int(round(total_sec * sample_rate))
+    if n <= 0:
+        return np.zeros((0, 2), dtype=np.float32)
+
+    left = np.zeros(n, dtype=np.float32)
+    right = np.zeros(n, dtype=np.float32)
+
+    # Smooth mood gain envelope: gentle on narration, warmer/fuller on emotional/wedding/climax beats
+    raw_mood = np.full(n, 0.34, dtype=np.float32)
+    pulse_mask = np.zeros(n, dtype=np.float32)
+    for sc in scene_audio_specs:
+        s_i = max(0, int(round(float(sc.get("start_sec", 0.0)) * sample_rate)))
+        e_i = min(n, int(round(float(sc.get("end_sec", 0.0)) * sample_rate)))
+        if e_i <= s_i:
+            continue
+        mood = str(sc.get("bgm_mood") or "normal").lower()
+        if mood in ("climax", "wedding", "emotional"):
+            raw_mood[s_i:e_i] = 0.54
+        elif mood in ("fun", "upbeat", "esports"):
+            raw_mood[s_i:e_i] = 0.44
+            pulse_mask[s_i:e_i] = 1.0
+        elif mood == "silence":
+            raw_mood[s_i:e_i] = 0.14
+        elif mood == "outro":
+            raw_mood[s_i:e_i] = 0.50
+        else:
+            raw_mood[s_i:e_i] = 0.34
+
+    mood_env = _envelope_smooth(raw_mood, 1.8, sample_rate)
+    pulse_env = _envelope_smooth(pulse_mask, 1.2, sample_rate)
+
+    # Warm nostalgic I - V - vi - IV progression in C / G major (Cmaj7 -> Gmaj7 -> Am7 -> Fmaj7)
+    chords = [
+        (130.81, 196.00, 246.94, 329.63),  # Cmaj7
+        (196.00, 246.94, 293.66, 369.99),  # Gmaj7
+        (110.00, 164.81, 220.00, 261.63),  # Am7
+        (174.61, 220.00, 261.63, 329.63),  # Fmaj7
+    ]
+    arps = [
+        [261.63, 329.63, 392.00, 493.88, 392.00, 329.63],
+        [246.94, 293.66, 392.00, 493.88, 392.00, 293.66],
+        [220.00, 261.63, 329.63, 392.00, 329.63, 261.63],
+        [174.61, 220.00, 261.63, 329.63, 261.63, 220.00],
+    ]
+
+    bar_sec = 4.0
+    bar_n = int(bar_sec * sample_rate)
+    num_bars = int(np.ceil(total_sec / bar_sec)) + 1
+
+    # 1. Soft breathing warm synth pad
+    for b_i in range(num_bars):
+        pos = b_i * bar_n
+        seg_n = min(bar_n + int(0.8 * sample_rate), n - pos)
+        if seg_n <= 64:
+            continue
+        ts = np.arange(seg_n, dtype=np.float32) / float(sample_rate)
+        fade_in = np.minimum(1.0, ts / 0.85)
+        fade_out = np.minimum(1.0, np.maximum(0.0, (seg_n / float(sample_rate) - ts) / 0.95))
+        env = fade_in * fade_out
+        ch = chords[b_i % len(chords)]
+        pad = np.zeros(seg_n, dtype=np.float32)
+        for fi, freq in enumerate(ch):
+            pad += np.sin(2.0 * np.pi * freq * ts) * (0.30 if fi == 0 else 0.20)
+            pad += np.sin(2.0 * np.pi * (freq * 1.003) * ts) * 0.08
+        pad *= env * 0.14
+        left[pos : pos + seg_n] += pad * 0.94
+        right[pos : pos + seg_n] += pad * 1.04
+
+    # 2. Gentle warm felt-piano arpeggio notes with soft stereo echo
+    step_sec = bar_sec / 6.0
+    note_n = int(1.65 * sample_rate)
+    tn = np.arange(note_n, dtype=np.float32) / float(sample_rate)
+    n_att = np.minimum(1.0, tn / 0.028)
+    for b_i in range(num_bars):
+        arp = arps[b_i % len(arps)]
+        for s_i, freq in enumerate(arp):
+            pos = int(round((b_i * bar_sec + s_i * step_sec) * sample_rate))
+            if pos >= n:
+                break
+            seg_n = min(note_n, n - pos)
+            t_seg = tn[:seg_n]
+            env = n_att[:seg_n] * np.exp(-t_seg * 1.95)
+            tone = (
+                0.76 * np.sin(2.0 * np.pi * freq * t_seg)
+                + 0.18 * np.sin(2.0 * np.pi * (freq * 2.0) * t_seg) * np.exp(-t_seg * 3.0)
+                + 0.06 * np.sin(2.0 * np.pi * (freq * 3.0) * t_seg) * np.exp(-t_seg * 4.5)
+            ) * env * 0.13
+            pan_l = 0.85 if (s_i % 2 == 0) else 1.05
+            pan_r = 1.05 if (s_i % 2 == 0) else 0.85
+            left[pos : pos + seg_n] += tone * pan_l
+            right[pos : pos + seg_n] += tone * pan_r
+
+    # 3. Subtle upbeat chill kick/shaker pulse ONLY during fun/esports scenes
+    beat_sec = 0.5
+    num_beats = int(np.ceil(total_sec / beat_sec))
+    kick_n = int(0.08 * sample_rate)
+    tk = np.arange(kick_n, dtype=np.float32) / float(sample_rate)
+    kick_sig = np.sin(2.0 * np.pi * (105.0 * np.exp(-tk * 30.0) + 46.0) * tk) * np.exp(-tk * 24.0) * 0.12
+    rim_sig = np.sin(2.0 * np.pi * 820.0 * tk) * np.exp(-tk * 65.0) * 0.055
+    for k_i in range(num_beats):
+        pos = int(round(k_i * beat_sec * sample_rate))
+        if pos >= n:
+            break
+        seg_n = min(kick_n, n - pos)
+        if pulse_env[pos] < 0.05:
+            continue
+        hit = (kick_sig[:seg_n] if (k_i % 2 == 0) else rim_sig[:seg_n]) * pulse_env[pos]
+        left[pos : pos + seg_n] += hit
+        right[pos : pos + seg_n] += hit
+
+    left *= mood_env
+    right *= mood_env
     return np.stack([left, right], axis=1).astype(np.float32)
 
 
@@ -866,6 +1010,8 @@ def mix_master_audio(
 
     if audio_style == "urban_vn":
         bgm_bus = generate_urban_bgm(total_sec, scene_audio_specs, sample_rate)
+    elif audio_style == "doc_warm":
+        bgm_bus = generate_doc_warm_bgm(total_sec, scene_audio_specs, sample_rate)
     else:
         bgm_bus = generate_horror_bgm(total_sec, scene_audio_specs, sample_rate)
     if len(bgm_bus) != n:

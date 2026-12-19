@@ -626,6 +626,7 @@ URBAN_VALID_SFX = {
     "siren_far",
     "impact_twist",
     "slide_click",
+    "tape_rewind",
     "knock_3",
 }
 
@@ -724,7 +725,18 @@ DOC_VALID_ENVS = {
 }
 DOC_VALID_TRANSITIONS = {"crossfade", "wipe_gold", "wipe_crimson", "zoom_punch", "flash_white", "cut"}
 DOC_VALID_PARTICLES = {"none", "dust_gold", "sparks_red", "hearts", "confetti", "snow_bokeh"}
-DOC_VALID_ACTIONS = {"idle", "walk", "enter_left", "enter_right", "celebrate", "laugh_shake", "bow_thanks"}
+DOC_VALID_ACTIONS = {
+    "idle",
+    "walk",
+    "enter_left",
+    "enter_right",
+    "wave_greet",
+    "celebrate",
+    "laugh_shake",
+    "talk_hype",
+    "clap_cheer",
+    "bow_thanks",
+}
 
 
 def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = None) -> tuple[list[str], list[str]]:
@@ -751,6 +763,10 @@ def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = N
 
     for cid, cdef in characters.items():
         _check_asset(cdef.get("sprite_src"), f"Character '{cid}'")
+        head_key = "rambo_refund" if cid == "rambo" else cid
+        _check_asset(f"tui_ten_bo/heads/{head_key}.png", f"Character '{cid}' head rig")
+    _check_asset("tui_ten_bo/props/refund_crest.png", "Refund Gaming chest crest")
+    _check_asset("tui_ten_bo/props/refund_wall_logo.png", "Refund Gaming wall logo")
 
     for spk, sdef in cast.items():
         cid = sdef.get("char_id")
@@ -796,9 +812,11 @@ def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = N
             if act not in DOC_VALID_ACTIONS:
                 errors.append(f"Scene {sid}: actor '{cid}' has invalid action '{act}'.")
             xp = float(a.get("x_pct", a.get("x_end_pct", 0.5)))
-            fy = float(a.get("foot_y_pct", 0.875))
+            fy = float(a.get("foot_y_pct", 0.835))
             if not (0.08 <= xp <= 0.92):
                 errors.append(f"Scene {sid}: actor '{cid}' x_pct={xp:.2f} outside safe range [0.08..0.92].")
+            if fy > 0.855:
+                errors.append(f"Scene {sid}: actor '{cid}' foot_y_pct={fy:.3f} > 0.855 risks overlapping subtitle bar.")
             positions.append((cid, xp, fy))
             if pcard and pcard.get("position") == "right" and xp > 0.50:
                 errors.append(f"Scene {sid}: actor '{cid}' at x={xp:.2f} overlaps right photo_card.")

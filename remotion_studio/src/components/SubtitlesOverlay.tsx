@@ -117,7 +117,7 @@ export const SubtitlesOverlay: React.FC<{
 
   const isVertical = height > width;
   if (styleMode === "urban_capcut") {
-    const capFontSize = Math.round(isVertical ? width * 0.056 : height * 0.046);
+    const capFontSize = Math.round(isVertical ? width * 0.056 : height * 0.041);
     const activeWordColor =
       activeColor.toLowerCase() === "#ffd166" || activeColor.toLowerCase() === "#ffd700"
         ? "#72efdd"
@@ -128,10 +128,11 @@ export const SubtitlesOverlay: React.FC<{
           position: "absolute",
           left: Math.round(width * (isVertical ? 0.065 : 0.08)),
           right: Math.round(width * (isVertical ? 0.065 : 0.08)),
-          bottom: Math.round(height * (isVertical ? 0.145 : 0.07)),
+          bottom: Math.round(height * (isVertical ? 0.145 : 0.028)),
           display: "flex",
           justifyContent: "center",
           pointerEvents: "none",
+          zIndex: 60,
         }}
       >
         <div

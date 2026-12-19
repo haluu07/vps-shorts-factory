@@ -37,6 +37,13 @@ def _short_folder_slug(script_stem: str) -> str:
 
 
 def _extract_episode_label(script_stem: str, cfg: dict[str, Any]) -> tuple[str, str]:
+    remotion_comp = str(cfg.get("remotion_comp", "HorrorMovie2D"))
+    if remotion_comp == "StreamerDoc2D":
+        ep_prefix = str(cfg.get("short_prefix") or "TUI TÊN BÔ").strip().upper()
+        raw_title = str(cfg.get("short_title") or cfg.get("title") or script_stem)
+        clean = re.sub(r"\s*\([^)]*\)\s*$", "", raw_title).split("—")[0].strip().upper()
+        ep_title = clean if cfg.get("short_title") else clean[:44].strip()
+        return ep_prefix, ep_title
     m = re.match(r"movie_(\d+)", script_stem)
     ep_prefix = f"TẬP {m.group(1)}" if m else "TRUYỆN MA"
     ep_title = ""
@@ -345,9 +352,10 @@ def render_movie_shorts(
     node_exe = _discover_node_bin(repo_root)
 
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
+    remotion_comp = str(cfg.get("remotion_comp", "HorrorMovie2D"))
     tl_path, audio_src = _ensure_cache(script_path, pipeline_dir, vieneu_python, tts_engine, gpu_id)
     full_tl = json.loads(tl_path.read_text(encoding="utf-8"))
-    fps = int(full_tl.get("fps", 24))
+    fps = int(full_tl.get("fps", cfg.get("fps", 30)))
 
     folder_slug = _short_folder_slug(script_path.stem)
     ep_prefix, ep_title = _extract_episode_label(script_path.stem, cfg)
@@ -391,7 +399,11 @@ def render_movie_shorts(
         p_dur = max(0.5, part_tl["total_frames"] / float(fps))
         part_file = out_dir / f"{folder_slug}_part_{p_idx:02d}_9x16.mp4"
         scene_ids = sorted({int(s.get("id", 0)) for s in part_scenes})
-        yt_title = f"{ep_title} — Phần {p_idx}/{total_parts} | Truyện Ma Đêm Khuya #shorts"
+        yt_title = (
+            f"{ep_title} — Phần {p_idx}/{total_parts} #shorts"
+            if remotion_comp == "StreamerDoc2D"
+            else f"{ep_title} — Phần {p_idx}/{total_parts} | Truyện Ma Đêm Khuya #shorts"
+        )
 
         manifest_items.append(
             {
@@ -439,11 +451,13 @@ def render_movie_shorts(
             check=True,
         )
 
-        print(f"[shorts:{folder_slug}] Rendering part {p_idx:02d}/{total_parts:02d} ({p_dur:.1f}s, scenes {scene_ids[0]}..{scene_ids[-1]}) -> {part_file.name}")
+        print(f"[shorts:{folder_slug}] Rendering [{remotion_comp}] part {p_idx:02d}/{total_parts:02d} ({p_dur:.1f}s, scenes {scene_ids[0]}..{scene_ids[-1]}) -> {part_file.name}")
         subprocess.run(
             [
                 node_exe,
                 str(remotion_mjs),
+                "--comp",
+                remotion_comp,
                 "--timeline",
                 str(part_tl_path),
                 "--width",

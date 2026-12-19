@@ -82,6 +82,7 @@ async function main() {
   fs.mkdirSync(isolatedBundleDir, { recursive: true });
   const serveUrl = await bundle({
     entryPoint: path.join(__dirname, "src", "index.ts"),
+    publicDir: path.join(__dirname, "public"),
     outDir: isolatedBundleDir,
   });
   const cleanupBundle = () => {
@@ -103,6 +104,79 @@ async function main() {
     });
 
     const scenes = timeline.scenes || [];
+    if (compId === "StreamerDoc2D") {
+      const wanted = new Set([0]);
+      const seenBgs = new Set();
+      for (let idx = 0; idx < scenes.length; idx++) {
+        const s = scenes[idx];
+        const key = `${s.environment || "doc"}:${s.stage_slide || ""}`;
+        if (!seenBgs.has(key)) {
+          seenBgs.add(key);
+          wanted.add(idx);
+        }
+        if (
+          s.photo_card ||
+          s.rewind_fx ||
+          s.live_chat ||
+          s.meme_intercut ||
+          (s.lines || []).some((ln) => ln && (ln.photo_card || ln.meme_intercut))
+        ) {
+          wanted.add(idx);
+        }
+        if ((s.actors || []).length >= 4 || idx === 14) {
+          wanted.add(idx);
+        }
+      }
+      if (scenes.length > 1) wanted.add(scenes.length - 1);
+      for (const idx of Array.from(wanted).sort((a, b) => a - b).slice(0, 28)) {
+        const sc = scenes[idx];
+        const fStart = Number(sc.frame_start || 1) - 1;
+        const fEnd = Number(sc.frame_end || fStart + 96) - 1;
+        const sampleFrac = sc.rewind_fx ? 0.18 : 0.65;
+        const targetFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * sampleFrac)));
+        const tag = sc.environment || "scene";
+        const outPng = path.join(previewDir, `doc_s${String(idx + 1).padStart(2, "0")}_${tag}.png`);
+        await renderStill({
+          composition,
+          serveUrl,
+          output: outPng,
+          frame: targetFrame,
+          inputProps: { timeline },
+        });
+        console.log(`[remotion-preview] Wrote ${outPng}`);
+        // Render an extra mid-line frame whenever a per-line meme_intercut fires
+        const fpsVal = Number(timeline.fps || 30);
+        const memeLt = (sc.line_timings || []).find((lt) => lt && lt.meme_intercut);
+        if (memeLt) {
+          const lead = Number(sc.lead_pause ?? 0.22);
+          const memeSec = lead + Number(memeLt.rel_start || 0) + Math.min(1.1, Number(memeLt.dur || 1.5) * 0.55);
+          const memeFrame = Math.min(fEnd, Math.max(fStart, fStart + Math.round(memeSec * fpsVal)));
+          const memePng = path.join(previewDir, `doc_s${String(idx + 1).padStart(2, "0")}_${tag}_meme.png`);
+          await renderStill({
+            composition,
+            serveUrl,
+            output: memePng,
+            frame: memeFrame,
+            inputProps: { timeline },
+          });
+          console.log(`[remotion-preview] Wrote ${memePng}`);
+        }
+        // Render an extra early motion frame on Scene 3 (walk) to verify articulated leg stride + arm swing
+        if ((sc.actors || []).some((a) => a.action === "walk")) {
+          const earlyFrame = Math.min(fEnd, Math.max(fStart, Math.round(fStart + (fEnd - fStart) * 0.25)));
+          const earlyPng = path.join(previewDir, `doc_s${String(idx + 1).padStart(2, "0")}_${tag}_early.png`);
+          await renderStill({
+            composition,
+            serveUrl,
+            output: earlyPng,
+            frame: earlyFrame,
+            inputProps: { timeline },
+          });
+          console.log(`[remotion-preview] Wrote ${earlyPng}`);
+        }
+      }
+      return;
+    }
     if (compId === "UrbanMovie2D") {
       // Render EVERY scene + early/late pairs whenever mid-scene overrides/slides/alerts occur!
       for (let idx = 0; idx < Math.min(scenes.length, 16); idx++) {
@@ -221,6 +295,7 @@ async function main() {
 
     const concurrency = Math.max(1, Number(process.env.REMOTION_CONCURRENCY || 2));
     const isUrban = compId === "UrbanMovie2D";
+    const isDoc = compId === "StreamerDoc2D";
     await renderMedia({
       composition,
       serveUrl,
@@ -228,7 +303,7 @@ async function main() {
       outputLocation: path.resolve(args.out),
       inputProps: { timeline },
       imageFormat: isUrban ? "png" : "jpeg",
-      crf: isUrban ? 15 : 18,
+      crf: isUrban ? 15 : isDoc ? 16 : 18,
       concurrency,
       onProgress: ({ progress, renderedFrames }) => {
         if (renderedFrames % 120 === 0 || progress >= 0.999) {

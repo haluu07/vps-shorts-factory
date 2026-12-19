@@ -17,6 +17,8 @@ BG_MODEL="${BG_MODEL:-Lykon/dreamshaper-8}"
 ASPECT_RATIO="${ASPECT_RATIO:-}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
 REF_AUDIO="${REF_AUDIO:-}"
+AUTO_SHORTS="${AUTO_SHORTS:-1}"
+SHORT_MAX_SEC="${SHORT_MAX_SEC:-175}"
 
 if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then
   export HF_HOME="/mnt/hdd2/qtech/hf_cache"
@@ -57,10 +59,15 @@ TARGET_ARGS=("scripts/movie_tram_gac_deo_suong_10min_2d_movie.json")
 if [ "$#" -gt 0 ]; then
   TARGET_ARGS=("$@")
 fi
+if [ "${#TARGET_ARGS[@]}" -gt 0 ]; then
+  TARGET_ARGS[0]="${TARGET_ARGS[0]#shorts_pipeline/}"
+fi
 
 cd "$PIPELINE_DIR"
-if [ -z "$REF_AUDIO" ] && [ -f "$PIPELINE_DIR/voices/narrator.wav" ]; then
-  REF_AUDIO="$PIPELINE_DIR/voices/narrator.wav"
+
+SHORTS_FLAGS=()
+if [ "$AUTO_SHORTS" = "1" ] && { [ -z "$ASPECT_RATIO" ] || [ "$ASPECT_RATIO" = "16:9" ]; }; then
+  SHORTS_FLAGS=(--auto-shorts --short-max-sec "$SHORT_MAX_SEC")
 fi
 
 "$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
@@ -70,8 +77,10 @@ fi
   --engine "$ENGINE" \
   --gpu "$GPU_ID" \
   "${BG_FLAGS[@]}" \
+  "${SHORTS_FLAGS[@]}" \
   ${ASPECT_RATIO:+--aspect "$ASPECT_RATIO"} \
   ${REF_AUDIO:+--ref-audio "$REF_AUDIO"}
 
 echo "=== 2D Movie Output ==="
 ls -lh "$PIPELINE_DIR/output/"*.mp4 2>/dev/null || true
+ls -lh "$PIPELINE_DIR/output/shorts_9x16/"*/*.mp4 2>/dev/null || true

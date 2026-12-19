@@ -234,6 +234,61 @@ def _split_midpoint_pair(text: str) -> tuple[str, str]:
     return " ".join(words[:mid_i]).strip(), " ".join(words[mid_i:]).strip()
 
 
+def _build_clone_kwargs(
+    tts: Any,
+    ref_audio_path: Path,
+    ref_text: str,
+    infer_params: set[str],
+    temperature: float | None,
+    encoded_ref_cache: dict[str, Any],
+) -> dict[str, Any]:
+    """Build kwargs strictly for VieNeu zero-shot voice cloning (never passes a preset voice name)."""
+    resolved = ref_audio_path.resolve()
+    if not resolved.is_file() or resolved.stat().st_size <= 4096:
+        raise FileNotFoundError(f"Invalid reference audio for cloning: {resolved}")
+
+    kwargs: dict[str, Any] = {}
+    if "ref_audio" in infer_params or not infer_params:
+        kwargs["ref_audio"] = str(resolved)
+        if ref_text and ("ref_text" in infer_params or not infer_params):
+            kwargs["ref_text"] = ref_text
+        if "denoise" in infer_params:
+            kwargs["denoise"] = True
+    elif hasattr(tts, "encode_reference"):
+        cache_key = str(resolved)
+        if cache_key not in encoded_ref_cache:
+            encoded_ref_cache[cache_key] = tts.encode_reference(cache_key)
+        kwargs["voice"] = encoded_ref_cache[cache_key]
+        if ref_text and "ref_text" in infer_params:
+            kwargs["ref_text"] = ref_text
+    else:
+        raise RuntimeError(
+            "Installed VieNeu-TTS infer() does not expose 'ref_audio' and has no encode_reference()."
+        )
+
+    if "temperature" in infer_params and temperature is not None:
+        kwargs["temperature"] = float(temperature)
+    return kwargs
+
+
+def _build_preset_kwargs(
+    voice: str,
+    available_ids: set[str],
+    infer_params: set[str],
+    temperature: float | None,
+) -> dict[str, Any]:
+    """Build kwargs strictly for built-in VieNeu preset voice synthesis (never passes ref_audio)."""
+    kwargs: dict[str, Any] = {}
+    if voice:
+        if available_ids and voice not in available_ids:
+            print(f"[vieneu_batch] WARNING: preset '{voice}' not found; using default voice.")
+        else:
+            kwargs["voice"] = voice
+    if "temperature" in infer_params and temperature is not None:
+        kwargs["temperature"] = float(temperature)
+    return kwargs
+
+
 def _infer_chunk_safe(
     tts: Any,
     chunk_text: str,
@@ -249,8 +304,20 @@ def _infer_chunk_safe(
     tmp_paths.append(tmp_wav)
     try:
         audio = tts.infer(text=infer_text, **base_kwargs)
-    except TypeError:
-        audio = tts.infer(infer_text, **base_kwargs)
+    except (TypeError, KeyError):
+        if (
+            hasattr(tts, "get_preset_voice")
+            and isinstance(base_kwargs.get("voice"), str)
+            and "ref_audio" not in base_kwargs
+        ):
+            retry_kwargs = dict(base_kwargs)
+            retry_kwargs["voice"] = tts.get_preset_voice(base_kwargs["voice"])
+            try:
+                audio = tts.infer(text=infer_text, **retry_kwargs)
+            except TypeError:
+                audio = tts.infer(infer_text, **retry_kwargs)
+        else:
+            audio = tts.infer(infer_text, **base_kwargs)
     tts.save(audio, str(tmp_wav))
 
     arr, sr = _read_wav_f32(tmp_wav)
@@ -299,8 +366,11 @@ def main() -> int:
 
     available_ids: set[str] = set()
     try:
-        for _desc, vid in tts.list_preset_voices():
-            available_ids.add(vid)
+        for entry in tts.list_preset_voices():
+            if isinstance(entry, (list, tuple)) and len(entry) >= 2:
+                available_ids.add(str(entry[1]))
+            elif isinstance(entry, str):
+                available_ids.add(entry)
     except Exception:
         pass
 
@@ -309,46 +379,86 @@ def main() -> int:
     except Exception:
         infer_params = set()
 
+    encoded_ref_cache: dict[str, Any] = {}
+
     for idx, item in enumerate(items, start=1):
         out_wav = Path(item["out_wav"])
         out_wav.parent.mkdir(parents=True, exist_ok=True)
+        speaker = (item.get("speaker") or "unknown").strip()
+        ref_audio = (item.get("ref_audio") or "").strip()
+        ref_text = (item.get("ref_text") or "").strip()
+        ref_audio_hash = (item.get("ref_audio_hash") or "").strip()
+        cache_key = (item.get("cache_key") or "").strip()
+        mode = (item.get("mode") or ("clone" if ref_audio else "preset")).strip().lower()
+        voice = (item.get("voice") or "").strip()
+
         if out_wav.exists() and out_wav.stat().st_size > 8000:
             try:
                 with wave.open(str(out_wav), "rb") as wf:
                     if wf.getnframes() > 800:
-                        print(f"[vieneu_batch] ({idx}/{len(items)}) SKIP cached -> {out_wav.name}")
+                        print(
+                            f"[vieneu_batch] ({idx}/{len(items)}) CACHE HIT speaker={speaker} "
+                            f"mode={mode} key={cache_key[:12]} -> {out_wav.name}"
+                        )
                         continue
             except Exception:
                 pass
+
         text = item["text"]
-        voice = (item.get("voice") or "").strip()
-        ref_audio = (item.get("ref_audio") or "").strip()
-        ref_text = (item.get("ref_text") or "").strip()
         pause_scale = float(item.get("pause_scale", 1.0))
-
-        base_kwargs: dict[str, Any] = {}
-        if ref_audio:
-            base_kwargs["ref_audio"] = str(Path(ref_audio).resolve())
-            if ref_text and ("ref_text" in infer_params or not infer_params):
-                base_kwargs["ref_text"] = ref_text
-            if "denoise" in infer_params:
-                base_kwargs["denoise"] = True
-        elif voice:
-            if available_ids and voice not in available_ids:
-                print(f"[vieneu_batch] WARNING: preset '{voice}' not found; using default voice.")
-            else:
-                base_kwargs["voice"] = voice
-
-        if "temperature" in infer_params and item.get("temperature") is not None:
-            base_kwargs["temperature"] = float(item["temperature"])
+        temperature = item.get("temperature")
 
         chunks = split_dramatic_chunks(text, max_chars=88, pause_scale=pause_scale)
         if not chunks:
             chunks = [(text, 0.0)]
 
-        print(
-            f"[vieneu_batch] ({idx}/{len(items)}) voice={voice or 'clone'} beats={len(chunks)} -> {out_wav.name}"
-        )
+        if mode == "clone" and ref_audio:
+            ref_path = Path(ref_audio).resolve()
+            if ref_path.is_file() and ref_path.stat().st_size > 4096:
+                base_kwargs = _build_clone_kwargs(
+                    tts,
+                    ref_path,
+                    ref_text,
+                    infer_params,
+                    float(temperature) if temperature is not None else None,
+                    encoded_ref_cache,
+                )
+                print(
+                    f"[vieneu_batch] ({idx}/{len(items)}) speaker={speaker} mode=CLONE "
+                    f"ref_audio={ref_path} ref_hash={ref_audio_hash[:12]} "
+                    f"ref_text={'yes' if ref_text else 'no'} beats={len(chunks)} "
+                    f"text={text[:48]!r} -> {out_wav.name}"
+                )
+            else:
+                print(
+                    f"[vieneu_batch] WARNING: speaker={speaker} ref_audio '{ref_audio}' missing/invalid "
+                    f"-> falling back to preset voice='{voice or 'default'}'"
+                )
+                mode = "preset"
+                base_kwargs = _build_preset_kwargs(
+                    voice,
+                    available_ids,
+                    infer_params,
+                    float(temperature) if temperature is not None else None,
+                )
+                print(
+                    f"[vieneu_batch] ({idx}/{len(items)}) speaker={speaker} mode=PRESET "
+                    f"voice={voice or 'default'} beats={len(chunks)} "
+                    f"text={text[:48]!r} -> {out_wav.name}"
+                )
+        else:
+            mode = "preset"
+            base_kwargs = _build_preset_kwargs(
+                voice,
+                available_ids,
+                infer_params,
+                float(temperature) if temperature is not None else None,
+            )
+            print(
+                f"[vieneu_batch] ({idx}/{len(items)}) speaker={speaker} mode=PRESET "
+                f"voice={voice or 'default'} beats={len(chunks)} "
+                f"text={text[:48]!r} -> {out_wav.name}"
+            )
 
         stitched_parts: list[np.ndarray] = []
         native_sr = 24000
@@ -367,6 +477,9 @@ def main() -> int:
             for tp in tmp_paths:
                 tp.unlink(missing_ok=True)
 
+        print(
+            f"[vieneu_batch] ({idx}/{len(items)}) DONE speaker={speaker} mode={mode} -> {out_wav.name}"
+        )
         merged = np.concatenate(stitched_parts) if len(stitched_parts) > 1 else stitched_parts[0]
         _write_wav_f32_mono(out_wav, merged, native_sr)
 

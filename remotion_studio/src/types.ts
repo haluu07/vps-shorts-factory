@@ -14,6 +14,8 @@ export interface CharacterDef {
   prop?: string | null;
   scale?: number;
   rive_src?: string;
+  sprite_src?: string;
+  no_flip?: boolean;
 }
 
 export interface ActorOverride {
@@ -21,12 +23,55 @@ export interface ActorOverride {
   expression?: string;
   facing?: number;
   prop?: string | null;
+  sprite_src?: string;
+}
+
+export interface PhotoCardSpec {
+  src: string;
+  caption: string;
+  year?: string;
+  position?: "right" | "left" | "center";
+  rotate_deg?: number;
+  delay_sec?: number;
 }
 
 export interface EmphasisPopSpec {
   text: string;
   sub?: string;
   color?: "red" | "yellow" | "green";
+  delay_sec?: number;
+}
+
+export interface RewindFxSpec {
+  from_year: number;
+  to_year: number;
+  label?: string;
+  duration_sec?: number;
+}
+
+export interface LiveChatMessage {
+  user: string;
+  text: string;
+  badge?: "BOTOC" | "FAN" | "MOD" | "VIP";
+  color?: string;
+  delay_sec?: number;
+}
+
+export interface LiveChatSpec {
+  title?: string;
+  viewers?: string;
+  position?: "right" | "left";
+  messages: LiveChatMessage[];
+}
+
+export interface MemeIntercutSpec {
+  tag?: string;
+  headline: string;
+  counter_from?: number;
+  counter_to?: number;
+  counter_suffix?: string;
+  accent?: "red" | "yellow" | "purple";
+  shake?: boolean;
   delay_sec?: number;
 }
 
@@ -70,6 +115,8 @@ export interface LineTiming {
   stage_slide?: string;
   emphasis_pop?: EmphasisPopSpec;
   phone_alert?: PhoneAlertSpec;
+  photo_card?: PhotoCardSpec;
+  meme_intercut?: MemeIntercutSpec;
 }
 
 export interface SceneSpec {
@@ -101,6 +148,16 @@ export interface SceneSpec {
   title_theme?: string;
   backdrop_fallen?: boolean;
   phone_alert?: PhoneAlertSpec;
+  bg_src?: string;
+  chapter_num?: string;
+  chapter_title?: string;
+  chapter_year?: string;
+  timeline_label?: string;
+  particles?: "none" | "dust_gold" | "sparks_red" | "hearts" | "confetti" | "snow_bokeh";
+  photo_card?: PhotoCardSpec;
+  rewind_fx?: RewindFxSpec;
+  live_chat?: LiveChatSpec;
+  meme_intercut?: MemeIntercutSpec;
   lead_pause?: number;
   j_cut_sec?: number;
   frame_start: number;
@@ -117,6 +174,8 @@ export interface SceneSpec {
     stage_slide?: string;
     emphasis_pop?: EmphasisPopSpec;
     phone_alert?: PhoneAlertSpec;
+    photo_card?: PhotoCardSpec;
+    meme_intercut?: MemeIntercutSpec;
   }>;
 }
 
