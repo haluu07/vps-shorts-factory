@@ -23,7 +23,7 @@ TTS_ENGINE="${TTS_ENGINE:-vieneu}"
 CLEAN_BUILD="${CLEAN_BUILD:-1}"
 FAIL_FAST="${FAIL_FAST:-0}"
 GEN_SHORTS="${GEN_SHORTS:-1}"
-SHORT_MAX_SEC="${SHORT_MAX_SEC:-58}"
+SHORT_MAX_SEC="${SHORT_MAX_SEC:-175}"
 
 if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then
   export HF_HOME="/mnt/hdd2/qtech/hf_cache"

@@ -2,22 +2,22 @@
 set -euo pipefail
 
 # Phase 2: Sequential Native 9:16 YouTube Shorts Generator for All 10 Movies
-# Splits each movie cleanly at scene boundaries into <=58s YouTube Shorts (1080x1920)
+# Splits each movie into evenly balanced <=175s (~2m45s, <3 min YouTube Shorts limit) parts
 # using Remotion's undistorted virtual-stage vertical camera (zero cropped actors/backdrops).
 # Each movie is saved in its own subfolder under shorts_pipeline/output/shorts_9x16/<movie>/
 # with separate MP4 files per part (part_01, part_02, ...).
 #
 # Usage:
 #   GPU_ID=0 ./run_overnight_10_shorts_9x16.sh
-#   SHORT_MAX_SEC=58 REMOTION_CONCURRENCY=2 GPU_ID=0 ./run_overnight_10_shorts_9x16.sh
+#   SHORT_MAX_SEC=175 REMOTION_CONCURRENCY=2 GPU_ID=0 ./run_overnight_10_shorts_9x16.sh
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-0}"
 export REMOTION_CONCURRENCY="${REMOTION_CONCURRENCY:-2}"
 TTS_ENGINE="${TTS_ENGINE:-vieneu}"
-SHORT_MAX_SEC="${SHORT_MAX_SEC:-58}"
-SHORT_MIN_SEC="${SHORT_MIN_SEC:-22}"
+SHORT_MAX_SEC="${SHORT_MAX_SEC:-175}"
+SHORT_MIN_SEC="${SHORT_MIN_SEC:-90}"
 FAIL_FAST="${FAIL_FAST:-0}"
 
 if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then

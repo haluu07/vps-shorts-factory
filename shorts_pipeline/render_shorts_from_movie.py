@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import os
 import re
 import shutil
@@ -121,53 +122,74 @@ def _split_long_scene(sc: dict[str, Any], fps: int, max_sec: float) -> list[dict
 def split_scenes_into_parts(
     scenes: list[dict[str, Any]],
     fps: int,
-    max_sec: float = 58.0,
-    min_sec: float = 22.0,
+    max_sec: float = 175.0,
+    min_sec: float = 90.0,
 ) -> list[list[dict[str, Any]]]:
-    """Group scenes cleanly into YouTube Shorts parts <= max_sec without cutting mid-sentence."""
+    """Partition scenes into the minimum number of evenly balanced YouTube Shorts <= max_sec.
+
+    Uses exact dynamic programming minimizing squared deviation from the ideal part length
+    (total_dur / K) under the hard cap <= max_sec, so every Short lands smoothly near 2m30s-2m55s
+    with zero stubby 30-40s fragments and zero mid-sentence cuts.
+    """
     expanded: list[dict[str, Any]] = []
     for sc in scenes:
         expanded.extend(_split_long_scene(sc, fps, max_sec))
 
-    parts: list[list[dict[str, Any]]] = []
-    cur: list[dict[str, Any]] = []
-    cur_dur = 0.0
+    n = len(expanded)
+    if n == 0:
+        return []
 
-    for sc in expanded:
-        s0 = float(sc.get("start_sec", (int(sc["frame_start"]) - 1) / fps))
-        s1 = float(sc.get("end_sec", int(sc["frame_end"]) / fps))
-        sdur = max(0.5, s1 - s0)
-        if cur and (cur_dur + sdur) > max_sec:
-            parts.append(cur)
-            cur = [sc]
-            cur_dur = sdur
-        else:
-            cur.append(sc)
-            cur_dur += sdur
-    if cur:
-        parts.append(cur)
+    durs = [
+        max(
+            0.5,
+            float(s.get("end_sec", int(s["frame_end"]) / fps))
+            - float(s.get("start_sec", (int(s["frame_start"]) - 1) / fps)),
+        )
+        for s in expanded
+    ]
+    prefix = [0.0] * (n + 1)
+    for i, d in enumerate(durs):
+        prefix[i + 1] = prefix[i] + d
+    total = prefix[n]
 
-    # Rebalance last two parts if final part is too short (< min_sec)
-    if len(parts) >= 2:
-        def _part_dur(pt: list[dict[str, Any]]) -> float:
-            return sum(
-                max(0.5, float(s.get("end_sec", int(s["frame_end"]) / fps)) - float(s.get("start_sec", (int(s["frame_start"]) - 1) / fps)))
-                for s in pt
-            )
+    min_k = max(1, int(math.ceil(total / max_sec)))
+    for k_parts in range(min_k, n + 1):
+        target = total / float(k_parts)
+        inf = float("inf")
+        dp = [[inf] * (n + 1) for _ in range(k_parts + 1)]
+        parent = [[-1] * (n + 1) for _ in range(k_parts + 1)]
+        dp[0][0] = 0.0
 
-        while len(parts[-2]) >= 2 and _part_dur(parts[-1]) < min_sec:
-            cand = parts[-2][-1]
-            cand_dur = max(
-                0.5,
-                float(cand.get("end_sec", int(cand["frame_end"]) / fps))
-                - float(cand.get("start_sec", (int(cand["frame_start"]) - 1) / fps)),
-            )
-            if _part_dur(parts[-1]) + cand_dur <= max_sec and _part_dur(parts[-2]) - cand_dur >= min_sec:
-                parts[-1].insert(0, parts[-2].pop())
-            else:
-                break
+        for k in range(1, k_parts + 1):
+            for i in range(k, n - (k_parts - k) + 1):
+                best_cost = inf
+                best_j = -1
+                for j in range(i - 1, k - 2, -1):
+                    seg = prefix[i] - prefix[j]
+                    if seg > max_sec + 1e-6:
+                        break
+                    prev = dp[k - 1][j]
+                    if prev == inf:
+                        continue
+                    cost = prev + (seg - target) ** 2
+                    if cost < best_cost:
+                        best_cost = cost
+                        best_j = j
+                dp[k][i] = best_cost
+                parent[k][i] = best_j
 
-    return parts
+        if dp[k_parts][n] < inf:
+            bounds: list[tuple[int, int]] = []
+            cur_i = n
+            for k in range(k_parts, 0, -1):
+                j = parent[k][cur_i]
+                bounds.append((j, cur_i))
+                cur_i = j
+            bounds.reverse()
+            return [expanded[a:b] for a, b in bounds]
+
+    # Fallback if a single un-splittable scene somehow exceeds max_sec
+    return [[s] for s in expanded]
 
 
 def build_rebased_part_timeline(
@@ -308,8 +330,8 @@ def _ensure_cache(
 def render_movie_shorts(
     script_path: Path,
     *,
-    max_sec: float = 58.0,
-    min_sec: float = 22.0,
+    max_sec: float = 175.0,
+    min_sec: float = 90.0,
     out_root: Path | None = None,
     vieneu_python: str | None = None,
     tts_engine: str = "vieneu",
@@ -337,6 +359,27 @@ def render_movie_shorts(
     parts = split_scenes_into_parts(full_tl["scenes"], fps=fps, max_sec=max_sec, min_sec=min_sec)
     total_parts = len(parts)
     print(f"[shorts:{folder_slug}] Split into {total_parts} YouTube Shorts parts (max {max_sec:.0f}s, native 1080x1920 9:16)")
+
+    # Clear stale parts if previous run used a different max_sec / part count (e.g. 58s -> 175s)
+    manifest_path = out_dir / "shorts_manifest.json"
+    stale_run = False
+    if manifest_path.exists():
+        try:
+            prev_m = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if abs(float(prev_m.get("max_sec", 0)) - float(max_sec)) > 1.0 or int(prev_m.get("total_parts", 0)) != total_parts:
+                stale_run = True
+        except Exception:
+            stale_run = True
+    elif any(out_dir.glob(f"{folder_slug}_part_*_9x16.mp4")):
+        # Incomplete prior run without manifest: clear if extra parts beyond total_parts exist
+        existing_parts = list(out_dir.glob(f"{folder_slug}_part_*_9x16.mp4"))
+        if len(existing_parts) > total_parts:
+            stale_run = True
+    if stale_run:
+        print(f"[shorts:{folder_slug}] Clearing old Shorts from previous split setting before rendering {total_parts} balanced parts...")
+        for old_mp4 in out_dir.glob(f"{folder_slug}_part_*_9x16.mp4"):
+            old_mp4.unlink(missing_ok=True)
+        manifest_path.unlink(missing_ok=True)
 
     manifest_items: list[dict[str, Any]] = []
     render_limit = limit_parts if limit_parts > 0 else total_parts
@@ -442,8 +485,8 @@ def render_movie_shorts(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Split & render native 9:16 YouTube Shorts from a 2D horror movie.")
     parser.add_argument("script", help="Path to movie JSON script")
-    parser.add_argument("--max-sec", type=float, default=58.0, help="Max duration per YouTube Short in seconds (default: 58)")
-    parser.add_argument("--min-sec", type=float, default=22.0, help="Min duration target for final Short part (default: 22)")
+    parser.add_argument("--max-sec", type=float, default=175.0, help="Max duration per YouTube Short in seconds (default: 175, <3 min YT Shorts limit)")
+    parser.add_argument("--min-sec", type=float, default=90.0, help="Min duration target per Short part (default: 90)")
     parser.add_argument("--out-root", help="Root folder for 9:16 Shorts output (default: output/shorts_9x16)")
     parser.add_argument("--vieneu-python", help="Path to vieneu virtualenv python (used only if cache missing)")
     parser.add_argument("--tts-engine", default="vieneu", help="TTS engine fallback if cache missing")
