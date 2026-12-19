@@ -902,7 +902,9 @@ class ViTranscriber:
             return None
         try:
             if self.backend == "faster_whisper":
-                segs, _info = self.model.transcribe(str(wav_path), language="vi", beam_size=5)
+                # Pass 16kHz float32 numpy array directly to bypass PyAV open(metadata_errors=...) incompatibility
+                audio_16k, _ = load_audio_mono(wav_path, target_sr=16000)
+                segs, _info = self.model.transcribe(audio_16k, language="vi", beam_size=5)
                 txt = " ".join(getattr(s, "text", "").strip() for s in segs)
             elif self.backend == "whisper":
                 res = self.model.transcribe(str(wav_path), language="vi", fp16=False)

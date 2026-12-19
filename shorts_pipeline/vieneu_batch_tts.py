@@ -405,6 +405,17 @@ _ASR_CACHE: dict[str, Any] = {}
 _ASR_MISSING_LOGGED = False
 
 
+def _load_audio_mono_16k(path: Path) -> np.ndarray:
+    """Decode audio via ffmpeg to mono 16kHz float32 numpy array (bypasses PyAV for faster_whisper)."""
+    cmd = [
+        "ffmpeg", "-y", "-v", "error", "-i", str(path),
+        "-ac", "1", "-ar", "16000",
+        "-f", "f32le", "-acodec", "pcm_f32le", "pipe:1",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, check=True)
+    return np.frombuffer(proc.stdout, dtype=np.float32).copy()
+
+
 def _auto_transcribe_ref_audio(
     orig_ref_path: Path,
     prepared_ref_path: Path,
@@ -434,7 +445,8 @@ def _auto_transcribe_ref_audio(
                 _ASR_CACHE["model"] = mdl
                 _ASR_CACHE["backend"] = "faster_whisper"
             if _ASR_CACHE.get("backend") == "faster_whisper":
-                segs, _info = _ASR_CACHE["model"].transcribe(str(prepared_ref_path), language="vi", beam_size=5)
+                audio_16k = _load_audio_mono_16k(prepared_ref_path)
+                segs, _info = _ASR_CACHE["model"].transcribe(audio_16k, language="vi", beam_size=5)
                 txt = re.sub(r"\s+", " ", " ".join(s.text.strip() for s in segs)).strip()
                 if txt:
                     cache_txt.write_text(txt, encoding="utf-8")
