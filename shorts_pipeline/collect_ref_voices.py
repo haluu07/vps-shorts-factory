@@ -69,11 +69,11 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "nhism": {
         "display_name": "Nhism Refund Gaming",
-        "allowed_channels": ["nhism"],
+        "allowed_channels": ["nhism", "trần thái linh", "tran thai linh"],
         "urls": [
             "https://www.youtube.com/watch?v=ojfzLah0zfI",
-            "https://www.youtube.com/watch?v=VjTib-j3PmA",
             "https://www.youtube.com/watch?v=CkqxwIvueoE",
+            "https://www.youtube.com/watch?v=VjTib-j3PmA",
         ],
         "queries": [
             "Nhism stream solo nói chuyện",
@@ -130,7 +130,7 @@ DONATE_TTS_PATTERNS: list[str] = [
     "nghìn đồng", "ngàn đồng", "triệu đồng", "vnđ", "vnd",
     "anh bô ơi", "chú bô ơi", "chào anh bô", "em chào anh bô",
     "anh độ ơi", "chú độ ơi", "chào anh độ", "em chào anh độ",
-    "anh nhím ơi", "chú nhím ơi", "chào anh nhím",
+    "anh nhím ơi", "chú nhím ơi", "chào anh nhím", "chào nhím", "nhím ơi", "tổ nhím ơi",
     "anh qnt ơi", "chào anh qnt",
     "đăng ký kênh", "nhấn chuông", "subscribe", "like và share",
 ]
@@ -402,8 +402,15 @@ def score_ref_candidate(m: dict[str, Any], transcript: str | None = None, host_s
     dur_score = max(0.0, 1.0 - dur_diff / 2.6) * 14.0
     edge_score = float(m["edge_clean"]) * 12.0
     host_score = max(0.0, min(1.0, (float(host_similarity) - 0.75) / 0.25)) * 18.0
+    rms_db = float(m["rms_db"])
+    if -25.0 <= rms_db <= -13.0:
+        loud_score = 6.0
+    elif rms_db < -30.0:
+        loud_score = -4.0
+    else:
+        loud_score = 2.0
     clip_penalty = min(30.0, float(m["clipping_ratio"]) * 10000.0)
-    score = snr_score + speech_score + dur_score + edge_score + host_score - clip_penalty
+    score = snr_score + speech_score + dur_score + edge_score + host_score + loud_score - clip_penalty
 
     if transcript is not None:
         if _is_donate_or_tts_transcript(transcript):

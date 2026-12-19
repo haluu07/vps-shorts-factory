@@ -20,6 +20,7 @@ CLEAN_WORK="${CLEAN_WORK:-0}"
 ALLOW_SEARCH="${ALLOW_SEARCH:-0}"
 SKIP_PIP="${SKIP_PIP:-0}"
 SKIP_TTS_TEST="${SKIP_TTS_TEST:-0}"
+AUDITION="${AUDITION:-0}"
 
 if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then
   export HF_HOME="/mnt/hdd2/qtech/hf_cache"
@@ -75,13 +76,22 @@ echo "=== [2/3] Collecting & scoring voice references ($SPEAKERS, target=${TARGE
   "$@"
 
 if [ "$SKIP_TTS_TEST" != "1" ] && [ "$IS_DRY" = "0" ] && [ -x "$ROOT_DIR/venvs/shorts/bin/python" ] && [ -x "$ROOT_DIR/venvs/vieneu/bin/python" ]; then
-  echo "=== [3/3] Running VieNeu --test-tts verification with refreshed ref_voices_vieneu/ ==="
   cd "$PIPELINE_DIR"
-  "$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
-    scripts/movie_tui_ten_bo_10min_2d_movie.json \
-    --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
-    --tts-engine vieneu \
-    --test-tts
+  if [ "$AUDITION" = "1" ]; then
+    echo "=== [3/3] Auditioning all top ref clips for: $SPEAKERS ==="
+    "$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
+      scripts/movie_tui_ten_bo_10min_2d_movie.json \
+      --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
+      --tts-engine vieneu \
+      --audition-speakers "$SPEAKERS"
+  else
+    echo "=== [3/3] Running VieNeu --test-tts verification with refreshed ref_voices_vieneu/ ==="
+    "$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
+      scripts/movie_tui_ten_bo_10min_2d_movie.json \
+      --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
+      --tts-engine vieneu \
+      --test-tts
+  fi
 else
   echo "=== [3/3] Skipped --test-tts (dry-run or SKIP_TTS_TEST=1 or venv missing) ==="
 fi

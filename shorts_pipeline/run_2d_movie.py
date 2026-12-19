@@ -26,6 +26,7 @@ from generate_shorts import (
     probe_duration,
     resolve_line_voice_config,
     resolve_rvc_model_paths,
+    scan_ref_voices_dir,
     slugify,
     synthesize_dialogue_scenes,
 )
@@ -308,6 +309,147 @@ def run_tts_speaker_test(
     return tts_test_dir
 
 
+_AUDITION_PREFIX_ALIASES: dict[str, str] = {
+    "do_mixi": "domixi",
+    "pino": "thayonip",
+}
+
+
+def run_tts_audition(
+    cfg: dict[str, Any],
+    script_path: Path,
+    build_dir: Path,
+    speakers: list[str],
+    *,
+    repo_root: Path,
+    pipeline_dir: Path,
+    tts_engine: str,
+    vieneu_python: str | None,
+    dry_run: bool = False,
+    auto_ref_text: bool = True,
+    max_refs: int = 5,
+) -> Path:
+    """Render one speaker's real script line against every `<prefix>_top*.wav` candidate in one VieNeu load."""
+    cast = cfg.get("cast") or {}
+    scenes = cfg.get("scenes") or []
+    default_voice = str(cfg.get("voice", "Thiện Minh"))
+    lang = str(cfg.get("lang", "vi"))
+    atempo = float(cfg.get("tts_tempo", 1.0))
+
+    ref_dir, ref_wavs = scan_ref_voices_dir(repo_root, pipeline_dir)
+    if ref_dir is None or not ref_wavs:
+        raise FileNotFoundError(
+            f"ref_voices_vieneu/ with valid .wav files not found under {repo_root} or {pipeline_dir}."
+        )
+
+    sample_by_speaker: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for sc in scenes:
+        for ln in sc.get("lines") or []:
+            spk = ln.get("speaker", "narrator")
+            if spk not in sample_by_speaker and (ln.get("text") or "").strip():
+                sample_by_speaker[spk] = (sc, ln)
+
+    audition_scenes: list[dict[str, Any]] = []
+    audition_meta: list[dict[str, Any]] = []
+    idx = 0
+    for raw_spk in speakers:
+        s_low = raw_spk.strip().lower()
+        # Accept both cast speaker name (do_mixi) and ref filename prefix (domixi)
+        cast_key = s_low if s_low in cast else next(
+            (ck for ck in cast if _AUDITION_PREFIX_ALIASES.get(ck.lower(), ck.lower()) == s_low),
+            s_low,
+        )
+        prefix = _AUDITION_PREFIX_ALIASES.get(cast_key.lower(), cast_key.lower())
+        matched = [
+            p for p in ref_wavs
+            if p.stem.lower().startswith(f"{prefix}_top")
+        ][:max_refs]
+        if not matched:
+            print(f"[audition] WARNING: no {prefix}_top*.wav found in {ref_dir} for speaker='{cast_key}'")
+            continue
+
+        if cast_key in sample_by_speaker:
+            src_sc, src_ln = sample_by_speaker[cast_key]
+            base_ln = dict(src_ln)
+            env = src_sc.get("environment", "")
+        else:
+            base_ln = {
+                "speaker": cast_key,
+                "text": f"Xin chào mọi người, mình đang test thử giọng mẫu của {cast_key}.",
+                "pause_after": 0.15,
+            }
+            env = ""
+
+        for wav_p in matched:
+            idx += 1
+            txt_p = wav_p.with_suffix(".txt")
+            ref_txt_preview = txt_p.read_text(encoding="utf-8").strip()[:60] if txt_p.is_file() else ""
+            ln = dict(base_ln)
+            ln["speaker"] = cast_key
+            ln["clone_from"] = str(wav_p.resolve())
+            if ref_txt_preview and txt_p.is_file():
+                ln["ref_text"] = txt_p.read_text(encoding="utf-8").strip()
+            audition_scenes.append(
+                {
+                    "id": idx,
+                    "environment": env,
+                    "lead_pause": 0.1,
+                    "tail_pause": 0.1,
+                    "lines": [ln],
+                }
+            )
+            audition_meta.append(
+                {
+                    "id": idx,
+                    "speaker": cast_key,
+                    "ref_wav": wav_p,
+                    "ref_text_preview": ref_txt_preview,
+                    "out_name": f"{cast_key}_from_{wav_p.stem}.mp3",
+                }
+            )
+
+    if not audition_scenes:
+        raise ValueError(f"No matching ref_voices_vieneu/<speaker>_top*.wav found for speakers={speakers}.")
+
+    audition_dir = build_dir / "tts_test" / "audition"
+    print(f"[audition] Rendering {len(audition_scenes)} audition clip(s) into {audition_dir}")
+    for m in audition_meta:
+        print(
+            f"  [{m['id']}/{len(audition_meta)}] speaker={m['speaker']:<8s} ref={m['ref_wav'].name:<18s} "
+            f"ref_text={m['ref_text_preview']!r} -> {m['out_name']}"
+        )
+
+    results = asyncio.run(
+        synthesize_dialogue_scenes(
+            audition_scenes,
+            cast,
+            audition_dir,
+            tts_engine=tts_engine,
+            default_voice=default_voice,
+            lang=lang,
+            atempo=atempo,
+            default_ref_audio=None,
+            default_ref_text=None,
+            vieneu_python=vieneu_python,
+            root_dir=repo_root,
+            pipeline_dir=pipeline_dir,
+            script_dir=script_path.parent,
+            dry_run=dry_run,
+            auto_ref_text=auto_ref_text,
+        )
+    )
+    if not dry_run:
+        print(f"[audition] DONE -> compare files inside {audition_dir}:")
+        for m, res in zip(audition_meta, results):
+            src_mp3 = audition_dir / f"line_{m['id']:02d}_01.mp3"
+            dst_mp3 = audition_dir / m["out_name"]
+            if src_mp3.exists():
+                shutil.copy2(src_mp3, dst_mp3)
+            dur = float(res.get("speech_dur") or (probe_duration(dst_mp3) if dst_mp3.exists() else 0.0))
+            print(f"  [OK] {dst_mp3.name:<30s} dur={dur:.2f}s | ref={m['ref_wav'].name} | txt={m['ref_text_preview']!r}")
+    return audition_dir
+
+
 def render_2d_movie(
     script_path: Path,
     vieneu_python: str | None = None,
@@ -332,6 +474,7 @@ def render_2d_movie(
     use_rvc: bool = False,
     rvc_models_dir: str | None = None,
     rvc_python: str | None = None,
+    audition_speakers: str | None = None,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -400,6 +543,21 @@ def render_2d_movie(
     ref_text = cfg.get("ref_text")
 
     eff_rvc_dir = Path(rvc_models_dir).resolve() if rvc_models_dir else None
+
+    if audition_speakers:
+        spk_list = [s.strip() for s in audition_speakers.split(",") if s.strip()]
+        return run_tts_audition(
+            cfg,
+            script_path,
+            build_dir,
+            spk_list,
+            repo_root=repo_root,
+            pipeline_dir=pipeline_dir,
+            tts_engine=tts_engine,
+            vieneu_python=vieneu_python,
+            dry_run=dry_run_tts,
+            auto_ref_text=auto_ref_text,
+        )
 
     if test_tts:
         return run_tts_speaker_test(
@@ -783,6 +941,7 @@ def main() -> int:
     parser.add_argument("--use-rvc", action="store_true", help="Optional post-TTS RVC voice conversion pass using trained .pth/.index models (e.g. ../ai_film_rvc/models)")
     parser.add_argument("--rvc-models-dir", help="Directory containing per-speaker RVC model folders (<speaker>/<speaker>.pth)")
     parser.add_argument("--rvc-python", help="Path to Python executable with rvc-python / torch installed")
+    parser.add_argument("--audition-speakers", help="Comma-separated speakers to audition against all <speaker>_top*.wav refs (e.g. rambo,nhism)")
     args = parser.parse_args()
 
     targets: list[Path] = []
@@ -818,6 +977,7 @@ def main() -> int:
             use_rvc=args.use_rvc,
             rvc_models_dir=args.rvc_models_dir,
             rvc_python=args.rvc_python,
+            audition_speakers=args.audition_speakers,
         )
     return 0
 
