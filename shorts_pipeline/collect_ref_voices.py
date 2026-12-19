@@ -49,12 +49,14 @@ EXCLUDE_KEYWORDS: list[str] = [
     "anh em refund", "ae refund", "team refund", "mixicorp", "mukbang", "irl",
     "y.e.p", "yep", "check var", "reuniting", "a journey with", "cùng độ mixi",
     "cung do mixi", "collab", "var khoa", "refund brothers", "highlights", "highlight",
-    "short", "#shorts", "reaction",
+    "short", "#shorts", "reaction", "buồn", "khóc", "đẫm nước mắt", "chia tay",
 ]
 
 SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     "domixi": {
         "display_name": "Độ Mixi",
+        "gender": "male",
+        "max_f0_hz": 175.0,
         "allowed_channels": ["mixigaming", "độ mixi", "do mixi"],
         "urls": [
             "https://www.youtube.com/watch?v=p5pxFbaMxSY",
@@ -69,21 +71,24 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "nhism": {
         "display_name": "Nhism Refund Gaming",
+        "gender": "male",
+        "max_f0_hz": 175.0,
         "allowed_channels": ["nhism", "trần thái linh", "tran thai linh"],
         "urls": [
             "https://www.youtube.com/watch?v=ojfzLah0zfI",
             "https://www.youtube.com/watch?v=CkqxwIvueoE",
-            "https://www.youtube.com/watch?v=VjTib-j3PmA",
         ],
         "queries": [
-            "Nhism stream solo nói chuyện",
-            "Nhism tâm sự một mình",
-            "Nhism kể chuyện đời thường",
-            "Nhism phỏng vấn",
+            "NHISM TÂM SỰ CÂU CHUYỆN VỀ QUÊ ĂN TẾT",
+            "CẬU BÉ NHISM VÀ COMBO ĐEN ĐỦI",
+            "CƯỜI ỈA KHI ĐÀO LẠI FACEBOOK CỦA NHISM",
+            "Nhism talkshow",
         ],
     },
     "rambo": {
         "display_name": "Rambo Refund Gaming",
+        "gender": "male",
+        "max_f0_hz": 175.0,
         "allowed_channels": ["tui tên bô", "tui ten bo", "rambo", "lâm đình khoa", "lam dinh khoa"],
         "urls": [
             "https://www.youtube.com/watch?v=AOlWcShBLhA",
@@ -97,6 +102,8 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "qnt": {
         "display_name": "QNT Refund Gaming",
+        "gender": "male",
+        "max_f0_hz": 175.0,
         "allowed_channels": ["qnt"],
         "urls": [
             "https://www.youtube.com/watch?v=SJ93IvO4jo0",
@@ -111,6 +118,8 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
     },
     "snake": {
         "display_name": "Snake Refund Gaming",
+        "gender": "male",
+        "max_f0_hz": 175.0,
         "allowed_channels": ["snake"],
         "urls": [
             "https://www.youtube.com/watch?v=SMmrhWXY0TQ",
@@ -127,8 +136,9 @@ SPEAKER_CATALOG: dict[str, dict[str, Any]] = {
 
 DONATE_TTS_PATTERNS: list[str] = [
     "donate", "đô nết", "đô nát", "playerduo", "wescan", "đã gửi", "cảm ơn bạn đã",
+    "đã ủng hộ", "ủng hộ", "chuyển khoản", "momo", "chúc anh", "em cảm ơn anh",
     "nghìn đồng", "ngàn đồng", "triệu đồng", "vnđ", "vnd",
-    "anh bô ơi", "chú bô ơi", "chào anh bô", "em chào anh bô",
+    "anh bô ơi", "chú bô ơi", "chào anh bô", "em chào anh bô", "bô ơi", "chào bô", "hello anh",
     "anh độ ơi", "chú độ ơi", "chào anh độ", "em chào anh độ",
     "anh nhím ơi", "chú nhím ơi", "chào anh nhím", "chào nhím", "nhím ơi", "tổ nhím ơi",
     "anh qnt ơi", "chào anh qnt",
@@ -319,6 +329,51 @@ def gentle_normalize_peak(samples: np.ndarray, target_peak_db: float = -3.0) -> 
     return np.clip(samples * (target / peak), -0.98, 0.98).astype(np.float32)
 
 
+def _estimate_pitch_stats(samples: np.ndarray, sr: int) -> tuple[float, float]:
+    """Pure-NumPy autocorrelation pitch tracker over voiced 40ms frames (75-340 Hz)."""
+    win = int(0.040 * sr)
+    hop = int(0.020 * sr)
+    lag_min = max(1, int(sr / 340.0))
+    lag_max = min(win - 2, int(sr / 75.0))
+    if len(samples) < win * 2 or lag_max <= lag_min:
+        return 0.0, 0.0
+
+    # Adaptive RMS gate for voiced speech frames
+    f_rms = [
+        float(np.sqrt(np.mean(samples[p : p + win] ** 2)))
+        for p in range(0, len(samples) - win + 1, hop)
+    ]
+    if not f_rms:
+        return 0.0, 0.0
+    rms_thr = max(0.012, float(np.percentile(f_rms, 60)) * 0.60)
+    f0_vals: list[float] = []
+
+    for idx, p in enumerate(range(0, len(samples) - win + 1, hop)):
+        if f_rms[idx] < rms_thr:
+            continue
+        fr = samples[p : p + win]
+        fr = fr - float(np.mean(fr))
+        e0 = float(np.dot(fr, fr))
+        if e0 < 1e-6:
+            continue
+        # FFT-based autocorrelation for speed
+        n_fft = 1 << (2 * win - 1).bit_length()
+        spec = np.fft.rfft(fr, n=n_fft)
+        ac = np.fft.irfft(spec * np.conj(spec), n=n_fft)[: lag_max + 1]
+        seg = ac[lag_min : lag_max + 1]
+        best_i = int(np.argmax(seg))
+        if float(seg[best_i]) / e0 >= 0.42:
+            lag = lag_min + best_i
+            f0_vals.append(float(sr) / float(lag))
+
+    if len(f0_vals) < 4:
+        return 0.0, 0.0
+    arr = np.array(f0_vals, dtype=np.float32)
+    med = float(np.median(arr))
+    iqr = float(np.percentile(arr, 75) - np.percentile(arr, 25))
+    return round(med, 1), round(iqr, 1)
+
+
 def measure_clip_metrics(samples: np.ndarray, sr: int) -> dict[str, Any]:
     if len(samples) == 0 or sr <= 0:
         return {
@@ -329,6 +384,10 @@ def measure_clip_metrics(samples: np.ndarray, sr: int) -> dict[str, Any]:
             "snr_db": 0.0,
             "speech_ratio": 0.0,
             "edge_clean": 0.0,
+            "median_f0_hz": 0.0,
+            "f0_iqr_hz": 0.0,
+            "clarity_db": -30.0,
+            "mod_depth": 0.0,
         }
     dur = len(samples) / float(sr)
     abs_s = np.abs(samples)
@@ -352,6 +411,42 @@ def measure_clip_metrics(samples: np.ndarray, sr: int) -> dict[str, Any]:
         snr_db = 0.0
         speech_ratio = 0.0
 
+    # Syllable modulation depth (std/mean of 40ms active-frame RMS) — low means droning/mumbly "lè nhè"
+    m_win = max(1, int(0.040 * sr))
+    m_hop = max(1, int(0.020 * sr))
+    m_rms_list = [
+        float(np.sqrt(np.mean(samples[p : p + m_win] ** 2)))
+        for p in range(0, max(1, len(samples) - m_win + 1), m_hop)
+    ]
+    m_arr = np.array(m_rms_list, dtype=np.float32) if m_rms_list else np.zeros(1, dtype=np.float32)
+    m_thr = max(0.008, float(np.percentile(m_arr, 25)))
+    m_act = m_arr[m_arr >= m_thr]
+    mod_depth = float(np.std(m_act) / max(float(np.mean(m_act)), 1e-5)) if len(m_act) >= 4 else 0.0
+
+    # Consonant clarity ratio: presence band (1200-4500 Hz) vs muddy low-mid (150-650 Hz)
+    n_fft = 1024
+    win_h = np.hanning(n_fft).astype(np.float32)
+    freqs = np.fft.rfftfreq(n_fft, d=1.0 / float(sr))
+    low_mask = (freqs >= 150.0) & (freqs <= 650.0)
+    hi_mask = (freqs >= 1200.0) & (freqs <= min(4500.0, sr * 0.45))
+    low_e = 0.0
+    hi_e = 0.0
+    n_spec = 0
+    for p in range(0, len(samples) - n_fft + 1, 512):
+        fr = samples[p : p + n_fft]
+        if float(np.sqrt(np.mean(fr ** 2))) < max(0.01, rms * 0.45):
+            continue
+        pwr = np.abs(np.fft.rfft(fr * win_h)) ** 2
+        low_e += float(np.mean(pwr[low_mask])) if np.any(low_mask) else 0.0
+        hi_e += float(np.mean(pwr[hi_mask])) if np.any(hi_mask) else 0.0
+        n_spec += 1
+    if n_spec > 0 and low_e > 1e-12:
+        clarity_db = 10.0 * math.log10(max(hi_e, 1e-12) / low_e)
+    else:
+        clarity_db = -30.0
+
+    median_f0_hz, f0_iqr_hz = _estimate_pitch_stats(samples, sr)
+
     edge_n = min(int(0.040 * sr), len(samples) // 4)
     if edge_n > 0 and rms > 1e-5:
         lead_rms = float(np.sqrt(np.mean(samples[:edge_n] ** 2)))
@@ -369,10 +464,20 @@ def measure_clip_metrics(samples: np.ndarray, sr: int) -> dict[str, Any]:
         "snr_db": round(snr_db, 2),
         "speech_ratio": round(speech_ratio, 3),
         "edge_clean": round(edge_clean, 3),
+        "median_f0_hz": median_f0_hz,
+        "f0_iqr_hz": f0_iqr_hz,
+        "clarity_db": round(clarity_db, 2),
+        "mod_depth": round(mod_depth, 3),
     }
 
 
-def clip_passes_acoustic_filter(m: dict[str, Any], min_sec: float, max_sec: float) -> tuple[bool, str]:
+def clip_passes_acoustic_filter(
+    m: dict[str, Any],
+    min_sec: float,
+    max_sec: float,
+    *,
+    max_f0_hz: float | None = None,
+) -> tuple[bool, str]:
     dur = float(m["duration_sec"])
     if dur < min_sec:
         return False, "too_short"
@@ -387,21 +492,39 @@ def clip_passes_acoustic_filter(m: dict[str, Any], min_sec: float, max_sec: floa
     sr_val = float(m["speech_ratio"])
     if sr_val < 0.55 or sr_val > 0.96:
         return False, "bad_speech_ratio"
+    f0 = float(m.get("median_f0_hz") or 0.0)
+    iqr = float(m.get("f0_iqr_hz") or 0.0)
+    if max_f0_hz is not None and f0 > max_f0_hz:
+        return False, "high_pitch_tts_or_female"
+    if f0 > 0.0 and iqr < 5.0:
+        return False, "monotone_tts"
+    if float(m.get("clarity_db", 0.0)) < -16.0:
+        return False, "muffled_lè_nhè"
+    if float(m.get("mod_depth", 1.0)) < 0.12:
+        return False, "flat_mumbly"
     return True, "ok"
 
 
 def score_ref_candidate(m: dict[str, Any], transcript: str | None = None, host_similarity: float = 1.0) -> float:
     """Compute quality score for a VieNeu-TTS zero-shot reference clip.
 
-    Caps SNR reward at 28 dB so sterile synthetic desktop donate-TTS alerts never outrank real mic speech.
+    Caps SNR reward at 28 dB so sterile synthetic desktop donate-TTS alerts never outrank real mic speech,
+    and rewards crisp consonant clarity + dynamic syllable articulation over mumbly/slurred clips.
     """
-    snr_score = min(28.0, max(0.0, float(m["snr_db"]) - 8.0)) / 20.0 * 30.0
+    snr_score = min(28.0, max(0.0, float(m["snr_db"]) - 8.0)) / 20.0 * 24.0
     sr_diff = abs(float(m["speech_ratio"]) - 0.78)
-    speech_score = max(0.0, 1.0 - sr_diff / 0.30) * 16.0
+    speech_score = max(0.0, 1.0 - sr_diff / 0.30) * 14.0
     dur_diff = abs(float(m["duration_sec"]) - IDEAL_REF_SEC)
-    dur_score = max(0.0, 1.0 - dur_diff / 2.6) * 14.0
-    edge_score = float(m["edge_clean"]) * 12.0
+    dur_score = max(0.0, 1.0 - dur_diff / 2.6) * 12.0
+    edge_score = float(m["edge_clean"]) * 10.0
     host_score = max(0.0, min(1.0, (float(host_similarity) - 0.75) / 0.25)) * 18.0
+    clarity_db = float(m.get("clarity_db", -12.0))
+    clarity_score = max(0.0, min(1.0, (clarity_db + 14.0) / 12.0)) * 14.0
+    mod_depth = float(m.get("mod_depth", 0.35))
+    if 0.25 <= mod_depth <= 0.85:
+        mod_score = 10.0
+    else:
+        mod_score = max(0.0, 10.0 - abs(mod_depth - 0.45) * 20.0)
     rms_db = float(m["rms_db"])
     if -25.0 <= rms_db <= -13.0:
         loud_score = 6.0
@@ -410,7 +533,7 @@ def score_ref_candidate(m: dict[str, Any], transcript: str | None = None, host_s
     else:
         loud_score = 2.0
     clip_penalty = min(30.0, float(m["clipping_ratio"]) * 10000.0)
-    score = snr_score + speech_score + dur_score + edge_score + host_score + loud_score - clip_penalty
+    score = snr_score + speech_score + dur_score + edge_score + host_score + clarity_score + mod_score + loud_score - clip_penalty
 
     if transcript is not None:
         if _is_donate_or_tts_transcript(transcript):
@@ -418,10 +541,14 @@ def score_ref_candidate(m: dict[str, Any], transcript: str | None = None, host_s
         words = [w for w in transcript.strip().split() if w]
         n_words = len(words)
         wps = n_words / max(0.5, float(m["duration_sec"]))
-        if n_words >= 12 and 2.3 <= wps <= 4.3:
+        if n_words >= 14 and 2.7 <= wps <= 4.3:
             score += 18.0
-        elif n_words >= 8 and 1.8 <= wps <= 4.8:
-            score += 10.0
+        elif n_words >= 10 and 2.4 <= wps < 2.7:
+            score += 6.0
+        elif n_words >= 8 and 4.3 < wps <= 4.8:
+            score += 4.0
+        elif wps < 2.4:
+            score -= 16.0
         else:
             score -= 22.0
     return round(score, 2)
@@ -601,8 +728,15 @@ def _slice_raw_to_chunks(src_audio: Path, out_dir: Path, vid: str, max_chunks: i
     except Exception:
         total_dur = float(chunk_sec)
 
-    # Sample evenly across the video (skip first 25s intro music)
-    start_base = 25.0 if total_dur > 90.0 else 0.0
+    # Skip opening intro/donate barrage (first 3 min of long streams!)
+    if total_dur > 600.0:
+        start_base = 180.0
+    elif total_dur > 240.0:
+        start_base = 75.0
+    elif total_dur > 90.0:
+        start_base = 25.0
+    else:
+        start_base = 0.0
     usable = max(0.0, total_dur - start_base - 15.0)
     if usable < 15.0:
         return []
@@ -849,15 +983,17 @@ def _collect_speaker(
         return {"speaker": speaker, "dry_run": True, "existing_rvc_min": round(existing_rvc_min, 2)}
 
     # 1) Fetch more audio from verified official URLs first (only touch ytsearch if explicitly allowed or no URLs)
+    # When clean_work=True, ignore old ai_film_rvc/dataset/ and old ref_voices_vieneu/ so tainted opening-donate clips never leak back!
     source_files: list[tuple[str, Path]] = []
-    if rvc_dataset_dir and rvc_dataset_dir.is_dir():
+    if not clean_work and rvc_dataset_dir and rvc_dataset_dir.is_dir():
         for p in sorted(rvc_dataset_dir.glob("*.wav")):
             source_files.append(("rvc_dataset", p))
     if not clean_work and out_dir.is_dir():
         for p in sorted(out_dir.glob(f"{speaker}_top*.wav")):
             source_files.append(("existing_ref", p))
 
-    fetched_min = existing_rvc_min + existing_chunk_min
+    fetched_min = 0.0 if clean_work else (existing_rvc_min + existing_chunk_min)
+    max_f0_hz = float(spec["max_f0_hz"]) if spec.get("max_f0_hz") is not None else None
     if not skip_download and fetched_min < target_minutes:
         need_min = target_minutes - fetched_min
         max_new_chunks = max(2, int(math.ceil(need_min / 3.0)))
@@ -908,6 +1044,7 @@ def _collect_speaker(
     cand_dir.mkdir(parents=True, exist_ok=True)
     candidates: list[dict[str, Any]] = []
     seen_hashes: set[str] = set()
+    reject_stats: dict[str, int] = {}
 
     for origin, sp in source_files:
         if not sp.is_file() or sp.stat().st_size < 10_000:
@@ -929,8 +1066,9 @@ def _collect_speaker(
 
         for _wi, (t0, t1, seg) in enumerate(windows):
             metrics = measure_clip_metrics(seg, sr)
-            ok, _reason = clip_passes_acoustic_filter(metrics, min_ref_sec, max_ref_sec)
+            ok, reason = clip_passes_acoustic_filter(metrics, min_ref_sec, max_ref_sec, max_f0_hz=max_f0_hz)
             if not ok:
+                reject_stats[reason] = reject_stats.get(reason, 0) + 1
                 continue
             seg_norm = gentle_normalize_peak(seg, target_peak_db=-3.0)
             sig = hashlib.sha256(seg_norm[: min(len(seg_norm), 24000)].tobytes()).hexdigest()[:12]
@@ -978,6 +1116,8 @@ def _collect_speaker(
                     pass
 
     candidates.sort(key=lambda x: x["acoustic_score"], reverse=True)
+    if reject_stats:
+        print(f"  [filter-stats] rejected={dict(sorted(reject_stats.items(), key=lambda kv: -kv[1]))}")
     print(
         f"  [score] {len(candidates)} consistent host candidate(s) (dropped {dropped_outliers} outlier/TTS-like clip(s)); "
         f"synced {rvc_synced} clean clip(s) to RVC dataset"
@@ -1039,9 +1179,10 @@ def _collect_speaker(
         }
         selected.append(info)
         print(
-            f"  [TOP {rank}] {dst_wav.name} | score={info['score']:.1f} | host_sim={info['host_similarity']:.3f} | "
-            f"dur={item['metrics']['duration_sec']:.2f}s | snr={item['metrics']['snr_db']:.1f}dB | "
-            f"src={item['source_file']} | txt={info['transcript'][:64]!r}"
+            f"  [TOP {rank}] {dst_wav.name} | score={info['score']:.1f} | f0={item['metrics']['median_f0_hz']:.0f}Hz | "
+            f"clarity={item['metrics']['clarity_db']:.1f}dB | mod={item['metrics']['mod_depth']:.2f} | "
+            f"host_sim={info['host_similarity']:.3f} | dur={item['metrics']['duration_sec']:.2f}s | "
+            f"snr={item['metrics']['snr_db']:.1f}dB | src={item['source_file']} | txt={info['transcript'][:64]!r}"
         )
 
     total_rvc_min = _sum_dir_wav_minutes(rvc_dataset_dir) if rvc_dataset_dir else 0.0
