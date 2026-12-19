@@ -490,7 +490,7 @@ def clip_passes_acoustic_filter(
     if float(m["snr_db"]) < 12.0:
         return False, "low_snr"
     sr_val = float(m["speech_ratio"])
-    if sr_val < 0.55 or sr_val > 0.96:
+    if sr_val < 0.68 or sr_val > 0.96:
         return False, "bad_speech_ratio"
     f0 = float(m.get("median_f0_hz") or 0.0)
     iqr = float(m.get("f0_iqr_hz") or 0.0)
@@ -512,8 +512,8 @@ def score_ref_candidate(m: dict[str, Any], transcript: str | None = None, host_s
     and rewards crisp consonant clarity + dynamic syllable articulation over mumbly/slurred clips.
     """
     snr_score = min(28.0, max(0.0, float(m["snr_db"]) - 8.0)) / 20.0 * 24.0
-    sr_diff = abs(float(m["speech_ratio"]) - 0.78)
-    speech_score = max(0.0, 1.0 - sr_diff / 0.30) * 14.0
+    sr_diff = abs(float(m["speech_ratio"]) - 0.82)
+    speech_score = max(0.0, 1.0 - sr_diff / 0.24) * 14.0
     dur_diff = abs(float(m["duration_sec"]) - IDEAL_REF_SEC)
     dur_score = max(0.0, 1.0 - dur_diff / 2.6) * 12.0
     edge_score = float(m["edge_clean"]) * 10.0
@@ -843,22 +843,25 @@ class ViTranscriber:
         if self.backend is not None:
             return True
 
-        # 1) faster_whisper
+        # 1) faster_whisper (try CUDA float16, always fall back cleanly to CPU int8 with visible errors)
         try:
             from faster_whisper import WhisperModel  # type: ignore[import-not-found]
             model_id = os.environ.get("COLLECT_ASR_MODEL", "small")
-            device = "cuda" if os.environ.get("CUDA_VISIBLE_DEVICES", "") not in ("", "-1") else "auto"
-            compute = "float16" if device == "cuda" else "int8"
-            try:
-                mdl = WhisperModel(model_id, device=device, compute_type=compute)
-            except Exception:
+            mdl = None
+            if os.environ.get("CUDA_VISIBLE_DEVICES", "") not in ("", "-1"):
+                try:
+                    mdl = WhisperModel(model_id, device="cuda", compute_type="float16")
+                    print(f"[collect] Loaded ASR backend=faster_whisper model={model_id} (cuda/fp16)")
+                except Exception as gpu_exc:
+                    print(f"[collect] WARNING: faster_whisper CUDA failed ({gpu_exc}) -> falling back to CPU int8")
+            if mdl is None:
                 mdl = WhisperModel(model_id, device="cpu", compute_type="int8")
+                print(f"[collect] Loaded ASR backend=faster_whisper model={model_id} (cpu/int8)")
             self.model = mdl
             self.backend = "faster_whisper"
-            print(f"[collect] Loaded ASR backend=faster_whisper model={model_id}")
             return True
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[collect] WARNING: faster_whisper unavailable: {type(exc).__name__}: {exc}")
 
         # 2) openai-whisper
         try:
@@ -869,8 +872,8 @@ class ViTranscriber:
             self.backend = "whisper"
             print(f"[collect] Loaded ASR backend=whisper model={model_id}")
             return True
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[collect] WARNING: whisper unavailable: {type(exc).__name__}: {exc}")
 
         # 3) transformers (PhoWhisper)
         try:
@@ -885,8 +888,8 @@ class ViTranscriber:
             self.backend = "transformers"
             print(f"[collect] Loaded ASR backend=transformers model={model_id}")
             return True
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[collect] WARNING: transformers ASR unavailable: {type(exc).__name__}: {exc}")
 
         self.backend = "none"
         if not self._warned:
@@ -1149,15 +1152,58 @@ def _collect_speaker(
     pool = filtered_asr if filtered_asr else to_asr
     pool.sort(key=lambda x: x["final_score"], reverse=True)
 
-    # Back up previous refs before overwriting
+    # Back up previous refs before overwriting (and remove stale files when clean_work=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     backup_dir = out_dir / "_backup"
     for old_p in list(out_dir.glob(f"{speaker}_top*.wav")) + list(out_dir.glob(f"{speaker}_top*.txt")):
         backup_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(old_p, backup_dir / old_p.name)
+        if clean_work:
+            old_p.unlink(missing_ok=True)
+
+    # Enforce strict diversity & anti-duplicate selection across top1..topK
+    def _is_duplicate_pick(cand: dict[str, Any], chosen: list[dict[str, Any]]) -> bool:
+        cm = cand["metrics"]
+        c_dur = float(cm["duration_sec"])
+        c_sr = float(cm["speech_ratio"])
+        c_fp = cand.get("fingerprint")
+        for prev in chosen:
+            pm = prev["metrics"]
+            p_dur = float(pm["duration_sec"])
+            p_sr = float(pm["speech_ratio"])
+            if cand["source_file"] == prev["source_file"] and abs(float(cand["start_sec"]) - float(prev["start_sec"])) < 12.0:
+                return True
+            if round(c_dur, 2) == round(p_dur, 2) and round(c_sr, 3) == round(p_sr, 3):
+                return True
+            p_fp = prev.get("fingerprint")
+            if c_fp is not None and p_fp is not None and abs(c_dur - p_dur) <= 0.15:
+                if float(np.dot(c_fp, p_fp)) >= 0.996:
+                    return True
+        return False
+
+    chosen_items: list[dict[str, Any]] = []
+    source_counts: dict[str, int] = {}
+    # Pass 1: cap at 2 clips per 3-minute source chunk so top1..topK span varied moments
+    for item in pool:
+        if len(chosen_items) >= top_k:
+            break
+        if _is_duplicate_pick(item, chosen_items):
+            continue
+        if source_counts.get(item["source_file"], 0) >= 2:
+            continue
+        chosen_items.append(item)
+        source_counts[item["source_file"]] = source_counts.get(item["source_file"], 0) + 1
+    # Pass 2: fill remaining slots (still strictly deduplicated) if fewer chunks existed
+    if len(chosen_items) < top_k:
+        for item in pool:
+            if len(chosen_items) >= top_k:
+                break
+            if item in chosen_items or _is_duplicate_pick(item, chosen_items):
+                continue
+            chosen_items.append(item)
 
     selected: list[dict[str, Any]] = []
-    for rank, item in enumerate(pool[:top_k], start=1):
+    for rank, item in enumerate(chosen_items, start=1):
         dst_wav = out_dir / f"{speaker}_top{rank}.wav"
         dst_txt = out_dir / f"{speaker}_top{rank}.txt"
         shutil.copy2(item["wav_path"], dst_wav)
@@ -1174,6 +1220,7 @@ def _collect_speaker(
             "host_similarity": item["host_similarity"],
             "origin": item["origin"],
             "source_file": item["source_file"],
+            "start_sec": item["start_sec"],
             "metrics": item["metrics"],
             "transcript": item["transcript"] or "",
         }
@@ -1182,7 +1229,7 @@ def _collect_speaker(
             f"  [TOP {rank}] {dst_wav.name} | score={info['score']:.1f} | f0={item['metrics']['median_f0_hz']:.0f}Hz | "
             f"clarity={item['metrics']['clarity_db']:.1f}dB | mod={item['metrics']['mod_depth']:.2f} | "
             f"host_sim={info['host_similarity']:.3f} | dur={item['metrics']['duration_sec']:.2f}s | "
-            f"snr={item['metrics']['snr_db']:.1f}dB | src={item['source_file']} | txt={info['transcript'][:64]!r}"
+            f"snr={item['metrics']['snr_db']:.1f}dB | src={item['source_file']}@{item['start_sec']:.0f}s | txt={info['transcript'][:64]!r}"
         )
 
     total_rvc_min = _sum_dir_wav_minutes(rvc_dataset_dir) if rvc_dataset_dir else 0.0

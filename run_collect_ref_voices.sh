@@ -43,8 +43,8 @@ fi
 
 echo "=== [1/3] Python env: $PY_BIN (GPU=$GPU_ID) ==="
 if [ "$SKIP_PIP" != "1" ]; then
-  "$PY_BIN" -c "import yt_dlp" >/dev/null 2>&1 || "$PY_BIN" -m pip install -q -U yt-dlp || true
-  "$PY_BIN" -c "import faster_whisper" >/dev/null 2>&1 || "$PY_BIN" -m pip install -q faster-whisper || true
+  "$PY_BIN" -c "import yt_dlp" >/dev/null 2>&1 || "$PY_BIN" -m pip install -U yt-dlp || echo "WARNING: yt-dlp install failed"
+  "$PY_BIN" -c "import faster_whisper" >/dev/null 2>&1 || "$PY_BIN" -m pip install faster-whisper || echo "WARNING: faster-whisper install failed"
 fi
 
 EXTRA_FLAGS=()
@@ -84,14 +84,13 @@ if [ "$SKIP_TTS_TEST" != "1" ] && [ "$IS_DRY" = "0" ] && [ -x "$ROOT_DIR/venvs/s
       --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
       --tts-engine vieneu \
       --audition-speakers "$SPEAKERS"
-  else
-    echo "=== [3/3] Running VieNeu --test-tts verification with refreshed ref_voices_vieneu/ ==="
-    "$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
-      scripts/movie_tui_ten_bo_10min_2d_movie.json \
-      --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
-      --tts-engine vieneu \
-      --test-tts
   fi
+  echo "=== [3/3] Running VieNeu --test-tts verification with refreshed ref_voices_vieneu/ ==="
+  "$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
+    scripts/movie_tui_ten_bo_10min_2d_movie.json \
+    --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
+    --tts-engine vieneu \
+    --test-tts
 else
   echo "=== [3/3] Skipped --test-tts (dry-run or SKIP_TTS_TEST=1 or venv missing) ==="
 fi
