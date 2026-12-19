@@ -205,7 +205,8 @@
       "actors": [
         {
           "char_id": "co_mai",
-          "action": "idle",
+          "action": "fan_chill",
+          "prop": "bamboo_fan",
           "expression": "happy",
           "facing": 1,
           "depth_layer": "back",
@@ -242,7 +243,7 @@
         },
         {
           "speaker": "hung",
-          "text": "Anh Tuấn coi clip cá mập này đi! Biến ba mươi hai tỷ thành gần nghìn tỷ trong ba phút, nghe sướng tai ghê!",
+          "text": "Anh Tuấn coi clip cá mập này đi! Biến ba mươi hai tỷ thành gần nghìn tỷ trong ba phút, nghe vượt mức pickleball luôn!",
           "pause_after": 0.28,
           "sfx": "comic_pop",
           "sfx_at": "mid"
@@ -272,6 +273,7 @@
               "expression": "skeptical"
             },
             "co_mai": {
+              "action": "fan_chill",
               "expression": "happy"
             }
           }
@@ -375,7 +377,7 @@
         },
         {
           "speaker": "ca_map",
-          "text": "Ơ kìa! Sao bảng cân đối kế toán lại nhảy báo lỗi bốn không bốn thế này?",
+          "text": "Ơ kìa! Dữ liệu không khớp với server gốc rồi... sao bảng cân đối kế toán lại nhảy bốn không bốn thế này?",
           "pause_after": 0.24,
           "stage_slide": "balance_404",
           "sfx": "record_scratch",
@@ -389,7 +391,7 @@
         },
         {
           "speaker": "ca_map",
-          "text": "À... cái đó chắc do lỗi mạng thôi các bạn ạ! Chúng ta bỏ qua slide này nhé!",
+          "text": "À... chắc lỗi mạng thôi các bạn ạ! Bỏ qua slide này nhé!",
           "pause_after": 0.24,
           "sfx": "vine_boom",
           "sfx_at": "after",
@@ -416,7 +418,8 @@
       "actors": [
         {
           "char_id": "co_mai",
-          "action": "idle",
+          "action": "tea_host",
+          "prop": null,
           "expression": "neutral",
           "facing": 1,
           "depth_layer": "back",
@@ -464,6 +467,7 @@
               "expression": "shocked"
             },
             "co_mai": {
+              "action": "worried_clutch",
               "expression": "worried"
             }
           },
@@ -476,7 +480,7 @@
         },
         {
           "speaker": "tuan",
-          "text": "Thì bảng cân đối kế toán tàng hình bốn không bốn ngay từ lúc mới vẽ slide rồi còn gì!",
+          "text": "Ông này thua Gia Cát Lượng mỗi cái quạt! Bảng cân đối tàng hình bốn không bốn ngay từ lúc vẽ slide rồi!",
           "pause_after": 0.24
         }
       ]
@@ -494,7 +498,8 @@
       "actors": [
         {
           "char_id": "co_mai",
-          "action": "idle",
+          "action": "worried_clutch",
+          "prop": null,
           "expression": "worried",
           "facing": 1,
           "depth_layer": "back",
@@ -532,7 +537,7 @@
           "sfx_at": "before",
           "actor_overrides": {
             "co_mai": {
-              "action": "hand_over",
+              "action": "panic_wave",
               "prop": "debt_paper",
               "expression": "panicked"
             }
@@ -648,7 +653,7 @@
         },
         {
           "char_id": "co_mai",
-          "action": "hand_over",
+          "action": "panic_wave",
           "prop": "debt_paper",
           "expression": "panicked",
           "facing": 1,

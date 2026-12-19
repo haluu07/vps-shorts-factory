@@ -95,11 +95,15 @@ function solvePose(
   const pose: JointAngles = {
     pelvisY: breath * 2.2 + speakBounce * 0.45,
     pelvisX: 0,
-    pelvisTilt: 0,
+    pelvisTilt: Math.sin(t * 1.8 + phase) * 1.4,
     squashX: 1 + breath * 0.011,
     squashY: 1 - breath * 0.011,
-    spineRot: breath * 1.3,
-    headRot: -breath * 1.5 + (talkEnergy > 0.2 ? Math.sin(t * 9.5 + phase) * 3.0 * gesture : Math.sin(t * 1.9 + phase) * 1.4),
+    spineRot: breath * 2.0 + gesture * Math.sin(t * 6.5 + phase) * 2.4,
+    headRot:
+      -breath * 1.8 +
+      (gesture > 0.15
+        ? Math.sin(t * 9.5 + phase) * 3.8 * gesture
+        : Math.sin(t * 2.3 + phase) * 2.8),
     headY: speakBounce,
     lThigh: -4,
     lKnee: 6,
@@ -107,8 +111,8 @@ function solvePose(
     rThigh: 4,
     rKnee: 6,
     rAnkle: -10,
-    bShoulder: 14 + breath * 2.2,
-    bElbow: -18,
+    bShoulder: 16 + breath * 2.5 + gesture * (38 + Math.cos(t * 7.2 + phase) * 10),
+    bElbow: 10 + gesture * (38 + Math.cos(t * 7.2 + phase) * 10),
     fShoulder: -14 - breath * 2.2 - gesture * (22 + jab * 10),
     fElbow: -20 - gesture * (34 + jab * 12),
   };
@@ -286,18 +290,99 @@ function solvePose(
     pose.fElbow = (-46 - gesture * (18 - wave * 10)) * enterSpring;
   } else if (action === "hand_over") {
     const sway = Math.sin(t * 3.4 + phase);
-    pose.spineRot = 4 + sway * 2;
-    pose.headRot = -2 + sway * 2.5;
+    pose.pelvisY = breath * 2.0 - gesture * Math.abs(jab) * 2.8;
+    pose.spineRot = 4 + sway * 2.6 + gesture * jab * 2.2;
+    pose.headRot = -2 + sway * 3.0 + gesture * jab * 3.2;
     pose.lThigh = -4;
     pose.lKnee = 6;
     pose.lAnkle = -2;
     pose.rThigh = 4;
     pose.rKnee = 6;
     pose.rAnkle = -10;
-    pose.bShoulder = 24;
-    pose.bElbow = -74;
-    pose.fShoulder = (-48 + sway * 5) * enterSpring;
-    pose.fElbow = -42 * enterSpring;
+    pose.bShoulder = 24 + gesture * (36 + Math.cos(t * 7.2 + phase) * 10);
+    pose.bElbow = 32 + gesture * 28;
+    pose.fShoulder = (-50 + sway * 7 - gesture * (14 + jab * 10)) * enterSpring;
+    pose.fElbow = (-42 + gesture * (8 + jab * 10)) * enterSpring;
+  } else if (action === "tea_host") {
+    const sway = Math.sin(t * 2.6 + phase);
+    const nod = Math.sin(t * 4.4 + phase);
+    const talkWave = Math.sin(t * 8.4 + phase);
+    const talkWave2 = Math.cos(t * 7.2 + phase);
+    pose.pelvisY = breath * 2.2 - gesture * Math.abs(talkWave) * 3.8;
+    pose.pelvisTilt = sway * 1.8 + gesture * talkWave * 2.0;
+    pose.squashX = 1 + breath * 0.015 + gesture * (talkWave * 0.022);
+    pose.squashY = 1 - breath * 0.015 - gesture * (talkWave * 0.022);
+    pose.spineRot = sway * 3.6 + gesture * (3.0 + talkWave * 3.4);
+    pose.headRot = -sway * 2.2 + (gesture > 0.15 ? talkWave * 5.2 * gesture : nod * 3.8);
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    pose.bShoulder = 26 + sway * 4 + gesture * (46 + talkWave2 * 14);
+    pose.bElbow = 36 + gesture * (34 + talkWave2 * 10);
+    pose.fShoulder = -36 + sway * 5 - gesture * (36 + talkWave * 16);
+    pose.fElbow = -56 + nod * 6 - gesture * (8 + talkWave * 12);
+  } else if (action === "fan_chill") {
+    const fanBeat = Math.sin(t * 6.8 + phase);
+    const sway = Math.sin(t * 2.4 + phase);
+    pose.pelvisY = breath * 2.4 - gesture * Math.abs(fanBeat) * 3.0;
+    pose.pelvisTilt = sway * 1.8;
+    pose.spineRot = sway * 3.4 + gesture * (2.5 + fanBeat * 2.2);
+    pose.headRot = -sway * 2.5 + Math.sin(t * 3.8 + phase) * 3.8 + gesture * fanBeat * 3.2;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    pose.bShoulder = 28 + sway * 4 + gesture * (42 + Math.cos(t * 7.5 + phase) * 14);
+    pose.bElbow = 32 + gesture * 34;
+    // Fan held upright cleanly beside shoulder/chest (never poking neighbor's helmet!)
+    pose.fShoulder = (-88 - gesture * 12 + fanBeat * (gesture > 0.15 ? 14 : 8)) * enterSpring;
+    pose.fElbow = (-64 + fanBeat * (gesture > 0.15 ? 18 : 14)) * enterSpring;
+  } else if (action === "worried_clutch") {
+    const tremble = Math.sin(t * 28 + phase) * 1.4;
+    const worryNod = Math.sin(t * 4.8 + phase);
+    pose.pelvisY = 4 + breath * 1.8;
+    pose.pelvisX = tremble;
+    pose.spineRot = 5.5 + worryNod * 2.2;
+    pose.headRot = worryNod * 5.2;
+    pose.squashX = 0.985;
+    pose.squashY = 1.015;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    // Both arms visibly lifted & clutched nervously near chest/cheeks
+    pose.bShoulder = (62 - worryNod * 6) * enterSpring;
+    pose.bElbow = (72 + gesture * 12) * enterSpring;
+    pose.fShoulder = (-56 + worryNod * 6 - gesture * 10) * enterSpring;
+    pose.fElbow = (-74 + gesture * (Math.sin(t * 9 + phase) * 10)) * enterSpring;
+  } else if (action === "panic_wave") {
+    const wave = Math.sin(t * 9.2 + phase);
+    const bounce = Math.abs(wave);
+    pose.pelvisY = -bounce * 4.5 * Math.max(0.35, gesture) + breath * 1.5;
+    pose.pelvisX = Math.sin(t * 32 + phase) * 1.3;
+    pose.spineRot = 5 + wave * 3.8;
+    pose.headRot = -3 + Math.sin(t * 6.4 + phase) * 5.5;
+    pose.squashX = 1 + bounce * 0.025;
+    pose.squashY = 1 - bounce * 0.025;
+    pose.lThigh = -6;
+    pose.lKnee = 8;
+    pose.lAnkle = -2;
+    pose.rThigh = 6;
+    pose.rKnee = 8;
+    pose.rAnkle = -10;
+    // Back arm visibly raised UP-LEFT beside cheek/ear in panic!
+    pose.bShoulder = (96 + wave * 12) * enterSpring;
+    pose.bElbow = (64 + Math.cos(t * 9.2 + phase) * 10) * enterSpring;
+    // Front arm urgently waving debt paper!
+    pose.fShoulder = (-72 + wave * (gesture > 0.15 ? 20 : 12)) * enterSpring;
+    pose.fElbow = (-36 + Math.cos(t * 9.2 + phase) * (gesture > 0.15 ? 18 : 10)) * enterSpring;
   } else if (action === "sit_shock") {
     const sh = Math.sin(t * 36) * 2.0 * Math.max(0.25, 1 - enterSpring * 0.45);
     pose.pelvisY = 39;
@@ -575,6 +660,32 @@ const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
       </g>
     );
   }
+  if (prop === "bamboo_fan") {
+    const breezeOp = 0.45 + Math.abs(Math.sin(t * 6.8)) * 0.4;
+    return (
+      <g transform="translate(2, 4)">
+        {/* Subtle animated breeze arcs */}
+        <g opacity={breezeOp} fill="none" stroke="#90e0ef" strokeWidth={3.2} strokeLinecap="round">
+          <path d="M 32 28 Q 42 42 32 56" />
+          <path d="M 41 22 Q 52 42 41 62" />
+        </g>
+        {/* Woven bamboo fan handle */}
+        <rect x={-4} y={-2} width={8} height={24} rx={3} fill="#a87a3d" stroke={INK} strokeWidth={2.8} />
+        {/* Woven paddle blade */}
+        <rect x={-24} y={18} width={48} height={48} rx={16} fill="#f3c978" stroke="#d62828" strokeWidth={4} />
+        <rect x={-24} y={18} width={48} height={48} rx={16} fill="none" stroke={INK} strokeWidth={2.8} />
+        {/* Crisscross bamboo weave lines */}
+        <g stroke="#c49552" strokeWidth={2} strokeLinecap="round" opacity={0.85}>
+          <line x1={-14} y1={26} x2={14} y2={58} />
+          <line x1={-4} y1={22} x2={18} y2={48} />
+          <line x1={-18} y1={38} x2={4} y2={62} />
+          <line x1={14} y1={26} x2={-14} y2={58} />
+          <line x1={4} y1={22} x2={-18} y2={48} />
+          <line x1={18} y1={38} x2={-4} y2={62} />
+        </g>
+      </g>
+    );
+  }
   if (prop === "helmet_hold") {
     return (
       <g transform="translate(10, 12) rotate(12)">
@@ -712,11 +823,27 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
     (isBlinking && expression !== "shocked" && expression !== "panicked");
 
   const mOpen = Math.max(0, Math.min(1, mouthOpen));
-  const pupilShift = expression === "skeptical" || expression === "smug" ? 4.5 : 3.0;
+  const basePupil = expression === "skeptical" || expression === "smug" ? 4.5 : 3.0;
+  const pupilShift = isSpeaking
+    ? basePupil + Math.sin(t * 3.2 + phase) * 0.9
+    : expression === "worried"
+      ? Math.sin(t * 4.5 + phase) * 4.2
+      : Math.sin(t * 1.45 + phase * 1.7) * 3.2;
   const jitter = expression === "panicked" || expression === "shocked" ? Math.sin(t * 42) * 1.8 : 0;
 
   // Standing straight leg gap (avoid pinched X-legs!)
-  const legSpreadExtra = action === "point_slide" || action === "mic_preach" || action === "idle" || action === "hand_over" || action === "point_argue" ? 6 : 0;
+  const legSpreadExtra =
+    action === "point_slide" ||
+    action === "mic_preach" ||
+    action === "idle" ||
+    action === "hand_over" ||
+    action === "point_argue" ||
+    action === "tea_host" ||
+    action === "fan_chill" ||
+    action === "worried_clutch" ||
+    action === "panic_wave"
+      ? 6
+      : 0;
 
   // Assign prop cleanly (respecting per-line propOverride including explicit null)
   const resolvedProp = propOverride !== undefined ? propOverride : (charDef.prop || null);
@@ -1336,6 +1463,39 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
           <line x1={-68} y1={-12} x2={-88} y2={-32} stroke="#ff4d4d" strokeWidth={5} />
           <line x1={0} y1={-22} x2={0} y2={-46} stroke="#ff4d4d" strokeWidth={5} />
           <line x1={68} y1={-12} x2={88} y2={-32} stroke="#ff4d4d" strokeWidth={5} />
+        </g>
+      )}
+      {/* Comic Anger Cross-Vein (floated cleanly clear of helmet/hair!) */}
+      {expression === "angry" && (
+        <g
+          transform={`translate(96, -242) scale(${0.92 + Math.sin(t * 12) * 0.12})`}
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M -18 -6 Q -6 -6 -6 -18 M 18 -6 Q 6 -6 6 -18 M -18 6 Q -6 6 -6 18 M 18 6 Q 6 6 6 18" stroke="#ffffff" strokeWidth={8} />
+          <path d="M -18 -6 Q -6 -6 -6 -18 M 18 -6 Q 6 -6 6 -18 M -18 6 Q -6 6 -6 18 M 18 6 Q 6 6 6 18" stroke="#e63946" strokeWidth={4} />
+        </g>
+      )}
+      {/* Happy Twinkle Sparkles when speaking cheerfully */}
+      {(expression === "happy" || expression === "laugh_closed") && isSpeaking && (
+        <g pointerEvents="none">
+          <path
+            d="M 0 -13 L 3.5 -3.5 L 13 0 L 3.5 3.5 L 0 13 L -3.5 3.5 L -13 0 L -3.5 -3.5 Z"
+            transform={`translate(-98, -214) scale(${0.8 + Math.abs(Math.sin(t * 7 + phase)) * 0.35})`}
+            fill="#ffd166"
+            stroke={INK}
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
+          <path
+            d="M 0 -11 L 3 -3 L 11 0 L 3 3 L 0 11 L -3 3 L -11 0 L -3 -3 Z"
+            transform={`translate(98, -228) scale(${0.8 + Math.abs(Math.cos(t * 7 + phase)) * 0.35})`}
+            fill="#ffd166"
+            stroke={INK}
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
         </g>
       )}
     </g>

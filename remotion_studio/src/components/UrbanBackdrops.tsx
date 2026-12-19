@@ -391,9 +391,15 @@ export const UrbanBackdropLayer: React.FC<{
 
           {activeSlide === "restructure_appliances" && (
             <g>
-              <text x={450} y={66} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={35} letterSpacing={1.2}>
+              <text x={356} y={66} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={32} letterSpacing={1.0}>
                 GÓI TÁI CẤU TRÚC ĐẶC BIỆT
               </text>
+              <g transform="translate(768, 52) rotate(6)">
+                <rect x={-110} y={-20} width={220} height={38} rx={19} fill="#ffd166" stroke={INK} strokeWidth={3} />
+                <text x={0} y={6} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={17}>
+                  BLIND BOX SÍT RỊT!
+                </text>
+              </g>
               {[
                 { x: 46, title: "BẾP TỪ VIP", price: "45 TRIỆU", sub: "giá chợ: 2tr", col: "#ef476f" },
                 { x: 326, title: "MÁY LỌC NƯỚC", price: "55 TRIỆU", sub: "giá chợ: 3tr", col: "#3a86ff" },
@@ -496,15 +502,19 @@ export const UrbanBackdropLayer: React.FC<{
               {[68, 128, 188, 248, 308, 368].map((sy) => (
                 <line key={sy} x1={22} y1={sy} x2={878} y2={sy} stroke="#ffffff" strokeWidth={2} opacity={0.07} />
               ))}
-              <text x={450} y={188} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={78} opacity={pulse}>
+              <text x={450} y={174} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={76} opacity={pulse}>
                 MẤT TÍN HIỆU!
               </text>
-              <text x={450} y={258} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={29}>
+              <text x={450} y={236} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={28}>
                 LIVESTREAM ĐÃ BỊ NGẮT KẾT NỐI...
               </text>
-              <g transform={`translate(450, 332) rotate(${spinDeg})`}>
-                <circle cx={0} cy={0} r={28} fill="none" stroke="#3b1d2a" strokeWidth={7} />
-                <path d="M 0 -28 A 28 28 0 0 1 28 0" fill="none" stroke="#ff4d5a" strokeWidth={7} strokeLinecap="round" />
+              <rect x={175} y={258} width={550} height={42} rx={10} fill="#26101e" stroke="#ffd166" strokeWidth={2} />
+              <text x={450} y={286} textAnchor="middle" fill="#72efdd" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={22}>
+                TRẠNG THÁI: ĐÃ HƯỚNG NỘI HẾT ĐỜI...
+              </text>
+              <g transform={`translate(450, 352) rotate(${spinDeg})`}>
+                <circle cx={0} cy={0} r={22} fill="none" stroke="#3b1d2a" strokeWidth={6} />
+                <path d="M 0 -22 A 22 22 0 0 1 22 0" fill="none" stroke="#ff4d5a" strokeWidth={6} strokeLinecap="round" />
               </g>
             </g>
           )}
@@ -676,16 +686,20 @@ export const UrbanBackdropLayer: React.FC<{
               <text x={450} y={64} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={36} letterSpacing={2}>
                 BẢNG CÂN ĐỐI KẾ TOÁN
               </text>
-              <text x={450} y={222} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={106} opacity={pulse}>
+              <text x={450} y={202} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={100} opacity={pulse}>
                 ERROR 404
               </text>
-              <text x={450} y={294} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={34}>
+              <text x={450} y={260} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={32}>
                 KHÔNG TÌM THẤY DÒNG TIỀN!
               </text>
+              <rect x={160} y={280} width={580} height={42} rx={10} fill="#1f1126" stroke="#ff4d5a" strokeWidth={2.5} />
+              <text x={450} y={308} textAnchor="middle" fill="#72efdd" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={22}>
+                DỮ LIỆU KHÔNG KHỚP SERVER GỐC!
+              </text>
               {/* Spinning Loading Ring */}
-              <g transform={`translate(450, 355) rotate(${spinDeg})`}>
-                <circle cx={0} cy={0} r={26} fill="none" stroke="#334a78" strokeWidth={7} />
-                <path d="M 0 -26 A 26 26 0 0 1 26 0" fill="none" stroke="#ff4d5a" strokeWidth={7} strokeLinecap="round" />
+              <g transform={`translate(450, 368) rotate(${spinDeg})`}>
+                <circle cx={0} cy={0} r={22} fill="none" stroke="#334a78" strokeWidth={6} />
+                <path d="M 0 -22 A 22 22 0 0 1 22 0" fill="none" stroke="#ff4d5a" strokeWidth={6} strokeLinecap="round" />
               </g>
             </g>
           )}
@@ -722,6 +736,9 @@ export const UrbanBackdropLayer: React.FC<{
                   x30 LẦN!
                 </text>
               </g>
+              <text x={450} y={402} textAnchor="middle" fill="#72efdd" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={17}>
+                ★ TĂNG TRƯỞNG VƯỢT MỨC PICKLEBALL • TRUST ME BRO ★
+              </text>
             </g>
           )}
         </g>
@@ -1323,6 +1340,14 @@ export const UrbanBackdropLayer: React.FC<{
             >
               TRÀ ĐÁ
             </text>
+            {/* Sidewalk Chalkboard Menu + WiFi Easter Egg (world y=387..441, clear of Cô Mai's bun!) */}
+            <rect x={8} y={192} width={284} height={54} rx={7} fill="#1f3a2e" stroke="#8c5a32" strokeWidth={4} />
+            <text x={150} y={215} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={14}>
+              TRÀ ĐÁ 5K • HƯỚNG DƯƠNG 10K
+            </text>
+            <text x={150} y={236} textAnchor="middle" fill="#a8f9e0" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={13}>
+              PASS WIFI: PICKLEBALLXOM9
+            </text>
           </g>
 
           {/* Parked Emerald & Cyan Chibi Scooters behind sidewalk line */}
@@ -1351,10 +1376,26 @@ export const UrbanBackdropLayer: React.FC<{
             <rect x={-26} y={248} width={52} height={64} rx={6} fill="#ced4da" stroke={INK} strokeWidth={3.5} />
             <rect x={-14} y={260} width={28} height={20} rx={3} fill="#495057" />
             {/* Street Flyers */}
-            <rect x={-18} y={370} width={36} height={48} fill="#ffe156" stroke={INK} strokeWidth={2.5} />
-            <rect x={-14} y={378} width={28} height={7} fill="#e63946" />
-            <rect x={-18} y={432} width={36} height={44} fill="#ffffff" stroke={INK} strokeWidth={2.5} />
-            <rect x={-12} y={444} width={24} height={6} fill="#1d3557" />
+            <g transform="translate(0, 382) rotate(-3)">
+              <rect x={-34} y={-26} width={68} height={52} rx={3} fill="#ffe156" stroke={INK} strokeWidth={2.5} />
+              <rect x={-32} y={-24} width={64} height={11} fill="#e63946" />
+              <text x={0} y={1} textAnchor="middle" fill="#1e1613" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={9.5}>
+                PICKLEBALL
+              </text>
+              <text x={0} y={15} textAnchor="middle" fill="#1e1613" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={9.5}>
+                XÓM 9
+              </text>
+            </g>
+            <g transform="translate(0, 444) rotate(3)">
+              <rect x={-34} y={-24} width={68} height={48} rx={3} fill="#ffffff" stroke={INK} strokeWidth={2.5} />
+              <rect x={-32} y={-22} width={64} height={10} fill="#1d3557" />
+              <text x={0} y={2} textAnchor="middle" fill="#1d3557" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={9.5}>
+                BỐC SÍT RỊT
+              </text>
+              <text x={0} y={15} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={9.5}>
+                TRÀ ĐÁ 9
+              </text>
+            </g>
           </g>
           {/* Gracefully Drooping Overhead Power Lines */}
           <g fill="none" stroke={INK} strokeWidth={3.2} opacity={0.86}>
@@ -1383,10 +1424,10 @@ export const UrbanBackdropLayer: React.FC<{
           </g>
         </g>
 
-        {/* 4 Gently Drifting Golden Banyan Leaves */}
+        {/* 4 Gently Drifting Golden Banyan Leaves (kept on left canopy corridor clear of TRÀ ĐÁ chalkboard!) */}
         {[0, 1, 2, 3].map((li) => {
           const lp = ((t * (0.14 + li * 0.03) + li * 0.27) % 1);
-          const lx = 490 + li * 165 + Math.sin(t * 2.4 + li * 2) * 38;
+          const lx = 480 + li * 82 + Math.sin(t * 2.4 + li * 2) * 28;
           const ly = 40 + lp * 760;
           return (
             <ellipse

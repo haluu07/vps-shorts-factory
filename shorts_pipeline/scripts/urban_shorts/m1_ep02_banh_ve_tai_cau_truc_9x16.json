@@ -159,7 +159,7 @@
         },
         {
           "char_id": "co_mai",
-          "action": "hand_over",
+          "action": "worried_clutch",
           "prop": "debt_paper",
           "expression": "worried",
           "facing": 1,
@@ -194,7 +194,7 @@
         },
         {
           "speaker": "tuan",
-          "text": "Ê ông anh ơi! Cái bếp từ ngoài chợ đầu mối có hai triệu... mà ông hét bốn mươi lăm triệu trừ nợ cho cô tôi hả?",
+          "text": "Ê ông anh ơi! Gửi trăm rưỡi triệu mà bốc trúng sít rịt cái bếp từ chợ hai triệu... rồi hét bốn lăm triệu trừ nợ hả?",
           "pause_after": 0.24,
           "sfx": "record_scratch",
           "sfx_at": "before",
@@ -202,6 +202,10 @@
             "tuan": {
               "action": "point_argue",
               "expression": "angry"
+            },
+            "co_mai": {
+              "action": "panic_wave",
+              "expression": "panicked"
             }
           }
         }
@@ -254,7 +258,7 @@
         },
         {
           "char_id": "co_mai",
-          "action": "hand_over",
+          "action": "worried_clutch",
           "prop": "debt_paper",
           "expression": "worried",
           "facing": 1,
@@ -282,7 +286,13 @@
         {
           "speaker": "co_mai",
           "text": "Mấy bác đứng đây ai cũng khóc hết nước mắt... cô cầm chắc tờ hợp đồng chín nghìn không trăm linh chín đây rồi, hôm nay phải hỏi cho ra lẽ!",
-          "pause_after": 0.24
+          "pause_after": 0.24,
+          "actor_overrides": {
+            "co_mai": {
+              "action": "panic_wave",
+              "expression": "angry"
+            }
+          }
         },
         {
           "speaker": "tuan",
@@ -323,7 +333,7 @@
         },
         {
           "char_id": "co_mai",
-          "action": "idle",
+          "action": "worried_clutch",
           "prop": "debt_paper",
           "expression": "worried",
           "facing": 1,
@@ -354,14 +364,14 @@
           "pause_after": 0.26,
           "actor_overrides": {
             "co_mai": {
-              "action": "hand_over",
+              "action": "panic_wave",
               "expression": "panicked"
             }
           }
         },
         {
           "speaker": "tuan",
-          "text": "Khôn hết phần thiên hạ! Bếp từ, máy lọc nước, nồi chiên... ngoài chợ cả ba món cộng lại chưa tới bảy triệu, về đây dán tem VIP gán ngang một trăm năm mươi triệu!",
+          "text": "Dữ liệu không khớp với server gốc hơi xa rồi ông anh! Ngoài chợ cả ba món chưa tới bảy triệu, về đây dán tem VIP gán ngang một trăm năm mươi triệu!",
           "pause_after": 0.24,
           "sfx": "vine_boom",
           "sfx_at": "mid",
@@ -457,7 +467,7 @@
         },
         {
           "speaker": "nv_tu_van",
-          "text": "Ấy ấy... hai anh nói bé thôi, em chỉ đọc theo kịch bản phát trên sảnh chứ lương tháng có mấy triệu, em đâu có giữ két tiền!",
+          "text": "Ấy ấy, đã làm gì đâu, đã chạm vào két tiền đâu! Em chỉ đọc kịch bản phát trên sảnh chứ lương tháng mấy triệu thôi hai anh ơi!",
           "pause_after": 0.22
         }
       ]
@@ -487,7 +497,7 @@
         },
         {
           "char_id": "co_mai",
-          "action": "hand_over",
+          "action": "worried_clutch",
           "prop": "debt_paper",
           "expression": "angry",
           "facing": 1,
@@ -520,6 +530,7 @@
           "pause_after": 0.24,
           "actor_overrides": {
             "co_mai": {
+              "action": "panic_wave",
               "expression": "panicked"
             }
           }
@@ -557,7 +568,7 @@
         },
         {
           "speaker": "ca_map",
-          "text": "Ủa khoan! Ai lại bấm nhầm nút hiện lỗi bốn không bốn nữa rồi... mau tắt cầu dao livestream ngay cho tôi, nhanh lên!",
+          "text": "Ủa khoan! Ai bấm nhầm lỗi bốn không bốn nữa rồi... tắt cầu dao ngay, hôm nay coi như hướng nội hết phần đời còn lại!",
           "pause_after": 0.22,
           "stage_slide": "balance_404",
           "sfx": "record_scratch",
@@ -597,7 +608,7 @@
         },
         {
           "char_id": "co_mai",
-          "action": "hand_over",
+          "action": "panic_wave",
           "prop": "debt_paper",
           "expression": "panicked",
           "facing": 1,
@@ -651,7 +662,7 @@
       "actors": [
         {
           "char_id": "co_mai",
-          "action": "idle",
+          "action": "tea_host",
           "prop": "debt_paper",
           "expression": "worried",
           "facing": 1,
@@ -689,7 +700,13 @@
           "text": "Cô Mai ơi! Vừa có tin nóng nhảy thẳng lên điện thoại cháu... vụ hơn tám nghìn bốn trăm năm mươi chín tỷ chính thức đưa ra tòa rồi cô ơi!",
           "pause_after": 0.28,
           "sfx": "phone_buzz",
-          "sfx_at": "before"
+          "sfx_at": "before",
+          "actor_overrides": {
+            "co_mai": {
+              "action": "panic_wave",
+              "expression": "shocked"
+            }
+          }
         },
         {
           "speaker": "tuan",
