@@ -29,6 +29,7 @@ export interface UrbanChibiRigProps {
   facing: number;
   expression: string;
   action: string;
+  chairColor?: string;
   mouthOpen: number;
   dimmed: boolean;
   stickerOutline?: boolean;
@@ -266,6 +267,38 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     pose.bElbow = 42 - groove * 10;
     pose.fShoulder = -72 - groove * 12;
     pose.fElbow = -44 + groove * 10;
+  } else if (action === "ride_driver") {
+    const roadBump = Math.sin(t * 20) * 2.8;
+    pose.pelvisY = 22 + roadBump;
+    pose.spineRot = 12;
+    pose.headRot = -8 + Math.sin(t * 3.5) * 2;
+    pose.lThigh = -70;
+    pose.lKnee = 74;
+    pose.lAnkle = -4;
+    pose.rThigh = -64;
+    pose.rKnee = 68;
+    pose.rAnkle = -4;
+    // Both arms extended forward gripping scooter handlebars!
+    pose.bShoulder = -72;
+    pose.bElbow = -16;
+    pose.fShoulder = -76;
+    pose.fElbow = -14;
+  } else if (action === "ride_passenger") {
+    const roadBump = Math.sin(t * 20 + 0.5) * 3.0;
+    pose.pelvisY = 20 + roadBump;
+    pose.spineRot = 10;
+    pose.headRot = -4 + Math.sin(t * 4.5) * 3;
+    pose.lThigh = -74;
+    pose.lKnee = 82;
+    pose.lAnkle = -8;
+    pose.rThigh = -66;
+    pose.rKnee = 74;
+    pose.rAnkle = -8;
+    // Passenger leaning slightly forward clutching bag/driver
+    pose.bShoulder = -42;
+    pose.bElbow = -56;
+    pose.fShoulder = -48;
+    pose.fElbow = -64;
   } else if (action === "peek_suspicious") {
     const lean = Math.sin(t * 2.2 + phase) * 2;
     pose.pelvisY = 2 + breath * 1.5;
@@ -509,6 +542,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   facing,
   expression,
   action,
+  chairColor,
   mouthOpen,
   dimmed,
   stickerOutline = true,
@@ -579,18 +613,46 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
     .filter(Boolean)
     .join(" ");
 
+  // Built-in grounded Vietnamese plastic stool for seated actions -> NEVER drifts away from character!
+  const isSeatedOnStool =
+    action === "sit_stool" ||
+    action === "smoke_dieu_cay" ||
+    action === "drink_tra_da" ||
+    action === "livestream_flex";
+  const resolvedChair =
+    chairColor === "none"
+      ? null
+      : chairColor || (action === "livestream_flex" ? "#219ebc" : "#e63946");
+
   return (
     <g
       transform={`translate(${x + pose.pelvisX}, ${y}) scale(${totalScale * dir}, ${totalScale})`}
     >
-      {/* Ground Contact Shadow (stays planted on ground while character bounces!) */}
-      <ellipse
-        cx={0}
-        cy={URBAN_CHIBI_FOOT_Y}
-        rx={Math.max(40, 62 - Math.abs(pose.pelvisY) * 0.45)}
-        ry={13}
-        fill="rgba(34, 24, 18, 0.28)"
-      />
+      {/* Ground Contact Shadow (hidden on scooter since scooter casts its own shadow) */}
+      {action !== "ride_driver" && action !== "ride_passenger" && (
+        <ellipse
+          cx={0}
+          cy={URBAN_CHIBI_FOOT_Y}
+          rx={Math.max(40, 62 - Math.abs(pose.pelvisY) * 0.45)}
+          ry={13}
+          fill="rgba(34, 24, 18, 0.28)"
+        />
+      )}
+
+      {/* Grounded Plastic Stool locked directly beneath pelvis when seated! */}
+      {isSeatedOnStool && resolvedChair && (
+        <g transform={`translate(-8, 62)`}>
+          <path
+            d="M -38 10 L -45 88 L -29 88 L -24 24 L 24 24 L 29 88 L 45 88 L 38 10 Z"
+            fill={resolvedChair}
+            stroke={INK}
+            strokeWidth={4.2}
+            strokeLinejoin="round"
+          />
+          <rect x={-44} y={-2} width={88} height={18} rx={7} fill={resolvedChair} stroke={INK} strokeWidth={4.2} />
+          <line x1={-28} y1={5} x2={28} y2={5} stroke="rgba(255,255,255,0.45)" strokeWidth={3.2} strokeLinecap="round" />
+        </g>
+      )}
 
       {/* Articulated Hierarchical Character Skeleton */}
       <g

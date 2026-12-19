@@ -18,6 +18,15 @@ export function getUrbanLayout(scene: SceneSpec, W: number, H: number): UrbanLay
   if (env === "vn_title_card_urban") {
     return { env, footY: H * 0.85, bgColor: "#f7c948", topBg: "#f7c948", botBg: "#1e1613", isTitleCard: true };
   }
+  if (env === "vn_ngatu_chieu") {
+    return { env, footY: H * 0.85, bgColor: "#78c8ff", topBg: "#64b5f6", botBg: "#5d6570" };
+  }
+  if (env === "vn_cong_dai_hoc") {
+    return { env, footY: H * 0.84, bgColor: "#fce3a4", topBg: "#74c7ff", botBg: "#dfd0b4" };
+  }
+  if (env === "vn_cafe_hoithao") {
+    return { env, footY: H * 0.84, bgColor: "#f5e6cc", topBg: "#d8b48c", botBg: "#9e734e" };
+  }
   if (env === "vn_street_ride") {
     return { env, footY: H * 0.84, bgColor: "#7cc8ff", topBg: "#6ec6ff", botBg: "#6e7680" };
   }
@@ -98,6 +107,155 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const env = scene.environment || "vn_sidewalk_trada";
+
+  if (env === "vn_ngatu_chieu") {
+    const countdown = Math.max(12, 29 - Math.floor(t));
+    const distantX = ((t * 170) % (W + 500)) - 250;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="ngaTuSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#5eb8ff" />
+            <stop offset="55%" stopColor="#ffe19c" />
+            <stop offset="100%" stopColor="#ffba6b" />
+          </linearGradient>
+        </defs>
+        <rect x={-300} y={-350} width={W + 600} height={H + 700} fill="url(#ngaTuSky)" />
+        {/* Warm Vietnamese City Skyline at Rush Hour */}
+        {[120, 310, 520, 740, 1080, 1290, 1510, 1710].map((bx, i) => (
+          <g key={bx}>
+            <rect x={bx} y={240 + (i % 3) * 55} width={175} height={470} fill={i % 2 === 0 ? "#f4cc8c" : "#eab472"} stroke={INK} strokeWidth={3.5} />
+            <rect x={bx + 26} y={290 + (i % 3) * 55} width={44} height={54} rx={4} fill="#5e8c78" opacity={0.8} />
+            <rect x={bx + 98} y={290 + (i % 3) * 55} width={44} height={54} rx={4} fill="#5e8c78" opacity={0.8} />
+          </g>
+        ))}
+        {/* Sidewalk + Intersection Asphalt + Crosswalk Stripes */}
+        <rect x={-300} y={685} width={W + 600} height={70} fill="#e5d5b5" stroke={INK} strokeWidth={4} />
+        <rect x={-300} y={755} width={W + 600} height={H - 420} fill="#5e6670" stroke={INK} strokeWidth={4.5} />
+        {/* Zebra Crosswalk */}
+        {[785, 845, 905, 965].map((zy) => (
+          <rect key={zy} x={680} y={zy} width={560} height={32} rx={6} fill="#f4f6f8" opacity={0.82} />
+        ))}
+        {/* Passing distant red bike behind intersection */}
+        <g transform={`translate(${distantX}, 730) scale(0.55)`} opacity={0.75}>
+          <ChibiScooter x={0} y={0} color="#ef476f" />
+        </g>
+        {/* Classic Vietnamese Traffic Light Pole with Red Light + Countdown */}
+        <g transform="translate(1250, 140)">
+          <rect x={-14} y={0} width={28} height={560} fill="#4a5568" stroke={INK} strokeWidth={4.5} />
+          <rect x={-48} y={20} width={96} height={224} rx={18} fill="#232931" stroke={INK} strokeWidth={5} />
+          <circle cx={0} cy={68} r={26} fill="#ff3b4d" stroke={INK} strokeWidth={3.5} />
+          <circle cx={0} cy={68} r={42} fill="rgba(255,59,77,0.32)" />
+          <circle cx={0} cy={132} r={24} fill="#4a3f28" stroke={INK} strokeWidth={3} />
+          <circle cx={0} cy={196} r={24} fill="#1f3b2c" stroke={INK} strokeWidth={3} />
+          {/* Digital Countdown Box */}
+          <rect x={-42} y={-52} width={84} height={60} rx={10} fill="#141820" stroke={INK} strokeWidth={4} />
+          <text x={0} y={-8} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", monospace' fontWeight={900} fontSize={42}>
+            {countdown}
+          </text>
+        </g>
+        {/* Blue Vietnamese Street Name Sign */}
+        <g transform="translate(650, 290)">
+          <rect x={-10} y={0} width={20} height={405} fill="#6c757d" stroke={INK} strokeWidth={4} />
+          <rect x={-130} y={-20} width={260} height={68} rx={10} fill="#0077b6" stroke="#ffffff" strokeWidth={5} />
+          <text x={0} y={25} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28}>
+            NGÃ TƯ SỐ 9
+          </text>
+        </g>
+        {/* Parked Green Scooter right behind Hùng while waiting at red light */}
+        <g transform="translate(960, 815) scale(1.9)">
+          <ChibiScooter x={0} y={0} color="#00b14f" />
+        </g>
+      </g>
+    );
+  }
+
+  if (env === "vn_cong_dai_hoc") {
+    return (
+      <g>
+        <defs>
+          <linearGradient id="congSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#6ec6ff" />
+            <stop offset="100%" stopColor="#ffebc2" />
+          </linearGradient>
+        </defs>
+        <rect x={-300} y={-350} width={W + 600} height={H + 700} fill="url(#congSky)" />
+        {/* Warm Yellow Vietnamese Boarding-Alley / University Gate */}
+        <rect x={280} y={320} width={1360} height={410} fill="#f4d078" stroke={INK} strokeWidth={5} />
+        {/* Tall Gate Pillars + Overhead Arch */}
+        <rect x={540} y={145} width={840} height={108} rx={14} fill="#0077b6" stroke={INK} strokeWidth={5} />
+        <text x={960} y={214} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={44} letterSpacing={2}>
+          KHU TRỌ SINH VIÊN • NGÕ 9
+        </text>
+        <rect x={560} y={250} width={110} height={490} fill="#e8b85a" stroke={INK} strokeWidth={5} />
+        <rect x={1250} y={250} width={110} height={490} fill="#e8b85a" stroke={INK} strokeWidth={5} />
+        {/* Open Alleyway Interior receding between gate pillars */}
+        <rect x={670} y={253} width={580} height={487} fill="#fbe7ba" stroke={INK} strokeWidth={4} />
+        {/* Interior Boarding House Balconies & Hanging Clothes */}
+        <rect x={710} y={340} width={220} height={390} fill="#c8e6d8" stroke={INK} strokeWidth={4} />
+        <rect x={990} y={380} width={220} height={350} fill="#f7c89c" stroke={INK} strokeWidth={4} />
+        <line x1={720} y1={420} x2={1200} y2={420} stroke={INK} strokeWidth={3.5} />
+        <rect x={780} y={420} width={56} height={68} rx={6} fill="#ef476f" stroke={INK} strokeWidth={3} />
+        <rect x={870} y={420} width={52} height={62} rx={6} fill="#06d6a0" stroke={INK} strokeWidth={3} />
+        <rect x={1040} y={420} width={58} height={64} rx={6} fill="#ffd166" stroke={INK} strokeWidth={3} />
+        {/* Sidewalk Ground */}
+        <rect x={-300} y={735} width={W + 600} height={580} fill="#dfd0b4" stroke={INK} strokeWidth={5} />
+        {[815, 905, 1005].map((gy) => (
+          <line key={gy} x1={-200} y1={gy} x2={W + 200} y2={gy} stroke="#c3b293" strokeWidth={3} />
+        ))}
+        {/* Notice Board on Left Gate Pillar */}
+        <rect x={578} y={430} width={74} height={96} rx={6} fill="#fff3b0" stroke={INK} strokeWidth={3.5} />
+        <rect x={588} y={445} width={54} height={14} fill="#e63946" />
+        <line x1={588} y1={474} x2={640} y2={474} stroke={INK} strokeWidth={3} />
+        <line x1={588} y1={492} x2={632} y2={492} stroke={INK} strokeWidth={3} />
+      </g>
+    );
+  }
+
+  if (env === "vn_cafe_hoithao") {
+    const glow = 0.78 + Math.sin(t * 5) * 0.22;
+    return (
+      <g>
+        {/* Warm Trendy Cafe / "Financial Freedom" Seminar Room */}
+        <rect x={-300} y={-350} width={W + 600} height={H + 700} fill="#f2dfc4" />
+        {/* Wooden Decorative Slats on Wall */}
+        {Array.from({ length: 18 }).map((_, i) => (
+          <rect key={i} x={i * 120 - 60} y={-200} width={34} height={940} fill="#d6b285" opacity={0.45} />
+        ))}
+        {/* Warm Hanging Pendant Lamps */}
+        {[640, 1280].map((lx) => (
+          <g key={lx} transform={`translate(${lx}, 95)`}>
+            <line x1={0} y1={-320} x2={0} y2={0} stroke={INK} strokeWidth={4} />
+            <path d="M -42 36 Q 0 -10 42 36 Z" fill="#2b2d42" stroke={INK} strokeWidth={4} />
+            <ellipse cx={0} cy={62} rx={95} ry={48} fill="rgba(255, 224, 130, 0.36)" />
+          </g>
+        ))}
+        {/* Giant Flashy Projector Screen: "HỘI THẢO TỰ DO TÀI CHÍNH" */}
+        <g transform="translate(560, 165)">
+          <rect x={0} y={0} width={800} height={390} rx={16} fill="#14213d" stroke="#fca311" strokeWidth={8} />
+          <text x={400} y={76} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={40} letterSpacing={1.5}>
+            HỘI THẢO TỰ DO TÀI CHÍNH
+          </text>
+          {/* Rising Green Rocket Profit Chart */}
+          <polyline
+            points="90,320 220,285 350,245 470,180 680,105"
+            fill="none"
+            stroke="#06d6a0"
+            strokeWidth={12}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <polygon points="695,98 648,96 672,138" fill="#06d6a0" />
+          <rect x={440} y={248} width={290} height={82} rx={14} fill="#00b14f" opacity={glow} stroke="#ffffff" strokeWidth={4} />
+          <text x={585} y={302} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={42}>
+            +1.500.000Đ
+          </text>
+        </g>
+        {/* Warm Wooden Floor */}
+        <rect x={-300} y={735} width={W + 600} height={580} fill="#a67c52" stroke={INK} strokeWidth={5} />
+      </g>
+    );
+  }
 
   if (env === "vn_title_card_urban") {
     const pulse = 1 + Math.sin(t * 6) * 0.02;
@@ -203,8 +361,8 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
             opacity={0.42}
           />
         ))}
-        {/* Hero Emerald-Green Scooter riding center stage */}
-        <g transform={`translate(${W * 0.5}, ${835 + bounce}) scale(1.85)`}>
+        {/* Hero Emerald-Green Scooter scaled cleanly under ride_driver & ride_passenger */}
+        <g transform={`translate(${W * 0.51}, ${805 + bounce}) scale(2.15)`}>
           <ChibiScooter x={0} y={0} color="#00b14f" />
         </g>
       </g>
@@ -427,11 +585,8 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
           </g>
         </g>
 
-        {/* Warm Sunbeams */}
+        {/* Warm Sunbeams (seated actors carry their own locked stools so they never drift!) */}
         <polygon points="1050,-60 1580,-60 920,980 420,980" fill="url(#vnSunRay)" pointerEvents="none" />
-
-        {/* Plastic Stools behind the actors (aligned cleanly to seated Chibi footY) */}
-        <PlasticStool x={990} y={812} color="#e63946" w={86} h={78} />
       </g>
     );
   }
@@ -660,9 +815,6 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
             </text>
           </g>
         </g>
-
-        {/* Blue Plastic Stool for Fake Chairman (raised so dép tổ ong is 100% clear of subtitles!) */}
-        <PlasticStool x={960} y={806} color="#219ebc" w={94} h={84} />
       </g>
     );
   }
@@ -794,11 +946,11 @@ export const UrbanForegroundLayer: React.FC<{ scene: SceneSpec; W: number; H: nu
   const t = frame / fps;
   const env = scene.environment || "vn_sidewalk_trada";
 
-  if (env === "vn_sidewalk_trada") {
-    // Low Blue Sidewalk Plastic Table + Iced Tea + Sunflower Seeds + Bamboo Điếu Cày in foreground!
+  if (env === "vn_sidewalk_trada" && !scene.hide_tea_table) {
+    // Low Blue Sidewalk Plastic Table + Iced Tea + Sunflower Seeds + Bamboo Điếu Cày placed cleanly at center x=960
     const puff = (t * 0.7) % 1;
     return (
-      <g transform="translate(790, 785)">
+      <g transform="translate(960, 795)">
         <PlasticStool x={0} y={0} color="#219ebc" w={150} h={108} />
         {/* Iced tea pitcher */}
         <g transform="translate(22, -52)">
@@ -826,9 +978,9 @@ export const UrbanForegroundLayer: React.FC<{ scene: SceneSpec; W: number; H: nu
   }
 
   if (env === "vn_xuong_lua_ga") {
-    // Foreground Ring-Light & Livestream Phone Tripod facing the Fake Chairman!
+    // Foreground Ring-Light & Livestream Phone Tripod placed cleanly on far left (x=545) clear of actors!
     return (
-      <g transform="translate(650, 620)">
+      <g transform="translate(545, 620)">
         <line x1={0} y1={95} x2={0} y2={420} stroke="#22252e" strokeWidth={12} />
         <line x1={0} y1={310} x2={-95} y2={440} stroke="#22252e" strokeWidth={10} strokeLinecap="round" />
         <line x1={0} y1={310} x2={95} y2={440} stroke="#22252e" strokeWidth={10} strokeLinecap="round" />

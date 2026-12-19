@@ -21,6 +21,7 @@ export interface ActorSpec {
   action?: string;
   expression?: string;
   facing?: number;
+  chair_color?: string;
   wet?: boolean;
   behind_window?: boolean;
   through_door?: boolean;
@@ -47,6 +48,8 @@ export interface SceneSpec {
   id: number;
   environment: string;
   camera_shot?: string;
+  camera_x_pct?: number;
+  hide_tea_table?: boolean;
   transition?: string;
   weather?: string;
   lightning?: boolean;

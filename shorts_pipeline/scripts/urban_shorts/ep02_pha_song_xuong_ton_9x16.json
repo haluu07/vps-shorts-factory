@@ -1,0 +1,514 @@
+{
+  "title": "Tổ Dân Phố Số 9 • Tập 2: Đột Kích Xưởng Chủ Tịch",
+  "short_header": "TỔ DÂN PHỐ SỐ 9 • TẬP 2",
+  "short_episode": "ĐỘT KÍCH XƯỞNG CHỦ TỊCH",
+  "remotion_comp": "UrbanMovie2D",
+  "audio_style": "urban_vn",
+  "story_theme": "urban_vn",
+  "aspect_ratio": "9:16",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.96,
+  "voice": "Thanh Bình",
+  "output_file": "output/urban_shorts_vn/ep02_pha_song_xuong_ton_9x16.mp4",
+  "cast": {
+    "hung": {
+      "voice": "Thanh Bình",
+      "fx": "none",
+      "delivery": "storyteller",
+      "char_id": "hung",
+      "subtitle_color": "#7dffb3"
+    },
+    "tuan": {
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "tuan",
+      "subtitle_color": "#72efdd"
+    },
+    "nam": {
+      "voice": "Minh Đức",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "nam",
+      "subtitle_color": "#ff9eaa"
+    },
+    "chu_tich": {
+      "voice": "Phạm Tuyên",
+      "fx": "none",
+      "delivery": "conversational",
+      "char_id": "chu_tich",
+      "subtitle_color": "#ffe169"
+    },
+    "anh_ba": {
+      "voice": "Đức Trí",
+      "fx": "none",
+      "delivery": "stern",
+      "char_id": "anh_ba",
+      "subtitle_color": "#ffb3c1"
+    },
+    "sep_k": {
+      "voice": "Thiện Minh",
+      "fx": "none",
+      "delivery": "storyteller",
+      "char_id": "sep_k",
+      "subtitle_color": "#ff758f"
+    }
+  },
+  "characters": {
+    "hung": {
+      "name": "Hùng Xanh Lá",
+      "skin": "#ffd2ae",
+      "hair_color": "#231c18",
+      "hair_style": "helmet_green",
+      "outfit_style": "grab_driver",
+      "outfit_color": "#00b14f",
+      "inner_color": "#ffffff",
+      "accent_color": "#ffd166",
+      "pants_color": "#2c3645",
+      "shoe_color": "#008c3e",
+      "face_features": [],
+      "prop": null,
+      "scale": 1.0
+    },
+    "tuan": {
+      "name": "Tuấn Xanh Ngọc",
+      "skin": "#f7c49e",
+      "hair_color": "#211b18",
+      "hair_style": "helmet_cyan",
+      "outfit_style": "xanh_sm_driver",
+      "outfit_color": "#00c4b4",
+      "inner_color": "#e8fffd",
+      "accent_color": "#173447",
+      "pants_color": "#25303d",
+      "shoe_color": "#2b2d42",
+      "face_features": [],
+      "prop": "tra_da",
+      "scale": 1.0
+    },
+    "nam": {
+      "name": "Nam Báo Thủ",
+      "skin": "#ffd9ba",
+      "hair_color": "#f4d35e",
+      "hair_style": "mullet_blonde",
+      "outfit_style": "bao_thu",
+      "outfit_color": "#ef476f",
+      "inner_color": "#ffd166",
+      "accent_color": "#1e222b",
+      "pants_color": "#4a4e69",
+      "shoe_color": "#22223b",
+      "face_features": ["eyebags"],
+      "prop": "phone",
+      "scale": 0.96
+    },
+    "chu_tich": {
+      "name": "Chủ Tịch Long",
+      "skin": "#ffcea8",
+      "hair_color": "#1a181b",
+      "hair_style": "slick_boss",
+      "outfit_style": "chu_tich_lua_ga",
+      "outfit_color": "#23324a",
+      "inner_color": "#ffffff",
+      "accent_color": "#e63946",
+      "pants_color": "#f25f5c",
+      "shoe_color": "#f5f1e6",
+      "face_features": ["shades_dark"],
+      "prop": null,
+      "scale": 1.02
+    },
+    "anh_ba": {
+      "name": "Anh Ba Cầm Đồ",
+      "skin": "#f2be94",
+      "hair_color": "#1b191d",
+      "hair_style": "slick_boss",
+      "outfit_style": "tin_dung_den",
+      "outfit_color": "#ef476f",
+      "inner_color": "#2b2d42",
+      "accent_color": "#ffd166",
+      "pants_color": "#2b2a33",
+      "shoe_color": "#3d2b1f",
+      "face_features": ["aviator_gold"],
+      "prop": "debt_paper",
+      "scale": 1.04
+    },
+    "sep_k": {
+      "name": "Sếp K",
+      "skin": "#e8be9e",
+      "hair_color": "#14161f",
+      "hair_style": "slick_boss",
+      "outfit_style": "sep_k",
+      "outfit_color": "#1c2233",
+      "inner_color": "#121622",
+      "accent_color": "#e63946",
+      "pants_color": "#141824",
+      "shoe_color": "#0d0f17",
+      "face_features": ["shades_dark"],
+      "prop": null,
+      "scale": 1.06
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "vn_xuong_lua_ga",
+      "camera_shot": "two_shot_dialogue",
+      "camera_x_pct": 0.5,
+      "transition": "cut",
+      "bgm_mood": "tense",
+      "sfx": "none",
+      "title_sub": "XƯỞNG TÔN HẺM 12 • 19:30 TỐI",
+      "lead_pause": 0.2,
+      "tail_pause": 0.22,
+      "actors": [
+        {
+          "char_id": "tuan",
+          "action": "walk",
+          "expression": "smug",
+          "facing": 1,
+          "x_start_pct": 0.36,
+          "x_end_pct": 0.43
+        },
+        {
+          "char_id": "chu_tich",
+          "action": "livestream_flex",
+          "chair_color": "#219ebc",
+          "expression": "wicked",
+          "facing": -1,
+          "x_pct": 0.65
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Tiếp nối Tập 1... tôi với thằng Tuấn chia hai mũi. Tôi phục ở tiệm cầm đồ với Nam, còn Tuấn giả shipper trà đá gõ cửa xưởng tôn của Chủ tịch Long.",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "tuan",
+          "text": "Alo! Giao hai cốc trà đá anh Long đặt chịu hôm qua ở xưởng tôn hẻm mười hai đây ạ!",
+          "pause_after": 0.2
+        },
+        {
+          "speaker": "chu_tich",
+          "text": "Ê thằng điên nào mở cửa thế?! Ra ngoài ngay, tao đang quay livestream trong biệt thự mà!",
+          "pause_after": 0.14
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "vn_xuong_lua_ga",
+      "camera_shot": "dramatic_shake",
+      "camera_x_pct": 0.5,
+      "transition": "cut",
+      "backdrop_fallen": true,
+      "bgm_mood": "climax",
+      "sfx": "comic_crash",
+      "title_sub": "SẬP PHÔNG BẠT TRƯỚC 3.000 NGƯỜI XEM!",
+      "lead_pause": 0.18,
+      "tail_pause": 0.25,
+      "actors": [
+        {
+          "char_id": "tuan",
+          "action": "point_argue",
+          "expression": "smug",
+          "facing": 1,
+          "x_pct": 0.43
+        },
+        {
+          "char_id": "chu_tich",
+          "action": "shock_recoil",
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.65
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan",
+          "text": "Ôi em lỡ vấp dây... Cả nhà đang xem live nhìn kìa! Phông siêu xe dán băng dính rơi rồi! Ông Chủ tịch mặc quần đùi hoa đi dép tổ ong ngồi xưởng tôn nè!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "chu_tich",
+          "text": "Á! Tắt live ngay!! Thằng áo xanh ngọc kia mày phá nát nồi cơm của tao rồi!!",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "vn_alley_camdo_night",
+      "camera_shot": "two_shot_dialogue",
+      "camera_x_pct": 0.54,
+      "transition": "wipe_left",
+      "bgm_mood": "climax",
+      "sfx": "phone_buzz",
+      "title_sub": "HẺM CẦM ĐỒ 24/7 • LẬT NGƯỢC THẾ CỜ",
+      "lead_pause": 0.18,
+      "tail_pause": 0.22,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "point_argue",
+          "expression": "angry",
+          "facing": 1,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "nam",
+          "action": "idle",
+          "expression": "happy",
+          "facing": 1,
+          "x_pct": 0.49
+        },
+        {
+          "char_id": "anh_ba",
+          "action": "shock_recoil",
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.69
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Đừng ép Nam ký nữa Anh Ba! Xưởng thằng Long vừa sập sóng trực tiếp rồi, còn đoạn ghi âm anh đòi lãi ba mươi phần trăm một tuần tôi cũng gửi công an phường luôn rồi!",
+          "pause_after": 0.22
+        },
+        {
+          "speaker": "anh_ba",
+          "text": "Mày... hai thằng chạy xe ôm tụi mày dám gài bẫy tao à?!",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "vn_alley_camdo_night",
+      "camera_shot": "wide_establishing",
+      "camera_x_pct": 0.54,
+      "transition": "cut",
+      "bgm_mood": "climax",
+      "sfx": "siren_far",
+      "title_sub": "CÒI TUẦN TRA PHƯỜNG TỚI!",
+      "lead_pause": 0.18,
+      "tail_pause": 0.25,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "idle",
+          "expression": "smug",
+          "facing": 1,
+          "x_pct": 0.33
+        },
+        {
+          "char_id": "nam",
+          "action": "idle",
+          "expression": "happy",
+          "facing": 1,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "anh_ba",
+          "action": "run_panic",
+          "expression": "panicked",
+          "facing": 1,
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.94
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "anh_ba",
+          "text": "Chết tiệt, còi tuần tra tới thật rồi! Coi như tụi mày may... tao nhớ mặt hai thằng áo xanh đấy!",
+          "pause_after": 0.22
+        },
+        {
+          "speaker": "nam",
+          "text": "Anh Hùng ơi, lúc chạy hắn làm rơi cái phong bì đóng mộc đỏ kìa! May quá... em giữ lại được xe của bố rồi!",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "vn_cong_dai_hoc",
+      "camera_shot": "two_shot_dialogue",
+      "camera_x_pct": 0.5,
+      "transition": "wipe_left",
+      "bgm_mood": "normal",
+      "sfx": "none",
+      "title_sub": "SÁNG HÔM SAU • KHU TRỌ SINH VIÊN",
+      "lead_pause": 0.24,
+      "tail_pause": 0.26,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "idle",
+          "expression": "happy",
+          "facing": 1,
+          "x_pct": 0.37
+        },
+        {
+          "char_id": "nam",
+          "action": "walk",
+          "expression": "happy",
+          "facing": -1,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.61
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "nam",
+          "text": "Sáng nay em ra phường trình báo rồi gọi thú thật với bố mẹ dưới Thanh Hóa rồi anh Hùng. Chiều em xin đi làm phụ quán trả dần gốc, em chừa app đen tới già!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "hung",
+          "text": "Tốt rồi Nam ạ! Nhớ một câu thôi: ở cái đất này, không có đồng tiền nào từ trên trời rơi xuống mà không giấu cái lưỡi câu bên dưới đâu.",
+          "pause_after": 0.16
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "vn_sidewalk_trada",
+      "camera_shot": "two_shot_dialogue",
+      "camera_x_pct": 0.5,
+      "transition": "wipe_left",
+      "bgm_mood": "tense",
+      "sfx": "impact_twist",
+      "title_sub": "QUÁN TRÀ ĐÁ • PHONG BÌ MỘC ĐỎ",
+      "phone_alert": {
+        "badge": "MẬT • DẤU MỘC ĐỎ",
+        "title": "CHUYẾN GOM NGƯỜI NGÀY 25",
+        "subtitle": "VIỆC NHẸ LƯƠNG 30 TRIỆU • CỬA KHẨU MỘC BÀI",
+        "note": "Dòng số 9: NGUYỄN MINH KHOA (SN 2003 • Vỡ nợ App Đen)",
+        "theme": "red"
+      },
+      "lead_pause": 0.22,
+      "tail_pause": 0.25,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "sit_stool",
+          "chair_color": "#e63946",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.36
+        },
+        {
+          "char_id": "tuan",
+          "action": "sit_stool",
+          "chair_color": "#e63946",
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.64
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Xong chuyện thằng Nam, tôi mở phong bì Anh Ba đánh rơi đêm qua... hóa ra là danh sách gom sinh viên vỡ nợ đưa qua cửa khẩu làm việc nhẹ lương ba mươi triệu.",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "tuan",
+          "text": "Khoan đã Hùng! Dòng số chín... Nguyễn Minh Khoa, sinh năm hai nghìn linh ba?! Đó là thằng em họ tao! Nó khoe đi làm nhập liệu lương cao rồi mất tích ba hôm nay!!",
+          "pause_after": 0.15
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "vn_sep_k_office",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.5,
+      "transition": "wipe_left",
+      "bgm_mood": "climax",
+      "sfx": "none",
+      "title_sub": "PHÒNG KÍNH TẦNG CAO • TRÙM CUỐI",
+      "lead_pause": 0.22,
+      "tail_pause": 0.24,
+      "actors": [
+        {
+          "char_id": "anh_ba",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.36,
+          "scale": 0.94
+        },
+        {
+          "char_id": "sep_k",
+          "action": "idle",
+          "expression": "wicked",
+          "facing": -1,
+          "x_pct": 0.6
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "sep_k",
+          "text": "Mất một cái xưởng tôn cỏn con thì dựng lại trong một đêm. Nhưng hai thằng chạy xe công nghệ này đang cầm danh sách chuyến hàng ngày hai mươi lăm của tao.",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "sep_k",
+          "text": "Đã thích chạy xe giúp người... thì đặt cho tụi nó một cuốc xe đặc biệt đi.",
+          "pause_after": 0.16
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "vn_sidewalk_trada",
+      "camera_shot": "dramatic_shake",
+      "camera_x_pct": 0.5,
+      "hide_tea_table": true,
+      "transition": "cut",
+      "bgm_mood": "climax",
+      "sfx": "app_ting",
+      "title_sub": "ĐÓN XEM TẬP 3: CUỐC XE ĐÊM KHO CẢNG!",
+      "phone_alert": {
+        "badge": "TING! TING! CUỐC XE MỚI",
+        "title": "KHÁCH VIP: SẾP K",
+        "subtitle": "ĐIỂM ĐÓN: BẾN KHO CẢNG CŨ • 22:00 TỐI NAY",
+        "note": "\"Đi cùng thằng bạn áo xanh ngọc. Mang trả tờ giấy. Thằng Khoa đang đợi tụi mày.\"",
+        "theme": "vip_k"
+      },
+      "lead_pause": 0.24,
+      "tail_pause": 0.85,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "point_argue",
+          "expression": "angry",
+          "facing": 1,
+          "x_pct": 0.37
+        },
+        {
+          "char_id": "tuan",
+          "action": "idle",
+          "expression": "angry",
+          "facing": -1,
+          "x_pct": 0.63
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tuan",
+          "text": "Hùng... Khách VIP Sếp K hẹn mười giờ đêm ở bến kho cảng cũ. Nó đang giữ thằng Khoa! Tối nay mình đi chứ?",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "hung",
+          "text": "Đi chứ! Nhưng tối nay... không phải tụi mình chạy theo luật của nó đâu! Hẹn anh em ở Tập 3!",
+          "pause_after": 0.16
+        }
+      ]
+    }
+  ]
+}

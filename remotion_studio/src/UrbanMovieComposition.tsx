@@ -215,44 +215,30 @@ const UrbanSceneFrameView: React.FC<{
     return { ...a, charDef, x, y, actorScale, facing, mouthOpen };
   });
 
-  // Smart 9:16 vertical camera viewBox tracking active actors with zero horizontal clipping
+  // Rock-steady 9:16 vertical camera viewBox:
+  // NEVER let a running/entering actor drag the background sideways and NEVER shove seated actors off props!
   let vbX = 0;
   let vbY = 0;
   let vbW = stageW;
   let vbH = stageH;
 
   if (isVertical) {
-    vbW = 980;
-    vbH = Math.round((vbW * H) / W); // 1742 for 1080x1920
-    vbY = -275; // Top header band (-275..0), hero 1:1 stage (0..1080), extended floor + subtitles (1080..1467)
+    vbW = 1040;
+    vbH = Math.round((vbW * H) / W); // 1849 for 1080x1920 — wider clean framing for 2-3 actors!
+    vbY = -315;
 
     if (layout.isTitleCard) {
       vbX = (stageW - vbW) * 0.5;
+    } else if (scene.camera_x_pct !== undefined) {
+      vbX = clamp(stageW * Number(scene.camera_x_pct) - vbW * 0.5, 0, stageW - vbW);
     } else if (placed.length > 0) {
-      const avgX = placed.reduce((s, a) => s + a.x, 0) / placed.length;
-      let focusX = avgX;
-      const activeActor = placed.find(
-        (a) => speakingIds.includes(a.char_id) || activeSpeakersFromLines.has(a.char_id),
-      );
-      if (activeActor) focusX = avgX * 0.65 + activeActor.x * 0.35;
+      // Anchor camera strictly to stationary actors (or destination x_end_pct) so running actors never make the world slide!
+      const anchorXs = placed.map((a) => {
+        if (a.x_end_pct !== undefined) return stageW * Number(a.x_end_pct);
+        return a.x;
+      });
+      const focusX = anchorXs.reduce((s, v) => s + v, 0) / anchorXs.length;
       vbX = clamp(focusX - vbW * 0.5, 0, stageW - vbW);
-
-      // Keep all actors comfortably inside vertical safe corridor so nobody is half-clipped!
-      const safeLo = vbX + 175;
-      const safeHi = vbX + vbW - 175;
-      if (placed.length === 1) {
-        placed[0].x = clamp(placed[0].x, safeLo, safeHi);
-      } else if (placed.length >= 2) {
-        const ordered = [...placed].sort((a, b) => a.x - b.x);
-        const curSpan = ordered[ordered.length - 1].x - ordered[0].x;
-        const maxSpan = safeHi - safeLo; // 630px
-        if (curSpan > maxSpan || ordered[0].x < safeLo || ordered[ordered.length - 1].x > safeHi) {
-          ordered.forEach((a, idx) => {
-            const frac = idx / (ordered.length - 1);
-            a.x = safeLo + maxSpan * frac;
-          });
-        }
-      }
     } else {
       vbX = (stageW - vbW) * 0.5;
     }
@@ -317,6 +303,7 @@ const UrbanSceneFrameView: React.FC<{
               facing={a.facing}
               expression={a.expression || "neutral"}
               action={a.action || "idle"}
+              chairColor={a.chair_color}
               mouthOpen={a.mouthOpen}
               dimmed={isDimmed}
               stickerOutline={true}
