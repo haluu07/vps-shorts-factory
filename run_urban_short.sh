@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Dedicated VPS Runner for "Tá»• DĂ¢n Phá»‘ Sá»‘ 9" Vietnamese Urban Chibi Shorts (9:16, ~3 min)
-# Outputs cleanly into shorts_pipeline/output/urban_shorts_vn/ â€” isolated from horror movies.
+# Dedicated VPS Runner for "Tổ Dân Phố Số 9" Vietnamese Urban Chibi Shorts (9:16, ~3 min)
+# Outputs cleanly into shorts_pipeline/output/urban_shorts_vn/ — isolated from horror movies.
+# Uses a per-PID isolated TMPDIR so concurrent horror batch cleanups can never wipe our bundle.
 #
 # Usage:
 #   GPU_ID=0 ./run_urban_short.sh
@@ -21,8 +22,10 @@ fi
 
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES="$GPU_ID"
-export TMPDIR="$ROOT_DIR/tools/.tmp"
+export TMPDIR="$ROOT_DIR/tools/.tmp_urban_$$"
 mkdir -p "$TMPDIR"
+trap 'rm -rf "$TMPDIR" 2>/dev/null || true' EXIT
+
 export PATH="$ROOT_DIR/tools/node/bin:$PATH"
 export REMOTION_CACHE="$ROOT_DIR/tools/.remotion_cache"
 
@@ -40,8 +43,9 @@ cd "$PIPELINE_DIR"
 mkdir -p "$PIPELINE_DIR/output/urban_shorts_vn"
 
 echo "================================================================="
-echo "  TO DAN PHO SO 9 â€” URBAN CHIBI 9:16 SHORT (GPU=$GPU_ID | TTS=$TTS_ENGINE)"
+echo "  TO DAN PHO SO 9 — URBAN CHIBI 9:16 SHORT (GPU=$GPU_ID | TTS=$TTS_ENGINE)"
 echo "  Script: $SCRIPT_ARG"
+echo "  Isolated TMPDIR: $TMPDIR"
 echo "  Output dir: $PIPELINE_DIR/output/urban_shorts_vn/"
 echo "================================================================="
 
@@ -52,7 +56,5 @@ echo "================================================================="
   --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
   --gpu "$GPU_ID"
 
-pkill -f "chrome-headless-shell|remotion.*chromium" 2>/dev/null || true
-rm -rf "$TMPDIR"/remotion-* "$TMPDIR"/tmp* 2>/dev/null || true
 echo "=== DONE! Check $PIPELINE_DIR/output/urban_shorts_vn/ ==="
 ls -lh "$PIPELINE_DIR/output/urban_shorts_vn/" 2>/dev/null || true

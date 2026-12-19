@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import http from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
@@ -73,9 +74,22 @@ async function main() {
 
   console.log("[remotion] Ensuring Chrome Headless Shell & bundling Remotion Studio...");
   await ensureBrowser();
+  // Isolate webpack bundle into a unique per-process directory so external tmp cleanups can never delete index.html mid-render
+  const isolatedBundleDir = path.join(
+    os.tmpdir(),
+    `remotion-isolated-bundle-${process.pid}-${Date.now()}`,
+  );
+  fs.mkdirSync(isolatedBundleDir, { recursive: true });
   const serveUrl = await bundle({
     entryPoint: path.join(__dirname, "src", "index.ts"),
+    outDir: isolatedBundleDir,
   });
+  const cleanupBundle = () => {
+    try {
+      fs.rmSync(isolatedBundleDir, { recursive: true, force: true });
+    } catch {}
+  };
+  process.on("exit", cleanupBundle);
 
   const compId = args.comp || "HorrorMovie2D";
 
@@ -178,6 +192,7 @@ async function main() {
     });
   } finally {
     if (audioSrv) audioSrv.server.close();
+    cleanupBundle();
   }
 }
 

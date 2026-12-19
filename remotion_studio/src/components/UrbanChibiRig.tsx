@@ -569,31 +569,20 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   const frontProp = charDef.prop || null;
   const backProp = action === "smoke_dieu_cay" && frontProp !== "dieu_cay" ? "dieu_cay" : null;
 
-  // Unique SVG filter ID per character instance for clean white sticker-contour rim
-  const filterId = `urban-sticker-${(charDef.name || outfitStyle).replace(/[^a-zA-Z0-9]/g, "")}-${Math.round(phase * 10)}`;
+  // Lightweight GPU/Skia-friendly CSS white sticker rim (avoids heavy SVG feMorphology bitmap crashes on Linux VPS)
+  const rigFilter = [
+    stickerOutline
+      ? "drop-shadow(3.5px 0px 0px #fffdf7) drop-shadow(-3.5px 0px 0px #fffdf7) drop-shadow(0px 3.5px 0px #fffdf7) drop-shadow(0px -3.5px 0px #fffdf7) drop-shadow(0px 5px 3px rgba(24,18,14,0.22))"
+      : "",
+    dimmed ? "brightness(0.78) saturate(0.86)" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <g
       transform={`translate(${x + pose.pelvisX}, ${y}) scale(${totalScale * dir}, ${totalScale})`}
-      style={{
-        filter: dimmed ? "brightness(0.78) saturate(0.86)" : undefined,
-      }}
     >
-      {stickerOutline && (
-        <defs>
-          <filter id={filterId} x="-18%" y="-18%" width="136%" height="136%">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="4.5" result="dilated" />
-            <feFlood floodColor="#fffdf7" floodOpacity="0.96" result="whiteBorder" />
-            <feComposite in="whiteBorder" in2="dilated" operator="in" result="stickerEdge" />
-            <feDropShadow in="stickerEdge" dx="0" dy="5" stdDeviation="3" floodColor="#18120e" floodOpacity="0.24" result="stickerShadow" />
-            <feMerge>
-              <feMergeNode in="stickerShadow" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-      )}
-
       {/* Ground Contact Shadow (stays planted on ground while character bounces!) */}
       <ellipse
         cx={0}
@@ -605,7 +594,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
 
       {/* Articulated Hierarchical Character Skeleton */}
       <g
-        filter={stickerOutline ? `url(#${filterId})` : undefined}
+        style={{ filter: rigFilter || undefined }}
         transform={`translate(0, ${pose.pelvisY}) rotate(${pose.pelvisTilt}) scale(${pose.squashX}, ${pose.squashY})`}
       >
         {/* 1. Back Leg Bone */}
