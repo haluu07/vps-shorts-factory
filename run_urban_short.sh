@@ -6,10 +6,10 @@ set -euo pipefail
 # Uses a per-PID isolated TMPDIR so concurrent horror batch cleanups can never wipe our bundle.
 #
 # Usage:
+#   GPU_ID=0 ./run_urban_short.sh scripts/urban_shorts/m1_ep02_banh_ve_tai_cau_truc_9x16.json
 #   GPU_ID=0 ./run_urban_short.sh scripts/urban_shorts/m1_ep01_de_che_ca_map_9x16.json
-#   GPU_ID=0 ./run_urban_short.sh scripts/urban_shorts/ep01_cuoc_xe_10_nghin_9x16.json
 
-SCRIPT_ARG="${1:-scripts/urban_shorts/m1_ep01_de_che_ca_map_9x16.json}"
+SCRIPT_ARG="${1:-scripts/urban_shorts/m1_ep02_banh_ve_tai_cau_truc_9x16.json}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
 GPU_ID="${GPU_ID:-0}"

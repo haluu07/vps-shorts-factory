@@ -599,6 +599,8 @@ URBAN_VALID_ENVS = {
     "vn_title_card_urban",
     "vn_sidewalk_trada",
     "vn_shark_stage",
+    "vn_shark_hq_exterior",
+    "vn_shark_hq_lobby",
     "vn_apax_center_closed",
     "vn_ngatu_chieu",
     "vn_cong_dai_hoc",
@@ -706,6 +708,127 @@ def validate_urban_script(cfg: dict[str, Any]) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+DOC_VALID_ENVS = {"chapter_card", "doc_scene"}
+DOC_VALID_TRANSITIONS = {"crossfade", "wipe_gold", "wipe_crimson", "zoom_punch", "flash_white", "cut"}
+DOC_VALID_PARTICLES = {"none", "dust_gold", "sparks_red", "hearts", "confetti", "snow_bokeh"}
+DOC_VALID_ACTIONS = {"idle", "walk", "enter_left", "enter_right", "celebrate", "laugh_shake", "bow_thanks"}
+
+
+def validate_streamer_doc_script(cfg: dict[str, Any], repo_root: Path | None = None) -> tuple[list[str], list[str]]:
+    """Validate StreamerDoc2D biographical documentary scripts (assets, cast, framing, runtime)."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    if repo_root is None:
+        repo_root = Path(__file__).resolve().parent.parent
+    pub_dir = repo_root / "remotion_studio" / "public"
+
+    cast = cfg.get("cast") or {}
+    characters = cfg.get("characters") or {}
+    scenes = cfg.get("scenes") or []
+    tempo = float(cfg.get("tts_tempo", 0.96))
+
+    if not scenes:
+        return ["Script has zero scenes."], warnings
+
+    def _check_asset(rel_src: str | None, ctx: str) -> None:
+        if not rel_src:
+            return
+        if not (pub_dir / rel_src).is_file():
+            errors.append(f"{ctx}: missing public asset '{rel_src}'.")
+
+    for cid, cdef in characters.items():
+        _check_asset(cdef.get("sprite_src"), f"Character '{cid}'")
+
+    for spk, sdef in cast.items():
+        cid = sdef.get("char_id")
+        if cid and cid not in characters:
+            errors.append(f"Cast '{spk}': references missing character '{cid}'.")
+        voice = (sdef.get("voice") or "").strip()
+        if voice in DISALLOWED_VOICES:
+            errors.append(f"Cast '{spk}': voice '{voice}' is disallowed (no Central Vietnamese voices).")
+
+    total_words = 0
+    total_pauses = 0.0
+    for idx, sc in enumerate(scenes, start=1):
+        sid = sc.get("id", idx)
+        env = sc.get("environment", "")
+        if env not in DOC_VALID_ENVS:
+            errors.append(f"Scene {sid}: unknown doc environment '{env}'.")
+        if env == "doc_scene":
+            if not sc.get("bg_src"):
+                errors.append(f"Scene {sid}: doc_scene requires 'bg_src'.")
+            _check_asset(sc.get("bg_src"), f"Scene {sid} bg_src")
+
+        trans = sc.get("transition")
+        if trans and trans not in DOC_VALID_TRANSITIONS:
+            errors.append(f"Scene {sid}: unknown transition '{trans}'.")
+        part = sc.get("particles")
+        if part and part not in DOC_VALID_PARTICLES:
+            errors.append(f"Scene {sid}: unknown particles '{part}'.")
+        sfx = str(sc.get("sfx") or "none").strip()
+        if sfx and sfx not in URBAN_VALID_SFX:
+            errors.append(f"Scene {sid}: unknown sfx '{sfx}'.")
+
+        pcard = sc.get("photo_card")
+        if pcard:
+            _check_asset(pcard.get("src"), f"Scene {sid} photo_card")
+
+        actors = sc.get("actors") or []
+        present_ids: set[str] = set()
+        xs: list[tuple[str, float]] = []
+        for a in actors:
+            cid = a.get("char_id", "")
+            if cid not in characters:
+                errors.append(f"Scene {sid}: actor '{cid}' missing from characters map.")
+            present_ids.add(cid)
+            act = a.get("action", "idle")
+            if act not in DOC_VALID_ACTIONS:
+                errors.append(f"Scene {sid}: actor '{cid}' has invalid action '{act}'.")
+            xp = float(a.get("x_pct", a.get("x_end_pct", 0.5)))
+            if not (0.08 <= xp <= 0.92):
+                errors.append(f"Scene {sid}: actor '{cid}' x_pct={xp:.2f} outside safe range [0.08..0.92].")
+            xs.append((cid, xp))
+            if pcard and pcard.get("position") == "right" and xp > 0.50:
+                errors.append(f"Scene {sid}: actor '{cid}' at x={xp:.2f} overlaps right photo_card.")
+            if pcard and pcard.get("position") == "left" and xp < 0.50:
+                errors.append(f"Scene {sid}: actor '{cid}' at x={xp:.2f} overlaps left photo_card.")
+
+        for i in range(len(xs)):
+            for j in range(i + 1, len(xs)):
+                if abs(xs[i][1] - xs[j][1]) < 0.14:
+                    errors.append(
+                        f"Scene {sid}: actors '{xs[i][0]}' and '{xs[j][0]}' too close horizontally (dx={abs(xs[i][1]-xs[j][1]):.3f} < 0.14)."
+                    )
+
+        total_pauses += float(sc.get("lead_pause", 0.25)) + float(sc.get("tail_pause", 0.35))
+        lines = sc.get("lines") or []
+        if not lines:
+            errors.append(f"Scene {sid}: has zero dialogue/narration lines.")
+        for l_i, ln in enumerate(lines, start=1):
+            spk = ln.get("speaker", "narrator")
+            if cast and spk not in cast:
+                errors.append(f"Scene {sid} line {l_i}: speaker '{spk}' missing from cast.")
+            lsfx = str(ln.get("sfx") or "").strip()
+            if lsfx and lsfx not in URBAN_VALID_SFX:
+                errors.append(f"Scene {sid} line {l_i}: unknown sfx '{lsfx}'.")
+            if ln.get("photo_card"):
+                _check_asset(ln["photo_card"].get("src"), f"Scene {sid} line {l_i} photo_card")
+            for ov_cid, ov in (ln.get("actor_overrides") or {}).items():
+                if ov_cid not in present_ids:
+                    errors.append(f"Scene {sid} line {l_i}: actor_overrides references absent actor '{ov_cid}'.")
+                if isinstance(ov, dict) and ov.get("sprite_src"):
+                    _check_asset(ov["sprite_src"], f"Scene {sid} line {l_i} override sprite_src")
+            total_words += len((ln.get("text") or "").split())
+            total_pauses += float(ln.get("pause_after", 0.22))
+
+    # Realistic Vietnamese documentary speech rate (~210-225 WPM at tempo 0.96)
+    wpm = 215.0 * (tempo / 0.96)
+    est_min = (total_words / max(150.0, wpm)) + (total_pauses / 60.0)
+    if est_min < 8.8 or est_min > 11.8:
+        warnings.append(f"Estimated runtime {est_min:.2f} min ({total_words} words) outside 9.0–11.5 min target.")
+    return errors, warnings
+
+
 def audit_tts_loudness(tts_dir: Path, timeline: list[dict[str, Any]]) -> dict[str, float]:
     """Measure active 20ms-frame speech RMS (dBFS) per speaker across synthesized TTS lines."""
     speaker_samples: dict[str, list[np.ndarray]] = {}
@@ -752,7 +875,13 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = json.loads(Path(args.script).read_text(encoding="utf-8"))
-    errors, warnings = validate_movie_script(cfg, strict=args.strict)
+    comp = cfg.get("remotion_comp", "HorrorMovie2D")
+    if comp == "StreamerDoc2D":
+        errors, warnings = validate_streamer_doc_script(cfg)
+    elif comp == "UrbanMovie2D":
+        errors, warnings = validate_urban_script(cfg)
+    else:
+        errors, warnings = validate_movie_script(cfg, strict=args.strict)
 
     for w in warnings:
         print(f"[QA WARNING] {w}")
@@ -761,8 +890,11 @@ def main() -> int:
 
     scenes = cfg.get("scenes") or []
     words = sum(len((ln.get("text") or "").split()) for sc in scenes for ln in (sc.get("lines") or []))
-    envs = len({sc.get("environment") for sc in scenes})
-    print(f"[QA SUMMARY] Scenes={len(scenes)} | UniqueEnvs={envs} | Words={words} | Errors={len(errors)} | Warnings={len(warnings)}")
+    envs = len({sc.get("bg_src") or sc.get("environment") for sc in scenes})
+    tempo = float(cfg.get("tts_tempo", 0.96))
+    pauses = sum(float(sc.get("lead_pause", 0.25)) + float(sc.get("tail_pause", 0.35)) + sum(float(ln.get("pause_after", 0.22)) for ln in (sc.get("lines") or [])) for sc in scenes)
+    est_min = (words / max(150.0, 215.0 * (tempo / 0.96))) + (pauses / 60.0)
+    print(f"[QA SUMMARY] Comp={comp} | Scenes={len(scenes)} | UniqueBGs={envs} | Words={words} | EstRuntime={est_min:.2f}min | Errors={len(errors)} | Warnings={len(warnings)}")
     return 1 if errors else 0
 
 

@@ -15,6 +15,12 @@ export interface UrbanLayout {
 
 export function getUrbanLayout(scene: SceneSpec, W: number, H: number): UrbanLayout {
   const env = scene.environment || "vn_sidewalk_trada";
+  if (env === "vn_shark_hq_exterior") {
+    return { env, footY: H * 0.855, bgColor: "#8ecae6", topBg: "#58b9ff", botBg: "#cfc8bc" };
+  }
+  if (env === "vn_shark_hq_lobby") {
+    return { env, footY: H * 0.855, bgColor: "#14213d", topBg: "#101a32", botBg: "#e9e2d2" };
+  }
   if (env === "vn_shark_stage") {
     return { env, footY: H * 0.838, bgColor: "#0c1428", topBg: "#0a1122", botBg: "#0b1224" };
   }
@@ -218,6 +224,294 @@ export const UrbanBackdropLayer: React.FC<{
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const env = scene.environment || "vn_sidewalk_trada";
+
+  if (env === "vn_shark_hq_exterior") {
+    const cloudDrift = ((t * 14) % 1400) - 200;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="hqSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#4db6ff" />
+            <stop offset="56%" stopColor="#b9e6ff" />
+            <stop offset="100%" stopColor="#fff1d0" />
+          </linearGradient>
+          <linearGradient id="hqGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#77c4e8" />
+            <stop offset="48%" stopColor="#4895b8" />
+            <stop offset="100%" stopColor="#2c698d" />
+          </linearGradient>
+        </defs>
+
+        {/* Full-height bright morning sky */}
+        <rect x={-400} y={-450} width={W + 800} height={1230} fill="url(#hqSky)" />
+        <g transform={`translate(${cloudDrift}, 0)`} fill="#ffffff" opacity={0.86}>
+          <g transform="translate(560, -130)">
+            <ellipse cx={0} cy={0} rx={88} ry={28} />
+            <ellipse cx={-34} cy={-16} rx={42} ry={24} />
+            <ellipse cx={28} cy={-18} rx={48} ry={28} />
+          </g>
+          <g transform="translate(1160, -60)">
+            <ellipse cx={0} cy={0} rx={96} ry={30} />
+            <ellipse cx={-38} cy={-18} rx={46} ry={26} />
+            <ellipse cx={34} cy={-20} rx={52} ry={28} />
+          </g>
+        </g>
+
+        {/* Sleek Corporate Glass Tower Facade */}
+        <rect x={480} y={36} width={960} height={730} fill="url(#hqGlass)" stroke={INK} strokeWidth={5} />
+        {[640, 800, 960, 1120, 1280].map((mx) => (
+          <line key={mx} x1={mx} y1={36} x2={mx} y2={766} stroke="#1d3557" strokeWidth={5} opacity={0.7} />
+        ))}
+        {[120, 340, 440, 540, 640].map((my) => (
+          <line key={my} x1={480} y1={my} x2={1440} y2={my} stroke="#1d3557" strokeWidth={4} opacity={0.62} />
+        ))}
+        <polygon points="560,36 740,36 560,540 480,540" fill="#ffffff" opacity={0.14} />
+        <polygon points="1020,36 1160,36 880,620 750,620" fill="#ffffff" opacity={0.10} />
+        <rect x={460} y={16} width={1000} height={30} rx={6} fill="#102542" stroke={INK} strokeWidth={4.5} />
+
+        {/* Bold Navy-Gold Fascia Signboard: TẬP ĐOÀN CÁ MẬP */}
+        <g transform="translate(500, 138)">
+          <rect x={0} y={0} width={920} height={154} rx={14} fill="#0e2240" stroke="#ffd166" strokeWidth={7} />
+          <path d="M 52 114 C 66 68 92 34 122 24 C 112 62 122 98 138 114 Z" fill="#4cc9f0" stroke="#ffffff" strokeWidth={3.5} strokeLinejoin="round" />
+          <text x={516} y={76} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={52} letterSpacing={2}>
+            TẬP ĐOÀN CÁ MẬP
+          </text>
+          <text x={516} y={118} textAnchor="middle" fill="#cbd5e1" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={22} letterSpacing={2.2}>
+            HỆ SINH THÁI NGHÌN TỶ
+          </text>
+        </g>
+
+        {/* Double Glass Entrance Doors */}
+        <g transform="translate(760, 488)">
+          <rect x={0} y={0} width={400} height={278} fill="#162945" stroke={INK} strokeWidth={5} />
+          <rect x={16} y={18} width={174} height={252} fill="#8ecae6" opacity={0.78} stroke={INK} strokeWidth={3.5} />
+          <rect x={210} y={18} width={174} height={252} fill="#8ecae6" opacity={0.78} stroke={INK} strokeWidth={3.5} />
+          <rect x={168} y={118} width={10} height={58} rx={4} fill="#ffd166" stroke={INK} strokeWidth={2.5} />
+          <rect x={222} y={118} width={10} height={58} rx={4} fill="#ffd166" stroke={INK} strokeWidth={2.5} />
+        </g>
+
+        {/* Concerned Investor Silhouettes with Protest Signs clearly visible ABOVE helmets! */}
+        {[
+          { x: 545, label: "TRẢ TIỀN!", bg: "#e63946", rot: -5 },
+          { x: 745, label: "#4012", bg: "#fff8dc", rot: 4 },
+          { x: 1175, label: "GỐC 150TR?", bg: "#fff8dc", rot: -4 },
+          { x: 1375, label: "MINH BẠCH!", bg: "#e63946", rot: 5 },
+        ].map((p, idx) => (
+          <g key={idx} transform={`translate(${p.x}, 735)`}>
+            <line x1={0} y1={-40} x2={0} y2={-280} stroke="#3d352e" strokeWidth={5} />
+            <g transform={`translate(0, -298) rotate(${p.rot})`}>
+              <rect x={-58} y={-25} width={116} height={48} rx={7} fill={p.bg} stroke={INK} strokeWidth={3.2} />
+              <text
+                x={0}
+                y={7}
+                textAnchor="middle"
+                fill={p.bg === "#e63946" ? "#ffffff" : "#1e1613"}
+                fontFamily='"Segoe UI", sans-serif'
+                fontWeight={900}
+                fontSize={16}
+              >
+                {p.label}
+              </text>
+            </g>
+            <circle cx={0} cy={-38} r={22} fill="#334155" stroke={INK} strokeWidth={3} />
+            <rect x={-26} y={-14} width={52} height={48} rx={12} fill="#475569" stroke={INK} strokeWidth={3} />
+          </g>
+        ))}
+
+        {/* Granite Plaza Floor extending seamlessly to y=1686 */}
+        <rect x={-400} y={764} width={W + 800} height={940} fill="#d8d1c5" stroke={INK} strokeWidth={4.5} />
+        {[830, 915, 1015, 1135, 1275].map((ty) => (
+          <line key={ty} x1={-350} y1={ty} x2={W + 350} y2={ty} stroke="#b9b0a1" strokeWidth={3} />
+        ))}
+        {[520, 740, 960, 1180, 1400].map((tx) => (
+          <line key={tx} x1={tx} y1={764} x2={tx + (tx - 960) * 0.25} y2={1620} stroke="#b9b0a1" strokeWidth={2.6} opacity={0.8} />
+        ))}
+        <g transform="translate(475, 760) scale(0.68)">
+          <ChibiScooter x={0} y={0} color="#00b14f" />
+        </g>
+        <g transform="translate(1445, 760) scale(0.68)">
+          <ChibiScooter x={0} y={0} color="#00c4b4" flip />
+        </g>
+      </g>
+    );
+  }
+
+  if (env === "vn_shark_hq_lobby") {
+    const activeSlide = stageSlide || scene.stage_slide || "restructure_appliances";
+    const pulse = 0.8 + Math.sin(t * 6.5) * 0.2;
+    const spinDeg = (t * 230) % 360;
+    const sirenRed = Math.sin(t * 10) > 0 ? 0.34 : 0.05;
+    const sirenBlue = Math.sin(t * 10) <= 0 ? 0.34 : 0.05;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="lobbyWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#0f1b33" />
+            <stop offset="55%" stopColor="#192c50" />
+            <stop offset="100%" stopColor="#12213d" />
+          </linearGradient>
+          <linearGradient id="marbleFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ece6d8" />
+            <stop offset="55%" stopColor="#dfd7c6" />
+            <stop offset="100%" stopColor="#c5bba8" />
+          </linearGradient>
+        </defs>
+
+        <rect x={-400} y={-450} width={W + 800} height={1220} fill="url(#lobbyWall)" />
+        {activeSlide === "signal_lost" && (
+          <g pointerEvents="none">
+            <rect x={360} y={-450} width={600} height={820} fill="#ff3b4d" opacity={sirenRed} />
+            <rect x={960} y={-450} width={600} height={820} fill="#3a86ff" opacity={sirenBlue} />
+          </g>
+        )}
+        {[475, 1445].map((px) => (
+          <rect key={px} x={px} y={-400} width={8} height={1160} fill="#ffd166" opacity={0.45} />
+        ))}
+        {[620, 845, 1075, 1300].map((lx) => (
+          <g key={lx} transform={`translate(${lx}, 26)`}>
+            <ellipse cx={0} cy={0} rx={36} ry={10} fill="#fff3c4" opacity={0.7} />
+            <polygon points="-24,6 24,6 88,420 -88,420" fill="#ffe89c" opacity={0.08} />
+          </g>
+        ))}
+
+        <rect x={-400} y={760} width={W + 800} height={940} fill="url(#marbleFloor)" stroke="#b3a68e" strokeWidth={5} />
+        <rect x={-400} y={744} width={W + 800} height={18} fill="#d9a441" stroke={INK} strokeWidth={3} />
+        {[830, 920, 1025, 1150, 1295].map((ty) => (
+          <line key={ty} x1={-350} y1={ty} x2={W + 350} y2={ty} stroke="#cfc5b2" strokeWidth={2.8} />
+        ))}
+        {[520, 740, 960, 1180, 1400].map((tx) => (
+          <line key={tx} x1={tx} y1={760} x2={tx + (tx - 960) * 0.25} y2={1620} stroke="#cfc5b2" strokeWidth={2.4} opacity={0.8} />
+        ))}
+
+        {/* Giant Gold-Bezel Lobby Video Wall */}
+        <g transform="translate(510, 75)">
+          <rect x={-10} y={-10} width={920} height={445} rx={24} fill="rgba(255, 209, 102, 0.14)" />
+          <rect x={0} y={0} width={900} height={425} rx={18} fill="#0c1528" stroke="#ffd166" strokeWidth={9} />
+          <rect x={14} y={14} width={872} height={397} rx={12} fill="#101d36" stroke="#334a78" strokeWidth={2.5} />
+
+          {activeSlide === "restructure_appliances" && (
+            <g>
+              <text x={450} y={66} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={35} letterSpacing={1.2}>
+                GÓI TÁI CẤU TRÚC ĐẶC BIỆT
+              </text>
+              {[
+                { x: 46, title: "BẾP TỪ VIP", price: "45 TRIỆU", sub: "giá chợ: 2tr", col: "#ef476f" },
+                { x: 326, title: "MÁY LỌC NƯỚC", price: "55 TRIỆU", sub: "giá chợ: 3tr", col: "#3a86ff" },
+                { x: 606, title: "NỒI CHIÊN AI", price: "50 TRIỆU", sub: "giá chợ: 1.5tr", col: "#06d6a0" },
+              ].map((card) => (
+                <g key={card.title} transform={`translate(${card.x}, 98)`}>
+                  <rect x={0} y={0} width={248} height={224} rx={16} fill="#16294d" stroke={card.col} strokeWidth={4.5} />
+                  <rect x={18} y={20} width={212} height={46} rx={10} fill={card.col} />
+                  <text x={124} y={52} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={23}>
+                    {card.title}
+                  </text>
+                  <text x={124} y={128} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={34}>
+                    {card.price}
+                  </text>
+                  <rect x={28} y={156} width={192} height={40} rx={20} fill="#e63946" opacity={0.9} />
+                  <text x={124} y={183} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={20}>
+                    {card.sub}
+                  </text>
+                </g>
+              ))}
+              <rect x={170} y={346} width={560} height={48} rx={24} fill="#e63946" opacity={pulse} />
+              <text x={450} y={379} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={24}>
+                = TRỪ HẾT 150 TRIỆU NỢ!
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "ponzi_loop" && (
+            <g>
+              <text x={450} y={70} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={34} letterSpacing={1.2}>
+                VÒNG LẶP LẤY SAU ĐẮP TRƯỚC
+              </text>
+              {[
+                { x: 46, line1: "NGƯỜI MỚI", line2: "ĐÓNG TIỀN", col: "#3a86ff" },
+                { x: 326, line1: "TRẢ LÃI", line2: "NGƯỜI CŨ", col: "#ffbe0b" },
+                { x: 606, line1: "HẾT KHÁCH", line2: "TẮT ĐÈN!", col: "#e63946" },
+              ].map((b, i) => (
+                <g key={b.line1} transform={`translate(${b.x}, 118)`}>
+                  <rect x={0} y={0} width={248} height={192} rx={18} fill="#16294d" stroke={b.col} strokeWidth={5} />
+                  <text x={124} y={84} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28}>
+                    {b.line1}
+                  </text>
+                  <text x={124} y={132} textAnchor="middle" fill={i === 1 ? "#ffd166" : i === 2 ? "#ff6b6b" : "#72efdd"} fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28}>
+                    {b.line2}
+                  </text>
+                </g>
+              ))}
+              <path d="M 298 214 L 320 214" stroke="#ffd166" strokeWidth={7} strokeLinecap="round" />
+              <polygon points="325,214 310,202 310,226" fill="#ffd166" />
+              <path d="M 578 214 L 600 214" stroke="#ffd166" strokeWidth={7} strokeLinecap="round" />
+              <polygon points="605,214 590,202 590,226" fill="#ffd166" />
+              <rect x={150} y={338} width={600} height={48} rx={24} fill="#e63946" opacity={pulse} />
+              <text x={450} y={371} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={23}>
+                KHÔNG TẠO RA LỢI NHUẬN THẬT!
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "shark_livestream" && (
+            <g>
+              <rect x={22} y={22} width={856} height={381} rx={10} fill="#141e36" />
+              <rect x={44} y={38} width={140} height={42} rx={10} fill="#e63946" />
+              <circle cx={70} cy={59} r={8} fill="#ffffff" opacity={Math.sin(t * 9) > 0 ? 1 : 0.3} />
+              <text x={118} y={67} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={24}>
+                LIVE
+              </text>
+              <g transform="translate(450, 212)">
+                <path d="M -52 10 C -92 4 -128 24 -140 44 C -126 10 -98 -28 -60 -36 Z" fill="#4a7c9b" stroke={INK} strokeWidth={4} />
+                <path d="M -88 122 C -86 58 -52 44 0 44 C 52 44 86 58 88 122 Z" fill="#222733" stroke={INK} strokeWidth={4.5} />
+                <polygon points="-24,44 0,104 24,44" fill="#ffffff" />
+                <polygon points="-8,46 8,46 11,96 0,112 -11,96" fill="#1d63dc" />
+                <path d="M 0 -106 C 58 -106 84 -86 82 -34 C 84 4 68 22 0 22 C -68 22 -84 4 -82 -34 C -84 -86 -58 -106 0 -106 Z" fill="#ffd4b2" stroke={INK} strokeWidth={4.5} />
+                <path d="M -82 -44 C -86 -98 -52 -124 4 -122 C 60 -120 88 -96 82 -44 Q 64 -76 28 -84 Q -22 -90 -82 -44 Z" fill="#1e222b" stroke={INK} strokeWidth={4} />
+                <rect x={-52} y={-48} width={42} height={28} rx={5} fill="rgba(220,240,255,0.22)" stroke={INK} strokeWidth={3} />
+                <rect x={10} y={-48} width={42} height={28} rx={5} fill="rgba(220,240,255,0.22)" stroke={INK} strokeWidth={3} />
+                <line x1={-10} y1={-36} x2={10} y2={-36} stroke={INK} strokeWidth={3} />
+                <circle cx={-30} cy={-34} r={6} fill={INK} />
+                <circle cx={32} cy={-34} r={6} fill={INK} />
+                <path d="M -18 -2 Q 4 12 24 -4" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+              </g>
+              {[0, 1, 2, 3, 4].map((bi) => {
+                const bh = 18 + Math.abs(Math.sin(t * 10 + bi * 1.1)) * 46;
+                return (
+                  <g key={bi}>
+                    <rect x={70 + bi * 22} y={240 - bh * 0.5} width={12} height={bh} rx={6} fill="#06d6a0" />
+                    <rect x={730 + bi * 22} y={240 - bh * 0.5} width={12} height={bh} rx={6} fill="#ffd166" />
+                  </g>
+                );
+              })}
+              <rect x={22} y={338} width={856} height={65} fill="#0e2240" />
+              <text x={450} y={380} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={27} letterSpacing={1.2}>
+                CHỦ TỊCH CÁ MẬP • PHÁT BIỂU TRỰC TIẾP
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "signal_lost" && (
+            <g>
+              <rect x={18} y={18} width={864} height={389} rx={10} fill="#120912" />
+              {[68, 128, 188, 248, 308, 368].map((sy) => (
+                <line key={sy} x1={22} y1={sy} x2={878} y2={sy} stroke="#ffffff" strokeWidth={2} opacity={0.07} />
+              ))}
+              <text x={450} y={188} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={78} opacity={pulse}>
+                MẤT TÍN HIỆU!
+              </text>
+              <text x={450} y={258} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={29}>
+                LIVESTREAM ĐÃ BỊ NGẮT KẾT NỐI...
+              </text>
+              <g transform={`translate(450, 332) rotate(${spinDeg})`}>
+                <circle cx={0} cy={0} r={28} fill="none" stroke="#3b1d2a" strokeWidth={7} />
+                <path d="M 0 -28 A 28 28 0 0 1 28 0" fill="none" stroke="#ff4d5a" strokeWidth={7} strokeLinecap="round" />
+              </g>
+            </g>
+          )}
+        </g>
+      </g>
+    );
+  }
 
   if (env === "vn_shark_stage") {
     const activeSlide = stageSlide || scene.stage_slide || "magic_32_962";
@@ -737,7 +1031,15 @@ export const UrbanBackdropLayer: React.FC<{
           <text x={0} y={-161} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={32} letterSpacing={2}>
             {scene.title_eyebrow || "NGÕ HẺM 24/7 • TẬP 1"}
           </text>
-          <text x={0} y={-40} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={74}>
+          <text
+            x={0}
+            y={-40}
+            textAnchor="middle"
+            fill="#c1121f"
+            fontFamily='"Segoe UI", sans-serif'
+            fontWeight={900}
+            fontSize={(scene.title_main || "CUỐC XE 0 ĐỒNG").length > 16 ? 54 : 74}
+          >
             {scene.title_main || "CUỐC XE 0 ĐỒNG"}
           </text>
           <rect x={-350} y={24} width={700} height={68} rx={14} fill="#ffd166" stroke="#1e1613" strokeWidth={5} />
@@ -1501,6 +1803,34 @@ export const UrbanMidgroundLayer: React.FC<{ scene: SceneSpec; W: number; H: num
             <circle cx={40 + puff * 14} cy={4 - puff * 26} r={6.5 + puff * 5.5} fill="#ffffff" />
             <circle cx={48 + puff * 20} cy={-8 - puff * 34} r={4.5 + puff * 4.5} fill="#ffffff" />
           </g>
+        </g>
+      </g>
+    );
+  }
+
+  if (env === "vn_shark_hq_lobby" && !scene.hide_tea_table) {
+    // Sleek dark-navy & gold "BÀN TÁI CẤU TRÚC" reception counter sitting cleanly on floor y=923
+    return (
+      <g transform="translate(960, 805)">
+        <ellipse cx={0} cy={120} rx={138} ry={16} fill="rgba(26, 20, 16, 0.28)" />
+        <rect x={-124} y={8} width={248} height={110} rx={8} fill="#14213d" stroke={INK} strokeWidth={4.5} />
+        <rect x={-136} y={-4} width={272} height={18} rx={6} fill="#e9e2d2" stroke={INK} strokeWidth={4.2} />
+        <rect x={-100} y={38} width={200} height={42} rx={8} fill="#ffd166" stroke={INK} strokeWidth={3} />
+        <text x={0} y={66} textAnchor="middle" fill="#14213d" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={19}>
+          BÀN TÁI CẤU TRÚC
+        </text>
+        <g transform="translate(-74, -36)">
+          <rect x={-30} y={-14} width={60} height={46} rx={5} fill="#d62828" stroke={INK} strokeWidth={3.2} />
+          <rect x={-30} y={4} width={60} height={9} fill="#ffd166" stroke={INK} strokeWidth={1.8} />
+          <rect x={-5} y={-14} width={10} height={46} fill="#ffd166" stroke={INK} strokeWidth={1.8} />
+          <rect x={-26} y={-8} width={52} height={17} rx={3} fill="#fff8dc" />
+          <text x={0} y={4} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={9.5}>
+            BẾP 45TR
+          </text>
+        </g>
+        <g transform="translate(68, -16)">
+          <rect x={-28} y={0} width={56} height={12} rx={2} fill="#fffdf7" stroke={INK} strokeWidth={2.5} />
+          <rect x={-24} y={-9} width={56} height={11} rx={2} fill="#fffdf7" stroke={INK} strokeWidth={2.5} />
         </g>
       </g>
     );

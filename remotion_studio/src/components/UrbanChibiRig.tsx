@@ -562,6 +562,19 @@ const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
       </g>
     );
   }
+  if (prop === "appliance_box") {
+    return (
+      <g transform="translate(8, -2) rotate(-6)">
+        <rect x={-23} y={-20} width={46} height={40} rx={5} fill="#d62828" stroke={INK} strokeWidth={3.4} />
+        <rect x={-23} y={-5} width={46} height={9} fill="#ffd166" stroke={INK} strokeWidth={2} />
+        <rect x={-4} y={-20} width={8} height={40} fill="#ffd166" stroke={INK} strokeWidth={2} />
+        <rect x={-16} y={-14} width={32} height={15} rx={3} fill="#fff8dc" stroke={INK} strokeWidth={2} />
+        <text x={0} y={-3} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={11}>
+          45TR
+        </text>
+      </g>
+    );
+  }
   if (prop === "helmet_hold") {
     return (
       <g transform="translate(10, 12) rotate(12)">
@@ -680,7 +693,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
       ? "dep_to_ong"
       : outfitStyle === "bao_thu" || outfitStyle === "co_mai"
         ? "slides"
-        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k" || outfitStyle === "shark_suit"
+        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k" || outfitStyle === "shark_suit" || outfitStyle === "pr_staff"
           ? "loafer"
           : "sneaker";
   const sleeveStripe =
@@ -981,6 +994,22 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 <polygon points="24,-46 44,-4 4,30" fill="#2c3345" stroke={INK} strokeWidth={3.2} />
                 <polygon points="22,-14 38,-14 34,-4 22,-4" fill="#e63946" />
                 <circle cx={-28} cy={-10} r={5} fill="#06d6a0" stroke={INK} strokeWidth={2} />
+              </g>
+            )}
+
+            {outfitStyle === "pr_staff" && (
+              <g>
+                {/* Sky-blue corporate shirt + navy vest panels + maroon tie + employee lanyard ID card */}
+                <polygon points="-24,-46 0,34 24,-46" fill="#d8f3ff" stroke={INK} strokeWidth={3.2} />
+                <polygon points="-7,-44 7,-44 10,16 0,28 -10,16" fill="#9b2226" stroke={INK} strokeWidth={2.6} />
+                <polygon points="-24,-46 -46,-6 -4,34" fill="#223354" stroke={INK} strokeWidth={3.2} />
+                <polygon points="24,-46 46,-6 4,34" fill="#223354" stroke={INK} strokeWidth={3.2} />
+                {/* Corporate lanyard & hanging white ID badge */}
+                <path d="M -18 -46 L -12 8 M 18 -46 L 12 8" fill="none" stroke="#ffd166" strokeWidth={3.5} strokeLinecap="round" />
+                <rect x={-16} y={8} width={32} height={24} rx={4} fill="#ffffff" stroke={INK} strokeWidth={2.8} />
+                <rect x={-12} y={12} width={24} height={6} rx={2} fill="#0077b6" />
+                <line x1={-10} y1={23} x2={10} y2={23} stroke="#495057" strokeWidth={2.5} strokeLinecap="round" />
+                <line x1={-10} y1={28} x2={4} y2={28} stroke="#495057" strokeWidth={2.5} strokeLinecap="round" />
               </g>
             )}
 

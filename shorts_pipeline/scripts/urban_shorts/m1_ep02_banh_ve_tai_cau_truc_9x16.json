@@ -1,0 +1,717 @@
+{
+  "title": "Tổ Dân Phố Số 9 — Mùa 1 Tập 2: Bánh Vẽ Tái Cấu Trúc",
+  "remotion_comp": "UrbanMovie2D",
+  "audio_style": "urban_vn",
+  "aspect_ratio": "9:16",
+  "fps": 30,
+  "tts_engine": "vieneu",
+  "tts_tempo": 1.0,
+  "short_header": "TỔ DÂN PHỐ SỐ 9 • MÙA 1 – TẬP 2",
+  "short_episode": "BÁNH VẼ TÁI CẤU TRÚC",
+  "output_file": "output/urban_shorts_vn/m1_ep02_banh_ve_tai_cau_truc_9x16.mp4",
+  "cast": {
+    "ca_map": {
+      "char_id": "ca_map",
+      "voice": "Thiện Minh",
+      "fx": "none",
+      "rate": 1.0,
+      "delivery": "urban_host",
+      "pan": 0.0,
+      "subtitle_color": "#ffffff"
+    },
+    "hung": {
+      "char_id": "hung",
+      "voice": "Thanh Bình",
+      "fx": "none",
+      "rate": 1.0,
+      "delivery": "urban_natural",
+      "pan": -0.18,
+      "subtitle_color": "#ffffff"
+    },
+    "tuan": {
+      "char_id": "tuan",
+      "voice": "Hải Đăng",
+      "fx": "none",
+      "rate": 1.0,
+      "delivery": "urban_natural",
+      "pan": 0.18,
+      "subtitle_color": "#ffffff"
+    },
+    "co_mai": {
+      "char_id": "co_mai",
+      "voice": "Ngọc Linh",
+      "fx": "none",
+      "rate": 1.0,
+      "delivery": "urban_natural",
+      "pan": 0.0,
+      "subtitle_color": "#ffffff"
+    },
+    "nv_tu_van": {
+      "char_id": "nv_tu_van",
+      "voice": "Phạm Tuyên",
+      "fx": "none",
+      "rate": 1.0,
+      "delivery": "urban_natural",
+      "pan": 0.0,
+      "subtitle_color": "#ffffff"
+    }
+  },
+  "characters": {
+    "ca_map": {
+      "name": "Cá Mập Hệ Sinh Thái",
+      "outfit_style": "shark_suit",
+      "hair_style": "slick_boss",
+      "hair_color": "#1e222b",
+      "outfit_color": "#222733",
+      "inner_color": "#ffffff",
+      "accent_color": "#1d63dc",
+      "pants_color": "#1b1f29",
+      "shoe_color": "#14161c",
+      "skin": "#ffd4b2",
+      "face_features": ["thin_glasses"],
+      "prop": "pointer_stick",
+      "scale": 1.02
+    },
+    "hung": {
+      "name": "Hùng (27t, xe xanh lá)",
+      "outfit_style": "grab_driver",
+      "hair_style": "helmet_green",
+      "hair_color": "#221d1a",
+      "outfit_color": "#00b14f",
+      "inner_color": "#ffffff",
+      "accent_color": "#ffffff",
+      "pants_color": "#2b3340",
+      "shoe_color": "#008c3e",
+      "skin": "#ffd2ae",
+      "face_features": [],
+      "prop": "phone",
+      "scale": 1.0
+    },
+    "tuan": {
+      "name": "Tuấn (29t, xe xanh ngọc)",
+      "outfit_style": "xanh_sm_driver",
+      "hair_style": "helmet_cyan",
+      "hair_color": "#221d1a",
+      "outfit_color": "#00c4b4",
+      "inner_color": "#e8fffd",
+      "accent_color": "#173447",
+      "pants_color": "#24303c",
+      "shoe_color": "#1d2630",
+      "skin": "#f8c7a0",
+      "face_features": [],
+      "prop": "tra_da",
+      "scale": 1.0
+    },
+    "co_mai": {
+      "name": "Cô Mai (chủ quán trà đá)",
+      "outfit_style": "co_mai",
+      "hair_style": "auntie_bun",
+      "hair_color": "#433d3c",
+      "outfit_color": "#d97757",
+      "inner_color": "#f4ede1",
+      "accent_color": "#ffd166",
+      "pants_color": "#2b282b",
+      "shoe_color": "#5c4033",
+      "skin": "#f4c39c",
+      "face_features": [],
+      "prop": null,
+      "scale": 1.0
+    },
+    "nv_tu_van": {
+      "name": "Nhân viên Tái Cấu Trúc",
+      "outfit_style": "pr_staff",
+      "hair_style": "vn_short_messy",
+      "hair_color": "#231e1c",
+      "outfit_color": "#223354",
+      "inner_color": "#d8f3ff",
+      "accent_color": "#9b2226",
+      "pants_color": "#1c2434",
+      "shoe_color": "#15171e",
+      "skin": "#ffd3b2",
+      "face_features": ["thin_glasses"],
+      "prop": "appliance_box",
+      "scale": 0.98
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "vn_shark_hq_lobby",
+      "stage_slide": "restructure_appliances",
+      "hide_tea_table": false,
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "normal",
+      "title_sub": "BÀN TÁI CẤU TRÚC • TRỤ SỞ CÁ MẬP",
+      "sfx": "cash_ting",
+      "lead_pause": 0.26,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "nv_tu_van",
+          "action": "idle",
+          "expression": "smug",
+          "facing": 1,
+          "depth_layer": "back",
+          "x_pct": 0.50,
+          "foot_y_pct": 0.795,
+          "scale": 0.88
+        },
+        {
+          "char_id": "co_mai",
+          "action": "hand_over",
+          "prop": "debt_paper",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.33,
+          "foot_y_pct": 0.855,
+          "scale": 0.95
+        },
+        {
+          "char_id": "tuan",
+          "action": "idle",
+          "prop": null,
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.67,
+          "foot_y_pct": 0.855,
+          "scale": 0.96
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "nv_tu_van",
+          "text": "Chúc mừng cô Mai! Một trăm năm mươi triệu tiền mặt của cô được ưu tiên đổi sang combo bếp từ VIP, máy lọc nước và nồi chiên AI xịn nhất năm nay!",
+          "pause_after": 0.24,
+          "sfx": "cash_ting",
+          "sfx_at": "mid",
+          "emphasis_pop": {
+            "text": "150 TRIỆU ➔ BẾP TỪ?!",
+            "sub": "GÓI TÁI CẤU TRÚC ĐẶC BIỆT",
+            "color": "yellow",
+            "delay_sec": 0.2
+          }
+        },
+        {
+          "speaker": "tuan",
+          "text": "Ê ông anh ơi! Cái bếp từ ngoài chợ đầu mối có hai triệu... mà ông hét bốn mươi lăm triệu trừ nợ cho cô tôi hả?",
+          "pause_after": 0.24,
+          "sfx": "record_scratch",
+          "sfx_at": "before",
+          "actor_overrides": {
+            "tuan": {
+              "action": "point_argue",
+              "expression": "angry"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "vn_title_card_urban",
+      "transition": "wipe_left",
+      "camera_shot": "wide_establishing",
+      "title_eyebrow": "TỔ DÂN PHỐ SỐ 9 • MÙA 1 – TẬP 2",
+      "title_main": "BÁNH VẼ TÁI CẤU TRÚC",
+      "title_sub": "◀ 30 PHÚT TRƯỚC...",
+      "bgm_mood": "normal",
+      "sfx": "comic_pop",
+      "lead_pause": 0.22,
+      "tail_pause": 0.30,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Từ từ đã! Quay lại ba mươi phút trước, lúc ba cô cháu vừa đặt chân tới cổng tập đoàn cá mập!",
+          "pause_after": 0.18,
+          "sfx": "comic_pop",
+          "sfx_at": "before"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "vn_shark_hq_exterior",
+      "transition": "wipe_left",
+      "camera_shot": "wide_establishing",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "tense",
+      "title_sub": "CỔNG TRỤ SỞ CÁ MẬP • 08:30 SÁNG",
+      "sfx": "none",
+      "lead_pause": 0.26,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "idle",
+          "prop": null,
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.325,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        },
+        {
+          "char_id": "co_mai",
+          "action": "hand_over",
+          "prop": "debt_paper",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.50,
+          "foot_y_pct": 0.855,
+          "scale": 0.93
+        },
+        {
+          "char_id": "tuan",
+          "action": "idle",
+          "prop": null,
+          "expression": "angry",
+          "facing": -1,
+          "x_pct": 0.675,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Chà... mới sáng sớm mà cổng đông nghẹt phụ huynh giơ bảng đòi tiền! Hóa ra không chỉ mình cô Mai dính gói đầu tư này đâu!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "co_mai",
+          "text": "Mấy bác đứng đây ai cũng khóc hết nước mắt... cô cầm chắc tờ hợp đồng chín nghìn không trăm linh chín đây rồi, hôm nay phải hỏi cho ra lẽ!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "tuan",
+          "text": "Tốt! Hùng đi trước giữ cô Mai, anh em mình vào thẳng đại sảnh xem mấy ông ấy bày ra trò tái cấu trúc gì mới!",
+          "pause_after": 0.20,
+          "actor_overrides": {
+            "tuan": {
+              "action": "point_argue",
+              "expression": "skeptical"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "vn_shark_hq_lobby",
+      "stage_slide": "restructure_appliances",
+      "hide_tea_table": false,
+      "transition": "wipe_left",
+      "camera_shot": "medium_left",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "normal",
+      "title_sub": "QUẦY ĐỔI NỢ ĐỒ GIA DỤNG",
+      "sfx": "slide_click",
+      "lead_pause": 0.24,
+      "tail_pause": 0.30,
+      "actors": [
+        {
+          "char_id": "nv_tu_van",
+          "action": "idle",
+          "expression": "smug",
+          "facing": 1,
+          "depth_layer": "back",
+          "x_pct": 0.50,
+          "foot_y_pct": 0.795,
+          "scale": 0.88
+        },
+        {
+          "char_id": "co_mai",
+          "action": "idle",
+          "prop": "debt_paper",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.33,
+          "foot_y_pct": 0.855,
+          "scale": 0.95
+        },
+        {
+          "char_id": "tuan",
+          "action": "idle",
+          "prop": null,
+          "expression": "angry",
+          "facing": -1,
+          "x_pct": 0.67,
+          "foot_y_pct": 0.855,
+          "scale": 0.96
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "nv_tu_van",
+          "text": "Hiện tập đoàn đang khó khăn dòng tiền, cô ký giấy nhận gói đồ gia dụng cao cấp bảo hành tận ba tháng này là coi như tất toán êm đẹp!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "co_mai",
+          "text": "Cái gì? Cô bán trà đá đầu ngõ cần gì bếp từ bốn mươi lăm triệu? Cô gửi tiền mặt mồ hôi nước mắt thì trả tiền mặt cho cô chứ!",
+          "pause_after": 0.26,
+          "actor_overrides": {
+            "co_mai": {
+              "action": "hand_over",
+              "expression": "panicked"
+            }
+          }
+        },
+        {
+          "speaker": "tuan",
+          "text": "Khôn hết phần thiên hạ! Bếp từ, máy lọc nước, nồi chiên... ngoài chợ cả ba món cộng lại chưa tới bảy triệu, về đây dán tem VIP gán ngang một trăm năm mươi triệu!",
+          "pause_after": 0.24,
+          "sfx": "vine_boom",
+          "sfx_at": "mid",
+          "actor_overrides": {
+            "tuan": {
+              "action": "point_argue",
+              "expression": "angry"
+            },
+            "nv_tu_van": {
+              "expression": "worried"
+            }
+          },
+          "emphasis_pop": {
+            "text": "GIÁ CHỢ 7TR ➔ HÉT 150TR!",
+            "sub": "GẤP HƠN 20 LẦN GIÁ THẬT",
+            "color": "red",
+            "delay_sec": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "vn_shark_hq_lobby",
+      "stage_slide": "ponzi_loop",
+      "hide_tea_table": true,
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "tense",
+      "title_sub": "BÓC TRẦN VÒNG LẶP",
+      "sfx": "slide_click",
+      "lead_pause": 0.24,
+      "tail_pause": 0.30,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "idle",
+          "prop": null,
+          "expression": "skeptical",
+          "facing": 1,
+          "x_pct": 0.325,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        },
+        {
+          "char_id": "nv_tu_van",
+          "action": "idle",
+          "prop": null,
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.50,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        },
+        {
+          "char_id": "tuan",
+          "action": "point_argue",
+          "prop": null,
+          "expression": "angry",
+          "facing": -1,
+          "x_pct": 0.675,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Ơ thế hơn tám nghìn bốn trăm năm mươi chín tỷ của hơn mười nghìn người... chẳng lẽ bay biến hết thành nồi chiên với bếp từ à?",
+          "pause_after": 0.24,
+          "sfx": "record_scratch",
+          "sfx_at": "before"
+        },
+        {
+          "speaker": "tuan",
+          "text": "Nói thẳng cho cả sảnh nghe đi! Lấy tiền người mới đóng vào để trả lãi cho người cũ, đến lúc hết khách mới nạp thì hệ sinh thái tắt đèn ngay!",
+          "pause_after": 0.26,
+          "sfx": "vine_boom",
+          "sfx_at": "mid",
+          "actor_overrides": {
+            "nv_tu_van": {
+              "expression": "panicked",
+              "action": "shock_recoil"
+            }
+          },
+          "emphasis_pop": {
+            "text": "HẾT KHÁCH = TẮT ĐÈN!",
+            "sub": "LẤY TIỀN SAU ĐẮP LÃI TRƯỚC",
+            "color": "red",
+            "delay_sec": 0.15
+          }
+        },
+        {
+          "speaker": "nv_tu_van",
+          "text": "Ấy ấy... hai anh nói bé thôi, em chỉ đọc theo kịch bản phát trên sảnh chứ lương tháng có mấy triệu, em đâu có giữ két tiền!",
+          "pause_after": 0.22
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "vn_shark_hq_lobby",
+      "stage_slide": "shark_livestream",
+      "hide_tea_table": true,
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "tense",
+      "title_sub": "CÁ MẬP LÊN SÓNG TRỰC TIẾP",
+      "sfx": "app_ting",
+      "lead_pause": 0.24,
+      "tail_pause": 0.30,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "idle",
+          "prop": null,
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.325,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        },
+        {
+          "char_id": "co_mai",
+          "action": "hand_over",
+          "prop": "debt_paper",
+          "expression": "angry",
+          "facing": 1,
+          "x_pct": 0.50,
+          "foot_y_pct": 0.855,
+          "scale": 0.93
+        },
+        {
+          "char_id": "tuan",
+          "action": "idle",
+          "prop": null,
+          "expression": "skeptical",
+          "facing": -1,
+          "x_pct": 0.675,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ca_map",
+          "text": "Xin chào các nhà đầu tư thân yêu! Hãy thật bình tĩnh và đồng hành cùng tôi... tiền của các bạn không hề mất, nó chỉ đang chuyển hóa thành tài sản tương lai!",
+          "pause_after": 0.26,
+          "sfx": "cash_ting",
+          "sfx_at": "mid"
+        },
+        {
+          "speaker": "co_mai",
+          "text": "Tương lai cái nỗi gì chứ! Cháu tôi phải nghỉ học tiếng Anh, sổ tiết kiệm cả đời tôi nằm trong tờ hợp đồng này... bao giờ ông mới trả tiền thật cho tôi?",
+          "pause_after": 0.24,
+          "actor_overrides": {
+            "co_mai": {
+              "expression": "panicked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "vn_shark_stage",
+      "stage_slide": "intro",
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "normal",
+      "title_sub": "PHÒNG LIVESTREAM CÁ MẬP",
+      "sfx": "slide_click",
+      "lead_pause": 0.24,
+      "tail_pause": 0.30,
+      "actors": [
+        {
+          "char_id": "ca_map",
+          "action": "mic_preach",
+          "expression": "smug",
+          "facing": 1,
+          "x_pct": 0.50,
+          "foot_y_pct": 0.875,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ca_map",
+          "text": "Đúng chín giờ sáng tuần sau, tôi xin hứa sẽ công bố bảng cân đối kế toán minh bạch nhất trong lịch sử doanh nghiệp!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "ca_map",
+          "text": "Ủa khoan! Ai lại bấm nhầm nút hiện lỗi bốn không bốn nữa rồi... mau tắt cầu dao livestream ngay cho tôi, nhanh lên!",
+          "pause_after": 0.22,
+          "stage_slide": "balance_404",
+          "sfx": "record_scratch",
+          "sfx_at": "before",
+          "actor_overrides": {
+            "ca_map": {
+              "action": "shock_recoil",
+              "expression": "shocked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "vn_shark_hq_lobby",
+      "stage_slide": "signal_lost",
+      "hide_tea_table": true,
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "climax",
+      "title_sub": "ĐẠI SẢNH • MẤT KẾT NỐI",
+      "sfx": "comic_crash",
+      "lead_pause": 0.26,
+      "tail_pause": 0.34,
+      "actors": [
+        {
+          "char_id": "hung",
+          "action": "idle",
+          "prop": null,
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.325,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        },
+        {
+          "char_id": "co_mai",
+          "action": "hand_over",
+          "prop": "debt_paper",
+          "expression": "panicked",
+          "facing": 1,
+          "x_pct": 0.50,
+          "foot_y_pct": 0.855,
+          "scale": 0.93
+        },
+        {
+          "char_id": "tuan",
+          "action": "idle",
+          "prop": null,
+          "expression": "smug",
+          "facing": -1,
+          "x_pct": 0.675,
+          "foot_y_pct": 0.855,
+          "scale": 0.94
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Kìa anh Tuấn! Ông ấy rút phích cắm màn hình chạy mất rồi! Mà anh nghe thấy tiếng còi hú vang ngoài cổng trụ sở không?",
+          "pause_after": 0.26,
+          "sfx": "siren_far",
+          "sfx_at": "mid"
+        },
+        {
+          "speaker": "tuan",
+          "text": "Lần này hết đường gán bếp từ với nồi chiên rồi... vì người gõ cửa trụ sở lần này không phải khách đòi tiền đâu em!",
+          "pause_after": 0.24,
+          "actor_overrides": {
+            "tuan": {
+              "action": "point_argue",
+              "expression": "angry"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "vn_sidewalk_trada",
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "tense",
+      "title_sub": "QUÁN TRÀ ĐÁ CÔ MAI • 17:30",
+      "sfx": "phone_buzz",
+      "lead_pause": 0.26,
+      "tail_pause": 0.58,
+      "actors": [
+        {
+          "char_id": "co_mai",
+          "action": "idle",
+          "prop": "debt_paper",
+          "expression": "worried",
+          "facing": 1,
+          "depth_layer": "back",
+          "x_pct": 0.50,
+          "foot_y_pct": 0.795,
+          "scale": 0.88
+        },
+        {
+          "char_id": "hung",
+          "action": "sit_stool",
+          "prop": "phone",
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.362,
+          "foot_y_pct": 0.855,
+          "chair_color": "#e63946",
+          "scale": 0.96
+        },
+        {
+          "char_id": "tuan",
+          "action": "sit_stool",
+          "prop": "tra_da",
+          "expression": "skeptical",
+          "facing": -1,
+          "x_pct": 0.638,
+          "foot_y_pct": 0.855,
+          "chair_color": "#e63946",
+          "scale": 0.96
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Cô Mai ơi! Vừa có tin nóng nhảy thẳng lên điện thoại cháu... vụ hơn tám nghìn bốn trăm năm mươi chín tỷ chính thức đưa ra tòa rồi cô ơi!",
+          "pause_after": 0.28,
+          "sfx": "phone_buzz",
+          "sfx_at": "before"
+        },
+        {
+          "speaker": "tuan",
+          "text": "Bánh vẽ thì đẹp, slide thì sang, nhưng đứng trước tòa vẫn phải nói bằng con số thật! Hẹn cả xóm tập cuối xem bảng cân đối bốn không bốn lộ mặt!",
+          "pause_after": 0.38,
+          "sfx": "impact_twist",
+          "sfx_at": "after",
+          "actor_overrides": {
+            "tuan": {
+              "action": "sit_talk",
+              "expression": "angry"
+            }
+          },
+          "phone_alert": {
+            "badge": "HẸN GẶP TẬP 3 (CUỐI)",
+            "title": "BẢNG CÂN ĐỐI 404 & NGÀY RA TÒA",
+            "subtitle": "Mùa 1: Đế Chế Cá Mập • Tổ Dân Phố Số 9",
+            "note": "Theo dõi để xem cái kết của 10.123 bị hại & hợp đồng #9.009!",
+            "theme": "vip_k"
+          }
+        }
+      ]
+    }
+  ]
+}
