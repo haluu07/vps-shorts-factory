@@ -45,6 +45,104 @@ export function getUrbanLayout(scene: SceneSpec, W: number, H: number): UrbanLay
   return { env, footY: H * 0.83, bgColor: "#fce7b2", topBg: "#6ec6ff", botBg: "#e7d6b8" };
 }
 
+/**
+ * Two-layer Hero Vietnamese Motorbike (Wave/Vision style) so riders sit PHYSICALLY INSIDE the scooter!
+ * Back layer: shadow, wheels, rear rack, long 2-person saddle, chassis spine, far handlebar.
+ * Front layer (rendered in UrbanForegroundLayer IN FRONT of riders' legs!): green front leg-shield (yếm xe),
+ * footboard floor, front fender, headlight cowl, near handlebar grip & mirror.
+ */
+const HeroMotorbikeBack: React.FC<{ x: number; y: number; color: string; wheelSpin?: number }> = ({
+  x,
+  y,
+  color,
+  wheelSpin = 0,
+}) => (
+  <g transform={`translate(${x}, ${y})`}>
+    {/* Ground shadow */}
+    <ellipse cx={10} cy={136} rx={245} ry={24} fill="rgba(26, 20, 16, 0.3)" />
+    {/* Exhaust muffler pipe */}
+    <path d="M -215 88 L -75 74 L -70 94 L -210 110 Z" fill="#495057" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <ellipse cx={-214} cy={99} rx={8} ry={11} fill="#212529" stroke={INK} strokeWidth={4} />
+    {/* Rear Wheel (x = -168, y = 78) */}
+    <g transform={`translate(-168, 78) rotate(${wheelSpin})`}>
+      <circle cx={0} cy={0} r={58} fill="#252930" stroke={INK} strokeWidth={6} />
+      <circle cx={0} cy={0} r={34} fill="#ced4da" stroke={INK} strokeWidth={4.5} />
+      {[0, 60, 120].map((a) => (
+        <line key={a} x1={-32} y1={0} x2={32} y2={0} stroke="#6c757d" strokeWidth={4} transform={`rotate(${a})`} />
+      ))}
+      <circle cx={0} cy={0} r={11} fill="#252930" />
+    </g>
+    {/* Front Wheel (x = 186, y = 78) */}
+    <g transform={`translate(186, 78) rotate(${wheelSpin})`}>
+      <circle cx={0} cy={0} r={58} fill="#252930" stroke={INK} strokeWidth={6} />
+      <circle cx={0} cy={0} r={34} fill="#ced4da" stroke={INK} strokeWidth={4.5} />
+      {[0, 60, 120].map((a) => (
+        <line key={a} x1={-32} y1={0} x2={32} y2={0} stroke="#6c757d" strokeWidth={4} transform={`rotate(${a})`} />
+      ))}
+      <circle cx={0} cy={0} r={11} fill="#252930" />
+    </g>
+    {/* Rear Metal Grab Rail & Tail Light */}
+    <path d="M -236 -18 L -184 -24 L -176 -6 L -226 4 Z" fill="#adb5bd" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-230} y={-2} width={22} height={24} rx={5} fill="#e63946" stroke={INK} strokeWidth={4} />
+    {/* Main Rear Body & Long 2-Seater Saddle (covers x = -215 to +45!) */}
+    <path
+      d="M -218 4 C -210 -22 -120 -26 48 -18 L 116 -12 L 106 78 L -186 78 Z"
+      fill={color}
+      stroke={INK}
+      strokeWidth={6}
+      strokeLinejoin="round"
+    />
+    {/* Long Black Leather 2-Person Seat Cushion (Nam sits around x = -115, Hùng sits around x = +15) */}
+    <path
+      d="M -212 -14 C -165 -38 -65 -36 52 -16 C 58 -4 50 12 36 14 L -196 14 C -212 12 -218 -2 -212 -14 Z"
+      fill="#2b2e38"
+      stroke={INK}
+      strokeWidth={5.5}
+    />
+    {/* Rear Footpeg for passenger */}
+    <rect x={-105} y={76} width={38} height={14} rx={6} fill="#343a40" stroke={INK} strokeWidth={4} />
+    {/* Far Handlebar Stem */}
+    <line x1={142} y1={-95} x2={122} y2={-152} stroke={INK} strokeWidth={7} strokeLinecap="round" />
+    <ellipse cx={116} cy={-158} rx={22} ry={14} fill="#adb5bd" stroke={INK} strokeWidth={4.5} />
+  </g>
+);
+
+const HeroMotorbikeFront: React.FC<{ x: number; y: number; color: string }> = ({ x, y, color }) => (
+  <g transform={`translate(${x}, ${y})`}>
+    {/* Footboard Side Lip (wraps in front of Hùng's shoes!) */}
+    <path
+      d="M 12 72 L 136 68 L 146 92 L 6 96 Z"
+      fill="#2b2e38"
+      stroke={INK}
+      strokeWidth={5}
+      strokeLinejoin="round"
+    />
+    {/* Iconic Curved Front Leg-Shield (Yếm Xe — wraps cleanly IN FRONT of Hùng's shins & knees!) */}
+    <path
+      d="M 108 82 C 122 18 134 -42 152 -104 L 194 -96 C 212 -32 214 30 194 74 L 144 82 Z"
+      fill={color}
+      stroke={INK}
+      strokeWidth={6}
+      strokeLinejoin="round"
+    />
+    {/* Crisp White Sport Stripe on Leg-Shield */}
+    <path d="M 148 -74 L 174 -68 L 166 56 L 138 56 Z" fill="#ffffff" opacity={0.9} />
+    {/* Front Fender over Front Wheel */}
+    <path d="M 134 46 C 156 12 222 12 246 50 L 228 60 C 208 32 164 32 146 58 Z" fill={color} stroke={INK} strokeWidth={5} />
+    {/* Headlight Cowl + Glowing Yellow Headlight */}
+    <path
+      d="M 122 -128 C 140 -144 196 -140 212 -112 C 216 -92 198 -80 150 -86 L 122 -96 Z"
+      fill={color}
+      stroke={INK}
+      strokeWidth={5.5}
+      strokeLinejoin="round"
+    />
+    <ellipse cx={202} cy={-110} rx={16} ry={20} fill="#fff7cc" stroke={INK} strokeWidth={4.5} />
+    {/* Near Handlebar Grip (right where Hùng's hands reach!) */}
+    <rect x={100} y={-116} width={38} height={18} rx={8} fill="#232730" stroke={INK} strokeWidth={4.5} />
+  </g>
+);
+
 const ChibiScooter: React.FC<{ x: number; y: number; color: string; flip?: boolean }> = ({ x, y, color, flip }) => (
   <g transform={`translate(${x}, ${y}) scale(${flip ? -1 : 1}, 1)`}>
     {/* Ground shadow */}
@@ -162,10 +260,8 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
             NGÃ TƯ SỐ 9
           </text>
         </g>
-        {/* Parked Green Scooter right behind Hùng while waiting at red light */}
-        <g transform="translate(960, 815) scale(1.9)">
-          <ChibiScooter x={0} y={0} color="#00b14f" />
-        </g>
+        {/* Hero 2-Seater Motorbike BACK Layer (front leg-shield renders in UrbanForegroundLayer!) */}
+        <HeroMotorbikeBack x={945} y={815} color="#00b14f" />
       </g>
     );
   }
@@ -361,10 +457,8 @@ export const UrbanBackdropLayer: React.FC<{ scene: SceneSpec; W: number; H: numb
             opacity={0.42}
           />
         ))}
-        {/* Hero Emerald-Green Scooter scaled cleanly under ride_driver & ride_passenger */}
-        <g transform={`translate(${W * 0.51}, ${805 + bounce}) scale(2.15)`}>
-          <ChibiScooter x={0} y={0} color="#00b14f" />
-        </g>
+        {/* Hero 2-Seater Motorbike BACK Layer with spinning wheels (front yếm xe renders in UrbanForegroundLayer!) */}
+        <HeroMotorbikeBack x={965} y={815 + bounce} color="#00b14f" wheelSpin={(frame * 32) % 360} />
       </g>
     );
   }
@@ -945,6 +1039,15 @@ export const UrbanForegroundLayer: React.FC<{ scene: SceneSpec; W: number; H: nu
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const env = scene.environment || "vn_sidewalk_trada";
+
+  if (env === "vn_ngatu_chieu") {
+    return <HeroMotorbikeFront x={945} y={815} color="#00b14f" />;
+  }
+
+  if (env === "vn_street_ride") {
+    const bounce = Math.sin(t * 22) * 3.5;
+    return <HeroMotorbikeFront x={965} y={815 + bounce} color="#00b14f" />;
+  }
 
   if (env === "vn_sidewalk_trada" && !scene.hide_tea_table) {
     // Low Blue Sidewalk Plastic Table + Iced Tea + Sunflower Seeds + Bamboo Điếu Cày placed cleanly at center x=960

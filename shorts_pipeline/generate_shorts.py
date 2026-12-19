@@ -433,6 +433,8 @@ def _normalize_scene_lines(sc: dict[str, Any], cast: dict[str, Any], default_voi
                 "rate": float(ln.get("rate", 1.0)),
                 "pan": pan,
                 "pause_after": float(ln.get("pause_after", 0.22)),
+                "sfx": ln.get("sfx", ""),
+                "sfx_at": ln.get("sfx_at", "before"),
                 "label": ln.get("label") if "label" in ln else spk_cfg.get("label", ""),
                 "subtitle_color": ln.get("subtitle_color") or spk_cfg.get("subtitle_color") or "&H00FFFFFF&",
             }

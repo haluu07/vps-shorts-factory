@@ -34,6 +34,67 @@ function buildLipsyncLookup(timeline: MovieTimeline): Map<number, Record<string,
   return map;
 }
 
+const EmphasisPopOverlay: React.FC<{
+  popSpec: NonNullable<SceneSpec["emphasis_pop"]>;
+  W: number;
+  H: number;
+  localFrame: number;
+  fps: number;
+}> = ({ popSpec, W, H, localFrame, fps }) => {
+  const delayFrames = Math.round((popSpec.delay_sec ?? 0.6) * fps);
+  if (localFrame < delayFrames) return null;
+  const sp = spring({
+    frame: localFrame - delayFrames,
+    fps,
+    config: { damping: 10, stiffness: 220, mass: 0.65 },
+  });
+  const isVertical = H > W;
+  const col = popSpec.color || "red";
+  const bg = col === "yellow" ? "#ffd166" : col === "green" ? "#00b14f" : "#e63946";
+  const fg = col === "yellow" ? "#1e1613" : "#fffdf5";
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: isVertical ? Math.round(W * 0.08) : Math.round(W * 0.25),
+        right: isVertical ? Math.round(W * 0.08) : Math.round(W * 0.25),
+        top: isVertical ? Math.round(H * 0.22) : Math.round(H * 0.15),
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        transform: `scale(${(0.45 + 0.55 * sp).toFixed(3)}) rotate(${((-3 + sp * 1.5)).toFixed(1)}deg)`,
+        opacity: Math.min(1, sp * 1.5),
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          padding: isVertical ? "14px 26px" : "14px 32px",
+          borderRadius: 18,
+          border: "5px solid #1e1613",
+          background: bg,
+          color: fg,
+          fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
+          fontWeight: 900,
+          fontSize: isVertical ? 40 : 38,
+          textAlign: "center",
+          letterSpacing: 1,
+          boxShadow: "8px 8px 0px #1e1613",
+          lineHeight: 1.15,
+        }}
+      >
+        {popSpec.text}
+        {popSpec.sub && (
+          <div style={{ fontSize: isVertical ? 24 : 22, marginTop: 6, opacity: 0.95 }}>
+            {popSpec.sub}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 const PhoneAlertOverlay: React.FC<{
   alert: NonNullable<SceneSpec["phone_alert"]>;
   W: number;
@@ -402,6 +463,11 @@ const UrbanSceneFrameView: React.FC<{
       {/* Phone Alert / Open Ending Ride Booking Card */}
       {scene.phone_alert && (
         <PhoneAlertOverlay alert={scene.phone_alert} W={W} H={H} localFrame={localFrame} fps={fps} />
+      )}
+
+      {/* Punchy Comic Emphasis Stamp on Key Twists / Numbers */}
+      {scene.emphasis_pop && (
+        <EmphasisPopOverlay popSpec={scene.emphasis_pop} W={W} H={H} localFrame={localFrame} fps={fps} />
       )}
 
       {/* Subtitles Overlay */}

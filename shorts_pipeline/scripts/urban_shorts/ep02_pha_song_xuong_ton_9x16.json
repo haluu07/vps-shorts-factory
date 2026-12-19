@@ -180,17 +180,19 @@
       "lines": [
         {
           "speaker": "hung",
-          "text": "Tiếp nối Tập 1... tôi với thằng Tuấn chia hai mũi. Tôi phục ở tiệm cầm đồ với Nam, còn Tuấn giả shipper trà đá gõ cửa xưởng tôn của Chủ tịch Long.",
+          "text": "Tiếp nối Tập 1... tôi với thằng Tuấn chia hai mũi. Tôi quay lại hẻm cầm đồ giữ xe cho Nam, còn Tuấn xách hai cốc trà đá giả làm shipper đẩy cửa xưởng tôn của Chủ tịch Long.",
           "pause_after": 0.24
         },
         {
           "speaker": "tuan",
-          "text": "Alo! Giao hai cốc trà đá anh Long đặt chịu hôm qua ở xưởng tôn hẻm mười hai đây ạ!",
+          "text": "Alo! Giao thêm hai cốc trà đá cho anh Long ở xưởng tôn hẻm mười hai nè, tiền mì tôm hồi chiều anh chưa trả đâu nha!",
+          "sfx": "comic_pop",
+          "sfx_at": "before",
           "pause_after": 0.2
         },
         {
           "speaker": "chu_tich",
-          "text": "Ê thằng điên nào mở cửa thế?! Ra ngoài ngay, tao đang quay livestream trong biệt thự mà!",
+          "text": "Ê thằng điên nào vào đây thế?! Ra ngoài ngay, tao đang livestream trong biệt thự mà!",
           "pause_after": 0.14
         }
       ]
@@ -202,9 +204,15 @@
       "camera_x_pct": 0.5,
       "transition": "cut",
       "backdrop_fallen": true,
+      "emphasis_pop": {
+        "text": "SẬP PHÔNG SIÊU XE!",
+        "sub": "3.000 NGƯỜI XEM LIVE THẤY HẾT DÉP TỔ ONG!",
+        "color": "yellow",
+        "delay_sec": 0.5
+      },
       "bgm_mood": "climax",
       "sfx": "comic_crash",
-      "title_sub": "SẬP PHÔNG BẠT TRƯỚC 3.000 NGƯỜI XEM!",
+      "title_sub": "BÓC PHỐT TRỰC TIẾP TRÊN SÓNG LIVE!",
       "lead_pause": 0.18,
       "tail_pause": 0.25,
       "actors": [
@@ -226,7 +234,9 @@
       "lines": [
         {
           "speaker": "tuan",
-          "text": "Ôi em lỡ vấp dây... Cả nhà đang xem live nhìn kìa! Phông siêu xe dán băng dính rơi rồi! Ông Chủ tịch mặc quần đùi hoa đi dép tổ ong ngồi xưởng tôn nè!",
+          "text": "Ôi em lỡ vấp dây... Cả nhà đang xem live nhìn kìa! Siêu xe giấy rơi rồi! Chủ tịch mặc quần đùi hoa đi dép tổ ong ngồi xưởng tôn nè!",
+          "sfx": "record_scratch",
+          "sfx_at": "mid",
           "pause_after": 0.24
         },
         {
@@ -274,11 +284,13 @@
         {
           "speaker": "hung",
           "text": "Đừng ép Nam ký nữa Anh Ba! Xưởng thằng Long vừa sập sóng trực tiếp rồi, còn đoạn ghi âm anh đòi lãi ba mươi phần trăm một tuần tôi cũng gửi công an phường luôn rồi!",
+          "sfx": "vine_boom",
+          "sfx_at": "after",
           "pause_after": 0.22
         },
         {
           "speaker": "anh_ba",
-          "text": "Mày... hai thằng chạy xe ôm tụi mày dám gài bẫy tao à?!",
+          "text": "Mày... hai thằng chạy xe công nghệ tụi mày dám gài bẫy tao à?!",
           "pause_after": 0.15
         }
       ]
@@ -379,7 +391,7 @@
       "camera_x_pct": 0.5,
       "transition": "wipe_left",
       "bgm_mood": "tense",
-      "sfx": "impact_twist",
+      "sfx": "none",
       "title_sub": "QUÁN TRÀ ĐÁ • PHONG BÌ MỘC ĐỎ",
       "phone_alert": {
         "badge": "MẬT • DẤU MỘC ĐỎ",
@@ -401,7 +413,7 @@
         },
         {
           "char_id": "tuan",
-          "action": "sit_stool",
+          "action": "smoke_dieu_cay",
           "chair_color": "#e63946",
           "expression": "shocked",
           "facing": -1,
@@ -411,12 +423,16 @@
       "lines": [
         {
           "speaker": "hung",
-          "text": "Xong chuyện thằng Nam, tôi mở phong bì Anh Ba đánh rơi đêm qua... hóa ra là danh sách gom sinh viên vỡ nợ đưa qua cửa khẩu làm việc nhẹ lương ba mươi triệu.",
+          "text": "Xong chuyện thằng Nam, tôi ngồi quán trà đá mở phong bì Anh Ba đánh rơi đêm qua... hóa ra là danh sách gom sinh viên vỡ nợ đưa qua cửa khẩu làm việc nhẹ lương ba mươi triệu.",
+          "sfx": "dieu_cay_rit",
+          "sfx_at": "before",
           "pause_after": 0.24
         },
         {
           "speaker": "tuan",
           "text": "Khoan đã Hùng! Dòng số chín... Nguyễn Minh Khoa, sinh năm hai nghìn linh ba?! Đó là thằng em họ tao! Nó khoe đi làm nhập liệu lương cao rồi mất tích ba hôm nay!!",
+          "sfx": "vine_boom",
+          "sfx_at": "before",
           "pause_after": 0.15
         }
       ]
@@ -458,6 +474,8 @@
         {
           "speaker": "sep_k",
           "text": "Đã thích chạy xe giúp người... thì đặt cho tụi nó một cuốc xe đặc biệt đi.",
+          "sfx": "impact_twist",
+          "sfx_at": "after",
           "pause_after": 0.16
         }
       ]
@@ -506,6 +524,8 @@
         {
           "speaker": "hung",
           "text": "Đi chứ! Nhưng tối nay... không phải tụi mình chạy theo luật của nó đâu! Hẹn anh em ở Tập 3!",
+          "sfx": "vine_boom",
+          "sfx_at": "after",
           "pause_after": 0.16
         }
       ]

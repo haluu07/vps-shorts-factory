@@ -268,36 +268,37 @@ function solvePose(action: string, t: number, phase: number, enterSpring: number
     pose.fShoulder = -72 - groove * 12;
     pose.fElbow = -44 + groove * 10;
   } else if (action === "ride_driver") {
-    const roadBump = Math.sin(t * 20) * 2.8;
-    pose.pelvisY = 22 + roadBump;
-    pose.spineRot = 12;
-    pose.headRot = -8 + Math.sin(t * 3.5) * 2;
-    pose.lThigh = -70;
-    pose.lKnee = 74;
-    pose.lAnkle = -4;
-    pose.rThigh = -64;
-    pose.rKnee = 68;
-    pose.rAnkle = -4;
-    // Both arms extended forward gripping scooter handlebars!
-    pose.bShoulder = -72;
-    pose.bElbow = -16;
-    pose.fShoulder = -76;
-    pose.fElbow = -14;
-  } else if (action === "ride_passenger") {
-    const roadBump = Math.sin(t * 20 + 0.5) * 3.0;
-    pose.pelvisY = 20 + roadBump;
+    const roadBump = Math.sin(t * 20) * 2.4;
+    pose.pelvisY = 26 + roadBump;
     pose.spineRot = 10;
-    pose.headRot = -4 + Math.sin(t * 4.5) * 3;
-    pose.lThigh = -74;
-    pose.lKnee = 82;
-    pose.lAnkle = -8;
-    pose.rThigh = -66;
-    pose.rKnee = 74;
-    pose.rAnkle = -8;
-    // Passenger leaning slightly forward clutching bag/driver
-    pose.bShoulder = -42;
+    pose.headRot = -6 + Math.sin(t * 3.5) * 2;
+    // Legs tucked neatly INSIDE the scooter leg-shield floorboard!
+    pose.lThigh = -72;
+    pose.lKnee = 78;
+    pose.lAnkle = -6;
+    pose.rThigh = -64;
+    pose.rKnee = 72;
+    pose.rAnkle = -6;
+    // Arms reaching cleanly onto the scooter handlebar grip (not past the headlight!)
+    pose.bShoulder = -56;
+    pose.bElbow = -22;
+    pose.fShoulder = -60;
+    pose.fElbow = -20;
+  } else if (action === "ride_passenger") {
+    const roadBump = Math.sin(t * 20 + 0.5) * 2.6;
+    pose.pelvisY = 24 + roadBump;
+    pose.spineRot = 9;
+    pose.headRot = -4 + Math.sin(t * 4.5) * 2.5;
+    // Legs tucked comfortably on rear passenger footpeg!
+    pose.lThigh = -62;
+    pose.lKnee = 76;
+    pose.lAnkle = -10;
+    pose.rThigh = -54;
+    pose.rKnee = 68;
+    pose.rAnkle = -10;
+    pose.bShoulder = -36;
     pose.bElbow = -56;
-    pose.fShoulder = -48;
+    pose.fShoulder = -44;
     pose.fElbow = -64;
   } else if (action === "peek_suspicious") {
     const lean = Math.sin(t * 2.2 + phase) * 2;

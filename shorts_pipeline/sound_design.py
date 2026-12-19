@@ -493,24 +493,92 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         stereo = np.stack([mono, np.roll(mono, 24)], axis=1)
         return (stereo * 0.62).astype(np.float32)
 
-    if name == "dieu_cay":
-        # Playful stylized bamboo pipe bubble + soft exhale whoosh
-        n = int(1.05 * sample_rate)
+    if name in ("dieu_cay", "dieu_cay_rit"):
+        # Authentic playful Vietnamese bamboo water pipe ("rọc-rọc-rọc... rít... phù!")
+        n = int(1.35 * sample_rate)
         t = np.arange(n, dtype=np.float32) / float(sample_rate)
         rng = np.random.default_rng(771)
         bub = np.zeros(n, dtype=np.float32)
-        for k in range(7):
-            onset = 0.06 + k * 0.075
+        # Rapid water-bubble glugs inside bamboo tube (0.04s .. 0.72s)
+        for k in range(11):
+            onset = 0.04 + k * 0.058 + (0.012 if k % 2 else 0.0)
             dt = np.maximum(0.0, t - onset)
             gate = (t >= onset).astype(np.float32)
-            f = 340.0 + k * 28.0 + 180.0 * (1.0 - np.exp(-dt * 32.0))
-            bub += 0.35 * np.sin(2.0 * np.pi * f * dt) * np.exp(-dt * 38.0) * gate
-        whoosh_gate = (t >= 0.58).astype(np.float32)
-        dt_w = np.maximum(0.0, t - 0.58)
-        whoosh = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.04) * 2.4 * np.minimum(1.0, dt_w / 0.05) * np.exp(-dt_w * 5.2) * whoosh_gate
-        mono = bub + whoosh
+            f = 280.0 + k * 24.0 + 260.0 * (1.0 - np.exp(-dt * 42.0))
+            bub += 0.36 * np.sin(2.0 * np.pi * f * dt) * np.exp(-dt * 40.0) * gate
+        # Subtle airy inhale resonance through bamboo tube
+        air_gate = ((t >= 0.04) & (t < 0.76)).astype(np.float32)
+        air_draw = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.055) * 1.4 * air_gate
+        # Crisp gentle exhale "phù!" (0.78s .. 1.32s)
+        whoosh_gate = (t >= 0.78).astype(np.float32)
+        dt_w = np.maximum(0.0, t - 0.78)
+        whoosh = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.032) * 2.6 * np.minimum(1.0, dt_w / 0.06) * np.exp(-dt_w * 4.5) * whoosh_gate
+        mono = bub + air_draw * 0.45 + whoosh
+        stereo = np.stack([mono, np.roll(mono, 20)], axis=1)
+        return (stereo * 0.64).astype(np.float32)
+
+    if name == "cash_ting":
+        # Bright metallic cash-register / banking "KENG-TING!" chime
+        n = int(0.95 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        mono = np.zeros(n, dtype=np.float32)
+        for onset, freqs in [(0.02, [1318.5, 2637.0, 3951.0]), (0.16, [1760.0, 3520.0, 5280.0])]:
+            dt = np.maximum(0.0, t - onset)
+            gate = (t >= onset).astype(np.float32)
+            env = np.minimum(1.0, dt / 0.003) * np.exp(-dt * 6.5) * gate
+            for i_f, f0 in enumerate(freqs):
+                mono += (0.55 / (i_f + 1)) * np.sin(2.0 * np.pi * f0 * dt) * env
         stereo = np.stack([mono, np.roll(mono, 18)], axis=1)
+        return (stereo * 0.62).astype(np.float32)
+
+    if name == "record_scratch":
+        # Funny comic vinyl record-scratch halt ("két-xẹt!") for plot twists & jokes
+        n = int(0.52 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(909)
+        freq = 1250.0 * np.exp(-t * 5.5) + 210.0 * np.sin(2.0 * np.pi * 16.0 * t)
+        phase = 2.0 * np.pi * np.cumsum(np.maximum(80.0, freq)) / float(sample_rate)
+        env = np.minimum(1.0, t / 0.012) * np.minimum(1.0, (0.52 - t) / 0.05)
+        grit = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.14) * 1.4
+        mono = (0.62 * np.sin(phase) + 0.28 * np.sin(2.0 * phase) + grit * 0.35) * env
+        stereo = np.stack([mono, np.roll(mono, 14)], axis=1)
+        return (stereo * 0.56).astype(np.float32)
+
+    if name == "vine_boom":
+        # Viral punchy dramatic emphasis bass hit ("BÙM!")
+        n = int(1.15 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        freq = 92.0 * np.exp(-t * 6.5) + 32.0
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+        env = np.minimum(1.0, t / 0.006) * np.exp(-t * 3.1)
+        mono = np.tanh((1.35 * np.sin(phase) + 0.45 * np.sin(2.0 * phase)) * env) * 0.85
+        stereo = np.stack([mono, np.roll(mono, 16)], axis=1)
+        return (stereo * 0.78).astype(np.float32)
+
+    if name == "comic_pop":
+        # Cute snappy bubble "PỐP!" when visual card / realization pops up
+        n = int(0.28 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        f = 340.0 + 780.0 * (1.0 - np.exp(-t * 28.0))
+        phase = 2.0 * np.pi * np.cumsum(f) / float(sample_rate)
+        env = np.minimum(1.0, t / 0.005) * np.exp(-t * 22.0)
+        mono = np.sin(phase) * env
+        stereo = np.stack([mono, mono], axis=1)
         return (stereo * 0.58).astype(np.float32)
+
+    if name == "motorbike_hum":
+        # Gentle Vietnamese scooter engine cruise hum underneath riding dialogue
+        n = int(3.8 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(412)
+        env = np.minimum(1.0, t / 0.35) * np.minimum(1.0, (3.8 - t) / 0.45)
+        f0 = 76.0 + 6.0 * np.sin(2.0 * np.pi * 0.45 * t)
+        phase = 2.0 * np.pi * np.cumsum(f0) / float(sample_rate)
+        eng = 0.45 * np.sin(phase) + 0.25 * np.sin(2.0 * phase) + 0.14 * np.sin(3.0 * phase)
+        road = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.025) * 1.1
+        mono = (eng * 0.55 + road * 0.35) * env
+        stereo = np.stack([mono * 0.92, np.roll(mono, 28)], axis=1)
+        return (stereo * 0.22).astype(np.float32)
 
     if name == "comic_crash":
         # Snappy comic prop crash / backdrop collapse "RẦM!"
@@ -742,7 +810,7 @@ def mix_master_audio(
             if v_end > v_start:
                 voice_bus[v_start:v_end] += clip[: v_end - v_start]
 
-        # Place SFX
+        # Place scene-level SFX
         sfx_name = sc.get("sfx", "none")
         sfx_clip = generate_sfx(sfx_name, sample_rate)
         if sfx_clip is not None:
@@ -756,6 +824,30 @@ def mix_master_audio(
             s_end = min(n, s_start + len(sfx_clip))
             if s_end > s_start:
                 sfx_bus[s_start:s_end] += sfx_clip[: s_end - s_start]
+
+        # Place line-synced expressive SFX (e.g. dieu_cay_rit right before "Khà...", vine_boom on key reveal!)
+        speech_origin = max(0.0, start_sec + lead_pause - j_cut_sec)
+        for lt in sc.get("line_timings") or []:
+            lsfx = str(lt.get("sfx") or "").strip()
+            if not lsfx or lsfx == "none":
+                continue
+            lclip = generate_sfx(lsfx, sample_rate)
+            if lclip is None:
+                continue
+            rel_s = float(lt.get("rel_start", 0.0))
+            dur_s = float(lt.get("dur", 0.5))
+            pos_mode = str(lt.get("sfx_at") or "before").lower()
+            if pos_mode == "after":
+                t_hit = speech_origin + rel_s + max(0.0, dur_s - 0.18)
+            elif pos_mode == "mid":
+                t_hit = speech_origin + rel_s + dur_s * 0.45
+            else:
+                # "before": start right ahead of or on the opening syllable
+                t_hit = max(start_sec, speech_origin + rel_s - 0.22)
+            l_start = max(0, int(round(t_hit * sample_rate)))
+            l_end = min(n, l_start + len(lclip))
+            if l_end > l_start:
+                sfx_bus[l_start:l_end] += lclip[: l_end - l_start]
 
     if audio_style == "urban_vn":
         bgm_bus = generate_urban_bgm(total_sec, scene_audio_specs, sample_rate)

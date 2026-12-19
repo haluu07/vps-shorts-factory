@@ -150,54 +150,14 @@
   "scenes": [
     {
       "id": 1,
-      "environment": "vn_ngatu_chieu",
-      "camera_shot": "slow_push_in",
+      "environment": "vn_sidewalk_trada",
+      "camera_shot": "two_shot_dialogue",
       "camera_x_pct": 0.5,
       "transition": "cut",
       "bgm_mood": "normal",
       "sfx": "none",
-      "title_sub": "NGÃ TƯ SỐ 9 • 5 GIỜ CHIỀU",
+      "title_sub": "QUÁN TRÀ ĐÁ GỐC ĐA • TỔ DÂN PHỐ SỐ 9",
       "lead_pause": 0.25,
-      "tail_pause": 0.28,
-      "actors": [
-        {
-          "char_id": "hung",
-          "action": "ride_driver",
-          "expression": "happy",
-          "facing": 1,
-          "x_pct": 0.505,
-          "foot_y_pct": 0.815,
-          "scale": 0.94
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "hung",
-          "text": "Chào mấy ông... tôi tên Hùng, sinh năm chín tám, quê Nam Định lên phố lập nghiệp.",
-          "pause_after": 0.26
-        },
-        {
-          "speaker": "hung",
-          "text": "Trước tôi làm dân IT văn phòng, mà công ty cắt giảm, thế là khoác tạm cái áo xanh chạy xe công nghệ kiếm cơm.",
-          "pause_after": 0.22
-        },
-        {
-          "speaker": "hung",
-          "text": "Cứ nghĩ ngày nào cũng chỉ nắng gió rồi về... ai ngờ chiều hôm ấy, tôi lại nhận trúng một cuốc xe kỳ lạ.",
-          "pause_after": 0.16
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "environment": "vn_sidewalk_trada",
-      "camera_shot": "two_shot_dialogue",
-      "camera_x_pct": 0.5,
-      "transition": "wipe_left",
-      "bgm_mood": "normal",
-      "sfx": "dieu_cay",
-      "title_sub": "QUÁN TRÀ ĐÁ GỐC ĐA • ĐẦU NGÕ 9",
-      "lead_pause": 0.22,
       "tail_pause": 0.24,
       "actors": [
         {
@@ -220,32 +180,43 @@
       "lines": [
         {
           "speaker": "hung",
-          "text": "Ngồi cạnh tôi là thằng Tuấn, sinh năm chín lăm, chạy xe điện áo xanh ngọc... ông tổ hóng chuyện của cả Tổ Dân Phố Số 9.",
-          "pause_after": 0.24
+          "text": "Chào mấy ông... tôi tên Hùng, sinh năm chín tám, quê Nam Định. Còn thằng ngồi đối diện là Tuấn, sinh năm chín lăm, hai anh em chạy xe công nghệ ở Tổ Dân Phố Số 9.",
+          "pause_after": 0.3
         },
         {
           "speaker": "tuan",
-          "text": "Khà... Hùng ơi, dạo này quanh xóm trọ sinh viên có bọn dán đầy giấy vay nhanh năm phút. Mấy đứa nhỏ non dạ dính nhiều lắm đấy.",
+          "text": "Khà... Hùng ơi, buồn cười vãi! Nãy tao vừa giao hai thùng mì tôm với chục củ sạc vào cái xưởng tôn hẻm mười hai...",
+          "sfx": "dieu_cay_rit",
+          "sfx_at": "before",
           "pause_after": 0.22
         },
         {
+          "speaker": "tuan",
+          "text": "Thằng cha nhận hàng trên mặc vest bảnh bao, dưới mang dép tổ ong, sau lưng dán nguyên tấm phông hai con siêu xe đỏ vàng bằng băng dính mới hài chứ!",
+          "sfx": "record_scratch",
+          "sfx_at": "after",
+          "pause_after": 0.24
+        },
+        {
           "speaker": "hung",
-          "text": "Ừ, nãy tao cũng thấy... Ơ khoan, có khách nổ cuốc ngay cổng khu trọ sinh viên rồi, để tao chạy ra đón!",
+          "text": "Haha, lại mấy ông diễn trò câu view chứ gì! Ôi có khách nổ cuốc ngay cổng khu trọ sinh viên rồi, để tao chạy ra đón đã!",
+          "sfx": "app_ting",
+          "sfx_at": "before",
           "pause_after": 0.14
         }
       ]
     },
     {
-      "id": 3,
+      "id": 2,
       "environment": "vn_cong_dai_hoc",
       "camera_shot": "two_shot_dialogue",
       "camera_x_pct": 0.5,
       "transition": "wipe_left",
       "bgm_mood": "tense",
-      "sfx": "app_ting",
+      "sfx": "phone_buzz",
       "title_sub": "CỔNG KHU TRỌ SINH VIÊN • NGÕ 9",
       "lead_pause": 0.2,
-      "tail_pause": 0.25,
+      "tail_pause": 0.24,
       "actors": [
         {
           "char_id": "hung",
@@ -265,30 +236,32 @@
       ],
       "lines": [
         {
-          "speaker": "nam",
-          "text": "Anh ơi... chở em gấp ra đầu hẻm số bảy với! Em tên Nam, sinh năm hai nghìn linh năm, quê Thanh Hóa mới lên năm hai...",
+          "speaker": "hung",
+          "text": "Vừa tấp xe vào cổng khu trọ, tôi thấy một cậu sinh viên mặt cắt không còn giọt máu, ôm điện thoại đang rung bần bật lao thẳng ra.",
           "pause_after": 0.22
         },
         {
           "speaker": "nam",
-          "text": "Trong ví em còn đúng tờ mười nghìn... nhưng lát ra kia xong việc em gửi anh đủ, anh cứu em đi!",
-          "pause_after": 0.22
+          "text": "Anh ơi chở em gấp ra hẻm số bảy với! Trong ví em còn đúng tờ mười nghìn... nhưng lát xong việc em trả đủ, anh cứu em đi!",
+          "pause_after": 0.2
         },
         {
           "speaker": "hung",
-          "text": "Bình tĩnh nào em! Màn hình điện thoại mày nhảy tin nhắn đòi nợ mười tám triệu kìa... Lên xe đi, cuốc này anh không lấy tiền, ngồi sau kể thật cho anh nghe!",
+          "text": "Màn hình mày đang báo nợ mười tám triệu kìa! Thôi lên xe, cuốc này anh không lấy tiền, ngồi sau kể thật đầu đuôi anh nghe!",
+          "sfx": "comic_pop",
+          "sfx_at": "before",
           "pause_after": 0.15
         }
       ]
     },
     {
-      "id": 4,
+      "id": 3,
       "environment": "vn_street_ride",
       "camera_shot": "slow_push_in",
       "camera_x_pct": 0.51,
       "transition": "wipe_left",
       "bgm_mood": "normal",
-      "sfx": "none",
+      "sfx": "motorbike_hum",
       "title_sub": "TRÊN ĐƯỜNG RA HẺM SỐ 7",
       "lead_pause": 0.2,
       "tail_pause": 0.22,
@@ -298,35 +271,35 @@
           "action": "ride_passenger",
           "expression": "worried",
           "facing": 1,
-          "x_pct": 0.44,
-          "foot_y_pct": 0.805,
-          "scale": 0.88
+          "x_pct": 0.435,
+          "foot_y_pct": 0.825,
+          "scale": 0.85
         },
         {
           "char_id": "hung",
           "action": "ride_driver",
           "expression": "skeptical",
           "facing": 1,
-          "x_pct": 0.535,
-          "foot_y_pct": 0.815,
-          "scale": 0.9
+          "x_pct": 0.505,
+          "foot_y_pct": 0.835,
+          "scale": 0.88
         }
       ],
       "lines": [
         {
           "speaker": "hung",
-          "text": "Mới hai mươi tuổi đầu, em vay mượn kiểu gì mà thành mười tám triệu thế Nam?",
-          "pause_after": 0.24
+          "text": "Em tên gì, quê ở đâu mà mới sinh viên đã dính quả nợ to thế?",
+          "pause_after": 0.22
         },
         {
           "speaker": "nam",
-          "text": "Dạ... em cũng chỉ muốn tự kiếm tiền đỡ cho bố mẹ dưới quê thôi anh ạ. Hai tuần trước bạn em rủ vào nhóm của một ông tự xưng là Chủ tịch Long...",
+          "text": "Dạ em tên Nam, sinh năm hai nghìn linh năm, quê Thanh Hóa mới lên năm hai... Hai tuần trước em muốn kiếm thêm đỡ cho bố mẹ, nên tin theo buổi hội thảo của ông Chủ tịch Long...",
           "pause_after": 0.16
         }
       ]
     },
     {
-      "id": 5,
+      "id": 4,
       "environment": "vn_cafe_hoithao",
       "camera_shot": "two_shot_dialogue",
       "camera_x_pct": 0.5,
@@ -335,8 +308,8 @@
       "flashback_label": "2 TUẦN TRƯỚC • HỘI THẢO LÙA GÀ",
       "title_sub": "2 TUẦN TRƯỚC • HỘI THẢO TÀI CHÍNH",
       "bgm_mood": "normal",
-      "sfx": "app_ting",
-      "lead_pause": 0.22,
+      "sfx": "none",
+      "lead_pause": 0.2,
       "tail_pause": 0.24,
       "actors": [
         {
@@ -358,25 +331,33 @@
       "lines": [
         {
           "speaker": "chu_tich_vest",
-          "text": "Các em sinh viên cứ đi bưng bê hai mươi nghìn một tiếng đến bao giờ? Thử nạp một triệu theo lệnh của anh... mười lăm phút sau rút ngay triệu rưỡi về ví!",
+          "text": "Sinh viên đi bưng bê đến bao giờ mới giàu? Nạp thử một triệu vào sàn của anh... mười lăm phút sau rút ngay triệu rưỡi về ví!",
+          "sfx": "cash_ting",
+          "sfx_at": "after",
           "pause_after": 0.24
         },
         {
           "speaker": "nam",
-          "text": "Lần đầu em nạp thử một triệu, nó trả về tài khoản triệu rưỡi thật anh ạ! Em ham quá... nên dồn hết mười triệu tiền học phí bố mẹ vừa gửi lên để đánh kèo lớn.",
+          "text": "Lần đầu em rút được triệu rưỡi ngọt lịm luôn anh ạ! Thế là em tin sái cổ, gom hết mười triệu tiền học phí bố mẹ vừa gửi lên để đánh cú lớn...",
           "pause_after": 0.16
         }
       ]
     },
     {
-      "id": 6,
+      "id": 5,
       "environment": "vn_phong_tro_scam",
       "camera_shot": "slow_push_in",
       "camera_x_pct": 0.5,
       "transition": "wipe_left",
       "flashback": true,
       "flashback_label": "PHÒNG TRỌ 12M² • VÒNG XOÁY APP ĐEN",
-      "title_sub": "PHÒNG TRỌ 12M² • NỢ APP CẮT CỔ",
+      "title_sub": "PHÒNG TRỌ 12M² • VÒNG XOÁY APP ĐEN",
+      "emphasis_pop": {
+        "text": "VAY 5 TRIỆU → NỢ 18 TRIỆU!",
+        "sub": "SAU ĐÚNG 7 NGÀY • KHỦNG BỐ DANH BẠ",
+        "color": "red",
+        "delay_sec": 3.4
+      },
       "bgm_mood": "tense",
       "sfx": "phone_buzz",
       "lead_pause": 0.2,
@@ -394,18 +375,20 @@
       "lines": [
         {
           "speaker": "nam",
-          "text": "Ai ngờ vừa nạp mười triệu xong thì sàn báo đóng băng, bắt nộp thêm năm triệu mới cho rút. Em hết sạch tiền, thì người của sàn gửi ngay link app vay nóng...",
-          "pause_after": 0.24
+          "text": "Vừa nộp mười triệu xong thì sàn khóa tài khoản, bắt nạp thêm năm triệu mở khóa. Người của sàn đưa luôn cho em cái app vay nóng năm phút...",
+          "pause_after": 0.22
         },
         {
           "speaker": "nam",
-          "text": "Vay năm triệu mà trừ phí chỉ nhận về ba triệu. Đúng bảy ngày sau nó gọi đòi mười tám triệu, ghép ảnh truy nã gửi khắp lớp rồi ép tối nay em mang xe máy ra cầm!",
+          "text": "Vay năm triệu mà trừ phí còn đúng ba triệu! Bảy ngày sau nó đòi mười tám triệu, ghép ảnh gửi cả lớp rồi ép tối nay mang xe máy ra tiệm cầm đồ!",
+          "sfx": "vine_boom",
+          "sfx_at": "before",
           "pause_after": 0.16
         }
       ]
     },
     {
-      "id": 7,
+      "id": 6,
       "environment": "vn_alley_camdo_night",
       "camera_shot": "two_shot_dialogue",
       "camera_x_pct": 0.56,
@@ -422,14 +405,14 @@
           "expression": "angry",
           "facing": 1,
           "x_start_pct": 0.34,
-          "x_end_pct": 0.42
+          "x_end_pct": 0.41
         },
         {
           "char_id": "nam",
           "action": "idle",
           "expression": "worried",
           "facing": 1,
-          "x_pct": 0.55
+          "x_pct": 0.54
         },
         {
           "char_id": "anh_ba",
@@ -442,39 +425,38 @@
       "lines": [
         {
           "speaker": "anh_ba",
-          "text": "Tới đúng giờ đấy cu! Mang chìa khóa xe vào ký giấy cầm đồ nhanh đi, lãi nhẹ có ba mươi phần trăm một tuần thôi.",
-          "pause_after": 0.24
+          "text": "Tới đúng giờ đấy cu! Mang xe vào ký giấy nhanh đi, lãi nhẹ có ba mươi phần trăm một tuần thôi.",
+          "pause_after": 0.22
         },
         {
           "speaker": "hung",
-          "text": "Khoan đã Nam, đừng vào! Mày đưa điện thoại đây anh kiểm tra đúng mười giây... sao thằng chủ tiệm này biết rõ giờ mày hẹn trên app vay thế?!",
+          "text": "Khoan đã Nam, đứng lại! Mở cái video livestream của ông Chủ tịch Long cho anh xem đúng năm giây... sao tự nhiên anh thấy quen quen!",
           "pause_after": 0.16
         }
       ]
     },
     {
-      "id": 8,
+      "id": 7,
       "environment": "vn_alley_camdo_night",
       "camera_shot": "closeup_center",
       "camera_x_pct": 0.46,
       "transition": "cut",
       "bgm_mood": "climax",
-      "sfx": "impact_twist",
-      "title_sub": "SỰ THẬT RỢN NGƯỜI ĐẰNG SAU",
-      "phone_alert": {
-        "badge": "TRA CỨU ĐƯỜNG DÂY",
-        "title": "CHUNG 1 Ổ LỪA ĐẢO!",
-        "subtitle": "SÀN CHỦ TỊCH = APP VAY ĐEN = CẦM ĐỒ 24/7",
-        "note": "Địa chỉ phát sóng thật: Xưởng Tôn Hẻm 12 (Cách 400m)",
-        "theme": "red"
+      "sfx": "record_scratch",
+      "title_sub": "MẮT XÍCH LỘ DIỆN!",
+      "emphasis_pop": {
+        "text": "PHÔNG SIÊU XE DÁN BĂNG DÍNH!",
+        "sub": "ĐÚNG CÁI XƯỞNG TÔN TUẤN VỪA GIAO MÌ TÔM!",
+        "color": "yellow",
+        "delay_sec": 0.9
       },
-      "lead_pause": 0.2,
+      "lead_pause": 0.22,
       "tail_pause": 0.25,
       "actors": [
         {
           "char_id": "hung",
           "action": "check_phone",
-          "expression": "angry",
+          "expression": "shocked",
           "facing": 1,
           "x_pct": 0.4
         },
@@ -489,18 +471,20 @@
       "lines": [
         {
           "speaker": "hung",
-          "text": "Tôi dùng nghề IT cũ soi máy chủ... hóa ra sàn của Chủ tịch Long, app vay đen với tiệm Cầm Đồ này đều là MỘT Ổ! Bọn nó ăn cả ba vòng!",
+          "text": "Trời ơi Nam ơi! Nhìn góc phông hai con siêu xe đỏ vàng dán băng dính sau lưng ông Chủ tịch kìa... nửa tiếng trước thằng Tuấn bạn anh vừa giao mì tôm tới đúng cái xưởng tôn hẻm mười hai đó!!",
+          "sfx": "vine_boom",
+          "sfx_at": "mid",
           "pause_after": 0.24
         },
         {
           "speaker": "hung",
-          "text": "Và địa chỉ phát sóng thật của ông Chủ tịch không ở biệt thự nào cả... mà nằm ngay một cái xưởng tôn cách đây bốn trăm mét! Về thôi Nam, anh gọi thằng Tuấn rồi!",
-          "pause_after": 0.15
+          "text": "Mà số điện thoại app đen lại trỏ thẳng về tiệm Cầm Đồ này! Hóa ra bọn nó ăn cả ba vòng luôn! Alo Tuấn... ra hẻm mười hai ngay, tìm thấy ổ của ông Chủ tịch rồi!",
+          "pause_after": 0.16
         }
       ]
     },
     {
-      "id": 9,
+      "id": 8,
       "environment": "vn_xuong_lua_ga",
       "camera_shot": "slow_push_in",
       "camera_x_pct": 0.5,
@@ -524,12 +508,14 @@
       "lines": [
         {
           "speaker": "chu_tich",
-          "text": "Haha... lại thêm thằng sinh viên quê Thanh Hóa sắp mang xe ra cho Anh Ba hốt rồi! Bật dàn điện thoại thả comment giả tiếp đi anh em!",
-          "pause_after": 0.25
+          "text": "Haha... lại thêm thằng sinh viên quê Thanh Hóa sắp mang xe ra cho Anh Ba hốt rồi! Bật dàn điện thoại thả bình luận giả tiếp đi!",
+          "pause_after": 0.24
         },
         {
           "speaker": "hung",
-          "text": "Hắn không hề biết... ngay ngoài cửa xưởng tôn lúc này, hai thằng áo xanh tụi tôi đã đứng chờ sẵn. Hẹn anh em ở Tập 2: Đột kích xưởng Chủ tịch!",
+          "text": "Hắn đâu ngờ... chính cái đơn giao mì tôm hồi chiều đã bán đứng cả cái ổ lừa đảo này. Ngay ngoài cửa tôn, hai anh em áo xanh tụi tôi đã đứng sẵn. Hẹn anh em ở Tập 2!",
+          "sfx": "impact_twist",
+          "sfx_at": "after",
           "pause_after": 0.16
         }
       ]

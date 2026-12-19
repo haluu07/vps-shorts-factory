@@ -50,6 +50,12 @@ export interface SceneSpec {
   camera_shot?: string;
   camera_x_pct?: number;
   hide_tea_table?: boolean;
+  emphasis_pop?: {
+    text: string;
+    sub?: string;
+    color?: "red" | "yellow" | "green";
+    delay_sec?: number;
+  };
   transition?: string;
   weather?: string;
   lightning?: boolean;
