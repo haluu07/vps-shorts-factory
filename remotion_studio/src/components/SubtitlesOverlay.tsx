@@ -140,7 +140,7 @@ export const SubtitlesOverlay: React.FC<{
             flexWrap: "wrap",
             justifyContent: "center",
             alignItems: "baseline",
-            columnGap: isVertical ? 22 : 16,
+            columnGap: isVertical ? 28 : 18,
             rowGap: 8,
             fontFamily: '"Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif',
             fontWeight: 900,

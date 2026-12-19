@@ -296,8 +296,24 @@ function solvePose(
     pose.rAnkle = -10;
     pose.bShoulder = 24;
     pose.bElbow = -74;
-    pose.fShoulder = (-64 + sway * 6) * enterSpring;
-    pose.fElbow = -24 * enterSpring;
+    pose.fShoulder = (-48 + sway * 5) * enterSpring;
+    pose.fElbow = -42 * enterSpring;
+  } else if (action === "sit_shock") {
+    const sh = Math.sin(t * 36) * 2.0 * Math.max(0.25, 1 - enterSpring * 0.45);
+    pose.pelvisY = 39;
+    pose.pelvisX = sh;
+    pose.spineRot = -12 * enterSpring;
+    pose.headRot = -8 * enterSpring + Math.sin(t * 22) * 2.0;
+    pose.lThigh = -70;
+    pose.lKnee = 72;
+    pose.lAnkle = -2;
+    pose.rThigh = -60;
+    pose.rKnee = 62;
+    pose.rAnkle = -2;
+    pose.bShoulder = -108 * enterSpring;
+    pose.bElbow = -56 * enterSpring;
+    pose.fShoulder = -114 * enterSpring;
+    pose.fElbow = -52 * enterSpring;
   } else if (action === "shock_recoil") {
     const sh = Math.sin(t * 38) * 2.4 * Math.max(0.25, 1 - enterSpring * 0.45);
     pose.pelvisX = sh;
@@ -472,8 +488,8 @@ const LegBone: React.FC<{
 const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
   if (prop === "pointer_stick") {
     return (
-      <g transform="translate(2, 2) rotate(12)">
-        {/* Telescopic metallic presenter pointer extending neatly along hand axis */}
+      <g transform="translate(2, 4) rotate(86)">
+        {/* Telescopic metallic presenter pointer extending cleanly UP-RIGHT along forearm toward 962 TỶ bar! */}
         <rect x={-16} y={-5} width={28} height={10} rx={4} fill="#2b2d42" stroke={INK} strokeWidth={2.8} />
         <line x1={10} y1={0} x2={122} y2={0} stroke={INK} strokeWidth={8.5} strokeLinecap="round" />
         <line x1={10} y1={0} x2={122} y2={0} stroke="#e2e8f0" strokeWidth={4.2} strokeLinecap="round" />
@@ -536,7 +552,7 @@ const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
   }
   if (prop === "debt_paper") {
     return (
-      <g transform="translate(14, 0) rotate(8)">
+      <g transform="translate(4, 0) rotate(-6)">
         <rect x={-20} y={-28} width={40} height={54} rx={4} fill="#fff5d6" stroke={INK} strokeWidth={3.4} />
         <rect x={-13} y={-20} width={26} height={6} rx={2} fill="#e63946" />
         <line x1={-13} y1={-6} x2={13} y2={-6} stroke="#444" strokeWidth={2.8} />
@@ -705,6 +721,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   const isSeatedOnStool =
     action === "sit_stool" ||
     action === "sit_talk" ||
+    action === "sit_shock" ||
     action === "smoke_dieu_cay" ||
     action === "drink_tra_da" ||
     action === "check_phone" ||
