@@ -97,6 +97,8 @@ def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> 
         "characters": cfg.get("characters", {}),
         "scenes": timeline_scenes,
         "lipsync_segments": lipsync_segments,
+        "short_header": cfg.get("short_header", ""),
+        "short_episode": cfg.get("short_episode", ""),
     }
 
 
@@ -120,7 +122,9 @@ def render_2d_movie(
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
 
-    if not skip_validate:
+    remotion_comp = cfg.get("remotion_comp", "HorrorMovie2D")
+    audio_style = cfg.get("audio_style", "horror")
+    if not skip_validate and remotion_comp == "HorrorMovie2D":
         qa_errors, qa_warnings = validate_movie_script(cfg, strict=True)
         for w in qa_warnings:
             print(f"[QA WARNING] {w}")
@@ -196,21 +200,21 @@ def render_2d_movie(
                     sc["bg_image"] = str(bgp.resolve())
         movie_timeline_path.write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
         target_renderer = remotion_mjs if engine == "remotion" else render_mjs
-        subprocess.run(
-            [
-                node_exe,
-                str(target_renderer),
-                "--timeline",
-                str(movie_timeline_path),
-                "--width",
-                str(out_w),
-                "--height",
-                str(out_h),
-                "--preview-dir",
-                str(preview_dir),
-            ],
-            check=True,
-        )
+        cmd = [
+            node_exe,
+            str(target_renderer),
+            "--timeline",
+            str(movie_timeline_path),
+            "--width",
+            str(out_w),
+            "--height",
+            str(out_h),
+            "--preview-dir",
+            str(preview_dir),
+        ]
+        if engine == "remotion" and remotion_comp:
+            cmd.extend(["--comp", str(remotion_comp)])
+        subprocess.run(cmd, check=True)
         return preview_dir
 
     scenes = cfg["scenes"]
@@ -309,6 +313,8 @@ def render_2d_movie(
                 "characters": cfg.get("characters", {}),
                 "scenes": timeline,
                 "lipsync_segments": lipsync_segments,
+                "short_header": cfg.get("short_header", ""),
+                "short_episode": cfg.get("short_episode", ""),
             },
             ensure_ascii=False,
             indent=2,
@@ -318,27 +324,27 @@ def render_2d_movie(
 
     if preview_only:
         target_renderer = remotion_mjs if engine == "remotion" else render_mjs
-        subprocess.run(
-            [
-                node_exe,
-                str(target_renderer),
-                "--timeline",
-                str(movie_timeline_path),
-                "--width",
-                str(out_w),
-                "--height",
-                str(out_h),
-                "--preview-dir",
-                str(preview_dir),
-            ],
-            check=True,
-        )
+        cmd = [
+            node_exe,
+            str(target_renderer),
+            "--timeline",
+            str(movie_timeline_path),
+            "--width",
+            str(out_w),
+            "--height",
+            str(out_h),
+            "--preview-dir",
+            str(preview_dir),
+        ]
+        if engine == "remotion" and remotion_comp:
+            cmd.extend(["--comp", str(remotion_comp)])
+        subprocess.run(cmd, check=True)
         return preview_dir
 
-    print(f"[{slug}] 3/4 Auditing TTS parity & mixing horror BGM + SFX + dialogue...")
+    print(f"[{slug}] 3/4 Auditing TTS parity & mixing {audio_style} BGM + SFX + dialogue...")
     audit_tts_loudness(tts_dir, timeline)
     master_wav = build_dir / "master_audio.wav"
-    mix_master_audio(timeline, total_sec, master_wav)
+    mix_master_audio(timeline, total_sec, master_wav, audio_style=audio_style)
 
     # Save compact reusable audio + timeline cache so Phase 2 (9:16 YouTube Shorts)
     # can render split vertical parts with ZERO redundant TTS synthesis.
@@ -382,11 +388,13 @@ def render_2d_movie(
     )
 
     if engine == "remotion":
-        print(f"[{slug}] 4/4 Rendering Remotion 2D Studio ({out_w}x{out_h})...")
+        print(f"[{slug}] 4/4 Rendering Remotion 2D Studio [{remotion_comp}] ({out_w}x{out_h})...")
         subprocess.run(
             [
                 node_exe,
                 str(remotion_mjs),
+                "--comp",
+                str(remotion_comp),
                 "--timeline",
                 str(movie_timeline_path),
                 "--width",

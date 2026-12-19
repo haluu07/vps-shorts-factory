@@ -77,12 +77,14 @@ async function main() {
     entryPoint: path.join(__dirname, "src", "index.ts"),
   });
 
+  const compId = args.comp || "HorrorMovie2D";
+
   if (args["preview-dir"]) {
     const previewDir = path.resolve(args["preview-dir"]);
     fs.mkdirSync(previewDir, { recursive: true });
     const composition = await selectComposition({
       serveUrl,
-      id: "HorrorMovie2D",
+      id: compId,
       inputProps: { timeline },
     });
 
@@ -155,7 +157,7 @@ async function main() {
   try {
     const composition = await selectComposition({
       serveUrl,
-      id: "HorrorMovie2D",
+      id: compId,
       inputProps: { timeline },
     });
 

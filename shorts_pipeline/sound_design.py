@@ -479,7 +479,180 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         stereo = np.stack([mono, np.roll(mono, 45) * 0.92], axis=1)
         return (stereo * 0.76).astype(np.float32)
 
+    # --- Vietnamese Urban Short Street SFX ---
+    if name == "app_ting":
+        # Bright iconic ride-hailing double-chime "TING-TING!"
+        n = int(0.85 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        mono = np.zeros(n, dtype=np.float32)
+        for onset, f0 in [(0.02, 1174.66), (0.19, 1567.98)]:
+            dt = np.maximum(0.0, t - onset)
+            gate = (t >= onset).astype(np.float32)
+            env = np.minimum(1.0, dt / 0.004) * np.exp(-dt * 8.5) * gate
+            mono += (0.75 * np.sin(2.0 * np.pi * f0 * dt) + 0.25 * np.sin(2.0 * np.pi * f0 * 2.0 * dt)) * env
+        stereo = np.stack([mono, np.roll(mono, 24)], axis=1)
+        return (stereo * 0.62).astype(np.float32)
+
+    if name == "dieu_cay":
+        # Playful stylized bamboo pipe bubble + soft exhale whoosh
+        n = int(1.05 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(771)
+        bub = np.zeros(n, dtype=np.float32)
+        for k in range(7):
+            onset = 0.06 + k * 0.075
+            dt = np.maximum(0.0, t - onset)
+            gate = (t >= onset).astype(np.float32)
+            f = 340.0 + k * 28.0 + 180.0 * (1.0 - np.exp(-dt * 32.0))
+            bub += 0.35 * np.sin(2.0 * np.pi * f * dt) * np.exp(-dt * 38.0) * gate
+        whoosh_gate = (t >= 0.58).astype(np.float32)
+        dt_w = np.maximum(0.0, t - 0.58)
+        whoosh = _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.04) * 2.4 * np.minimum(1.0, dt_w / 0.05) * np.exp(-dt_w * 5.2) * whoosh_gate
+        mono = bub + whoosh
+        stereo = np.stack([mono, np.roll(mono, 18)], axis=1)
+        return (stereo * 0.58).astype(np.float32)
+
+    if name == "comic_crash":
+        # Snappy comic prop crash / backdrop collapse "RẦM!"
+        n = int(0.95 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(882)
+        raw = rng.standard_normal(n).astype(np.float32)
+        thud = 0.85 * np.sin(2.0 * np.pi * (110.0 * np.exp(-t * 10.0) + 42.0) * t) * np.exp(-t * 9.0)
+        rattle = _smooth_lowpass(raw, 0.09) * 3.0 * np.exp(-t * 7.5)
+        mono = thud + rattle
+        stereo = np.stack([mono, np.roll(mono, 32) * 0.94], axis=1)
+        return (stereo * 0.68).astype(np.float32)
+
+    if name == "phone_buzz":
+        # Urgent triple smartphone buzz "rè-rè-rè"
+        n = int(1.1 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        mono = np.zeros(n, dtype=np.float32)
+        for onset in (0.04, 0.34, 0.64):
+            gate = ((t >= onset) & (t < onset + 0.20)).astype(np.float32)
+            mono += (0.55 * np.sin(2.0 * np.pi * 165.0 * t) + 0.30 * np.sin(2.0 * np.pi * 330.0 * t)) * gate
+        stereo = np.stack([mono, mono * 0.95], axis=1)
+        return (stereo * 0.42).astype(np.float32)
+
+    if name == "siren_far":
+        # Distant police patrol siren chirp
+        n = int(1.8 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        env = np.minimum(1.0, t / 0.18) * np.minimum(1.0, (1.8 - t) / 0.25)
+        freq = 760.0 + 240.0 * np.sin(2.0 * np.pi * 2.2 * t)
+        phase = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+        mono = 0.35 * np.sin(phase) * env
+        stereo = np.stack([mono * 0.8, np.roll(mono, 60)], axis=1)
+        return (stereo * 0.44).astype(np.float32)
+
+    if name == "impact_twist":
+        # Crisp cinematic cliffhanger bass drop for Open Ending
+        n = int(1.4 * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        boom = 0.92 * np.sin(2.0 * np.pi * (88.0 * np.exp(-t * 3.8) + 34.0) * t) * np.exp(-t * 2.4)
+        ping = 0.32 * np.sin(2.0 * np.pi * 1318.5 * t) * np.exp(-t * 5.0)
+        mono = boom + ping
+        stereo = np.stack([mono, np.roll(mono, 22)], axis=1)
+        return (stereo * 0.72).astype(np.float32)
+
     return None
+
+
+def generate_urban_bgm(
+    total_sec: float,
+    scene_audio_specs: list[dict[str, Any]],
+    sample_rate: int = SAMPLE_RATE,
+) -> np.ndarray:
+    """Synthesize a crisp, lively Vietnamese urban lo-fi / investigative groove (ZERO horror vibe)."""
+    n = max(1, int(round(total_sec * sample_rate)))
+    t = np.arange(n, dtype=np.float32) / float(sample_rate)
+    bpm = 104.0
+    beat_sec = 60.0 / bpm
+    step_sec = beat_sec / 2.0
+
+    # Warm urban Rhodes electric piano progression (Dm9 - G13 - Cmaj9 - A7) + snappy tight bass
+    chords = [
+        [293.66, 349.23, 440.00, 523.25],  # Dm7
+        [246.94, 329.63, 392.00, 493.88],  # G6
+        [261.63, 329.63, 392.00, 493.88],  # Cmaj7
+        [220.00, 277.18, 329.63, 392.00],  # A7
+    ]
+    bass_roots = [73.42, 98.00, 65.41, 55.00]
+
+    # Mood intensity envelope per scene
+    mood_gain = np.full(n, 0.55, dtype=np.float32)
+    tense_mask = np.zeros(n, dtype=np.float32)
+    for sc in scene_audio_specs:
+        s0 = max(0, int(round(float(sc.get("start_sec", 0.0)) * sample_rate)))
+        s1 = min(n, int(round(float(sc.get("end_sec", 0.0)) * sample_rate)))
+        if s1 <= s0:
+            continue
+        mood = sc.get("bgm_mood", "normal")
+        if mood in ("tense", "climax"):
+            mood_gain[s0:s1] = 0.78
+            tense_mask[s0:s1] = 1.0
+        elif mood == "silence":
+            mood_gain[s0:s1] = 0.22
+        else:
+            mood_gain[s0:s1] = 0.54
+    mood_gain = _envelope_smooth(mood_gain, 0.45, sample_rate)
+    tense_mask = _envelope_smooth(tense_mask, 0.35, sample_rate)
+
+    left = np.zeros(n, dtype=np.float32)
+    right = np.zeros(n, dtype=np.float32)
+
+    # Place soft Rhodes stabs + bouncy bass + crisp light hi-hat tick
+    rng = np.random.default_rng(2026)
+    total_steps = int(total_sec / step_sec) + 1
+    for st in range(total_steps):
+        onset_s = st * step_sec
+        pos = int(round(onset_s * sample_rate))
+        if pos >= n:
+            break
+        bar = (st // 8) % len(chords)
+        sub = st % 8
+
+        # Rhodes chord on beat 1 & syncopated beat 3.5
+        if sub in (0, 5):
+            dur_n = min(int(1.25 * sample_rate), n - pos)
+            ts = np.arange(dur_n, dtype=np.float32) / float(sample_rate)
+            env = np.minimum(1.0, ts / 0.015) * np.exp(-ts * 2.4)
+            chord_sig = np.zeros(dur_n, dtype=np.float32)
+            for freq in chords[bar]:
+                chord_sig += np.sin(2.0 * np.pi * freq * ts) * 0.22
+            chord_sig *= env * 0.16
+            left[pos : pos + dur_n] += chord_sig * 0.92
+            right[pos : pos + dur_n] += chord_sig * 1.05
+
+        # Tight warm bass pluck on 0, 3, 4, 6
+        if sub in (0, 3, 4, 6):
+            dur_n = min(int(0.32 * sample_rate), n - pos)
+            ts = np.arange(dur_n, dtype=np.float32) / float(sample_rate)
+            env = np.minimum(1.0, ts / 0.008) * np.exp(-ts * 7.5)
+            bf = bass_roots[bar] * (1.5 if sub == 6 else 1.0)
+            b_sig = (0.75 * np.sin(2.0 * np.pi * bf * ts) + 0.25 * np.sin(2.0 * np.pi * bf * 2.0 * ts)) * env * 0.20
+            left[pos : pos + dur_n] += b_sig
+            right[pos : pos + dur_n] += b_sig
+
+        # Crisp soft lo-fi rim / hi-hat pulse
+        if sub in (0, 2, 4, 6):
+            dur_n = min(int(0.06 * sample_rate), n - pos)
+            ts = np.arange(dur_n, dtype=np.float32) / float(sample_rate)
+            if sub in (2, 6):
+                # Rim tap
+                hit = np.sin(2.0 * np.pi * 880.0 * ts) * np.exp(-ts * 75.0) * 0.09
+            else:
+                # Soft kick thump
+                hit = np.sin(2.0 * np.pi * (95.0 * np.exp(-ts * 32.0) + 42.0) * ts) * np.exp(-ts * 26.0) * 0.16
+            left[pos : pos + dur_n] += hit
+            right[pos : pos + dur_n] += hit
+
+    # Add subtle investigative synth pulse when tense/climax
+    pulse = np.sin(2.0 * np.pi * 110.0 * t) * (0.5 + 0.5 * np.sin(2.0 * np.pi * (bpm / 30.0) * t)) * 0.08 * tense_mask
+    left = (left + pulse) * mood_gain
+    right = (right + pulse) * mood_gain
+    return np.stack([left, right], axis=1).astype(np.float32)
 
 
 def decode_audio_to_stereo_f32(path: str | Path, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
@@ -545,6 +718,7 @@ def mix_master_audio(
     total_sec: float,
     out_wav_path: str | Path,
     sample_rate: int = SAMPLE_RATE,
+    audio_style: str = "horror",
 ) -> Path:
     """Mix expressive TTS dialogue, dynamic horror score/ambience, and speech-envelope sidechain ducking."""
     n = int(round(total_sec * sample_rate))
@@ -583,7 +757,10 @@ def mix_master_audio(
             if s_end > s_start:
                 sfx_bus[s_start:s_end] += sfx_clip[: s_end - s_start]
 
-    bgm_bus = generate_horror_bgm(total_sec, scene_audio_specs, sample_rate)
+    if audio_style == "urban_vn":
+        bgm_bus = generate_urban_bgm(total_sec, scene_audio_specs, sample_rate)
+    else:
+        bgm_bus = generate_horror_bgm(total_sec, scene_audio_specs, sample_rate)
     if len(bgm_bus) != n:
         bgm_bus = bgm_bus[:n]
 

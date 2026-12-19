@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Dedicated VPS Runner for "Tá»• DĂ¢n Phá»‘ Sá»‘ 9" Vietnamese Urban Chibi Shorts (9:16, ~3 min)
+# Outputs cleanly into shorts_pipeline/output/urban_shorts_vn/ â€” isolated from horror movies.
+#
+# Usage:
+#   GPU_ID=0 ./run_urban_short.sh
+#   GPU_ID=0 ./run_urban_short.sh scripts/urban_shorts/ep01_cuoc_xe_0_dong_3min_short.json
+
+SCRIPT_ARG="${1:-scripts/urban_shorts/ep01_cuoc_xe_0_dong_3min_short.json}"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PIPELINE_DIR="$ROOT_DIR/shorts_pipeline"
+GPU_ID="${GPU_ID:-0}"
+TTS_ENGINE="${TTS_ENGINE:-vieneu}"
+export REMOTION_CONCURRENCY="${REMOTION_CONCURRENCY:-2}"
+
+if [ -z "${HF_HOME:-}" ] && [ -d "/mnt/hdd2/qtech/hf_cache" ]; then
+  export HF_HOME="/mnt/hdd2/qtech/hf_cache"
+fi
+
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES="$GPU_ID"
+export TMPDIR="$ROOT_DIR/tools/.tmp"
+mkdir -p "$TMPDIR"
+export PATH="$ROOT_DIR/tools/node/bin:$PATH"
+export REMOTION_CACHE="$ROOT_DIR/tools/.remotion_cache"
+
+if [ ! -d "$ROOT_DIR/remotion_studio/node_modules/remotion" ]; then
+  echo "=== [0/2] Remotion Studio missing -> running setup_remotion_vps.sh ==="
+  bash "$ROOT_DIR/setup_remotion_vps.sh"
+fi
+
+if [ ! -x "$ROOT_DIR/venvs/shorts/bin/python" ] || [ ! -x "$ROOT_DIR/venvs/vieneu/bin/python" ]; then
+  echo "=== [0/2] Python virtualenvs missing -> running bootstrap_vps.sh --minimal ==="
+  bash "$ROOT_DIR/bootstrap_vps.sh" --minimal
+fi
+
+cd "$PIPELINE_DIR"
+mkdir -p "$PIPELINE_DIR/output/urban_shorts_vn"
+
+echo "================================================================="
+echo "  TO DAN PHO SO 9 â€” URBAN CHIBI 9:16 SHORT (GPU=$GPU_ID | TTS=$TTS_ENGINE)"
+echo "  Script: $SCRIPT_ARG"
+echo "  Output dir: $PIPELINE_DIR/output/urban_shorts_vn/"
+echo "================================================================="
+
+"$ROOT_DIR/venvs/shorts/bin/python" -u run_2d_movie.py \
+  "$SCRIPT_ARG" \
+  --engine remotion \
+  --tts-engine "$TTS_ENGINE" \
+  --vieneu-python "$ROOT_DIR/venvs/vieneu/bin/python" \
+  --gpu "$GPU_ID"
+
+pkill -f "chrome-headless-shell|remotion.*chromium" 2>/dev/null || true
+rm -rf "$TMPDIR"/remotion-* "$TMPDIR"/tmp* 2>/dev/null || true
+echo "=== DONE! Check $PIPELINE_DIR/output/urban_shorts_vn/ ==="
+ls -lh "$PIPELINE_DIR/output/urban_shorts_vn/" 2>/dev/null || true

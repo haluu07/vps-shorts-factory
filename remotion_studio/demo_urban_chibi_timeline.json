@@ -1,0 +1,239 @@
+{
+  "fps": 24,
+  "total_frames": 288,
+  "width": 1920,
+  "height": 1080,
+  "characters": {
+    "tai_xe_xanh_la": {
+      "name": "Hùng Xanh Lá",
+      "skin": "#ffd2ae",
+      "hair_color": "#231c18",
+      "hair_style": "helmet_green",
+      "outfit_style": "grab_driver",
+      "outfit_color": "#00b14f",
+      "inner_color": "#ffffff",
+      "accent_color": "#ffd166",
+      "pants_color": "#2c3645",
+      "shoe_color": "#008c3e",
+      "face_features": [],
+      "prop": null,
+      "scale": 1.0
+    },
+    "tai_xe_xanh_ngoc": {
+      "name": "Tuấn Xanh Ngọc",
+      "skin": "#f7c49e",
+      "hair_color": "#211b18",
+      "hair_style": "helmet_cyan",
+      "outfit_style": "xanh_sm_driver",
+      "outfit_color": "#00c4b4",
+      "inner_color": "#e8fffd",
+      "accent_color": "#173447",
+      "pants_color": "#25303d",
+      "shoe_color": "#2b2d42",
+      "face_features": [],
+      "prop": "tra_da",
+      "scale": 1.0
+    },
+    "bao_thu": {
+      "name": "Nam Báo Thủ",
+      "skin": "#ffd9ba",
+      "hair_color": "#f4d35e",
+      "hair_style": "mullet_blonde",
+      "outfit_style": "bao_thu",
+      "outfit_color": "#ef476f",
+      "inner_color": "#ffd166",
+      "accent_color": "#1e222b",
+      "pants_color": "#4a4e69",
+      "shoe_color": "#22223b",
+      "face_features": ["eyebags"],
+      "prop": "phone",
+      "scale": 0.96
+    },
+    "chu_tich": {
+      "name": "Chủ Tịch Lùa Gà",
+      "skin": "#ffcea8",
+      "hair_color": "#1a181b",
+      "hair_style": "slick_boss",
+      "outfit_style": "chu_tich_lua_ga",
+      "outfit_color": "#23324a",
+      "inner_color": "#ffffff",
+      "accent_color": "#e63946",
+      "pants_color": "#f25f5c",
+      "shoe_color": "#f5f1e6",
+      "face_features": ["shades_dark"],
+      "prop": null,
+      "scale": 1.04
+    },
+    "chu_no": {
+      "name": "Anh Ba Tín Dụng",
+      "skin": "#f2be94",
+      "hair_color": "#1b191d",
+      "hair_style": "slick_boss",
+      "outfit_style": "tin_dung_den",
+      "outfit_color": "#ef476f",
+      "inner_color": "#2b2d42",
+      "accent_color": "#ffd166",
+      "pants_color": "#2b2a33",
+      "shoe_color": "#3d2b1f",
+      "face_features": ["aviator_gold"],
+      "prop": "debt_paper",
+      "scale": 1.08
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "vn_sidewalk_trada",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "title_sub": "CẢNH 1 • VỈA HÈ TRÀ ĐÁ CHIỀU NẮNG",
+      "frame_start": 1,
+      "frame_end": 72,
+      "start_sec": 0.0,
+      "end_sec": 3.0,
+      "lead_pause": 0.1,
+      "actors": [
+        {
+          "char_id": "tai_xe_xanh_la",
+          "action": "walk",
+          "expression": "happy",
+          "facing": 1,
+          "x_start_pct": 0.14,
+          "x_end_pct": 0.34
+        },
+        {
+          "char_id": "tai_xe_xanh_ngoc",
+          "action": "drink_tra_da",
+          "expression": "skeptical",
+          "facing": -1,
+          "x_pct": 0.515
+        },
+        {
+          "char_id": "bao_thu",
+          "action": "run_panic",
+          "expression": "panicked",
+          "facing": -1,
+          "x_start_pct": 0.94,
+          "x_end_pct": 0.66
+        }
+      ],
+      "line_timings": [
+        {
+          "speaker": "tai_xe_xanh_la",
+          "text": "Ê Tuấn! Thằng kia chạy cái gì mà bán sống bán chết thế?",
+          "rel_start": 0.0,
+          "dur": 2.6,
+          "subtitle_color": "#7dffb3"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "vn_phong_tro_scam",
+      "camera_shot": "slow_push_in",
+      "transition": "wipe_left",
+      "title_sub": "CẢNH 2 • PHÒNG TRỌ 12M² — APP VAY NÓNG",
+      "frame_start": 73,
+      "frame_end": 144,
+      "start_sec": 3.0,
+      "end_sec": 6.0,
+      "lead_pause": 0.1,
+      "actors": [
+        {
+          "char_id": "bao_thu",
+          "action": "sit_floor_panic",
+          "expression": "panicked",
+          "facing": 1,
+          "x_pct": 0.44,
+          "scale": 1.12
+        }
+      ],
+      "line_timings": [
+        {
+          "speaker": "bao_thu",
+          "text": "Vay 5 triệu mà 1 tuần nó đòi 18 triệu, gọi cháy máy cả họ rồi!",
+          "rel_start": 0.0,
+          "dur": 2.7,
+          "subtitle_color": "#ff9eaa"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "vn_xuong_lua_ga",
+      "camera_shot": "slow_push_in",
+      "transition": "wipe_left",
+      "title_sub": "CẢNH 3 • XƯỞNG TÔN — 'CHỦ TỊCH' LÙA GÀ",
+      "frame_start": 145,
+      "frame_end": 216,
+      "start_sec": 6.0,
+      "end_sec": 9.0,
+      "lead_pause": 0.1,
+      "actors": [
+        {
+          "char_id": "chu_tich",
+          "action": "livestream_flex",
+          "expression": "wicked",
+          "facing": -1,
+          "x_pct": 0.5,
+          "scale": 1.06
+        }
+      ],
+      "line_timings": [
+        {
+          "speaker": "chu_tich",
+          "text": "Anh em chốt đơn khóa tài chính triệu đô ngay hôm nay nhé!",
+          "rel_start": 0.0,
+          "dur": 2.7,
+          "subtitle_color": "#ffe169"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "vn_alley_camdo_night",
+      "camera_shot": "wide_establishing",
+      "transition": "wipe_left",
+      "title_sub": "CẢNH 4 • HẺM CẦM ĐỒ 24/7 — TÍN DỤNG ĐEN",
+      "frame_start": 217,
+      "frame_end": 288,
+      "start_sec": 9.0,
+      "end_sec": 12.0,
+      "lead_pause": 0.1,
+      "actors": [
+        {
+          "char_id": "tai_xe_xanh_la",
+          "action": "walk",
+          "expression": "skeptical",
+          "facing": 1,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.3
+        },
+        {
+          "char_id": "chu_no",
+          "action": "hand_over",
+          "expression": "wicked",
+          "facing": 1,
+          "x_pct": 0.67
+        },
+        {
+          "char_id": "bao_thu",
+          "action": "shock_recoil",
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.86
+        }
+      ],
+      "line_timings": [
+        {
+          "speaker": "chu_no",
+          "text": "Ký nhanh giấy cầm xe đi em, lãi có 30 phần trăm một tuần thôi!",
+          "rel_start": 0.0,
+          "dur": 2.7,
+          "subtitle_color": "#ffb3c1"
+        }
+      ]
+    }
+  ],
+  "lipsync_segments": []
+}

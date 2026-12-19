@@ -66,6 +66,14 @@ export interface SceneSpec {
   title_main?: string;
   title_sub?: string;
   title_theme?: string;
+  backdrop_fallen?: boolean;
+  phone_alert?: {
+    badge?: string;
+    title: string;
+    subtitle?: string;
+    note?: string;
+    theme?: "red" | "vip_k" | "green";
+  };
   lead_pause?: number;
   j_cut_sec?: number;
   frame_start: number;

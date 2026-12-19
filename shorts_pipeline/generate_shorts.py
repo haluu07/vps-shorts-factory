@@ -315,10 +315,15 @@ def _concat_line_audios(
 async def _try_edge_tts_line(text: str, voice: str, out_mp3: Path) -> None:
     import edge_tts
 
+    edge_voice = voice
+    if "Neural" not in str(voice):
+        female_hints = ("kim thanh", "ngọc huyền", "quỳnh anh", "mỹ duyên", "ngọc linh", "trúc ly", "đoan trang", "mai anh", "thục đoan")
+        edge_voice = "vi-VN-HoaiMyNeural" if str(voice).strip().lower() in female_hints else "vi-VN-NamMinhNeural"
+
     last_err: Exception | None = None
     for attempt in range(3):
         try:
-            comm = edge_tts.Communicate(text=text, voice=voice)
+            comm = edge_tts.Communicate(text=text, voice=edge_voice)
             await comm.save(str(out_mp3))
             if out_mp3.exists() and out_mp3.stat().st_size > 1000:
                 return
