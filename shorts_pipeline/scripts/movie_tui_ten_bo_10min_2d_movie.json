@@ -22,7 +22,8 @@
       "char_id": "rambo",
       "voice": "Thanh Bình",
       "clone_from": "../ref_voices_vieneu/rambo_top1.wav",
-      "fx": "clean",
+      "ref_denoise": false,
+      "fx": "clone_natural",
       "delivery": "urban_natural",
       "pan": -0.1,
       "subtitle_color": "#ffd166"
@@ -31,7 +32,8 @@
       "char_id": "do_mixi",
       "voice": "Đức Trí",
       "clone_from": "../ref_voices_vieneu/domixi_top1.wav",
-      "fx": "clean",
+      "ref_denoise": false,
+      "fx": "clone_natural",
       "delivery": "urban_host",
       "pan": 0.08,
       "subtitle_color": "#ff8fa3"
@@ -40,7 +42,8 @@
       "char_id": "nhism",
       "voice": "Hải Đăng",
       "clone_from": "../ref_voices_vieneu/nhism_top1.wav",
-      "fx": "clean",
+      "ref_denoise": false,
+      "fx": "clone_natural",
       "delivery": "urban_natural",
       "pan": 0.14,
       "subtitle_color": "#72efdd"
@@ -49,7 +52,8 @@
       "char_id": "qnt",
       "voice": "Quốc Tuấn",
       "clone_from": "../ref_voices_vieneu/qnt_top1.wav",
-      "fx": "clean",
+      "ref_denoise": false,
+      "fx": "clone_natural",
       "delivery": "urban_natural",
       "pan": 0.16,
       "subtitle_color": "#c77dff"

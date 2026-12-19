@@ -41,6 +41,7 @@ OVERSCAN = 1.12
 
 VOICE_FX_FILTERS: dict[str, str] = {
     "none": "highpass=f=75,acompressor=threshold=-18dB:ratio=2.5:attack=9:release=115",
+    "clone_natural": "highpass=f=55,alimiter=limit=0.95:attack=5:release=60",
     "clean": (
         "highpass=f=75,equalizer=f=320:t=q:w=1.4:g=-1.5,"
         "equalizer=f=2900:t=q:w=1.3:g=2.0,acompressor=threshold=-18dB:ratio=2.5:attack=9:release=115"
@@ -124,17 +125,17 @@ DELIVERY_PROFILES: dict[str, dict[str, Any]] = {
     },
     "urban_natural": {
         "rate_mult": 1.0,
-        "extra_af": "equalizer=f=240:t=q:w=1.2:g=1.0,lowpass=f=11000",
-        "target_rms": 0.218,
-        "temperature": 0.70,
+        "extra_af": "",
+        "target_rms": 0.212,
+        "temperature": 0.62,
         "pause_scale": 0.96,
     },
     "urban_host": {
         "rate_mult": 1.0,
-        "extra_af": "equalizer=f=145:t=q:w=1.1:g=1.6,lowpass=f=11500",
-        "target_rms": 0.222,
-        "temperature": 0.68,
-        "pause_scale": 1.05,
+        "extra_af": "",
+        "target_rms": 0.216,
+        "temperature": 0.62,
+        "pause_scale": 1.02,
     },
     "stern": {
         "rate_mult": 0.99,
@@ -229,13 +230,18 @@ def _postprocess_tts_audio(
     delivery: str = "storyteller",
     pan: float = 0.0,
     keep_raw: bool = False,
+    is_clone: bool = False,
 ) -> None:
-    fx_chain = VOICE_FX_FILTERS.get(fx, VOICE_FX_FILTERS["clean"])
     prof = DELIVERY_PROFILES.get(delivery, DELIVERY_PROFILES["storyteller"])
-    parts = [fx_chain]
-    if prof.get("extra_af"):
-        parts.append(str(prof["extra_af"]))
-    if abs(atempo - 1.0) > 1e-3:
+    if is_clone and fx in ("clean", "clone_natural", "none"):
+        parts = [VOICE_FX_FILTERS["clone_natural"]]
+    else:
+        fx_chain = VOICE_FX_FILTERS.get(fx, VOICE_FX_FILTERS["clean"])
+        parts = [fx_chain]
+        if prof.get("extra_af") and not is_clone:
+            parts.append(str(prof["extra_af"]))
+    # Skip FFmpeg WSOLA atempo for near-1.0 ratios to prevent metallic artifacts on cloned voices
+    if abs(atempo - 1.0) > 0.03:
         parts.insert(0, f"atempo={atempo:.3f}")
     cmd_decode = [
         "ffmpeg",
@@ -262,10 +268,11 @@ def _postprocess_tts_audio(
         arr = arr[:-1]
     stereo = arr.reshape(-1, 2).copy()
 
-    target_rms = float(prof.get("target_rms", 0.218))
+    target_rms = float(prof.get("target_rms", 0.212 if is_clone else 0.218))
     if fx == "elder_male" and target_rms < 0.232:
         target_rms = 0.232
-    normed = active_speech_rms_normalize(stereo, target_rms=target_rms, sample_rate=48000, max_gain=14.0)
+    max_gain = 6.0 if is_clone else 14.0
+    normed = active_speech_rms_normalize(stereo, target_rms=target_rms, sample_rate=48000, max_gain=max_gain)
 
     if abs(pan) > 1e-3:
         pan_clamped = max(-0.45, min(0.45, float(pan)))
@@ -293,7 +300,7 @@ def _postprocess_tts_audio(
         "-c:a",
         "libmp3lame",
         "-b:a",
-        "192k",
+        "256k",
         str(final_mp3),
     ]
     subprocess.run(cmd_encode, input=normed.tobytes(), check=True)
@@ -559,6 +566,166 @@ def _extract_raw_ref(obj: dict[str, Any]) -> str:
     return str(obj.get("clone_from") or obj.get("ref_audio") or "").strip()
 
 
+_RVC_CHAR_ALIASES: dict[str, str] = {
+    "do_mixi": "domixi",
+    "pino": "thayonip",
+}
+
+
+def resolve_rvc_model_paths(
+    spk: str,
+    spk_cfg: dict[str, Any],
+    *,
+    root_dir: Path,
+    pipeline_dir: Path | None = None,
+    rvc_models_dir: Path | None = None,
+    auto_discover: bool = False,
+) -> tuple[Path | None, Path | None]:
+    """Locate optional RVC (.pth, .index) model files for a speaker."""
+    p_dir = pipeline_dir or Path(__file__).resolve().parent
+    explicit_pth = str(spk_cfg.get("rvc_model") or "").strip()
+    explicit_idx = str(spk_cfg.get("rvc_index") or "").strip()
+
+    def _find_file(raw: str) -> Path | None:
+        if not raw:
+            return None
+        cand = Path(raw).expanduser()
+        if cand.is_absolute():
+            return cand.resolve() if cand.is_file() else None
+        for base in (p_dir, root_dir, root_dir.parent, Path.cwd()):
+            p = (base / cand).resolve()
+            if p.is_file():
+                return p
+        return None
+
+    if explicit_pth:
+        pth = _find_file(explicit_pth)
+        idx = _find_file(explicit_idx) if explicit_idx else None
+        if pth and idx is None:
+            idxs = sorted(pth.parent.glob("*.index"))
+            if idxs:
+                idx = idxs[0].resolve()
+        return pth, idx
+
+    if not auto_discover:
+        return None, None
+
+    char_key = _RVC_CHAR_ALIASES.get(spk.lower(), spk.lower())
+    search_roots: list[Path] = []
+    if rvc_models_dir is not None:
+        search_roots.append(rvc_models_dir.resolve())
+    search_roots.extend(
+        [
+            (root_dir.parent / "ai_film_rvc" / "models").resolve(),
+            (root_dir / "rvc_models").resolve(),
+            (p_dir / "rvc_models").resolve(),
+        ]
+    )
+    seen: set[str] = set()
+    for sroot in search_roots:
+        sk = str(sroot)
+        if sk in seen or not sroot.is_dir():
+            continue
+        seen.add(sk)
+        for name in (char_key, spk.lower(), spk.replace("_", "").lower()):
+            mdir = sroot / name
+            if not mdir.is_dir():
+                continue
+            cand_pth = mdir / f"{name}.pth"
+            if not cand_pth.is_file():
+                pths = sorted(mdir.glob("*.pth"))
+                cand_pth = pths[0] if pths else cand_pth
+            if cand_pth.is_file() and cand_pth.stat().st_size > 100_000:
+                cand_idx = mdir / f"{name}.index"
+                if not cand_idx.is_file():
+                    idxs = sorted(mdir.glob("*.index"))
+                    cand_idx = idxs[0] if idxs else None
+                return cand_pth.resolve(), (cand_idx.resolve() if cand_idx and cand_idx.is_file() else None)
+    return None, None
+
+
+def _run_rvc_convert_wav(
+    in_wav: Path,
+    out_wav: Path,
+    model_pth: Path,
+    model_idx: Path | None,
+    *,
+    pitch: int = 0,
+    index_rate: float = 0.75,
+    rms_mix_rate: float = 0.25,
+    protect: float = 0.33,
+    f0_method: str = "rmvpe",
+    rvc_python: str | None = None,
+    applio_dir: Path | None = None,
+) -> bool:
+    """Convert a synthesized speech WAV through a local RVC model via rvc_python or Applio."""
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    py_exe = rvc_python or _discover_venv_python("rvc") or sys.executable
+
+    if applio_dir and (applio_dir / "core.py").is_file():
+        cmd = [
+            py_exe,
+            str(applio_dir / "core.py"),
+            "infer",
+            "--input-path",
+            str(in_wav.resolve()),
+            "--output-path",
+            str(out_wav.resolve()),
+            "--pth-path",
+            str(model_pth.resolve()),
+            "--index-path",
+            str(model_idx.resolve()) if model_idx else "",
+            "--pitch",
+            str(int(pitch)),
+            "--index-rate",
+            str(float(index_rate)),
+            "--volume-envelope",
+            str(float(rms_mix_rate)),
+            "--protect",
+            str(float(protect)),
+            "--f0-method",
+            f0_method,
+            "--export-format",
+            "WAV",
+        ]
+        res = subprocess.run(cmd, cwd=str(applio_dir), capture_output=True, text=True)
+        if res.returncode == 0 and _is_valid_cached_wav(out_wav):
+            return True
+        print(f"[rvc] WARNING: Applio infer failed (rc={res.returncode}): {(res.stderr or res.stdout)[-300:]}")
+        return False
+
+    inline_py = (
+        "import sys, json; "
+        "cfg = json.loads(sys.argv[1]); "
+        "from rvc_python.infer import RVCInference; "
+        "import torch; "
+        "dev = 'cuda:0' if torch.cuda.is_available() else 'cpu'; "
+        "rvc = RVCInference(device=dev); "
+        "rvc.load_model(cfg['pth'], index_path=cfg['idx']); "
+        "rvc.set_params(f0method=cfg['f0'], f0up_key=cfg['pitch'], index_rate=cfg['ir'], "
+        "rms_mix_rate=cfg['rms'], protect=cfg['prot']); "
+        "rvc.infer_file(cfg['inp'], cfg['out'])"
+    )
+    payload = json.dumps(
+        {
+            "inp": str(in_wav.resolve()),
+            "out": str(out_wav.resolve()),
+            "pth": str(model_pth.resolve()),
+            "idx": str(model_idx.resolve()) if model_idx else "",
+            "f0": f0_method,
+            "pitch": int(pitch),
+            "ir": float(index_rate),
+            "rms": float(rms_mix_rate),
+            "prot": float(protect),
+        }
+    )
+    res = subprocess.run([py_exe, "-c", inline_py, payload], capture_output=True, text=True)
+    if res.returncode == 0 and _is_valid_cached_wav(out_wav):
+        return True
+    print(f"[rvc] WARNING: rvc_python infer failed (rc={res.returncode}): {(res.stderr or res.stdout)[-300:]}")
+    return False
+
+
 def compute_vieneu_cache_key(
     speaker: str,
     mode: str,
@@ -567,15 +734,18 @@ def compute_vieneu_cache_key(
     ref_text: str,
     delivery: str,
     text: str,
+    *,
+    ref_denoise: bool = False,
 ) -> str:
     payload = json.dumps(
         {
-            "v": "vieneu_v11_clone",
+            "v": "vieneu_v12_hifi_clone",
             "speaker": speaker,
             "mode": mode,
             "voice": "" if mode == "clone" else voice,
             "ref_audio_hash": ref_audio_hash,
             "ref_text": ref_text,
+            "ref_denoise": bool(ref_denoise) if mode == "clone" else False,
             "delivery": delivery,
             "text": text,
         },
@@ -668,8 +838,10 @@ def inspect_cast_voice_cloning(
     script_dir: Path | None = None,
     cli_ref_audio: str | None = None,
     cli_ref_text: str | None = None,
+    use_rvc: bool = False,
+    rvc_models_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Inspect ref_voices_vieneu/ and log clone/preset resolution status for every cast speaker."""
+    """Inspect ref_voices_vieneu/ and log clone/preset/RVC resolution status for every cast speaker."""
     ref_dir, ref_wavs = scan_ref_voices_dir(root_dir, pipeline_dir)
     if ref_dir is not None:
         names = ", ".join(p.name for p in ref_wavs) if ref_wavs else "(no valid .wav files)"
@@ -689,10 +861,11 @@ def inspect_cast_voice_cloning(
     report: list[dict[str, Any]] = []
 
     for spk, spk_cfg in cast.items():
+        scfg = spk_cfg or {}
         info = resolve_line_voice_config(
             {},
             spk,
-            spk_cfg or {},
+            scfg,
             default_voice,
             eff_cli_ref,
             eff_cli_text,
@@ -702,18 +875,34 @@ def inspect_cast_voice_cloning(
             hash_cache=hash_cache,
             warned_keys=warned_keys,
         )
-        entry = {"speaker": spk, **info}
+        rvc_pth, rvc_idx = resolve_rvc_model_paths(
+            spk,
+            scfg,
+            root_dir=root_dir,
+            pipeline_dir=pipeline_dir,
+            rvc_models_dir=rvc_models_dir,
+            auto_discover=use_rvc,
+        )
+        rvc_tag = f" | rvc={rvc_pth.name}" if rvc_pth else (" | rvc=MISSING" if use_rvc and spk != "narrator" else "")
+        ref_denoise = bool(scfg.get("ref_denoise", False))
+        entry = {
+            "speaker": spk,
+            **info,
+            "ref_denoise": ref_denoise,
+            "rvc_model": str(rvc_pth) if rvc_pth else "",
+            "rvc_index": str(rvc_idx) if rvc_idx else "",
+        }
         report.append(entry)
         if info["mode"] == "clone":
             print(
                 f"[voice-clone] speaker={spk:<10s} mode=CLONE  source={info['ref_source']:<4s} "
                 f"ref_audio={info['ref_audio']} hash={info['ref_audio_hash'][:12]} "
-                f"ref_text={'yes' if info['ref_text'] else 'no'}"
+                f"denoise={ref_denoise} ref_text={'yes' if info['ref_text'] else 'no'}{rvc_tag}"
             )
         elif info["configured_ref"]:
             print(
                 f"[voice-clone] WARNING: speaker={spk:<10s} configured ref '{info['configured_ref']}' unavailable "
-                f"-> fallback PRESET voice='{info['voice']}'"
+                f"-> fallback PRESET voice='{info['voice']}'{rvc_tag}"
             )
         elif spk != "narrator":
             spk_norm = spk.replace("_", "").lower()
@@ -721,14 +910,14 @@ def inspect_cast_voice_cloning(
             if not has_match:
                 print(
                     f"[voice-clone] WARNING: speaker={spk:<10s} has no ref_audio configured/found in ref_voices_vieneu/ "
-                    f"-> keeping PRESET voice='{info['voice']}'"
+                    f"-> keeping PRESET voice='{info['voice']}'{rvc_tag}"
                 )
             else:
                 print(
-                    f"[voice-clone] speaker={spk:<10s} mode=PRESET voice='{info['voice']}' (clone_from not configured)"
+                    f"[voice-clone] speaker={spk:<10s} mode=PRESET voice='{info['voice']}' (clone_from not configured){rvc_tag}"
                 )
         else:
-            print(f"[voice-clone] speaker={spk:<10s} mode=PRESET voice='{info['voice']}'")
+            print(f"[voice-clone] speaker={spk:<10s} mode=PRESET voice='{info['voice']}'{rvc_tag}")
     return report
 
 
@@ -792,6 +981,7 @@ def _normalize_scene_lines(
             warned_keys=warned,
             scene_ctx=f"scene {scene_id} line {l_idx}",
         )
+        ref_denoise = bool(ln.get("ref_denoise", spk_cfg.get("ref_denoise", False)))
         cache_key = compute_vieneu_cache_key(
             spk,
             vcfg["mode"],
@@ -800,6 +990,7 @@ def _normalize_scene_lines(
             vcfg["ref_text"],
             delivery,
             text,
+            ref_denoise=ref_denoise,
         )
         normalized.append(
             {
@@ -812,6 +1003,7 @@ def _normalize_scene_lines(
                 "ref_audio": vcfg["ref_audio"],
                 "ref_audio_hash": vcfg["ref_audio_hash"],
                 "ref_text": vcfg["ref_text"],
+                "ref_denoise": ref_denoise,
                 "cache_key": cache_key,
                 "fx": fx,
                 "delivery": delivery,
@@ -846,6 +1038,11 @@ async def synthesize_dialogue_scenes(
     pipeline_dir: Path | None = None,
     script_dir: Path | None = None,
     dry_run: bool = False,
+    auto_ref_text: bool = True,
+    use_rvc: bool = False,
+    rvc_models_dir: Path | None = None,
+    rvc_python: str | None = None,
+    applio_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Synthesize all lines (batch single-load for VieNeu-TTS) and stitch per-scene MP3s."""
     tts_dir.mkdir(parents=True, exist_ok=True)
@@ -870,12 +1067,13 @@ async def synthesize_dialogue_scenes(
     ]
     sig_payload = json.dumps(
         {
-            "v": "v11_clone",
+            "v": "v12_hifi_clone",
             "engine": tts_engine,
             "voice": default_voice,
             "lang": lang,
             "atempo": round(atempo, 3),
             "ref": default_ref_audio or "",
+            "use_rvc": bool(use_rvc),
             "fx": VOICE_FX_FILTERS,
             "delivery_profiles": DELIVERY_PROFILES,
             "cast": cast,
@@ -891,6 +1089,7 @@ async def synthesize_dialogue_scenes(
                         ln["pan"],
                         ln["ref_audio_hash"],
                         ln["ref_text"],
+                        ln["ref_denoise"],
                         ln["text"],
                     )
                     for ln in sl
@@ -903,7 +1102,7 @@ async def synthesize_dialogue_scenes(
     )
     sig_hash = hashlib.sha256(sig_payload.encode("utf-8")).hexdigest()[:24]
     marker_file = tts_dir / ".engine"
-    marker_val = f"v11:{sig_hash}"
+    marker_val = f"v12:{sig_hash}"
     if not dry_run:
         if marker_file.exists() and marker_file.read_text(encoding="utf-8").strip() != marker_val:
             for stale in tts_dir.glob("line_*.mp3"):
@@ -916,33 +1115,68 @@ async def synthesize_dialogue_scenes(
 
     # Content-addressed caches persist across script edits so unchanged lines never re-render
     vieneu_cache_dir = tts_dir / "vieneu_cache"
+    rvc_cache_dir = tts_dir / "rvc_cache"
     line_cache_dir = tts_dir / "line_cache"
     vieneu_cache_dir.mkdir(parents=True, exist_ok=True)
     line_cache_dir.mkdir(parents=True, exist_ok=True)
+    if use_rvc:
+        rvc_cache_dir.mkdir(parents=True, exist_ok=True)
 
     # Pre-synthesize all uncached VieNeu lines in ONE subprocess call (loads model once!)
     vieneu_jobs: list[dict[str, Any]] = []
     queued_raw_keys: set[str] = set()
-    postprocess_pending: list[tuple[Path, Path, Path, str, float, str, float]] = []
+    postprocess_pending: list[tuple[Path, Path, Path, Path | None, dict[str, Any]]] = []
     cached_hits = 0
 
+    rvc_model_cache: dict[str, tuple[Path | None, Path | None]] = {}
     if tts_engine == "vieneu":
         for s_i, (sc, lines) in enumerate(zip(scenes, scene_lines_list)):
             if sc.get("audio"):
                 continue
             sid = sc.get("id", s_i + 1)
             for l_i, ln in enumerate(lines):
+                spk = ln["speaker"]
+                spk_cfg = cast.get(spk) or {}
                 line_mp3 = tts_dir / f"line_{sid:02d}_{l_i + 1:02d}.mp3"
                 prof = DELIVERY_PROFILES.get(ln["delivery"], DELIVERY_PROFILES["storyteller"])
                 eff_tempo = min(1.14, max(0.84, atempo * float(prof["rate_mult"]) * float(ln["rate"])))
+                is_clone = ln["mode"] == "clone"
+
+                if spk not in rvc_model_cache:
+                    rvc_model_cache[spk] = resolve_rvc_model_paths(
+                        spk,
+                        spk_cfg,
+                        root_dir=r_dir,
+                        pipeline_dir=p_dir,
+                        rvc_models_dir=rvc_models_dir,
+                        auto_discover=use_rvc,
+                    )
+                rvc_pth, rvc_idx = rvc_model_cache[spk]
+                rvc_params: dict[str, Any] | None = None
+                rvc_key_part = ""
+                if rvc_pth is not None:
+                    rvc_params = {
+                        "pth": rvc_pth,
+                        "idx": rvc_idx,
+                        "pitch": int(ln.get("rvc_pitch", spk_cfg.get("rvc_pitch", 0))),
+                        "index_rate": float(ln.get("rvc_index_rate", spk_cfg.get("rvc_index_rate", 0.75))),
+                        "rms_mix_rate": float(ln.get("rvc_rms_mix_rate", spk_cfg.get("rvc_rms_mix_rate", 0.25))),
+                        "protect": float(ln.get("rvc_protect", spk_cfg.get("rvc_protect", 0.33))),
+                    }
+                    pth_hash = _sha256_file(rvc_pth, hash_cache)[:12]
+                    idx_hash = _sha256_file(rvc_idx, hash_cache)[:12] if rvc_idx else ""
+                    rvc_key_part = f"{pth_hash}:{idx_hash}:{rvc_params['pitch']}:{rvc_params['index_rate']}:{rvc_params['rms_mix_rate']}:{rvc_params['protect']}"
 
                 raw_cache_key = ln["cache_key"]
-                spk_slug = slugify(ln["speaker"])
+                spk_slug = slugify(spk)
                 cached_raw_wav = vieneu_cache_dir / f"{spk_slug}_{raw_cache_key}.wav"
                 mp3_key_payload = json.dumps(
                     {
+                        "v": "mp3_v12",
                         "raw_key": raw_cache_key,
+                        "rvc": rvc_key_part,
                         "fx": ln["fx"],
+                        "is_clone": is_clone,
                         "tempo": round(eff_tempo, 3),
                         "pan": round(ln["pan"], 3),
                     },
@@ -959,9 +1193,10 @@ async def synthesize_dialogue_scenes(
                 if dry_run or not _is_valid_cached_wav(cached_raw_wav):
                     if raw_cache_key not in queued_raw_keys:
                         queued_raw_keys.add(raw_cache_key)
+                        max_chars = int(ln.get("max_chars") or spk_cfg.get("max_chars") or (135 if is_clone else 110))
                         vieneu_jobs.append(
                             {
-                                "speaker": ln["speaker"],
+                                "speaker": spk,
                                 "mode": ln["mode"],
                                 "ref_source": ln["ref_source"],
                                 "text": ln["text"],
@@ -969,15 +1204,36 @@ async def synthesize_dialogue_scenes(
                                 "ref_audio": ln["ref_audio"],
                                 "ref_audio_hash": ln["ref_audio_hash"],
                                 "ref_text": ln["ref_text"],
+                                "ref_denoise": ln["ref_denoise"],
+                                "auto_ref_text": bool(auto_ref_text),
+                                "max_chars": max_chars,
                                 "delivery": ln["delivery"],
                                 "cache_key": raw_cache_key,
-                                "temperature": float(prof.get("temperature", 0.78)),
+                                "temperature": float(prof.get("temperature", 0.62 if is_clone else 0.72)),
                                 "pause_scale": float(prof.get("pause_scale", 1.0)),
                                 "out_wav": str(cached_raw_wav),
                             }
                         )
+                cached_rvc_wav: Path | None = None
+                if rvc_params is not None:
+                    rvc_ck = hashlib.sha256(f"{raw_cache_key}|{rvc_key_part}".encode("utf-8")).hexdigest()[:24]
+                    cached_rvc_wav = rvc_cache_dir / f"{spk_slug}_{rvc_ck}.rvc.wav"
                 postprocess_pending.append(
-                    (cached_raw_wav, cached_mp3, line_mp3, ln["fx"], eff_tempo, ln["delivery"], ln["pan"])
+                    (
+                        cached_raw_wav,
+                        cached_mp3,
+                        line_mp3,
+                        cached_rvc_wav,
+                        {
+                            "fx": ln["fx"],
+                            "eff_tempo": eff_tempo,
+                            "delivery": ln["delivery"],
+                            "pan": ln["pan"],
+                            "is_clone": is_clone or (rvc_params is not None),
+                            "rvc_params": rvc_params,
+                            "speaker": spk,
+                        },
+                    )
                 )
 
         manifest_path = tts_dir / "vieneu_manifest.json"
@@ -987,7 +1243,7 @@ async def synthesize_dialogue_scenes(
             print(f"[tts-dry-run] Manifest written -> {manifest_path} ({len(vieneu_jobs)} unique VieNeu job(s))")
             for idx_j, job in enumerate(vieneu_jobs, start=1):
                 src_desc = (
-                    f"ref_audio={job['ref_audio']} hash={job['ref_audio_hash'][:12]}"
+                    f"ref_audio={job['ref_audio']} hash={job['ref_audio_hash'][:12]} denoise={job['ref_denoise']}"
                     if job["mode"] == "clone"
                     else f"preset='{job['voice']}'"
                 )
@@ -1011,16 +1267,44 @@ async def synthesize_dialogue_scenes(
             py_exe = vieneu_python or _discover_venv_python("vieneu") or sys.executable
             batch_script = Path(__file__).resolve().parent / "vieneu_batch_tts.py"
             subprocess.run([py_exe, "-u", str(batch_script), "--manifest", str(manifest_path)], check=True)
-        for cached_raw_wav, cached_mp3, line_mp3, fx, eff_tempo, delivery, pan in postprocess_pending:
+        for cached_raw_wav, cached_mp3, line_mp3, cached_rvc_wav, meta in postprocess_pending:
             if not (cached_mp3.exists() and cached_mp3.stat().st_size > 1000):
+                src_wav = cached_raw_wav
+                rvc_p = meta.get("rvc_params")
+                if rvc_p is not None and cached_rvc_wav is not None:
+                    if _is_valid_cached_wav(cached_rvc_wav):
+                        src_wav = cached_rvc_wav
+                    else:
+                        print(
+                            f"[rvc] Converting speaker={meta['speaker']} via {rvc_p['pth'].name} -> {cached_rvc_wav.name}"
+                        )
+                        ok = _run_rvc_convert_wav(
+                            cached_raw_wav,
+                            cached_rvc_wav,
+                            rvc_p["pth"],
+                            rvc_p["idx"],
+                            pitch=rvc_p["pitch"],
+                            index_rate=rvc_p["index_rate"],
+                            rms_mix_rate=rvc_p["rms_mix_rate"],
+                            protect=rvc_p["protect"],
+                            rvc_python=rvc_python,
+                            applio_dir=applio_dir,
+                        )
+                        if ok:
+                            src_wav = cached_rvc_wav
+                        else:
+                            print(
+                                f"[rvc] WARNING: falling back to Hi-Fi VieNeu WAV for speaker={meta['speaker']}."
+                            )
                 _postprocess_tts_audio(
-                    cached_raw_wav,
+                    src_wav,
                     cached_mp3,
-                    fx=fx,
-                    atempo=eff_tempo,
-                    delivery=delivery,
-                    pan=pan,
+                    fx=meta["fx"],
+                    atempo=meta["eff_tempo"],
+                    delivery=meta["delivery"],
+                    pan=meta["pan"],
                     keep_raw=True,
+                    is_clone=bool(meta["is_clone"]),
                 )
             shutil.copy2(cached_mp3, line_mp3)
 

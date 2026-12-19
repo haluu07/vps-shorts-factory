@@ -25,6 +25,7 @@ from generate_shorts import (
     inspect_cast_voice_cloning,
     probe_duration,
     resolve_line_voice_config,
+    resolve_rvc_model_paths,
     slugify,
     synthesize_dialogue_scenes,
 )
@@ -166,8 +167,12 @@ def run_tts_speaker_test(
     ref_text: str | None,
     vieneu_python: str | None,
     dry_run: bool = False,
+    auto_ref_text: bool = True,
+    use_rvc: bool = False,
+    rvc_models_dir: Path | None = None,
+    rvc_python: str | None = None,
 ) -> Path:
-    """Synthesize (or dry-run) 1 short sample line per speaker and print resolved ref_audio paths."""
+    """Synthesize (or dry-run) 1 short sample line per speaker and print resolved ref_audio/RVC paths."""
     cast = cfg.get("cast") or {}
     scenes = cfg.get("scenes") or []
     default_voice = str(cfg.get("voice", "Thiện Minh"))
@@ -182,6 +187,8 @@ def run_tts_speaker_test(
         script_dir=script_path.parent,
         cli_ref_audio=ref_audio,
         cli_ref_text=ref_text,
+        use_rvc=use_rvc,
+        rvc_models_dir=rvc_models_dir,
     )
 
     sample_by_speaker: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
@@ -193,6 +200,7 @@ def run_tts_speaker_test(
 
     ordered_speakers = list(cast.keys()) + [s for s in sample_by_speaker if s not in cast]
     test_scenes: list[dict[str, Any]] = []
+    sample_cache_keys: list[str] = []
     hash_cache: dict[str, str] = {}
     warned_keys: set[str] = set()
 
@@ -229,6 +237,7 @@ def run_tts_speaker_test(
             scene_ctx=f"test #{idx}",
         )
         delivery = str(sample_ln.get("delivery") or spk_cfg.get("delivery") or "storyteller")
+        ref_denoise = bool(sample_ln.get("ref_denoise", spk_cfg.get("ref_denoise", False)))
         ckey = compute_vieneu_cache_key(
             spk,
             vcfg["mode"],
@@ -237,11 +246,23 @@ def run_tts_speaker_test(
             vcfg["ref_text"],
             delivery,
             raw_txt,
+            ref_denoise=ref_denoise,
         )
+        sample_cache_keys.append(ckey)
+        rvc_pth, _rvc_idx = resolve_rvc_model_paths(
+            spk,
+            spk_cfg,
+            root_dir=repo_root,
+            pipeline_dir=pipeline_dir,
+            rvc_models_dir=rvc_models_dir,
+            auto_discover=use_rvc,
+        )
+        rvc_info = f" rvc={rvc_pth.name}" if rvc_pth else ""
+        rt_preview = f" ref_text={vcfg['ref_text'][:32]!r}" if vcfg["ref_text"] else ""
         print(
             f"  [{idx}/{len(ordered_speakers)}] speaker={spk:<10s} mode={vcfg['mode'].upper():<6s} "
             f"source={vcfg['ref_source']:<6s} ref_audio={vcfg['ref_audio'] or 'NONE'} "
-            f"voice={vcfg['voice']} key={ckey[:12]} text={raw_txt[:52]!r}"
+            f"denoise={ref_denoise}{rt_preview}{rvc_info} voice={vcfg['voice']} key={ckey[:12]} text={raw_txt[:52]!r}"
         )
         test_scenes.append(
             {
@@ -270,14 +291,20 @@ def run_tts_speaker_test(
             pipeline_dir=pipeline_dir,
             script_dir=script_path.parent,
             dry_run=dry_run,
+            auto_ref_text=auto_ref_text,
+            use_rvc=use_rvc,
+            rvc_models_dir=rvc_models_dir,
+            rvc_python=rvc_python,
         )
     )
     if not dry_run:
         print(f"[tts-test] Synthesized samples saved under: {tts_test_dir}")
-        for idx, (spk, res) in enumerate(zip(ordered_speakers, results), start=1):
+        for idx, (spk, res, ckey) in enumerate(zip(ordered_speakers, results, sample_cache_keys), start=1):
             line_mp3 = tts_test_dir / f"line_{idx:02d}_01.mp3"
+            raw_wav = tts_test_dir / "vieneu_cache" / f"{slugify(spk)}_{ckey}.wav"
             dur = float(res.get("speech_dur") or (probe_duration(line_mp3) if line_mp3.exists() else 0.0))
-            print(f"  [OK] speaker={spk:<10s} dur={dur:.2f}s -> {line_mp3}")
+            raw_tag = f" | raw_wav={raw_wav}" if raw_wav.exists() else ""
+            print(f"  [OK] speaker={spk:<10s} dur={dur:.2f}s -> {line_mp3}{raw_tag}")
     return tts_test_dir
 
 
@@ -301,6 +328,10 @@ def render_2d_movie(
     short_max_sec: float = 175.0,
     test_tts: bool = False,
     dry_run_tts: bool = False,
+    auto_ref_text: bool = True,
+    use_rvc: bool = False,
+    rvc_models_dir: str | None = None,
+    rvc_python: str | None = None,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -368,6 +399,8 @@ def render_2d_movie(
     ref_audio = ref_audio_override or cfg.get("ref_audio")
     ref_text = cfg.get("ref_text")
 
+    eff_rvc_dir = Path(rvc_models_dir).resolve() if rvc_models_dir else None
+
     if test_tts:
         return run_tts_speaker_test(
             cfg,
@@ -380,6 +413,10 @@ def render_2d_movie(
             ref_text=ref_text,
             vieneu_python=vieneu_python,
             dry_run=dry_run_tts,
+            auto_ref_text=auto_ref_text,
+            use_rvc=use_rvc,
+            rvc_models_dir=eff_rvc_dir,
+            rvc_python=rvc_python,
         )
 
     if dry_run_tts:
@@ -390,6 +427,8 @@ def render_2d_movie(
             script_dir=script_path.parent,
             cli_ref_audio=ref_audio,
             cli_ref_text=ref_text,
+            use_rvc=use_rvc,
+            rvc_models_dir=eff_rvc_dir,
         )
         asyncio.run(
             synthesize_dialogue_scenes(
@@ -407,6 +446,10 @@ def render_2d_movie(
                 pipeline_dir=pipeline_dir,
                 script_dir=script_path.parent,
                 dry_run=True,
+                auto_ref_text=auto_ref_text,
+                use_rvc=use_rvc,
+                rvc_models_dir=eff_rvc_dir,
+                rvc_python=rvc_python,
             )
         )
         return tts_dir
@@ -479,6 +522,8 @@ def render_2d_movie(
         script_dir=script_path.parent,
         cli_ref_audio=ref_audio,
         cli_ref_text=ref_text,
+        use_rvc=use_rvc,
+        rvc_models_dir=eff_rvc_dir,
     )
     speech_results = asyncio.run(
         synthesize_dialogue_scenes(
@@ -495,6 +540,10 @@ def render_2d_movie(
             root_dir=repo_root,
             pipeline_dir=pipeline_dir,
             script_dir=script_path.parent,
+            auto_ref_text=auto_ref_text,
+            use_rvc=use_rvc,
+            rvc_models_dir=eff_rvc_dir,
+            rvc_python=rvc_python,
         )
     )
 
@@ -730,6 +779,10 @@ def main() -> int:
     parser.add_argument("--short-max-sec", type=float, default=175.0, help="Max duration per auto-generated Short part in seconds (default: 175)")
     parser.add_argument("--test-tts", action="store_true", help="Synthesize 1 short sample line per speaker to verify voice cloning & ref_audio paths")
     parser.add_argument("--dry-run-tts", action="store_true", help="Resolve speaker voice-cloning paths, build vieneu_manifest.json, and log loaded ref_audio without running synthesis")
+    parser.add_argument("--no-auto-ref-text", action="store_true", help="Disable automatic ASR transcription of ref_audio when sidecar .txt is missing")
+    parser.add_argument("--use-rvc", action="store_true", help="Optional post-TTS RVC voice conversion pass using trained .pth/.index models (e.g. ../ai_film_rvc/models)")
+    parser.add_argument("--rvc-models-dir", help="Directory containing per-speaker RVC model folders (<speaker>/<speaker>.pth)")
+    parser.add_argument("--rvc-python", help="Path to Python executable with rvc-python / torch installed")
     args = parser.parse_args()
 
     targets: list[Path] = []
@@ -761,6 +814,10 @@ def main() -> int:
             short_max_sec=args.short_max_sec,
             test_tts=args.test_tts,
             dry_run_tts=args.dry_run_tts,
+            auto_ref_text=not args.no_auto_ref_text,
+            use_rvc=args.use_rvc,
+            rvc_models_dir=args.rvc_models_dir,
+            rvc_python=args.rvc_python,
         )
     return 0
 
