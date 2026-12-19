@@ -752,17 +752,32 @@ export const UrbanBackdropLayer: React.FC<{
   if (env === "vn_street_ride") {
     const scrollFar = (t * 210) % 720;
     const scrollRoad = (t * 680) % 240;
+    const cloudDrift = ((t * 22) % 1400) - 200;
     const bounce = Math.sin(t * 22) * 3.5;
     return (
       <g>
         <defs>
           <linearGradient id="rideSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6ec6ff" />
-            <stop offset="65%" stopColor="#ffe5a3" />
+            <stop offset="0%" stopColor="#5ab8ff" />
+            <stop offset="58%" stopColor="#ffe5a3" />
             <stop offset="100%" stopColor="#ffb703" />
           </linearGradient>
         </defs>
-        <rect x={-300} y={-300} width={W + 600} height={H + 600} fill="url(#rideSky)" />
+        {/* Full-height 9:16 sky (seamless top edge!) */}
+        <rect x={-400} y={-450} width={W + 800} height={1250} fill="url(#rideSky)" />
+        {/* Soft drifting clouds in upper sky */}
+        <g transform={`translate(${cloudDrift}, 0)`} fill="#ffffff" opacity={0.82}>
+          <g transform="translate(620, -110)">
+            <ellipse cx={0} cy={0} rx={92} ry={28} />
+            <ellipse cx={-38} cy={-16} rx={46} ry={26} />
+            <ellipse cx={30} cy={-20} rx={54} ry={30} />
+          </g>
+          <g transform="translate(1160, -40)">
+            <ellipse cx={0} cy={0} rx={84} ry={26} />
+            <ellipse cx={-34} cy={-14} rx={42} ry={24} />
+            <ellipse cx={28} cy={-16} rx={48} ry={26} />
+          </g>
+        </g>
         {/* Scrolling Vietnamese Shophouses Parallax */}
         <g transform={`translate(${-scrollFar}, 0)`}>
           {Array.from({ length: 10 }).map((_, i) => {
@@ -779,9 +794,9 @@ export const UrbanBackdropLayer: React.FC<{
             );
           })}
         </g>
-        {/* Sidewalk + Fast-Moving Asphalt Road */}
-        <rect x={-300} y={690} width={W + 600} height={76} fill="#e7d6b8" stroke={INK} strokeWidth={4} />
-        <rect x={-300} y={766} width={W + 600} height={H - 500} fill="#6c757d" stroke={INK} strokeWidth={4.5} />
+        {/* Sidewalk + Full-height Fast-Moving Asphalt Road (seamless bottom edge!) */}
+        <rect x={-400} y={690} width={W + 800} height={76} fill="#e7d6b8" stroke={INK} strokeWidth={4} />
+        <rect x={-400} y={766} width={W + 800} height={940} fill="#6c757d" stroke={INK} strokeWidth={4.5} />
         {/* Dashed white road stripes rushing past */}
         {Array.from({ length: 14 }).map((_, i) => (
           <rect key={i} x={i * 240 - scrollRoad - 120} y={910} width={120} height={18} rx={6} fill="#ffffff" opacity={0.85} />

@@ -121,6 +121,20 @@ DELIVERY_PROFILES: dict[str, dict[str, Any]] = {
         "temperature": 0.82,
         "pause_scale": 0.86,
     },
+    "urban_natural": {
+        "rate_mult": 1.0,
+        "extra_af": "equalizer=f=240:t=q:w=1.2:g=1.0,lowpass=f=11000",
+        "target_rms": 0.218,
+        "temperature": 0.70,
+        "pause_scale": 0.96,
+    },
+    "urban_host": {
+        "rate_mult": 1.0,
+        "extra_af": "equalizer=f=145:t=q:w=1.1:g=1.6,lowpass=f=11500",
+        "target_rms": 0.222,
+        "temperature": 0.68,
+        "pause_scale": 1.05,
+    },
     "stern": {
         "rate_mult": 0.99,
         "extra_af": "equalizer=f=150:t=q:w=1.2:g=1.6,equalizer=f=2400:t=q:w=1.3:g=1.4,aecho=0.92:0.88:22:0.09",

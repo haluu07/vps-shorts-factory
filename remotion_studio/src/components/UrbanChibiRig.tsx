@@ -670,6 +670,9 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
   const feats = new Set(charDef.face_features || []);
 
   const shortSleeve = outfitStyle === "bao_thu" || outfitStyle === "tin_dung_den";
+  const autoPassengerHelmet =
+    action === "ride_passenger" && hairStyle !== "helmet_green" && hairStyle !== "helmet_cyan";
+  const renderHairStyle = autoPassengerHelmet ? "helmet_green" : hairStyle;
   const isShorts = outfitStyle === "bao_thu" || outfitStyle === "chu_tich_lua_ga";
   const isFloralShorts = outfitStyle === "chu_tich_lua_ga";
   const footwear: "sneaker" | "dep_to_ong" | "slides" | "loafer" =
@@ -1014,7 +1017,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 strokeLinejoin="round"
               />
             )}
-            {hairStyle === "auntie_bun" && (
+            {hairStyle === "auntie_bun" && !autoPassengerHelmet && (
               <g>
                 <circle cx={0} cy={-166} r={34} fill={hair} stroke={INK} strokeWidth={4.4} />
                 <line x1={-46} y1={-158} x2={46} y2={-174} stroke="#d62828" strokeWidth={7} strokeLinecap="round" />
@@ -1232,7 +1235,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 <path d="M -52 -136 Q 0 -148 54 -132" fill="none" stroke="#5c6270" strokeWidth={4} strokeLinecap="round" />
               </g>
             )}
-            {(hairStyle === "helmet_green" || hairStyle === "helmet_cyan") && (
+            {(renderHairStyle === "helmet_green" || renderHairStyle === "helmet_cyan") && (
               <g>
                 {/* Soft inner shadow beneath helmet peak */}
                 <path d="M -98 -86 Q 0 -106 98 -86 Q 0 -70 -98 -86 Z" fill={warmShadeHex(skin, 0.84)} opacity={0.45} />
@@ -1241,7 +1244,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 {/* Iconic Vietnamese Ride-Hailing Open-Face Helmet (raised clear of brows!) */}
                 <path
                   d="M -112 -88 C -116 -164 -66 -196 0 -196 C 66 -196 116 -164 112 -88 Q 0 -106 -112 -88 Z"
-                  fill={hairStyle === "helmet_green" ? "#00b14f" : "#00c4b4"}
+                  fill={renderHairStyle === "helmet_green" ? "#00b14f" : "#00c4b4"}
                   stroke={INK}
                   strokeWidth={4.8}
                 />
@@ -1255,7 +1258,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 <path d="M -76 -148 Q -56 -168 -34 -170" fill="none" stroke="rgba(255,255,255,0.65)" strokeWidth={6} strokeLinecap="round" />
               </g>
             )}
-            {hairStyle === "auntie_bun" && (
+            {hairStyle === "auntie_bun" && !autoPassengerHelmet && (
               <path
                 d="M -100 -64 C -104 -128 -62 -156 0 -156 C 62 -156 104 -128 100 -64 Q 56 -108 0 -114 Q -56 -108 -100 -64 Z"
                 fill={hair}

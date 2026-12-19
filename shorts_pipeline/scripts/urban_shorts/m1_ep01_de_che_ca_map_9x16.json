@@ -5,7 +5,7 @@
   "aspect_ratio": "9:16",
   "fps": 30,
   "tts_engine": "vieneu",
-  "tts_tempo": 0.95,
+  "tts_tempo": 1.0,
   "short_header": "TỔ DÂN PHỐ SỐ 9 • MÙA 1 – TẬP 1",
   "short_episode": "ĐẾ CHẾ CÁ MẬP: BÀI HỌC 3 PHÚT",
   "output_file": "output/urban_shorts_vn/m1_ep01_de_che_ca_map_9x16.mp4",
@@ -14,8 +14,8 @@
       "char_id": "ca_map",
       "voice": "Thiện Minh",
       "fx": "none",
-      "rate": 0.90,
-      "delivery": "storyteller",
+      "rate": 1.0,
+      "delivery": "urban_host",
       "pan": 0.0,
       "subtitle_color": "#ffffff"
     },
@@ -24,7 +24,7 @@
       "voice": "Thanh Bình",
       "fx": "none",
       "rate": 1.0,
-      "delivery": "conversational",
+      "delivery": "urban_natural",
       "pan": -0.18,
       "subtitle_color": "#ffffff"
     },
@@ -33,16 +33,16 @@
       "voice": "Hải Đăng",
       "fx": "none",
       "rate": 1.0,
-      "delivery": "conversational",
+      "delivery": "urban_natural",
       "pan": 0.18,
       "subtitle_color": "#ffffff"
     },
     "co_mai": {
       "char_id": "co_mai",
-      "voice": "Kim Thanh",
+      "voice": "Ngọc Linh",
       "fx": "none",
-      "rate": 0.97,
-      "delivery": "conversational",
+      "rate": 1.0,
+      "delivery": "urban_natural",
       "pan": 0.0,
       "subtitle_color": "#ffffff"
     }
@@ -119,7 +119,7 @@
       "bgm_mood": "normal",
       "title_sub": "HỘI THẢO KHỞI NGHIỆP • HÀ NỘI",
       "sfx": "slide_click",
-      "lead_pause": 0.25,
+      "lead_pause": 0.28,
       "tail_pause": 0.35,
       "actors": [
         {
@@ -135,15 +135,15 @@
       "lines": [
         {
           "speaker": "ca_map",
-          "text": "Chào mừng các nhà đầu tư đến với bài học khởi nghiệp ba phút!",
-          "pause_after": 0.22,
+          "text": "Chào mừng các nhà đầu tư thông thái đến với bài học khởi nghiệp ba phút!",
+          "pause_after": 0.26,
           "sfx": "slide_click",
           "sfx_at": "before"
         },
         {
           "speaker": "ca_map",
-          "text": "Các bạn nhìn đây! Từ ba mươi hai tỷ... hô biến một cái thành chín trăm sáu mươi hai tỷ!",
-          "pause_after": 0.28,
+          "text": "Các bạn nhìn thẳng lên màn hình! Từ ba mươi hai tỷ ban đầu... hô biến một cái thành chín trăm sáu mươi hai tỷ!",
+          "pause_after": 0.30,
           "sfx": "cash_ting",
           "sfx_at": "mid",
           "emphasis_pop": {
@@ -155,8 +155,8 @@
         },
         {
           "speaker": "ca_map",
-          "text": "Không cần bán được hàng, chỉ cần niềm tin... và vài cú gõ bàn phím!",
-          "pause_after": 0.20,
+          "text": "Không cần bán được hàng, chỉ cần niềm tin, một cái slide thật sang... và vài cú gõ bàn phím!",
+          "pause_after": 0.24,
           "sfx": "vine_boom",
           "sfx_at": "after",
           "actor_overrides": {
@@ -178,14 +178,14 @@
       "title_sub": "BÀI HỌC 1: PHÉP MÀU 32 ➔ 962 TỶ",
       "bgm_mood": "normal",
       "sfx": "record_scratch",
-      "lead_pause": 0.20,
-      "tail_pause": 0.30,
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
       "actors": [],
       "lines": [
         {
           "speaker": "hung",
-          "text": "Nào nào, tắt đèn sân khấu đi... ra quán trà đá đầu ngõ ngồi soi thử!",
-          "pause_after": 0.15,
+          "text": "Khoan khoan, tắt đèn sân khấu lại đi... ra quán trà đá đầu ngõ ngồi soi thử xem tiền đâu ra!",
+          "pause_after": 0.18,
           "sfx": "comic_pop",
           "sfx_at": "before"
         }
@@ -200,8 +200,8 @@
       "bgm_mood": "normal",
       "title_sub": "QUÁN TRÀ ĐÁ CÔ MAI • 16:30",
       "sfx": "none",
-      "lead_pause": 0.25,
-      "tail_pause": 0.30,
+      "lead_pause": 0.26,
+      "tail_pause": 0.32,
       "actors": [
         {
           "char_id": "co_mai",
@@ -237,20 +237,20 @@
       "lines": [
         {
           "speaker": "hung",
-          "text": "Tôi là Hùng, hai mươi bảy tuổi, chạy xe xanh lá. Còn ông ngồi cạnh là Tuấn, hai mươi chín tuổi, chạy xe xanh ngọc.",
-          "pause_after": 0.22
+          "text": "Chào mọi người! Em là Hùng, hai mươi bảy tuổi, chạy xe xanh lá. Còn anh cạnh bên là Tuấn, chạy xe xanh ngọc.",
+          "pause_after": 0.26
         },
         {
           "speaker": "hung",
-          "text": "Anh Tuấn coi clip cá mập này đi! Người ta biến ba mươi hai tỷ thành gần nghìn tỷ trong ba phút, nghe mà sướng tai!",
-          "pause_after": 0.24,
+          "text": "Anh Tuấn coi clip cá mập này đi! Biến ba mươi hai tỷ thành gần nghìn tỷ trong ba phút, nghe sướng tai ghê!",
+          "pause_after": 0.28,
           "sfx": "comic_pop",
           "sfx_at": "mid"
         },
         {
           "speaker": "tuan",
-          "text": "Khà... từ từ đã em trai. Nghe càng ngọt, mình càng phải soi kỹ xem tiền thật ở đâu ra.",
-          "pause_after": 0.20,
+          "text": "Khà... từ từ đã em trai. Nghe càng êm tai thì coi chừng càng đau ví! Chuyện dễ ăn thế sao họ không để họ hàng hưởng hết?",
+          "pause_after": 0.26,
           "sfx": "dieu_cay_rit",
           "sfx_at": "before",
           "actor_overrides": {
@@ -263,8 +263,8 @@
         },
         {
           "speaker": "co_mai",
-          "text": "Mấy đứa cứ chê, chứ cô thấy trung tâm tiếng Anh của ổng mặt phố sáng choang, sang lắm đó!",
-          "pause_after": 0.18,
+          "text": "Mấy đứa cứ đa nghi, chứ trung tâm của ổng sáng choang, toàn phụ huynh đi xe hơi đưa con tới học!",
+          "pause_after": 0.22,
           "actor_overrides": {
             "tuan": {
               "action": "sit_stool",
@@ -288,7 +288,7 @@
       "bgm_mood": "normal",
       "title_sub": "CÔNG THỨC NGHÌN TỶ • 2 BƯỚC",
       "sfx": "slide_click",
-      "lead_pause": 0.20,
+      "lead_pause": 0.24,
       "tail_pause": 0.30,
       "actors": [
         {
@@ -304,8 +304,8 @@
       "lines": [
         {
           "speaker": "ca_map",
-          "text": "Bước một: vốn điều lệ ba mươi hai tỷ nhìn hơi bé, ta nâng khống lên chín trăm sáu mươi hai tỷ trên giấy cho uy tín!",
-          "pause_after": 0.24,
+          "text": "Bước một: vốn điều lệ ba mươi hai tỷ nhìn hơi bé, ta nâng khống lên chín trăm sáu mươi hai tỷ trên giấy cho thật uy tín!",
+          "pause_after": 0.26,
           "sfx": "cash_ting",
           "sfx_at": "mid",
           "emphasis_pop": {
@@ -317,8 +317,8 @@
         },
         {
           "speaker": "ca_map",
-          "text": "Bước hai: mở chuỗi trung tâm anh ngữ sáng loáng khắp phố! Cho phụ huynh đóng trước hai năm học phí.",
-          "pause_after": 0.22,
+          "text": "Bước hai: mở chuỗi trung tâm anh ngữ sáng loáng khắp phố! Thu trước hai năm học phí của phụ huynh để xoay vòng tiền mặt.",
+          "pause_after": 0.26,
           "stage_slide": "ecosystem",
           "sfx": "slide_click",
           "sfx_at": "before",
@@ -331,8 +331,8 @@
         },
         {
           "speaker": "ca_map",
-          "text": "Rồi mời thêm gói đầu tư giáo dục lãi mười lăm phần trăm một năm... tiền cứ chảy vào như thác!",
-          "pause_after": 0.20,
+          "text": "Sau đó tung thêm gói đầu tư giáo dục lãi mười lăm phần trăm một năm... tiền cứ chảy vào đều đều như thác!",
+          "pause_after": 0.24,
           "sfx": "cash_ting",
           "sfx_at": "after",
           "actor_overrides": {
@@ -346,6 +346,64 @@
     },
     {
       "id": 5,
+      "environment": "vn_shark_stage",
+      "stage_slide": "intro",
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.50,
+      "bgm_mood": "normal",
+      "title_sub": "BƯỚC 3 • TRIẾT LÝ NGHÌN TỶ",
+      "sfx": "slide_click",
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "ca_map",
+          "action": "mic_preach",
+          "expression": "smug",
+          "facing": 1,
+          "x_pct": 0.50,
+          "foot_y_pct": 0.875,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ca_map",
+          "text": "Người nghèo chỉ nhìn vào tiền mặt, còn người giàu nhìn vào tầm nhìn! Đừng bao giờ hỏi tiền thật đang nằm ở đâu...",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "ca_map",
+          "text": "Ơ kìa! Sao bảng cân đối kế toán lại nhảy báo lỗi bốn không bốn thế này?",
+          "pause_after": 0.24,
+          "stage_slide": "balance_404",
+          "sfx": "record_scratch",
+          "sfx_at": "before",
+          "actor_overrides": {
+            "ca_map": {
+              "action": "shock_recoil",
+              "expression": "shocked"
+            }
+          }
+        },
+        {
+          "speaker": "ca_map",
+          "text": "À... cái đó chắc do lỗi mạng thôi các bạn ạ! Chúng ta bỏ qua slide này nhé!",
+          "pause_after": 0.24,
+          "sfx": "vine_boom",
+          "sfx_at": "after",
+          "actor_overrides": {
+            "ca_map": {
+              "action": "mic_preach",
+              "expression": "laugh_closed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
       "environment": "vn_sidewalk_trada",
       "transition": "wipe_left",
       "camera_shot": "slow_push_in",
@@ -353,8 +411,8 @@
       "bgm_mood": "tense",
       "title_sub": "BÓC TRẦN PHÉP MÀU",
       "sfx": "record_scratch",
-      "lead_pause": 0.22,
-      "tail_pause": 0.28,
+      "lead_pause": 0.24,
+      "tail_pause": 0.30,
       "actors": [
         {
           "char_id": "co_mai",
@@ -391,14 +449,16 @@
         {
           "speaker": "tuan",
           "text": "Hùng nghe rõ chưa? Đó là lấy tiền người sau trả lãi cho người trước, chứ công ty làm gì ra ngần ấy lợi nhuận!",
-          "pause_after": 0.22,
+          "pause_after": 0.24,
           "sfx": "record_scratch",
           "sfx_at": "before"
         },
         {
           "speaker": "hung",
-          "text": "Ơ thế hơn tám nghìn bốn trăm tỷ của hơn mười nghìn người... giờ nằm ở đâu rồi anh?",
-          "pause_after": 0.24,
+          "text": "Ơ thế hơn tám nghìn bốn trăm năm mươi chín tỷ của hơn mười nghìn người... giờ bay đi đâu rồi anh?",
+          "pause_after": 0.26,
+          "sfx": "vine_boom",
+          "sfx_at": "mid",
           "actor_overrides": {
             "hung": {
               "expression": "shocked"
@@ -406,33 +466,31 @@
             "co_mai": {
               "expression": "worried"
             }
+          },
+          "emphasis_pop": {
+            "text": "8.459 TỶ • 10.123 NGƯỜI",
+            "sub": "TIỀN THẬT ĐANG Ở ĐÂU?",
+            "color": "red",
+            "delay_sec": 0.12
           }
         },
         {
           "speaker": "tuan",
-          "text": "Đơn giản thôi! Bảng cân đối kế toán... báo lỗi bốn không bốn — tàng hình từ lúc mới vẽ slide rồi!",
-          "pause_after": 0.22,
-          "sfx": "vine_boom",
-          "sfx_at": "mid",
-          "emphasis_pop": {
-            "text": "BẢNG CÂN ĐỐI: 404",
-            "sub": "HƠN 10.000 NGƯỜI BỊ HỤT TIỀN!",
-            "color": "red",
-            "delay_sec": 0.12
-          }
+          "text": "Thì bảng cân đối kế toán tàng hình bốn không bốn ngay từ lúc mới vẽ slide rồi còn gì!",
+          "pause_after": 0.24
         }
       ]
     },
     {
-      "id": 6,
+      "id": 7,
       "environment": "vn_sidewalk_trada",
       "camera_shot": "slow_push_in",
       "camera_x_pct": 0.50,
       "bgm_mood": "tense",
       "title_sub": "BIẾN CỐ NGAY TẠI BÀN TRÀ ĐÁ",
       "sfx": "phone_buzz",
-      "lead_pause": 0.22,
-      "tail_pause": 0.30,
+      "lead_pause": 0.24,
+      "tail_pause": 0.32,
       "actors": [
         {
           "char_id": "co_mai",
@@ -468,8 +526,8 @@
       "lines": [
         {
           "speaker": "co_mai",
-          "text": "Chết rồi hai đứa ơi... tháng trước cô rút một trăm năm mươi triệu tiền tiết kiệm góp gói giáo dục ở đó!",
-          "pause_after": 0.22,
+          "text": "Chết rồi hai đứa ơi... tháng trước cô rút một trăm năm mươi triệu tiền tiết kiệm góp gói đầu tư ở đó!",
+          "pause_after": 0.24,
           "sfx": "phone_buzz",
           "sfx_at": "before",
           "actor_overrides": {
@@ -482,8 +540,8 @@
         },
         {
           "speaker": "co_mai",
-          "text": "Mã hợp đồng chín nghìn không trăm linh chín... cô còn đóng thêm hai năm tiếng Anh cho cháu Bi. Sáng nay gọi nhân viên, tắt máy hết rồi!",
-          "pause_after": 0.26,
+          "text": "Mã hợp đồng chín nghìn không trăm linh chín... cô còn đóng thêm hai năm học phí tiếng Anh cho cháu Bi. Sáng nay gọi nhân viên, thuê bao tắt máy sạch rồi!",
+          "pause_after": 0.28,
           "sfx": "vine_boom",
           "sfx_at": "mid",
           "actor_overrides": {
@@ -500,13 +558,13 @@
             "text": "MẤT LIÊN LẠC!",
             "sub": "HỢP ĐỒNG #9.009 • 150 TRIỆU",
             "color": "red",
-            "delay_sec": 0.25
+            "delay_sec": 0.2
           }
         },
         {
           "speaker": "hung",
-          "text": "Ôi trời đất ơi! Cô Mai... đi nhanh ra trung tâm đầu phố xem sao!",
-          "pause_after": 0.16,
+          "text": "Ôi trời đất ơi! Cô Mai đội mũ lên xe cháu chở chạy ngay ra trung tâm đầu phố kiểm tra xem sao!",
+          "pause_after": 0.20,
           "actor_overrides": {
             "hung": {
               "action": "sit_stool",
@@ -521,7 +579,53 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
+      "environment": "vn_street_ride",
+      "transition": "wipe_left",
+      "camera_shot": "slow_push_in",
+      "camera_x_pct": 0.505,
+      "bgm_mood": "tense",
+      "title_sub": "TRÊN ĐƯỜNG RA ĐẦU PHỐ • 17:05",
+      "sfx": "motorbike_hum",
+      "lead_pause": 0.22,
+      "tail_pause": 0.28,
+      "actors": [
+        {
+          "char_id": "co_mai",
+          "action": "ride_passenger",
+          "prop": null,
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.435,
+          "foot_y_pct": 0.825,
+          "scale": 0.85
+        },
+        {
+          "char_id": "hung",
+          "action": "ride_driver",
+          "prop": null,
+          "expression": "angry",
+          "facing": 1,
+          "x_pct": 0.505,
+          "foot_y_pct": 0.835,
+          "scale": 0.88
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung",
+          "text": "Cô Mai ngồi chắc nhé! Anh Tuấn phóng ra trước canh cửa giúp rồi, gần tới đầu phố rồi cô!",
+          "pause_after": 0.24
+        },
+        {
+          "speaker": "co_mai",
+          "text": "Cô chỉ cầu mong người ta đang đóng cửa sửa phòng học thôi... chứ đó là tiền dành dụm cả đời bán trà đá của cô đó Hùng ơi!",
+          "pause_after": 0.22
+        }
+      ]
+    },
+    {
+      "id": 9,
       "environment": "vn_apax_center_closed",
       "transition": "wipe_left",
       "camera_shot": "slow_push_in",
@@ -529,8 +633,8 @@
       "bgm_mood": "climax",
       "title_sub": "ĐẦU PHỐ • 17:15 CHIỀU",
       "sfx": "siren_far",
-      "lead_pause": 0.28,
-      "tail_pause": 0.55,
+      "lead_pause": 0.30,
+      "tail_pause": 0.60,
       "actors": [
         {
           "char_id": "hung",
@@ -566,13 +670,13 @@
       "lines": [
         {
           "speaker": "co_mai",
-          "text": "Trời ơi... cửa cuốn kéo sập từ bao giờ thế này? Cháu Bi học ở đâu, tiền của cô đi đâu?",
-          "pause_after": 0.28
+          "text": "Trời ơi... cửa cuốn kéo sập khóa chặt từ bao giờ thế này? Cháu Bi học ở đâu, tiền của cô biết đòi ai bây giờ?",
+          "pause_after": 0.30
         },
         {
           "speaker": "tuan",
-          "text": "Slide càng đẹp, lời hứa càng ngọt... cái kết càng đắng. Tiền mồ hôi nước mắt chứ có phải trò gõ bàn phím đâu!",
-          "pause_after": 0.30,
+          "text": "Đấy, slide càng đẹp, lời hứa càng ngọt... thì cái kết càng đắng. Tiền mồ hôi nước mắt chứ có phải trò gõ bàn phím đâu!",
+          "pause_after": 0.32,
           "actor_overrides": {
             "tuan": {
               "action": "point_argue",
@@ -583,7 +687,7 @@
         {
           "speaker": "hung",
           "text": "Cô Mai bình tĩnh! Sáng mai hai anh em cháu đưa cô lên thẳng trụ sở cá mập hỏi cho ra lẽ!",
-          "pause_after": 0.35,
+          "pause_after": 0.38,
           "sfx": "impact_twist",
           "sfx_at": "after",
           "actor_overrides": {

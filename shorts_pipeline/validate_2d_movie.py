@@ -224,6 +224,8 @@ VALID_DELIVERIES = {
     "hook_dramatic",
     "storyteller",
     "conversational",
+    "urban_natural",
+    "urban_host",
     "stern",
     "urgent",
     "whisper_eerie",
@@ -675,7 +677,8 @@ def validate_urban_script(cfg: dict[str, Any]) -> tuple[list[str], list[str]]:
             xp = float(a.get("x_pct", a.get("x_end_pct", 0.5)))
             fy = float(a.get("foot_y_pct", 0.855))
             is_back = a.get("depth_layer") == "back" or (a.get("foot_y_pct") is not None and fy < 0.81)
-            if not is_back:
+            is_rider = act in ("ride_driver", "ride_passenger")
+            if not is_back and not is_rider:
                 front_positions.append((cid, xp, fy))
 
         for i in range(len(front_positions)):
