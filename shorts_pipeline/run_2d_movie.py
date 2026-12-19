@@ -340,12 +340,15 @@ def render_2d_movie(
     master_wav = build_dir / "master_audio.wav"
     mix_master_audio(timeline, total_sec, master_wav)
 
-    # Save compact reusable audio + timeline cache so Phase 2 (9:16 YouTube Shorts)
+    # Save compact reusable audio + timeline cache atomically so Phase 2 (9:16 YouTube Shorts)
     # can render split vertical parts with ZERO redundant TTS synthesis.
     shorts_cache_dir = out_video.parent / "_shorts_cache" / script_path.stem
     shorts_cache_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(movie_timeline_path, shorts_cache_dir / "movie_timeline.json")
+    tmp_tl = shorts_cache_dir / "movie_timeline.tmp.json"
+    shutil.copy2(movie_timeline_path, tmp_tl)
+    tmp_tl.replace(shorts_cache_dir / "movie_timeline.json")
     cache_m4a = shorts_cache_dir / "master_audio.m4a"
+    tmp_m4a = shorts_cache_dir / "master_audio.tmp.m4a"
     try:
         subprocess.run(
             [
@@ -359,11 +362,13 @@ def render_2d_movie(
                 "aac",
                 "-b:a",
                 "192k",
-                str(cache_m4a),
+                str(tmp_m4a),
             ],
             check=True,
         )
+        tmp_m4a.replace(cache_m4a)
     except Exception:
+        tmp_m4a.unlink(missing_ok=True)
         shutil.copy2(master_wav, shorts_cache_dir / "master_audio.wav")
 
     if cache_only:

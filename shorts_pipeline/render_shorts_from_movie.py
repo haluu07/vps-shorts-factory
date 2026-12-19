@@ -286,6 +286,22 @@ def build_rebased_part_timeline(
     return part_tl, part_start_sec, part_end_sec
 
 
+def _audio_is_valid(path: Path) -> bool:
+    if not path.exists() or path.stat().st_size < 16_000:
+        return False
+    res = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return False
+    try:
+        return float((res.stdout or "0").strip()) > 5.0
+    except ValueError:
+        return False
+
+
 def _ensure_cache(
     script_path: Path,
     pipeline_dir: Path,
@@ -298,10 +314,33 @@ def _ensure_cache(
     audio_m4a = cache_dir / "master_audio.m4a"
     audio_wav = cache_dir / "master_audio.wav"
 
-    if tl_path.exists() and (audio_m4a.exists() or audio_wav.exists()):
-        return tl_path, (audio_m4a if audio_m4a.exists() else audio_wav)
+    if tl_path.exists():
+        if _audio_is_valid(audio_m4a):
+            return tl_path, audio_m4a
+        if _audio_is_valid(audio_wav):
+            return tl_path, audio_wav
 
-    print(f"[shorts] Cache missing for {script_path.stem} -> building TTS & master audio cache once...")
+        # Fast recovery: if cached audio was truncated (e.g. interrupted write), recover audio directly from completed 16:9 MP4 in ~1s!
+        cfg = json.loads(script_path.read_text(encoding="utf-8"))
+        out_raw = cfg.get("output_file")
+        if out_raw:
+            p16 = Path(out_raw)
+            p16 = p16.with_stem(f"{p16.stem}_16x9")
+            if not p16.is_absolute():
+                p16 = pipeline_dir / p16
+            if _audio_is_valid(p16):
+                print(f"[shorts] Recovering intact audio for {script_path.stem} directly from {p16.name}...")
+                tmp_m4a = cache_dir / "master_audio.tmp.m4a"
+                res = subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-i", str(p16), "-vn", "-c:a", "copy", str(tmp_m4a)],
+                    capture_output=True,
+                )
+                if res.returncode == 0 and _audio_is_valid(tmp_m4a):
+                    tmp_m4a.replace(audio_m4a)
+                    return tl_path, audio_m4a
+                tmp_m4a.unlink(missing_ok=True)
+
+    print(f"[shorts] Cache missing or invalid for {script_path.stem} -> building TTS & master audio cache once...")
     cmd = [
         sys.executable,
         "-u",
