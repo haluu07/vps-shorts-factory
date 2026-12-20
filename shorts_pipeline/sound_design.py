@@ -629,6 +629,38 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         stereo = np.stack([mono, np.roll(mono, 12) * 0.94], axis=1)
         return (stereo * 0.58).astype(np.float32)
 
+    if name == "gavel_bang":
+        # Resonant double mahogany courtroom gavel strike ("CỐC! CỐC!")
+        dur = 0.92
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(1404)
+        mono = np.zeros(n, dtype=np.float32)
+        for onset, strength, pitch in [(0.02, 1.0, 1.0), (0.36, 1.12, 0.96)]:
+            dt = np.maximum(0.0, t - onset)
+            gate = (t >= onset).astype(np.float32)
+            # Crisp hardwood mallet impact transient
+            click = rng.standard_normal(n).astype(np.float32) * np.exp(-dt * 185.0) * gate
+            click = _smooth_lowpass(click, 0.14)
+            # Mahogany sounding-block cavity modes
+            body = (
+                0.62 * np.sin(2.0 * np.pi * (185.0 * pitch) * dt) * np.exp(-dt * 22.0)
+                + 0.42 * np.sin(2.0 * np.pi * (430.0 * pitch) * dt) * np.exp(-dt * 31.0)
+                + 0.24 * np.sin(2.0 * np.pi * (920.0 * pitch) * dt) * np.exp(-dt * 48.0)
+            ) * gate
+            att = np.minimum(1.0, dt / 0.0018)
+            mono += (0.58 * click + 0.85 * body) * att * strength
+        # Subtle wood-hall slapback tail
+        delay = int(0.048 * sample_rate)
+        hall = np.roll(mono, delay) * 0.22
+        hall[:delay] = 0.0
+        mono = mono + hall
+        stereo = np.stack([mono * 0.96, np.roll(mono, 18) * 0.92], axis=1)
+        peak = float(np.max(np.abs(stereo))) or 1.0
+        if peak > 0.82:
+            stereo *= 0.82 / peak
+        return (stereo * 0.80).astype(np.float32)
+
     if name == "impact_twist":
         # Crisp cinematic cliffhanger bass drop for Open Ending
         n = int(1.4 * sample_rate)

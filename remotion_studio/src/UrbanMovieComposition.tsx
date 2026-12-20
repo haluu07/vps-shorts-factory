@@ -382,9 +382,20 @@ const UrbanSceneFrameView: React.FC<{
     }
   }
 
-  // Snappy comic scene wipe-in transition
+  // Upgraded multi-style studio scene transitions
   const trans = scene.transition || "cut";
-  const wipeProgress = trans === "wipe_left" && localFrame < 9 ? smoothstep(localFrame / 9) : 1;
+  const wipeProgress =
+    (trans === "wipe_left" || trans === "wipe_crimson") && localFrame < 9
+      ? smoothstep(localFrame / 9)
+      : 1;
+  const isCrimsonWipe = trans === "wipe_crimson";
+  const gavelFlashP = trans === "gavel_flash" && localFrame < 8 ? localFrame / 8 : 1;
+  const gavelZoomBonus = gavelFlashP < 1 ? 0.07 * (1 - smoothstep(gavelFlashP)) : 0;
+  const gavelBumpY =
+    trans === "gavel_flash" && localFrame < 4
+      ? Math.sin(localFrame * 3.1) * 5 * (1 - localFrame / 4)
+      : 0;
+  const curtainProgress = trans === "curtain_open" && localFrame < 10 ? smoothstep(localFrame / 10) : 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: layout.bgColor }}>
@@ -393,7 +404,7 @@ const UrbanSceneFrameView: React.FC<{
         height={H}
         viewBox={`${vbX.toFixed(1)} ${vbY} ${vbW} ${vbH}`}
         style={{
-          transform: `scale(${zoom}) translate(${(-camX * (isVertical ? 0.05 : 0.12)).toFixed(2)}px, ${camY.toFixed(2)}px)`,
+          transform: `scale(${(zoom + gavelZoomBonus).toFixed(4)}) translate(${(-camX * (isVertical ? 0.05 : 0.12)).toFixed(2)}px, ${(camY + gavelBumpY).toFixed(2)}px)`,
           transformOrigin: "center center",
           filter: scene.flashback ? "sepia(0.28) contrast(1.06) saturate(0.88)" : undefined,
         }}
@@ -581,18 +592,63 @@ const UrbanSceneFrameView: React.FC<{
       {/* Boxless CapCut Pro Subtitles Overlay */}
       <SubtitlesOverlay scene={scene} width={W} height={H} styleMode="urban_capcut" />
 
-      {/* Snappy Diagonal Comic Wipe Transition */}
+      {/* Snappy Diagonal Comic Wipe Transition (Gold or Crimson) */}
       {wipeProgress < 1 && (
         <div
           style={{
             position: "absolute",
             inset: 0,
-            backgroundColor: "#ffd166",
-            borderLeft: "10px solid #1e1613",
+            backgroundColor: isCrimsonWipe ? "#c1121f" : "#ffd166",
+            borderLeft: isCrimsonWipe ? "12px solid #ffd166" : "10px solid #1e1613",
             transform: `translateX(${(wipeProgress * 108).toFixed(1)}%) skewX(-10deg)`,
             pointerEvents: "none",
           }}
         />
+      )}
+
+      {/* Courtroom Gavel Flash Punch Transition */}
+      {gavelFlashP < 1 && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "radial-gradient(circle at 50% 45%, #fff8dc 0%, #ffd166 55%, rgba(193,18,31,0.45) 100%)",
+            opacity: Number(((1 - gavelFlashP) * 0.55).toFixed(3)),
+            pointerEvents: "none",
+          }}
+        />
+      )}
+
+      {/* Classy Mahogany Dual Shutter Curtain Reveal */}
+      {curtainProgress < 1 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              height: "52%",
+              backgroundColor: "#2a1810",
+              borderBottom: "8px solid #ffd166",
+              transform: `translateY(${(-curtainProgress * 106).toFixed(1)}%)`,
+              pointerEvents: "none",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: "52%",
+              backgroundColor: "#2a1810",
+              borderTop: "8px solid #ffd166",
+              transform: `translateY(${(curtainProgress * 106).toFixed(1)}%)`,
+              pointerEvents: "none",
+            }}
+          />
+        </>
       )}
     </AbsoluteFill>
   );

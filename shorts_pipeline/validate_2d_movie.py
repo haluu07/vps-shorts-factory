@@ -601,6 +601,8 @@ URBAN_VALID_ENVS = {
     "vn_shark_stage",
     "vn_shark_hq_exterior",
     "vn_shark_hq_lobby",
+    "vn_courthouse_exterior",
+    "vn_courtroom",
     "vn_apax_center_closed",
     "vn_ngatu_chieu",
     "vn_cong_dai_hoc",
@@ -627,6 +629,7 @@ URBAN_VALID_SFX = {
     "impact_twist",
     "slide_click",
     "knock_3",
+    "gavel_bang",
 }
 
 

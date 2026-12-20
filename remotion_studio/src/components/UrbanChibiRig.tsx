@@ -397,6 +397,50 @@ function solvePose(
     pose.bElbow = 22;
     pose.fShoulder = (-68 - gesture * 12 + jab * 6 * gesture) * enterSpring;
     pose.fElbow = (-34 + gesture * 8) * enterSpring;
+  } else if (action === "bang_gavel") {
+    const hammering = isSpeaking || (t < 1.3);
+    if (hammering) {
+      const hitCycle = (t * 2.1 + phase) % 1;
+      const up = hitCycle < 0.55 ? hitCycle / 0.55 : 0;
+      const down = hitCycle >= 0.55 ? Math.min(1, (hitCycle - 0.55) / 0.16) : 0;
+      const strike = hitCycle < 0.55 ? -up : -1 + down * 1.5;
+      pose.pelvisY = breath * 1.6 + (down > 0.6 ? 2.5 : -up * 2.2);
+      pose.spineRot = 3 + strike * 3.8;
+      pose.headRot = -1 + strike * 3.2;
+      pose.bShoulder = 18 + breath * 2;
+      pose.bElbow = 24;
+      pose.fShoulder = (-52 + strike * 52) * enterSpring;
+      pose.fElbow = (-26 + (hitCycle < 0.55 ? -up * 10 : down * 10)) * enterSpring;
+    } else {
+      pose.pelvisY = breath * 1.6;
+      pose.spineRot = 1.5 + breath * 1.2;
+      pose.headRot = -breath * 1.2;
+      pose.bShoulder = 18 + breath * 2;
+      pose.bElbow = 24;
+      pose.fShoulder = -56 * enterSpring;
+      pose.fElbow = -42 * enterSpring;
+    }
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+  } else if (action === "court_slump") {
+    pose.pelvisY = 5 + breath * 1.5;
+    pose.pelvisX = Math.sin(t * 28 + phase) * 1.2;
+    pose.spineRot = 8 + Math.sin(t * 2.5 + phase) * 2.0;
+    pose.headRot = 6 + Math.sin(t * 3.8 + phase) * 3.5;
+    pose.lThigh = -4;
+    pose.lKnee = 6;
+    pose.lAnkle = -2;
+    pose.rThigh = 4;
+    pose.rKnee = 6;
+    pose.rAnkle = -10;
+    pose.bShoulder = 22 + gesture * (24 + Math.cos(t * 7 + phase) * 8);
+    pose.bElbow = 30 + gesture * 22;
+    pose.fShoulder = -24 - gesture * (28 + jab * 10);
+    pose.fElbow = -58 - gesture * 10;
   } else if (action === "sit_shock") {
     const sh = Math.sin(t * 36) * 2.0 * Math.max(0.25, 1 - enterSpring * 0.45);
     pose.pelvisY = 39;
@@ -584,7 +628,7 @@ const LegBone: React.FC<{
   );
 };
 
-const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
+const HandProp: React.FC<{ prop: string; t: number; dir: number }> = ({ prop, t, dir }) => {
   if (prop === "pointer_stick") {
     return (
       <g transform="translate(2, 4) rotate(86)">
@@ -661,12 +705,43 @@ const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
       </g>
     );
   }
+  if (prop === "gavel") {
+    const gCycle = (t * 2.1) % 1;
+    const spark = gCycle > 0.62 && gCycle < 0.84;
+    return (
+      <g transform="translate(2, 2)">
+        {/* Turned mahogany wooden gavel handle extending cleanly along forearm +Y */}
+        <rect x={-4.5} y={-2} width={9} height={44} rx={3.5} fill="#8b4513" stroke={INK} strokeWidth={3} />
+        {/* Brass-banded cylindrical mallet head */}
+        <rect x={-24} y={36} width={48} height={20} rx={6} fill="#6e3211" stroke={INK} strokeWidth={3.4} />
+        <rect x={-16} y={36} width={5} height={20} fill="#ffd166" stroke={INK} strokeWidth={1.6} />
+        <rect x={11} y={36} width={5} height={20} fill="#ffd166" stroke={INK} strokeWidth={1.6} />
+        {/* Golden impact sparks flashing on the strike beat */}
+        {spark && (
+          <g stroke="#ffd166" strokeWidth={4} strokeLinecap="round">
+            <line x1={-32} y1={46} x2={-42} y2={38} />
+            <line x1={32} y1={46} x2={42} y2={38} />
+            <line x1={0} y1={62} x2={0} y2={74} />
+          </g>
+        )}
+      </g>
+    );
+  }
   if (prop === "warrant_doc") {
     return (
       <g transform="translate(8, 2) rotate(96)">
         <rect x={-22} y={-30} width={44} height={58} rx={4} fill="#fffdf4" stroke={INK} strokeWidth={3.4} />
         <rect x={-18} y={-24} width={36} height={15} rx={2.5} fill="#c1121f" />
-        <text x={0} y={-12} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={12}>
+        <text
+          x={0}
+          y={0}
+          transform={`translate(0, -12) scale(${dir}, 1)`}
+          textAnchor="middle"
+          fill="#fff8dc"
+          fontFamily='"Segoe UI", sans-serif'
+          fontWeight={900}
+          fontSize={12}
+        >
           LỆNH
         </text>
         <line x1={-14} y1={-1} x2={14} y2={-1} stroke="#2b2d42" strokeWidth={2.8} strokeLinecap="round" />
@@ -684,7 +759,16 @@ const HandProp: React.FC<{ prop: string; t: number }> = ({ prop, t }) => {
         <rect x={-23} y={-5} width={46} height={9} fill="#ffd166" stroke={INK} strokeWidth={2} />
         <rect x={-4} y={-20} width={8} height={40} fill="#ffd166" stroke={INK} strokeWidth={2} />
         <rect x={-16} y={-14} width={32} height={15} rx={3} fill="#fff8dc" stroke={INK} strokeWidth={2} />
-        <text x={0} y={-3} textAnchor="middle" fill="#c1121f" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={11}>
+        <text
+          x={0}
+          y={0}
+          transform={`translate(0, -3) scale(${dir}, 1)`}
+          textAnchor="middle"
+          fill="#c1121f"
+          fontFamily='"Segoe UI", sans-serif'
+          fontWeight={900}
+          fontSize={11}
+        >
           45TR
         </text>
       </g>
@@ -740,7 +824,8 @@ const ArmBone: React.FC<{
   shade: number;
   prop?: string | null;
   t: number;
-}> = ({ shoulderX, shoulderY, shoulderRot, elbowRot, sleeveColor, skinColor, shortSleeve, sleeveStripe, shade, prop, t }) => {
+  dir: number;
+}> = ({ shoulderX, shoulderY, shoulderRot, elbowRot, sleeveColor, skinColor, shortSleeve, sleeveStripe, shade, prop, t, dir }) => {
   const upperFill = shadeHex(sleeveColor, shade);
   const lowerFill = shortSleeve ? shadeHex(skinColor, shade) : shadeHex(sleeveColor, shade * 0.96);
 
@@ -767,13 +852,13 @@ const ArmBone: React.FC<{
           {prop && prop !== "pointer_stick" ? (
             <>
               <circle cx={0} cy={4} r={13} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3.8} />
-              <HandProp prop={prop} t={t} />
+              <HandProp prop={prop} t={t} dir={dir} />
               {/* Subtle gripping thumb wrapping cleanly in front of held prop */}
               <circle cx={8} cy={1} r={5.8} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3} />
             </>
           ) : (
             <>
-              {prop === "pointer_stick" && <HandProp prop={prop} t={t} />}
+              {prop === "pointer_stick" && <HandProp prop={prop} t={t} dir={dir} />}
               <circle cx={0} cy={4} r={13.5} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3.8} />
               <circle cx={8.5} cy={0} r={5.5} fill={shadeHex(skinColor, shade)} stroke={INK} strokeWidth={3} />
             </>
@@ -834,7 +919,13 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
       ? "dep_to_ong"
       : outfitStyle === "bao_thu" || outfitStyle === "co_mai"
         ? "slides"
-        : outfitStyle === "tin_dung_den" || outfitStyle === "sep_k" || outfitStyle === "shark_suit" || outfitStyle === "pr_staff" || outfitStyle === "police_vn"
+        : outfitStyle === "tin_dung_den" ||
+            outfitStyle === "sep_k" ||
+            outfitStyle === "shark_suit" ||
+            outfitStyle === "pr_staff" ||
+            outfitStyle === "police_vn" ||
+            outfitStyle === "judge_robe" ||
+            outfitStyle === "defendant_shark"
           ? "loafer"
           : "sneaker";
   const sleeveStripe =
@@ -872,7 +963,9 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
     action === "fan_chill" ||
     action === "worried_clutch" ||
     action === "panic_wave" ||
-    action === "show_warrant"
+    action === "show_warrant" ||
+    action === "bang_gavel" ||
+    action === "court_slump"
       ? 6
       : 0;
 
@@ -972,7 +1065,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
 
         {/* 3. Spine / Torso Pivot (parent of Arms + Neck/Head!) */}
         <g transform={`translate(0, 24) rotate(${pose.spineRot})`}>
-          {/* Sleek Steel-Blue Shark Dorsal Fin behind shoulders (bobs naturally with breathing/gestures!) */}
+          {/* Sleek Steel-Blue Shark Dorsal Fin behind shoulders (proud upright vs wilted droopy in court!) */}
           {outfitStyle === "shark_suit" && (
             <g transform="translate(-44, -64)">
               <path
@@ -991,6 +1084,25 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
               />
             </g>
           )}
+          {outfitStyle === "defendant_shark" && (
+            <g transform="translate(-42, -52)">
+              {/* Hilariously deflated, wilted shark dorsal fin drooping straight downward! */}
+              <path
+                d="M 10 -6 C -26 -10 -64 4 -78 48 C -60 40 -42 36 -26 42 C -12 30 6 16 14 10 Z"
+                fill="#4a7c9b"
+                stroke={INK}
+                strokeWidth={4.4}
+                strokeLinejoin="round"
+              />
+              <path
+                d="M -60 30 C -44 10 -24 2 -4 2"
+                fill="none"
+                stroke="#8cbcd9"
+                strokeWidth={4.5}
+                strokeLinecap="round"
+              />
+            </g>
+          )}
 
           {/* 3a. Back Arm Bone */}
           <ArmBone
@@ -1005,6 +1117,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
             shade={0.9}
             prop={backProp}
             t={t}
+            dir={dir}
           />
 
           {/* 3b. Torso Body (Chunky Cute Urban Chibi Silhouette) */}
@@ -1190,6 +1303,53 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 {/* Dark leather service belt + gold buckle */}
                 <rect x={-60} y={36} width={120} height={14} rx={3} fill="#2b241f" stroke={INK} strokeWidth={3} />
                 <rect x={-11} y={34} width={22} height={18} rx={3} fill="#ffd166" stroke={INK} strokeWidth={2.6} />
+              </g>
+            )}
+
+            {outfitStyle === "judge_robe" && (
+              <g>
+                {/* Dignified charcoal-black judicial robe + crisp white shirt + crimson/gold collar ribbon */}
+                <polygon points="-24,-46 0,26 24,-46" fill="#ffffff" stroke={INK} strokeWidth={3.2} />
+                {/* Crimson & gold judicial sash ribbon */}
+                <path d="M -26 -46 L 0 22 L 26 -46 L 14 -46 L 0 -6 L -14 -46 Z" fill="#c1121f" stroke={INK} strokeWidth={2.6} />
+                <path d="M -18 -46 L 0 8 L 18 -46" fill="none" stroke="#ffd166" strokeWidth={3.5} strokeLinejoin="round" />
+                {/* Structured vertical robe pleats */}
+                <line x1={-32} y1={-4} x2={-36} y2={62} stroke="#0f131c" strokeWidth={3.6} strokeLinecap="round" />
+                <line x1={32} y1={-4} x2={36} y2={62} stroke="#0f131c" strokeWidth={3.6} strokeLinecap="round" />
+                <line x1={0} y1={24} x2={0} y2={65} stroke="#0f131c" strokeWidth={3.4} strokeLinecap="round" />
+                {/* Gold judicial lapel pin */}
+                <circle cx={-30} cy={-16} r={5.5} fill="#ffd166" stroke={INK} strokeWidth={2} />
+              </g>
+            )}
+
+            {outfitStyle === "defendant_shark" && (
+              <g>
+                {/* Rumpled off-white collared shirt, subtle stripes, open collar (NO tie!) + #001 badge */}
+                <line x1={-36} y1={-42} x2={-36} y2={64} stroke="#cbd5e1" strokeWidth={2.4} />
+                <line x1={-18} y1={-12} x2={-18} y2={64} stroke="#cbd5e1" strokeWidth={2.4} />
+                <line x1={18} y1={-12} x2={18} y2={64} stroke="#cbd5e1" strokeWidth={2.4} />
+                <line x1={36} y1={-42} x2={36} y2={64} stroke="#cbd5e1" strokeWidth={2.4} />
+                {/* Open rumpled collar */}
+                <polygon points="-24,-46 0,-12 24,-46" fill={warmShadeHex(skin, 0.94)} stroke={INK} strokeWidth={3.2} />
+                <polygon points="-28,-46 -6,-26 -20,-16" fill="#e2e8f0" stroke={INK} strokeWidth={2.8} />
+                <polygon points="28,-46 6,-26 20,-16" fill="#e2e8f0" stroke={INK} strokeWidth={2.8} />
+                {/* Subtle crease lines */}
+                <path d="M -30 22 Q -10 28 8 18" fill="none" stroke="#94a3b8" strokeWidth={2.4} strokeLinecap="round" />
+                <path d="M 10 42 Q 26 48 42 36" fill="none" stroke="#94a3b8" strokeWidth={2.4} strokeLinecap="round" />
+                {/* Pinned white defendant tag: #001 (always forward-reading regardless of facing!) */}
+                <rect x={14} y={-8} width={34} height={22} rx={3} fill="#ffffff" stroke={INK} strokeWidth={2.8} />
+                <text
+                  x={0}
+                  y={0}
+                  transform={`translate(31, 7) scale(${dir}, 1)`}
+                  textAnchor="middle"
+                  fill="#c1121f"
+                  fontFamily='"Segoe UI", sans-serif'
+                  fontWeight={900}
+                  fontSize={12}
+                >
+                  #001
+                </text>
               </g>
             )}
 
@@ -1479,6 +1639,21 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
                 strokeWidth={4.5}
               />
             )}
+            {hairStyle === "judge_hair" && (
+              <g>
+                {/* Dignified combed-back charcoal hair with silver-grey temple streaks */}
+                <path
+                  d="M -100 -64 C -108 -134 -62 -164 2 -162 C 68 -160 108 -128 100 -64 Q 84 -106 42 -116 Q -10 -122 -60 -108 Q -86 -98 -100 -64 Z"
+                  fill={hair}
+                  stroke={INK}
+                  strokeWidth={4.6}
+                />
+                {/* Crisp silver-grey temple streaks on both sides */}
+                <path d="M -94 -74 Q -88 -114 -58 -134" fill="none" stroke="#b0bac9" strokeWidth={7} strokeLinecap="round" />
+                <path d="M 94 -74 Q 88 -114 58 -134" fill="none" stroke="#b0bac9" strokeWidth={7} strokeLinecap="round" />
+                <path d="M -52 -140 Q 0 -150 52 -136" fill="none" stroke="#94a3b8" strokeWidth={4} strokeLinecap="round" />
+              </g>
+            )}
             {hairStyle === "police_cap" && (
               <g>
                 {/* Neat short dark hair tufts peeking under cap peak */}
@@ -1534,6 +1709,7 @@ export const UrbanChibiRig: React.FC<UrbanChibiRigProps> = ({
             shade={1.0}
             prop={frontProp}
             t={t}
+            dir={dir}
           />
         </g>
       </g>

@@ -15,6 +15,12 @@ export interface UrbanLayout {
 
 export function getUrbanLayout(scene: SceneSpec, W: number, H: number): UrbanLayout {
   const env = scene.environment || "vn_sidewalk_trada";
+  if (env === "vn_courthouse_exterior") {
+    return { env, footY: H * 0.855, bgColor: "#8ecae6", topBg: "#4aa8f0", botBg: "#d6cfc2" };
+  }
+  if (env === "vn_courtroom") {
+    return { env, footY: H * 0.855, bgColor: "#3b2316", topBg: "#2c1910", botBg: "#b8946c" };
+  }
   if (env === "vn_shark_hq_exterior") {
     return { env, footY: H * 0.855, bgColor: "#8ecae6", topBg: "#58b9ff", botBg: "#cfc8bc" };
   }
@@ -224,6 +230,342 @@ export const UrbanBackdropLayer: React.FC<{
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const env = scene.environment || "vn_sidewalk_trada";
+
+  if (env === "vn_courthouse_exterior") {
+    const cloudDrift = ((t * 14) % 1400) - 200;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="courtSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3ca4f2" />
+            <stop offset="56%" stopColor="#a8e0ff" />
+            <stop offset="100%" stopColor="#fff2cf" />
+          </linearGradient>
+        </defs>
+
+        {/* Full-height bright morning sky */}
+        <rect x={-400} y={-450} width={W + 800} height={1230} fill="url(#courtSky)" />
+        <g transform={`translate(${cloudDrift}, 0)`} fill="#ffffff" opacity={0.86}>
+          <g transform="translate(560, -130)">
+            <ellipse cx={0} cy={0} rx={88} ry={28} />
+            <ellipse cx={-34} cy={-16} rx={42} ry={24} />
+            <ellipse cx={28} cy={-18} rx={48} ry={28} />
+          </g>
+          <g transform="translate(1160, -55)">
+            <ellipse cx={0} cy={0} rx={96} ry={30} />
+            <ellipse cx={-38} cy={-18} rx={46} ry={26} />
+            <ellipse cx={34} cy={-20} rx={52} ry={28} />
+          </g>
+        </g>
+
+        {/* Classical Cream Limestone Vietnamese Courthouse Facade */}
+        <rect x={468} y={145} width={984} height={620} fill="#f2ead9" stroke={INK} strokeWidth={5} />
+        {/* Classical triangular pediment roof */}
+        <polygon points="444,152 960,26 1476,152" fill="#e6dcc6" stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+        <polygon points="498,144 960,48 1422,144" fill="#d9cbb0" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        {/* Red-and-gold national star emblem centered cleanly in pediment */}
+        <circle cx={960} cy={104} r={30} fill="#c1121f" stroke="#ffd166" strokeWidth={5} />
+        <circle cx={960} cy={104} r={30} fill="none" stroke={INK} strokeWidth={2.5} />
+        <polygon
+          points="960,84 966,99 982,99 969,108 974,123 960,114 946,123 951,108 938,99 954,99"
+          fill="#ffd166"
+        />
+
+        {/* 4 Fluted Neoclassical White Columns */}
+        {[520, 628, 1292, 1400].map((cx) => (
+          <g key={cx} transform={`translate(${cx}, 158)`}>
+            <rect x={-26} y={0} width={52} height={18} rx={4} fill="#fffdf7" stroke={INK} strokeWidth={3.5} />
+            <rect x={-20} y={18} width={40} height={572} fill="#f8f4ea" stroke={INK} strokeWidth={4} />
+            <line x1={-8} y1={24} x2={-8} y2={582} stroke="#dfd6c3" strokeWidth={3} />
+            <line x1={8} y1={24} x2={8} y2={582} stroke="#dfd6c3" strokeWidth={3} />
+            <rect x={-28} y={584} width={56} height={22} rx={4} fill="#e6dcc6" stroke={INK} strokeWidth={3.5} />
+          </g>
+        ))}
+
+        {/* Bold Crimson-and-Gold Courthouse Banner */}
+        <g transform="translate(505, 184)">
+          <rect x={0} y={0} width={910} height={114} rx={12} fill="#9e1b24" stroke="#ffd166" strokeWidth={6} />
+          <text x={455} y={60} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={49} letterSpacing={2.2}>
+            TÒA ÁN NHÂN DÂN
+          </text>
+          <text x={455} y={96} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={21} letterSpacing={1.4}>
+            PHIÊN XÉT XỬ SƠ THẨM • VỤ ÁN 8.459 TỶ
+          </text>
+        </g>
+
+        {/* Grand Double Mahogany Entrance Doors */}
+        <g transform="translate(770, 456)">
+          <rect x={0} y={0} width={380} height={290} fill="#3d2214" stroke={INK} strokeWidth={5} />
+          <rect x={16} y={18} width={166} height={262} fill="#6b3d24" stroke={INK} strokeWidth={3.5} />
+          <rect x={198} y={18} width={166} height={262} fill="#6b3d24" stroke={INK} strokeWidth={3.5} />
+          <rect x={34} y={40} width={130} height={106} rx={6} fill="#542e1a" stroke="#ffd166" strokeWidth={2.5} opacity={0.85} />
+          <rect x={216} y={40} width={130} height={106} rx={6} fill="#542e1a" stroke="#ffd166" strokeWidth={2.5} opacity={0.85} />
+          <rect x={164} y={142} width={10} height={46} rx={4} fill="#ffd166" stroke={INK} strokeWidth={2.2} />
+          <rect x={206} y={142} width={10} height={46} rx={4} fill="#ffd166" stroke={INK} strokeWidth={2.2} />
+        </g>
+
+        {/* Concerned Victim Silhouettes with Raised Signs Clearly ABOVE Helmets! */}
+        {[
+          { x: 545, label: "#9.009", bg: "#fff8dc", rot: -5 },
+          { x: 745, label: "10.123 BỊ HẠI", bg: "#e63946", rot: 4 },
+          { x: 1175, label: "TRẢ GỐC!", bg: "#e63946", rot: -4 },
+          { x: 1375, label: "XỬ NGHIÊM!", bg: "#fff8dc", rot: 5 },
+        ].map((p, idx) => (
+          <g key={idx} transform={`translate(${p.x}, 735)`}>
+            <line x1={0} y1={-40} x2={0} y2={-282} stroke="#3d352e" strokeWidth={5} />
+            <g transform={`translate(0, -300) rotate(${p.rot})`}>
+              <rect x={-64} y={-25} width={128} height={48} rx={7} fill={p.bg} stroke={INK} strokeWidth={3.2} />
+              <text
+                x={0}
+                y={6}
+                textAnchor="middle"
+                fill={p.bg === "#e63946" ? "#ffffff" : "#1e1613"}
+                fontFamily='"Segoe UI", sans-serif'
+                fontWeight={900}
+                fontSize={p.label.length > 10 ? 14 : 16}
+              >
+                {p.label}
+              </text>
+            </g>
+            <circle cx={0} cy={-38} r={22} fill="#334155" stroke={INK} strokeWidth={3} />
+            <rect x={-26} y={-14} width={52} height={48} rx={12} fill="#475569" stroke={INK} strokeWidth={3} />
+          </g>
+        ))}
+
+        {/* 3 Granite Entrance Steps & Paved Stone Courtyard extending seamlessly to y=1686 */}
+        <rect x={680} y={740} width={560} height={18} rx={3} fill="#d8d1c5" stroke={INK} strokeWidth={3.5} />
+        <rect x={640} y={758} width={640} height={18} rx={3} fill="#cfc7b9" stroke={INK} strokeWidth={3.5} />
+        <rect x={-400} y={774} width={W + 800} height={930} fill="#d6cfc2" stroke={INK} strokeWidth={4.5} />
+        {[840, 925, 1025, 1145, 1285].map((ty) => (
+          <line key={ty} x1={-350} y1={ty} x2={W + 350} y2={ty} stroke="#b9b0a1" strokeWidth={3} />
+        ))}
+        {[520, 740, 960, 1180, 1400].map((tx) => (
+          <line key={tx} x1={tx} y1={774} x2={tx + (tx - 960) * 0.25} y2={1640} stroke="#b9b0a1" strokeWidth={2.6} opacity={0.8} />
+        ))}
+        <g transform="translate(468, 764) scale(0.62)">
+          <ChibiScooter x={0} y={0} color="#00b14f" />
+        </g>
+        <g transform="translate(1452, 764) scale(0.62)">
+          <ChibiScooter x={0} y={0} color="#00c4b4" flip />
+        </g>
+      </g>
+    );
+  }
+
+  if (env === "vn_courtroom") {
+    const activeSlide = stageSlide || scene.stage_slide || "court_404_hook";
+    const pulse = 0.82 + Math.sin(t * 6.5) * 0.18;
+    const spinDeg = (t * 210) % 360;
+    return (
+      <g>
+        <defs>
+          <linearGradient id="courtWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2c1910" />
+            <stop offset="55%" stopColor="#4a2c1c" />
+            <stop offset="100%" stopColor="#351f13" />
+          </linearGradient>
+          <linearGradient id="parquetFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#c7a074" />
+            <stop offset="55%" stopColor="#b3895d" />
+            <stop offset="100%" stopColor="#8d6842" />
+          </linearGradient>
+        </defs>
+
+        {/* Rich warm mahogany wood-paneled courtroom wall */}
+        <rect x={-400} y={-450} width={W + 800} height={1220} fill="url(#courtWall)" />
+        {[450, 560, 670, 780, 890, 1000, 1110, 1220, 1330, 1440].map((px) => (
+          <line key={px} x1={px} y1={-400} x2={px} y2={760} stroke="#2a160c" strokeWidth={4} opacity={0.55} />
+        ))}
+        {/* Gold side trim columns */}
+        {[472, 1448].map((px) => (
+          <rect key={px} x={px} y={-400} width={8} height={1160} fill="#ffd166" opacity={0.42} />
+        ))}
+        {/* Recessed ceiling golden light cones */}
+        {[620, 845, 1075, 1300].map((lx) => (
+          <g key={lx} transform={`translate(${lx}, 22)`}>
+            <ellipse cx={0} cy={0} rx={36} ry={10} fill="#fff3c4" opacity={0.7} />
+            <polygon points="-24,6 24,6 88,430 -88,430" fill="#ffe89c" opacity={0.07} />
+          </g>
+        ))}
+
+        {/* Small red-and-gold official court crest centered above evidence screen */}
+        <g transform="translate(960, 28)">
+          <circle cx={0} cy={0} r={24} fill="#c1121f" stroke="#ffd166" strokeWidth={4.5} />
+          <polygon points="0,-14 4,-4 15,-4 6,2 9,13 0,6 -9,13 -6,2 -15,-4 -4,-4" fill="#ffd166" />
+        </g>
+
+        {/* Warm polished parquet courtroom floor */}
+        <rect x={-400} y={760} width={W + 800} height={940} fill="url(#parquetFloor)" stroke="#5c3a21" strokeWidth={5} />
+        <rect x={-400} y={744} width={W + 800} height={18} fill="#d9a441" stroke={INK} strokeWidth={3} />
+        {[830, 920, 1025, 1150, 1295].map((ty) => (
+          <line key={ty} x1={-350} y1={ty} x2={W + 350} y2={ty} stroke="#9c754d" strokeWidth={2.8} />
+        ))}
+        {[520, 740, 960, 1180, 1400].map((tx) => (
+          <line key={tx} x1={tx} y1={760} x2={tx + (tx - 960) * 0.25} y2={1620} stroke="#9c754d" strokeWidth={2.4} opacity={0.8} />
+        ))}
+
+        {/* Giant Gold-Framed Courtroom Evidence Screen cleanly ABOVE all heads (y=72..490)! */}
+        <g transform="translate(510, 72)">
+          <rect x={-10} y={-10} width={920} height={438} rx={24} fill="rgba(255, 209, 102, 0.14)" />
+          <rect x={0} y={0} width={900} height={418} rx={18} fill="#0c1528" stroke="#ffd166" strokeWidth={9} />
+          <rect x={14} y={14} width={872} height={390} rx={12} fill="#101d36" stroke="#334a78" strokeWidth={2.5} />
+
+          {activeSlide === "court_404_hook" && (
+            <g>
+              <rect x={18} y={18} width={864} height={66} rx={8} fill="#c1121f" />
+              <text x={450} y={61} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={32} letterSpacing={1.4}>
+                PHÒNG XỬ ÁN • CHỨNG CỨ SỐ 01
+              </text>
+              <text x={450} y={186} textAnchor="middle" fill="#ff4d5a" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={68} opacity={pulse}>
+                BẢNG CÂN ĐỐI: 404?!
+              </text>
+              <text x={450} y={248} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={31}>
+                8.459 TỶ TIỀN THẬT ĐANG Ở ĐÂU?
+              </text>
+              <rect x={165} y={272} width={570} height={44} rx={12} fill="#24101d" stroke="#ff4d5a" strokeWidth={2.5} />
+              <text x={450} y={302} textAnchor="middle" fill="#72efdd" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={23}>
+                SERVER GỐC: KHÔNG TỒN TẠI!
+              </text>
+              <g transform={`translate(450, 360) rotate(${spinDeg})`}>
+                <circle cx={0} cy={0} r={21} fill="none" stroke="#334a78" strokeWidth={6} />
+                <path d="M 0 -21 A 21 21 0 0 1 21 0" fill="none" stroke="#ff4d5a" strokeWidth={6} strokeLinecap="round" />
+              </g>
+            </g>
+          )}
+
+          {activeSlide === "court_audit_32_962" && (
+            <g>
+              <rect x={18} y={18} width={864} height={64} rx={8} fill="#1d3557" />
+              <text x={450} y={60} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={31} letterSpacing={1.2}>
+                HỒ SƠ KIỂM TOÁN • VỐN ĐIỀU LỆ ẢO
+              </text>
+              <line x1={96} y1={322} x2={804} y2={322} stroke="#94a3b8" strokeWidth={4} />
+              {/* Left Bar: VỐN THẬT 32 TỶ */}
+              <rect x={136} y={276} width={164} height={46} rx={8} fill="#3a86ff" stroke="#1e1613" strokeWidth={3.5} />
+              <text x={218} y={258} textAnchor="middle" fill="#e2e8f0" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={25}>
+                VỐN THẬT: 32 TỶ
+              </text>
+              {/* Right Bar: GIẤY TỜ 962 TỶ */}
+              <rect x={574} y={136} width={186} height={186} rx={10} fill="#ef476f" stroke="#1e1613" strokeWidth={3.5} />
+              <text x={667} y={120} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={25}>
+                GIẤY TỜ: 962 TỶ
+              </text>
+              {/* Rotated Red Stamp cleanly positioned in open dark navy space above left bar! */}
+              <g transform="translate(362, 162) rotate(-5)">
+                <rect x={-130} y={-25} width={260} height={50} rx={10} fill="#c1121f" stroke="#ffd166" strokeWidth={4} />
+                <text x={0} y={8} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={21}>
+                  KHỐNG 930 TỶ (x30)!
+                </text>
+              </g>
+              <rect x={110} y={342} width={680} height={46} rx={23} fill="#e63946" opacity={pulse} />
+              <text x={450} y={373} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={21}>
+                VÒNG LẶP LẤY NGƯỜI SAU ĐẮP NGƯỜI TRƯỚC
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "court_evidence_9009" && (
+            <g>
+              <rect x={18} y={18} width={864} height={64} rx={8} fill="#9e1b24" />
+              <text x={450} y={60} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28} letterSpacing={1}>
+                HỒ SƠ BỊ HẠI • HỢP ĐỒNG #9.009 (CÔ MAI)
+              </text>
+              {/* Left card: Tiền gửi thật */}
+              <g transform="translate(52, 108)">
+                <rect x={0} y={0} width={376} height={206} rx={16} fill="#16294d" stroke="#06d6a0" strokeWidth={4.5} />
+                <rect x={24} y={18} width={328} height={42} rx={10} fill="#06d6a0" />
+                <text x={188} y={47} textAnchor="middle" fill="#1e1613" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={22}>
+                  TIỀN GỬI TIẾT KIỆM
+                </text>
+                <text x={188} y={118} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={42}>
+                  150 TRIỆU
+                </text>
+                <text x={188} y={168} textAnchor="middle" fill="#e2e8f0" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={20}>
+                  + 2 NĂM HỌC PHÍ CHÁU BI
+                </text>
+              </g>
+              {/* Arrow */}
+              <path d="M 434 210 L 466 210" stroke="#ffd166" strokeWidth={7} strokeLinecap="round" />
+              <polygon points="472,210 456,198 456,222" fill="#ffd166" />
+              {/* Right card: Bếp từ ép đổi */}
+              <g transform="translate(474, 108)">
+                <rect x={0} y={0} width={374} height={206} rx={16} fill="#16294d" stroke="#ef476f" strokeWidth={4.5} />
+                <rect x={24} y={18} width={326} height={42} rx={10} fill="#ef476f" />
+                <text x={187} y={47} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={22}>
+                  ÉP ĐỔI BẾP TỪ VIP
+                </text>
+                <text x={187} y={114} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={42}>
+                  45 TRIỆU
+                </text>
+                <rect x={68} y={140} width={238} height={42} rx={21} fill="#c1121f" />
+                <text x={187} y={168} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={21}>
+                  GIÁ CHỢ: 2 TRIỆU
+                </text>
+              </g>
+              <rect x={140} y={338} width={620} height={48} rx={24} fill="#e63946" opacity={pulse} />
+              <text x={450} y={370} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={23}>
+                BLIND BOX TÁI CẤU TRÚC ĐỔI NỢ!
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "court_balance_exposed" && (
+            <g>
+              <rect x={18} y={18} width={864} height={64} rx={8} fill="#1d3557" />
+              <text x={450} y={60} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28} letterSpacing={1}>
+                GIẢI MÃ BẢNG CÂN ĐỐI 404 • SAO KÊ THẬT
+              </text>
+              {[
+                { x: 46, title: "THU VÀO", val: "8.459 TỶ", col: "#3a86ff", fg: "#ffffff" },
+                { x: 326, title: "BỊ HẠI", val: "10.123", sub: "NGƯỜI DÂN", col: "#ffbe0b", fg: "#1e1613" },
+                { x: 606, title: "LỢI NHUẬN THẬT", val: "0 ĐỒNG!", col: "#e63946", fg: "#ffffff" },
+              ].map((c, i) => (
+                <g key={c.title} transform={`translate(${c.x}, 108)`}>
+                  <rect x={0} y={0} width={248} height={206} rx={16} fill="#16294d" stroke={c.col} strokeWidth={5} />
+                  <rect x={18} y={18} width={212} height={44} rx={10} fill={c.col} />
+                  <text x={124} y={48} textAnchor="middle" fill={c.fg} fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={i === 2 ? 19 : 22}>
+                    {c.title}
+                  </text>
+                  <text x={124} y={c.sub ? 126 : 138} textAnchor="middle" fill={i === 2 ? "#ff595e" : "#ffd166"} fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={39} opacity={i === 2 ? pulse : 1}>
+                    {c.val}
+                  </text>
+                  {c.sub && (
+                    <text x={124} y={166} textAnchor="middle" fill="#e2e8f0" fontFamily='"Segoe UI", sans-serif' fontWeight={800} fontSize={20}>
+                      {c.sub}
+                    </text>
+                  )}
+                </g>
+              ))}
+              <rect x={110} y={338} width={680} height={48} rx={24} fill="#c1121f" opacity={pulse} />
+              <text x={450} y={370} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={23}>
+                TRỐNG RỖNG TRÊN SAO KÊ NGÂN HÀNG!
+              </text>
+            </g>
+          )}
+
+          {activeSlide === "court_verdict" && (
+            <g>
+              <rect x={18} y={18} width={864} height={66} rx={8} fill="#9e1b24" />
+              <text x={450} y={61} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={31} letterSpacing={1.3}>
+                HỘI ĐỒNG XÉT XỬ • TUYÊN ÁN SƠ THẨM
+              </text>
+              <rect x={54} y={108} width={792} height={192} rx={18} fill="#211417" stroke="#ffd166" strokeWidth={5.5} />
+              <text x={450} y={176} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={40} letterSpacing={1}>
+                KÊ BIÊN TÀI SẢN • BỒI HOÀN BỊ HẠI
+              </text>
+              <text x={450} y={242} textAnchor="middle" fill="#fff8dc" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={28}>
+                XỬ NGHIÊM TỘI LỪA ĐẢO CHIẾM ĐOẠT
+              </text>
+              <rect x={92} y={326} width={716} height={54} rx={27} fill="#06a77d" stroke="#fff8dc" strokeWidth={3} />
+              <text x={450} y={361} textAnchor="middle" fill="#ffffff" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={22}>
+                ĐÃ GHI NHẬN HỢP ĐỒNG #9.009 • 10.123 BỊ HẠI
+              </text>
+            </g>
+          )}
+        </g>
+      </g>
+    );
+  }
 
   if (env === "vn_shark_hq_exterior") {
     const cloudDrift = ((t * 14) % 1400) - 200;
@@ -1870,6 +2212,38 @@ export const UrbanMidgroundLayer: React.FC<{ scene: SceneSpec; W: number; H: num
             <circle cx={40 + puff * 14} cy={4 - puff * 26} r={6.5 + puff * 5.5} fill="#ffffff" />
             <circle cx={48 + puff * 20} cy={-8 - puff * 34} r={4.5 + puff * 4.5} fill="#ffffff" />
           </g>
+        </g>
+      </g>
+    );
+  }
+
+  if (env === "vn_courtroom" && !scene.hide_tea_table) {
+    // Carved mahogany Judge's Bench sitting cleanly on floor y=923 in front of back-depth Thẩm Phán
+    return (
+      <g transform="translate(960, 805)">
+        <ellipse cx={0} cy={120} rx={144} ry={16} fill="rgba(26, 16, 10, 0.34)" />
+        {/* Main carved mahogany bench body */}
+        <rect x={-130} y={8} width={260} height={110} rx={8} fill="#4a2614" stroke={INK} strokeWidth={4.5} />
+        <rect x={-114} y={22} width={228} height={82} rx={5} fill="#5e321c" stroke="#2d160b" strokeWidth={3} />
+        {/* Cream marble benchtop */}
+        <rect x={-142} y={-4} width={284} height={18} rx={6} fill="#efe7d8" stroke={INK} strokeWidth={4.2} />
+        {/* Gold Nameplate: HỘI ĐỒNG XÉT XỬ */}
+        <rect x={-100} y={42} width={200} height={40} rx={7} fill="#ffd166" stroke={INK} strokeWidth={3} />
+        <text x={0} y={69} textAnchor="middle" fill="#2d160b" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={17}>
+          HỘI ĐỒNG XÉT XỬ
+        </text>
+        {/* Crimson Case File Stack ("HỒ SƠ") on top-left */}
+        <g transform="translate(-82, -22)">
+          <rect x={-32} y={8} width={64} height={12} rx={2} fill="#fffdf5" stroke={INK} strokeWidth={2.5} />
+          <rect x={-30} y={-2} width={64} height={12} rx={2} fill="#9e1b24" stroke={INK} strokeWidth={2.6} />
+          <text x={2} y={7.5} textAnchor="middle" fill="#ffd166" fontFamily='"Segoe UI", sans-serif' fontWeight={900} fontSize={8.5}>
+            HỒ SƠ
+          </text>
+        </g>
+        {/* Wooden Gavel Sounding Block on top-right directly beneath Judge's gavel hand! */}
+        <g transform="translate(84, -14)">
+          <rect x={-24} y={0} width={48} height={12} rx={4} fill="#6e3211" stroke={INK} strokeWidth={3} />
+          <rect x={-16} y={-6} width={32} height={8} rx={3} fill="#8b4513" stroke={INK} strokeWidth={2.5} />
         </g>
       </g>
     );
