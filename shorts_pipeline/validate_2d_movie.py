@@ -37,6 +37,23 @@ VALID_SFX = {
     "thunder_crack",
     "radio_burst",
     "glass_shatter",
+    # Season 2 rich horror foley & ambience SFX
+    "object_drop",
+    "metal_drop",
+    "radio_static",
+    "door_slam",
+    "knock_glass",
+    "footsteps_wet",
+    "footsteps_run",
+    "zombie_groan",
+    "school_bell_eerie",
+    "ritual_drum",
+    "camera_glitch",
+    "whisper_eerie",
+    "heartbeat_fast",
+    "scream_distant",
+    "phone_vibrate",
+    "phone_ring_eerie",
 }
 INTERIOR_ENVS = {
     "window_peek_inside",
@@ -65,6 +82,13 @@ INTERIOR_ENVS = {
     "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave",
     "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom",
     "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_engine_desk", "ferry_lower_hull",
+    # Season 2 interior environments (42 interior/door/window across 6 diverse worlds)
+    "zmb_lobby_window", "zmb_stairwell_door", "zmb_flooded_stairs", "zmb_dark_corridor", "zmb_apt_livingroom", "zmb_pharmacy_room", "zmb_radio_booth",
+    "sch_guard_window", "sch_classroom_door", "sch_classroom_12a3", "sch_empty_hallway", "sch_biology_lab", "sch_old_library", "sch_restroom_mirror", "sch_bell_tower",
+    "flk_ancestral_window", "flk_wooden_door", "flk_altar_hall", "flk_mud_kitchen", "flk_abandoned_shrine",
+    "mim_living_window", "mim_cabin_door", "mim_fireplace_hall", "mim_dark_kitchen", "mim_upper_hallway", "mim_bedroom_mirror", "mim_cellar_trap",
+    "anl_parlor_window", "anl_foyer_door", "anl_grand_staircase", "anl_draped_salon", "anl_portrait_hall", "anl_vhs_archive", "anl_doll_attic", "anl_wine_cellar",
+    "cav_crystal_window", "cav_mouth_arch", "cav_narrow_tunnel", "cav_glowing_lake", "cav_ancient_tombs", "cav_collapsed_shaft",
 }
 THEME_ALLOWED_ENVS: dict[str, set[str]] = {
     "watchtower": {
@@ -193,6 +217,85 @@ THEME_ALLOWED_ENVS: dict[str, set[str]] = {
         "ferry_lower_hull",
         "ferry_dawn_riverbank",
     },
+    # Season 2: 6 radically different non-rule horror sub-genres (10 unique envs each = 60 envs)
+    "zombie_lockdown": {
+        "intro_title_card",
+        "zmb_quarantine_street",
+        "zmb_lobby_window",
+        "zmb_stairwell_door",
+        "zmb_flooded_stairs",
+        "zmb_dark_corridor",
+        "zmb_apt_livingroom",
+        "zmb_pharmacy_room",
+        "zmb_radio_booth",
+        "zmb_rooftop_storm",
+        "zmb_dawn_evac_road",
+    },
+    "school_horror": {
+        "intro_title_card",
+        "sch_rainy_gate",
+        "sch_guard_window",
+        "sch_classroom_door",
+        "sch_classroom_12a3",
+        "sch_empty_hallway",
+        "sch_biology_lab",
+        "sch_old_library",
+        "sch_restroom_mirror",
+        "sch_bell_tower",
+        "sch_dawn_courtyard",
+    },
+    "village_folklore": {
+        "intro_title_card",
+        "flk_village_gate",
+        "flk_ancestral_window",
+        "flk_wooden_door",
+        "flk_altar_hall",
+        "flk_mud_kitchen",
+        "flk_stone_well",
+        "flk_communal_yard",
+        "flk_bamboo_dike",
+        "flk_abandoned_shrine",
+        "flk_dawn_paddy",
+    },
+    "mimic_cabin": {
+        "intro_title_card",
+        "mim_storm_trail",
+        "mim_living_window",
+        "mim_cabin_door",
+        "mim_fireplace_hall",
+        "mim_dark_kitchen",
+        "mim_upper_hallway",
+        "mim_bedroom_mirror",
+        "mim_cellar_trap",
+        "mim_woodshed_storm",
+        "mim_dawn_hilltop",
+    },
+    "analog_livestream": {
+        "intro_title_card",
+        "anl_mansion_gate",
+        "anl_parlor_window",
+        "anl_foyer_door",
+        "anl_grand_staircase",
+        "anl_draped_salon",
+        "anl_portrait_hall",
+        "anl_vhs_archive",
+        "anl_doll_attic",
+        "anl_wine_cellar",
+        "anl_dawn_garden",
+    },
+    "cave_cryptid": {
+        "intro_title_card",
+        "cav_misty_jungle",
+        "cav_camp_tent",
+        "cav_mouth_arch",
+        "cav_crystal_window",
+        "cav_narrow_tunnel",
+        "cav_glowing_lake",
+        "cav_ancient_tombs",
+        "cav_collapsed_shaft",
+        "cav_cliff_slide",
+        "cav_dawn_exit",
+    },
 }
 DISALLOWED_VOICES = {"Quang Sơn", "Ngọc Trân"}
 DOOR_ENVS = {
@@ -206,6 +309,13 @@ DOOR_ENVS = {
     "lighthouse_iron_hatch",
     "barber_glass_door",
     "ferry_cabin_door",
+    # Season 2 door/arch transition environments
+    "zmb_stairwell_door",
+    "sch_classroom_door",
+    "flk_wooden_door",
+    "mim_cabin_door",
+    "anl_foyer_door",
+    "cav_mouth_arch",
 }
 WINDOW_FEET_FLOAT_RE = re.compile(r"(đứng lơ lửng|mũi dép|mũi giày|gót chân|đế giày)", re.IGNORECASE)
 LOCKED_DOOR_CONTRADICT_RE = re.compile(
@@ -430,6 +540,10 @@ def validate_movie_script(cfg: dict[str, Any], strict: bool = True) -> tuple[lis
 
         if sfx and sfx not in catalog["sfx"]:
             errors.append(f"Scene {sid}: unknown sfx '{sfx}'.")
+        for ev_i, ev in enumerate(sc.get("sfx_events") or [], start=1):
+            ev_sfx = str(ev.get("sfx") or "")
+            if ev_sfx and ev_sfx not in catalog["sfx"]:
+                errors.append(f"Scene {sid}: sfx_events[{ev_i}] unknown sfx '{ev_sfx}'.")
 
         lines = sc.get("lines") or []
         if not lines and not sc.get("narration"):

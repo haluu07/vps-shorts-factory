@@ -24,6 +24,7 @@ export interface ActorSpec {
   wet?: boolean;
   behind_window?: boolean;
   through_door?: boolean;
+  prop?: string | null;
   x_pct?: number;
   x_start_pct?: number;
   x_end_pct?: number;
@@ -54,6 +55,9 @@ export interface SceneSpec {
   crimson_twist?: boolean;
   door_open?: string;
   sfx?: string;
+  sfx_events?: Array<{ sfx: string; at_sec?: number }>;
+  offscreen_speakers?: string[];
+  livestream_hud?: { viewers?: string; rec_time?: string; comments?: string[] };
   flashback?: boolean;
   flashback_label?: string;
   rule_card?: { number?: number; kind?: "rule" | "violation"; title?: string; text?: string };

@@ -63,8 +63,12 @@ def _compute_lipsync_rms_curve(audio_path: Path, frame_count: int, fps: int) -> 
     return curve
 
 
+NO_LIPSYNC_FX: set[str] = {"narrator", "radio_static", "phone", "behind_door"}
+
+
 def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> dict[str, Any]:
     fps = int(cfg.get("fps", 24))
+    cast = cfg.get("cast") or {}
     timeline_scenes: list[dict[str, Any]] = []
     lipsync_segments: list[dict[str, Any]] = []
     cur = 0
@@ -74,12 +78,21 @@ def _build_dry_preview_timeline(cfg: dict[str, Any], out_w: int, out_h: int) -> 
         f_end = cur + fc
         cur = f_end
         actors = sc.get("actors", [])
-        if actors and isinstance(actors, list):
-            first_cid = actors[0].get("char_id")
-            if first_cid:
+        onscreen_ids = {a.get("char_id") for a in actors if isinstance(a, dict)}
+        offscreen_spks = set(sc.get("offscreen_speakers") or [])
+        lines = sc.get("lines") or []
+        for ln in lines:
+            spk = ln.get("speaker", "narrator")
+            cinfo = cast.get(spk) or {}
+            fx = str(cinfo.get("fx") or "").strip().lower()
+            if spk == "narrator" or fx in NO_LIPSYNC_FX or bool(cinfo.get("no_lipsync")) or spk in offscreen_spks:
+                continue
+            cid = cinfo.get("char_id") or cinfo.get("rig_role")
+            if cid and cid in onscreen_ids:
                 lipsync_segments.append(
-                    {"char_id": first_cid, "frame_start": f_start + 12, "rms_curve": [0.45] * 24}
+                    {"char_id": cid, "frame_start": f_start + 12, "rms_curve": [0.45] * 24}
                 )
+                break
         timeline_scenes.append(
             {
                 **sc,
@@ -116,6 +129,7 @@ def render_2d_movie(
     engine: str = "canvas2d",
     skip_validate: bool = False,
     cache_only: bool = False,
+    out_file_override: str | None = None,
 ) -> Path:
     script_path = script_path.resolve()
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
@@ -142,9 +156,12 @@ def render_2d_movie(
 
     slug = slugify(f"{script_path.stem}_{aspect.replace(':', 'x')}")
     fps = int(cfg.get("fps", 24))
-    out_video = Path(cfg["output_file"])
-    if aspect_override:
-        out_video = out_video.with_stem(f"{out_video.stem}_{aspect.replace(':', 'x')}")
+    if out_file_override:
+        out_video = Path(out_file_override)
+    else:
+        out_video = Path(cfg["output_file"])
+        if aspect_override:
+            out_video = out_video.with_stem(f"{out_video.stem}_{aspect.replace(':', 'x')}")
     if not out_video.is_absolute():
         out_video = root_dir / out_video
     out_video.parent.mkdir(parents=True, exist_ok=True)
@@ -259,11 +276,24 @@ def render_2d_movie(
         cur_frame = f_end
 
         speech_origin_sec = max(0.0, start_sec + lead_pause - j_cut_sec)
+        onscreen_ids = {a.get("char_id") for a in (sc.get("actors") or []) if isinstance(a, dict)}
+        offscreen_spks = set(sc.get("offscreen_speakers") or [])
         for l_i, lt in enumerate(sp_res["line_timings"]):
             spk = lt["speaker"]
             cast_info = cast.get(spk) or {}
+            fx = str(cast_info.get("fx") or "").strip().lower()
+            # Strict Lip-Sync Separation:
+            # Narrator voiceover and off-screen radio/phone/behind-closed-door voices
+            # NEVER open any onscreen character's mouth!
+            if (
+                spk == "narrator"
+                or fx in NO_LIPSYNC_FX
+                or bool(cast_info.get("no_lipsync"))
+                or spk in offscreen_spks
+            ):
+                continue
             char_id = cast_info.get("char_id") or cast_info.get("rig_role")
-            if not char_id:
+            if not char_id or char_id not in onscreen_ids:
                 continue
             line_mp3 = tts_dir / f"line_{sid:02d}_{l_i + 1:02d}.mp3"
             l_frames = max(1, int(round(float(lt["dur"]) * fps)))
@@ -342,7 +372,7 @@ def render_2d_movie(
 
     # Save compact reusable audio + timeline cache atomically so Phase 2 (9:16 YouTube Shorts)
     # can render split vertical parts with ZERO redundant TTS synthesis.
-    shorts_cache_dir = out_video.parent / "_shorts_cache" / script_path.stem
+    shorts_cache_dir = root_dir / "output" / "_shorts_cache" / script_path.stem
     shorts_cache_dir.mkdir(parents=True, exist_ok=True)
     tmp_tl = shorts_cache_dir / "movie_timeline.tmp.json"
     shutil.copy2(movie_timeline_path, tmp_tl)
@@ -448,6 +478,7 @@ def main() -> int:
     parser.add_argument("--engine", choices=["canvas2d", "remotion"], default="canvas2d", help="Render backend: canvas2d | remotion")
     parser.add_argument("--skip-validate", action="store_true", help="Bypass validate_2d_movie.py QA gate")
     parser.add_argument("--cache-only", action="store_true", help="Build TTS + mixed audio + timeline cache only (skip video render)")
+    parser.add_argument("--out-file", help="Override exact output MP4 path (useful for unified per-movie folders)")
     args = parser.parse_args()
 
     targets: list[Path] = []
@@ -475,6 +506,7 @@ def main() -> int:
             engine=args.engine,
             skip_validate=args.skip_validate,
             cache_only=args.cache_only,
+            out_file_override=args.out_file,
         )
     return 0
 

@@ -1,0 +1,2350 @@
+{
+  "title": "Chuyến Đi Hang Đá Cấm — Tiếng Gọi Cứu Từ Lòng Núi Giống Hệt Giọng Đồng Đội Đã Chết",
+  "story_theme": "cave_cryptid",
+  "motif": "free_narrative",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thái Sơn",
+  "output_file": "output/season2/s2_06_chuyen_di_hang_da_cam/full_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thái Sơn",
+      "fx": "narrator"
+    },
+    "dung": {
+      "voice": "Hải Đăng",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "dung"
+    },
+    "trang": {
+      "voice": "Ngọc Huyền",
+      "fx": "female",
+      "delivery": "conversational",
+      "char_id": "trang"
+    },
+    "chu_sang": {
+      "voice": "Xuân Vĩnh",
+      "fx": "elder_male",
+      "delivery": "stern",
+      "char_id": "chu_sang"
+    },
+    "sinh_vat_hang": {
+      "voice": "Đức Trí",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "sinh_vat_hang"
+    },
+    "tieng_gia_cua": {
+      "voice": "Minh Triết",
+      "fx": "behind_door",
+      "delivery": "urgent"
+    },
+    "bo_dam_hang": {
+      "voice": "Minh Triết",
+      "fx": "radio_static",
+      "delivery": "radio_static"
+    },
+    "tieng_gia_cam": {
+      "voice": "Hải Đăng",
+      "fx": "radio_static",
+      "delivery": "whisper_eerie"
+    },
+    "khoa_2019": {
+      "voice": "Minh Triết",
+      "fx": "young_male",
+      "delivery": "urgent",
+      "char_id": "khoa_2019"
+    },
+    "hai_2019": {
+      "voice": "Quốc Tuấn",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "hai_2019"
+    }
+  },
+  "characters": {
+    "dung": {
+      "name": "Dũng",
+      "skin": "#c9a289",
+      "eye_color": "#231a15",
+      "hair_color": "#171a20",
+      "hair_style": "parted_youth",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#2b4438",
+      "inner_color": "#d4cfc2",
+      "accent_color": "#d67828",
+      "pants_color": "#1d2228",
+      "shoe_color": "#14161a",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "trang": {
+      "name": "Trang",
+      "skin": "#dbb8a2",
+      "eye_color": "#241c17",
+      "hair_color": "#1e1918",
+      "hair_style": "bob_wavy",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#4e3529",
+      "inner_color": "#ded8cc",
+      "accent_color": "#b85428",
+      "pants_color": "#1c1f24",
+      "shoe_color": "#141518",
+      "face_features": [],
+      "prop": "camera_rig",
+      "scale": 0.95
+    },
+    "chu_sang": {
+      "name": "Chú Sáng",
+      "skin": "#ab8368",
+      "eye_color": "#201712",
+      "hair_color": "#6e747c",
+      "hair_style": "buzz_grey",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#3a3428",
+      "inner_color": "#c4baa8",
+      "accent_color": "#685438",
+      "pants_color": "#1f1c18",
+      "shoe_color": "#141210",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "lantern",
+      "scale": 1.03
+    },
+    "sinh_vat_hang": {
+      "name": "Sinh Vật Hang Đá",
+      "skin": "#8fa3a0",
+      "eye_color": "#62f4d8",
+      "hair_color": "#0b1114",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#243236",
+      "inner_color": "#152024",
+      "accent_color": "#4ce0ca",
+      "pants_color": "#10181c",
+      "shoe_color": "#0b1012",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": null,
+      "scale": 1.08
+    },
+    "khoa_2019": {
+      "name": "Trưởng Đoàn Khoa (2019)",
+      "skin": "#c59d84",
+      "eye_color": "#221914",
+      "hair_color": "#181b20",
+      "hair_style": "slick_short",
+      "outfit_style": "raincoat",
+      "outfit_color": "#8a6522",
+      "inner_color": "#2a2622",
+      "accent_color": "#523c14",
+      "pants_color": "#1c1c20",
+      "shoe_color": "#131316",
+      "face_features": [
+        "glasses",
+        "eyebags"
+      ],
+      "prop": "radio",
+      "scale": 1.02
+    },
+    "hai_2019": {
+      "name": "Hải (2019)",
+      "skin": "#d2ae96",
+      "eye_color": "#211914",
+      "hair_color": "#1d1b20",
+      "hair_style": "spiky_wind",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#324252",
+      "inner_color": "#cfc9bc",
+      "accent_color": "#d06828",
+      "pants_color": "#1a2028",
+      "shoe_color": "#12151a",
+      "face_features": [],
+      "prop": "backpack",
+      "scale": 0.98
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "cav_misty_jungle",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "sfx_events": [
+        {
+          "sfx": "radio_static",
+          "at_sec": 5.0
+        }
+      ],
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Ẩn sâu giữa dãy núi đá vôi mù sương là một cửa hang bị rào kín với tấm biển gỗ sơn đỏ cảnh báo: Hang Đá Cấm, tuyệt đối không được vào. Năm hai nghìn không trăm mười chín, cả đoàn thám hiểm địa chất sáu người tiến vào lòng núi khảo sát rồi biến mất không một mảnh dấu vết... chỉ để lại những tiếng kêu cứu lạnh gáy vọng ra từ khe đá mỗi khi màn đêm buông xuống!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "cave_cryptid",
+      "title_eyebrow": "HỒ SƠ MẤT TÍCH 2019  ·  NÚI ĐÁ VÔI MÙ SƯƠNG",
+      "title_main": "CHUYẾN ĐI HANG ĐÁ CẤM",
+      "title_sub": "ĐỪNG TRẢ LỜI KHI TIẾNG ĐỒNG ĐỘI VANG RA TỪ LÒNG HANG",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.7,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chuyến đi Hang Đá Cấm... Nơi bóng tối sâu dưới lòng núi biết học theo giọng nói của chính những người đã khuất."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "cav_misty_jungle",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "conversational",
+          "text": "Tôi là Dũng, kỹ sư địa chất. Bảy năm trước, anh Khoa — người anh thân thiết kiêm trưởng đoàn thám hiểm — đã mất tích ngay trong dãy núi đá vôi hiểm trở này. Bất chấp mưa rừng lạnh buốt và sương mù dày đặc, lần này tôi mang đèn pin quay lại cùng nhiếp ảnh gia Trang để tìm bằng được sự thật ẩn giấu trong Hang Đá Cấm!"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "cav_misty_jungle",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "crickets_night",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "trang",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.58,
+          "x_end_pct": 0.48
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "walk",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "stern",
+          "text": "Nhìn tấm biển gỗ đỏ kia đi cậu Dũng, cô Trang! Dân bản ở đây cấm tiệt chuyện bén mảng gần chân núi đá vôi sau lúc mặt trời lặn. Quần áo ướt sũng rồi, dựng lều cách cửa hang một quãng rồi sáng mai tính!"
+        },
+        {
+          "speaker": "trang",
+          "delivery": "conversational",
+          "text": "Chú Sáng nói đúng đấy anh Dũng, trời tối sập xuống nhanh quá... mà sao rừng quanh đây im bặt, đến tiếng chim đêm cũng không có?"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "cav_camp_tent",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngọn lửa trại bên chiếc lều cam bập bùng lay lắt trong màn mưa rừng lạnh giá. Bóng dãy núi đá vôi sừng sững phía sau giống như hàm răng khổng lồ đang chực nuốt chửng ba kẻ ngoại lai."
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "stern",
+          "text": "Hồi năm mười chín tôi cũng dẫn đoàn cậu Khoa tới đúng bãi trại này. Tôi dặn tuyệt đối không đáp lại tiếng gọi trong đêm... vậy mà họ không tin!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "cav_camp_tent",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "rain",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 3.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "talk_radio",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "prop": "radio",
+          "x_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_hang",
+          "delivery": "radio_static",
+          "text": "Dũng ơi... anh Khoa đây... anh bị kẹt ngay sau cửa hang... cứu anh với, chân anh gãy rồi!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Cái gì?! Giọng anh Khoa! Đúng giọng nói khàn khàn của anh Khoa năm nào! Bộ đàm của chú Sáng vừa bắt được tín hiệu từ ngay bên trong hang!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "cav_camp_tent",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "trang",
+          "delivery": "whisper_eerie",
+          "text": "Anh Dũng ơi... không chỉ trong bộ đàm đâu! Em vừa nghe tiếng gọi y hệt thế vang thẳng ra từ vách núi đá vôi trên cao... nhưng nhịp thở của nó cứng đờ, gãy khúc như phát lại từ một cổ họng rỗng! Tay em cầm máy ảnh mà run bần bật không giữ nổi khung hình!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "cav_camp_tent",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "walk",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.3
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "prop": "lantern",
+          "x_start_pct": 0.76,
+          "x_end_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Dù chỉ có một phần trăm hy vọng có người sống sót bên trong, tôi cũng phải lên tận cửa hang kiểm tra! Chú Sáng cho tôi mượn bản đồ lối vào!"
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "stern",
+          "text": "Cậu đi một mình là chết chắc! Tôi cầm đèn bão đi cùng hai đứa... nhưng nhớ lấy: tuyệt đối không được tách đoàn và không gọi tên nhau trong hang!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "medium_left",
+      "door_open": "closed",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "offscreen_speakers": [
+        "tieng_gia_cua"
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tieng_gia_cua",
+          "delivery": "urgent",
+          "text": "Dũng ơi... mở cánh cửa sắt cửa hang ra đi... bên trong lạnh quá... tối quá... anh Khoa đây mà!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Có tiếng cào sột soạt ngay bên kia cánh cửa sắt chắn cửa hang! Anh Khoa ơi, có phải anh đang ở sát phía trong không?!"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "two_shot_dialogue",
+      "door_open": "closed",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "sfx_events": [
+        {
+          "sfx": "creak",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_sang",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.22
+        },
+        {
+          "char_id": "dung",
+          "action": "step_back",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "stern",
+          "text": "Im lặng nghe cho kỹ đi Dũng! Giọng cầu cứu phía sau cửa cứ lặp đi lặp lại đúng từng chữ, từng tiếng nấc một cách máy móc! Người sống không bao giờ kêu cứu giống hệt một cuộn băng tua lại như thế!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "whisper_eerie",
+          "text": "Khoan đã chú Sáng... ổ khóa xích trên cánh cửa sắt đã bị cắt đứt gỉ sét từ lâu rồi... và trên bản lề có vết trầy kéo từ phía trong!"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "wide_establishing",
+      "door_open": "opening",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa sắt rỉ kẽo kẹt mở ra, nhả vào mặt cả ba một luồng gió lạnh ẩm tanh mùi rêu đá. Tiếng kêu cứu đột ngột im bặt như bị bóp nghẹt, để lại vòm hang sâu hun hút nuốt trọn tia đèn pin."
+        },
+        {
+          "speaker": "dung",
+          "delivery": "conversational",
+          "text": "Bám sát nhau nhé... tôi đi trước rọi đường, Trang đi giữa, chú Sáng khóa đuôi. Thấy dấu vết đoàn anh Khoa là ghi hình rồi rút ra ngay!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "cav_narrow_tunnel",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "suspicious",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đường hầm đá vôi ngày càng thu hẹp, vách đá rỉ nước lấp loáng dưới ánh đèn. Dọc hai bên thành đá vẫn còn những dải băng đánh dấu màu cam phản quang của đoàn thám hiểm năm hai nghìn không trăm mười chín."
+        },
+        {
+          "speaker": "trang",
+          "delivery": "conversational",
+          "text": "Dải dây cam này đúng là loại chuyên dụng viện địa chất dùng hồi đó! Nghĩa là đoàn anh Khoa thực sự đã đi qua đoạn hầm hẹp này!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "cav_narrow_tunnel",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "object_drop",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "crouch",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "trang",
+          "action": "lean_in",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Dừng lại Trang! Dây đánh dấu lối ra đã bị cắt đứt phăng từng đoạn rồi! Nhìn vết xé tưa dài kia đi... không phải do đá rơi mà như bị ba móng vuốt sắc lẹm rạch ngang!"
+        },
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Và nhìn xem... ai đó đã buộc lại các đoạn dây cam dẫn ngoặt sâu vào nhánh hang bên dưới thay vì chỉ đường quay ra cửa!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "cav_narrow_tunnel",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "trang",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "talk_radio",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "prop": "radio",
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_hang",
+          "delivery": "radio_static",
+          "text": "Đi sâu vào nữa... dây cam ở phía trước... anh Khoa đợi ngay dưới hồ..."
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Tắt bộ đàm đi! Nó nghe lỏm từng câu chúng ta nói nãy giờ rồi ghép thẳng vào giọng cậu Khoa để dụ mình đi sâu hơn đấy!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "cav_crystal_window",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "suspicious",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.52
+        },
+        {
+          "char_id": "trang",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ở độ sâu một trăm hai mươi mét, vách đá mở ra một khe thạch nhũ trong mờ như khung cửa sổ nhìn sang khoang hang bên cạnh. Ánh sáng xanh ngọc lân tinh kỳ quái đang dập dờn sau lớp đá mỏng."
+        },
+        {
+          "speaker": "trang",
+          "delivery": "whisper_eerie",
+          "text": "Anh Dũng ơi... có ánh sáng xanh phát ra phía sau khe thạch nhũ kìa! Khoan đã... thứ gì cao gầy đang nhô lên sát khe đá vậy?!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "cav_crystal_window",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "facing": 1,
+          "behind_window": true,
+          "win_x_pct": 0.5
+        },
+        {
+          "char_id": "dung",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.54
+        },
+        {
+          "char_id": "trang",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "sinh_vat_hang",
+          "delivery": "ghost",
+          "text": "Dũng... ơi... đừng sợ... nhìn vào đây... anh Khoa... đang đợi..."
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Trời đất ơi! Thứ quái vật gì kia?! Da nó xám ngoét như đá ướt, hai con mắt phát sáng xanh rờn không có lòng trắng... mà miệng nó lại phát ra tiếng nói của con người!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "cav_crystal_window",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "step_back",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.52
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "run",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "prop": "lantern",
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Nó lặn khỏi khe thạch nhũ rồi! Đừng đứng chôn chân ở đó nữa, nó đang bò vòng qua ngách đá bên trên để chặn đường quay lại của mình đấy! Hai đứa chạy thẳng xuống khoang hồ ngầm phía trước tìm đường vòng lên giếng trời mau!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "cav_glowing_lake",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trước mắt họ mở ra một lòng hang khổng lồ với mặt hồ nước ngầm phát sáng sắc xanh ngọc lạnh lẽo. Những cụm tinh thể thạch anh mọc tua tủa ven bờ hắt ánh sáng ma quái lên vòm đá cao tít."
+        },
+        {
+          "speaker": "trang",
+          "delivery": "conversational",
+          "text": "Hồ nước phát quang trong báo cáo năm mười chín có thật... Nhưng nước hồ lạnh buốt và đặc quánh mùi bùn thối!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "cav_glowing_lake",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "metal_drop",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "crouch",
+          "expression": "sad",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "trang",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "conversational",
+          "text": "Trang ơi rọi đèn qua đây! Chiếc la bàn đồng và cuốn sổ chống nước này... khắc tên Trưởng Đoàn Khoa! Anh ấy đã đánh rơi lại ngay sát mép hồ phát quang!"
+        },
+        {
+          "speaker": "trang",
+          "delivery": "whisper_eerie",
+          "text": "Có vết kéo lê nặng nề trên bùn ướt hướng thẳng vào hốc hang sâu bên kia bờ hồ..."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "cav_glowing_lake",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Trong trang sổ nhòe bùn cuối cùng anh Khoa viết vội bằng nét chữ run rẩy: Thứ sinh vật này cực kỳ sợ ánh sáng mạnh và ánh nắng mặt trời... nó cố tình cắt đứt dây đánh dấu để lùa cả đoàn vào hang quan tài cổ phía sau hồ ngầm, rồi lặng lẽ thu thập giọng nói của từng người một!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "cav_ancient_tombs",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Vượt qua vòm đá hẹp sau hồ nước, cả ba sững sờ đứng giữa hang mộ treo cổ đại. Những cỗ quan tài gỗ đen khổng lồ gác chênh vênh trên cột gỗ mục bao quanh một tấm bia đá xám rêu phong dựng thẳng giữa hang."
+        },
+        {
+          "speaker": "trang",
+          "delivery": "whisper_eerie",
+          "text": "Quan tài treo cổ... đây là khu mộ cổ người xưa cấm đặt chân tới! Nhìn mấy đường rạch sâu hoắm quanh bia đá kìa!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "cav_ancient_tombs",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_sang",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "stern",
+          "text": "Tấm bia đá cổ khắc lời nguyền cảnh báo bằng chữ Nôm xưa: Kẻ ăn tiếng trong hang sẽ nhại giọng người thân để gọi kẻ sống lạc vào lòng núi! Tám trăm năm trước các cụ đã dùng bùa đá trấn cửa hang này lại!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Vết móng vuốt hằn sâu vào cả đá tảng! Chẳng lẽ đoàn anh Khoa đã vô tình đánh thức nó dậy năm hai nghìn không trăm mười chín?"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "cav_ancient_tombs",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "lead_pause": 0.2,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "trang",
+          "action": "crouch",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.72,
+          "x_end_pct": 0.64
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Anh Dũng ơi! Dưới chân cột gỗ quan tài cổ có chiếc máy quay hành trình vỡ nát mang số hiệu của anh Khoa! May quá, thẻ nhớ bên trong vẫn còn nguyên vẹn... để em lắp vội vào màn hình máy ảnh đọc ngay đoạn ghi hình cuối cùng năm hai nghìn không trăm mười chín xem chuyện gì đã xảy ra!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "cav_misty_jungle",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "rain",
+      "flashback": true,
+      "flashback_label": "NĂM 2019 · 19:40 · ĐOÀN THÁM HIỂM",
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.3,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "khoa_2019",
+          "action": "talk_radio",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "hai_2019",
+          "action": "idle",
+          "expression": "skeptical",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hai_2019",
+          "delivery": "conversational",
+          "text": "Anh Khoa ơi, trời mưa sầm sập rồi mà tấm biển đỏ bảo cấm vào hang! Hay đoàn mình hạ trại ngoài rừng đợi tạnh mưa?"
+        },
+        {
+          "speaker": "khoa_2019",
+          "delivery": "stern",
+          "text": "Bọn mình chỉ có giấy phép khảo sát hai ngày thôi Hải! Vào sâu đo mẫu nước hồ phát quang trước khi mực nước dâng, có dây cam đánh dấu rồi thì không lạc được đâu!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "cav_narrow_tunnel",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "NĂM 2019 · 22:10 · ĐƯỜNG HẦM ĐÁ",
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "khoa_2019",
+          "action": "talk_radio",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "hai_2019",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hai_2019",
+          "delivery": "urgent",
+          "text": "Anh Khoa ơi, dây đánh dấu phía sau lưng đứt mất rồi! Mà nghe kìa... hình như giọng nhóm anh Minh đang gọi tụi mình phía dưới hồ nước!"
+        },
+        {
+          "speaker": "khoa_2019",
+          "delivery": "urgent",
+          "text": "Đợi đã Hải, bộ đàm nhóm anh Minh vừa mất sóng năm phút trước mà! Đừng chạy xuống trước, đợi anh kiểm tra ngã rẽ đã!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "cav_glowing_lake",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "flashback": true,
+      "flashback_label": "NĂM 2019 · 23:05 · HỒ NƯỚC NGẦM",
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "khoa_2019",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "hai_2019",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.42
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "x_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hai_2019",
+          "delivery": "urgent",
+          "text": "Á! Đó không phải anh Minh! Thứ gì sau tảng tinh thể đang lao ra kìa anh Khoa ơi cứu em!!"
+        },
+        {
+          "speaker": "khoa_2019",
+          "delivery": "urgent",
+          "text": "Hải! Chạy ngược lại mau, đừng nhìn vào đôi mắt phát sáng của nó! Trời ơi... nó vừa kéo thằng Hải ra phía sau tảng tinh thể rồi nhại lại đúng tiếng thét của nó để gọi những người còn lại xuống hồ!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "cav_ancient_tombs",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "flashback": true,
+      "flashback_label": "NĂM 2019 · 23:42 · HANG QUAN TÀI",
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 3.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.45,
+      "actors": [
+        {
+          "char_id": "khoa_2019",
+          "action": "talk_radio",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "creep",
+          "expression": "creepy_smile",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "khoa_2019",
+          "delivery": "urgent",
+          "text": "Bất kỳ ai tìm thấy đoạn băng này... đừng bao giờ vào Hang Đá Cấm! Dũng ơi, nếu em nghe giọng anh kêu cứu trong hang thì chạy ngay đi... nó ghi nhớ giọng của người đã chết..."
+        },
+        {
+          "speaker": "sinh_vat_hang",
+          "delivery": "ghost",
+          "text": "Dũng ơi... anh Khoa đây... cứu anh với..."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "cav_ancient_tombs",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "idle",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Vậy là từ đêm năm mười chín... anh Khoa chưa từng sống sót rời khỏi hang mộ này. Tất cả tiếng kêu cứu nãy giờ đều là cái bẫy con quái vật ấy giăng ra!"
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Cất ngay thẻ nhớ vào áo đi Dũng! Có tiếng nắp quan tài gỗ phía sau bia đá vừa trượt mạnh!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "cav_ancient_tombs",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.0
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "trang",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.42
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "creep",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.66
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "sinh_vat_hang",
+          "delivery": "ghost",
+          "text": "Ở lại đây đi... Giọng cô gái kia... trong trẻo lắm... Cho ta thêm một giọng nói nữa..."
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Nó ngay trước mặt rồi! Chạy ngược qua bờ hồ lên giếng trời sập đi Trang! Đừng để nó chặn góc hang!"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "cav_glowing_lake",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_sang",
+          "action": "run",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.44
+        },
+        {
+          "char_id": "dung",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.72
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Men sát bờ đá phải chạy lên dốc giếng trời đi Dũng! Khoan đã... cô Trang bị trượt chân tụt lại phía sau rồi!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Trang ơi! Bật đèn flash máy ảnh chiếu thẳng vào mắt nó đi! Sổ anh Khoa bảo nó sợ ánh sáng chói!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "cav_glowing_lake",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "object_drop",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "trang",
+          "action": "stumble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.34
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "facing": -1,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.66
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Đừng lại gần tôi! Đèn flash hết công suất... ăn ánh sáng này đi đồ quái vật!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Luồng sáng trắng lóa từ chiếc đèn máy ảnh công suất lớn bùng nổ thẳng vào đôi mắt phát quang của con quái vật, khiến nó rít lên ghê rợn rồi giật lùi xuống mép hồ, tạo đúng vài giây quý giá cho Trang vùng dậy chạy thoát!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "cav_collapsed_shaft",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "object_drop",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cả ba lao vào khoang giếng trời sạt lở đúng lúc tiếng gầm vang rền từ lòng núi làm hàng loạt tảng đá vôi lớn trút ầm ầm xuống chặn bít nửa lối đi. Trên cao, một sợi dây thừng cứu hộ tưa rách vẫn lơ lửng đung đưa."
+        },
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Đá sạt lở rồi! Nhìn sợi dây thừng thả từ miệng giếng trời kìa, liệu mình có leo lên được không?!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "cav_collapsed_shaft",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "sfx_events": [
+        {
+          "sfx": "metal_drop",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "reach",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Không được rồi, đầu dây cứu hộ phía trên đã bị mục rữa đứt gần hết, chỉ cần kéo mạnh là kéo theo cả tảng đá vôi trên miệng giếng sập thẳng xuống đầu ngay!"
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "stern",
+          "text": "Nhìn ngọn lửa đèn bão nghiêng về phía kia kìa Dũng! Có luồng gió mưa thổi lọt qua khe nứt tầng trên... ngách đó thông ngược ra cửa hang chính!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "cav_collapsed_shaft",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 1.8
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "reach",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.42
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "creep",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.66
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Nó trèo qua đống đá sập lên tận đây rồi! Đưa cô Trang chui vào ngách gió trước đi Dũng, để tôi hất ngọn đèn dầu chặn lửa trước mặt nó!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Chú Sáng cẩn thận! Đừng đứng quá sát đống đá, chạy theo ngay sau lưng tụi cháu!"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "cav_collapsed_shaft",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_hang",
+          "delivery": "radio_static",
+          "text": "Trang ơi... quay lại giếng trời... chú Sáng bị kẹt chân rồi..."
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Trang! Đừng nghe tiếng bộ đàm giả mạo đó! Chú Sáng vừa hất đèn dầu chắn lửa và đang chạy ngay sát sau lưng anh đây... nó vừa học lỏm xong giọng chú Sáng rồi, cứ lao thẳng tới phía trước đừng quay đầu!"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "cav_narrow_tunnel",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.46
+        },
+        {
+          "char_id": "trang",
+          "action": "run",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.5,
+          "x_end_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Em ngửi thấy mùi mưa rừng rồi anh Dũng ơi! Gió lạnh tạt thẳng vào mặt, đường hầm này sắp thông lại ra cửa hang rồi!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Cố lên Trang! Sau lưng có tiếng móng vuốt cào đá rồn rột đuổi sát nút rồi!"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "cav_crystal_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_glass",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "facing": 1,
+          "behind_window": true,
+          "win_x_pct": 0.5
+        },
+        {
+          "char_id": "dung",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.52
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lúc băng ngang khe thạch nhũ một lần nữa, bàn tay gầy khẳng khiu của sinh vật hang đá đập mạnh vào vách tinh thể rạn nứt, cất lên ba giọng nói chồng chéo kinh hoàng!"
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Khe đá chật nó không lách qua kịp đâu! Chạy thẳng ra cửa sắt hang đá ngay!"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "medium_left",
+      "door_open": "closed",
+      "transition": "crossfade",
+      "weather": "rain",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "offscreen_speakers": [
+        "tieng_gia_cua"
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "reach",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "trang",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Trời ơi, đợt rung chấn lúc nãy làm cánh cửa sắt cửa hang sập kín mất rồi! Trang, hợp sức cùng anh kéo mạnh tay gạt lên!"
+        },
+        {
+          "speaker": "tieng_gia_cua",
+          "delivery": "urgent",
+          "text": "Đừng mở cửa... ở lại trong hang với anh Khoa đi..."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "shake_horror",
+      "door_open": "opening",
+      "transition": "cut",
+      "weather": "rain",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.18
+        },
+        {
+          "char_id": "trang",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.4
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "creep",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "through_door": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.64
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Cánh cửa sắt vừa hé mở... nó vòng đường hốc trên nhảy chắn ngay ngưỡng vòm hang rồi anh Dũng ơi!!"
+        },
+        {
+          "speaker": "sinh_vat_hang",
+          "delivery": "ghost",
+          "text": "Không ai... rời khỏi Hang Đá Cấm..."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "two_shot_dialogue",
+      "door_open": "open",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chu_sang",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.3
+        },
+        {
+          "char_id": "sinh_vat_hang",
+          "action": "step_back",
+          "expression": "shocked",
+          "facing": -1,
+          "x_start_pct": 0.64,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng khoảnh khắc sinh tử, một tia chớp trắng xóa xé toạc bầu trời bão tố chiếu thẳng qua khung vòm đang mở, làm sinh vật bóng tối rú lên đau đớn rồi giật lùi vào khe đá tối!"
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Ánh sét làm nó chói mắt rồi! Vượt qua cửa hang lao ra vách đá ngay lập tức!"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "cav_mouth_arch",
+      "camera_shot": "wide_establishing",
+      "door_open": "open",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.5
+        },
+        {
+          "char_id": "trang",
+          "action": "run",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.46,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Chạy ra ngoài ngay đi Trang! Đừng quay đầu nhìn vào trong bóng tối nữa, chú Sáng đang chạy bọc sau rồi... cứ lao thẳng theo đường mòn vách đá xuống phía thung lũng trước khi cơn mưa đá ập tới!"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "cav_cliff_slide",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_run",
+          "at_sec": 1.6
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "run",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "trang",
+          "action": "stumble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "run",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cơn mưa bão quất rát mặt trên mỏm vách đá trơn trượt nhìn xuống vực sâu mù sương. Dưới chân họ, từng vạt bùn nhão và đá dăm bắt đầu trượt dài vào khoảng không đen ngòm."
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "urgent",
+          "text": "Bám sát vách đá bên trái! Gió bão mạnh quá, sẩy chân một bước là rơi xuống vực ngay!"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "cav_cliff_slide",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "object_drop",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "reach",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.26
+        },
+        {
+          "char_id": "trang",
+          "action": "stumble",
+          "expression": "panic",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "trang",
+          "delivery": "urgent",
+          "text": "Á! Mép đá dưới chân em vỡ rồi anh Dũng ơi! Cứu em với!"
+        },
+        {
+          "speaker": "dung",
+          "delivery": "urgent",
+          "text": "Nắm chặt lấy cổ tay anh! Anh giữ chặt được em rồi... đừng nhìn xuống màn sương vực thẳm bên dưới, gồng chân đạp mạnh lên gờ đá vôi kia để anh kéo người em lên bờ mau lên!"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "cav_cliff_slide",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.46
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "walk",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.72
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chu_sang",
+          "delivery": "conversational",
+          "text": "Vượt qua sườn đá rồi! Nhìn chân trời phía đông kìa... trời sắp hửng sáng, thứ trong hang sẽ không bao giờ dám bước ra ngoài ánh mặt trời!"
+        },
+        {
+          "speaker": "trang",
+          "delivery": "conversational",
+          "text": "Hộc... hộc... em còn tưởng đêm nay ba người mình sẽ mãi mãi nằm lại cùng đoàn năm mười chín rồi..."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "environment": "cav_cliff_slide",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.2,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_dam_hang",
+          "delivery": "radio_static",
+          "text": "Dũng ơi... đừng bỏ anh..."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiếng rít rè rè cuối cùng vọng lên từ chiếc bộ đàm rơi lăn bên mép vực rồi chìm nghỉm trong tiếng gió bão thét gào. Phía sau họ, bóng tối chết chóc dưới chân dãy núi đá vôi dần rút ngược vào sâu trong lòng hang lạnh lẽo khi đường chân trời bắt đầu ửng sáng."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "environment": "cav_dawn_exit",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.35,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "trang",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": -1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "chu_sang",
+          "action": "idle",
+          "expression": "sigh_closed",
+          "facing": -1,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Những luồng nắng sớm vàng rực xuyên qua tầng lá rừng rọi thẳng xuống hố sụt lối thoát đầy rêu xanh. Cơn bão đêm tan biến, trả lại vẻ yên bình đến rợn người cho dãy núi đá vôi trùng điệp."
+        },
+        {
+          "speaker": "chu_sang",
+          "delivery": "conversational",
+          "text": "Ra tới cửa rừng đón nắng rồi... Cảm ơn trời đất, ba mạng người đều còn nguyên vẹn bước ra khỏi Hang Đá Cấm."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "environment": "cav_dawn_exit",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "idle",
+          "expression": "sad",
+          "facing": 1,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "trang",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dung",
+          "delivery": "conversational",
+          "text": "Cuốn sổ và thẻ nhớ của anh Khoa sẽ được giao ngay cho viện địa chất cùng kiểm lâm để phong tỏa vĩnh viễn lối vào hang. Ít nhất gia đình anh Khoa đã biết anh ấy hy sinh để cảnh báo người đi sau."
+        },
+        {
+          "speaker": "trang",
+          "delivery": "conversational",
+          "text": "Ừ... em vừa kiểm tra lại máy ảnh xem thẻ nhớ còn ổn không... Khoan đã anh Dũng, máy ảnh em vẫn tự động ghi âm suốt lúc mình chạy ra vách đá!"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "environment": "cav_dawn_exit",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "radio_static",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 4.2
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.65,
+      "actors": [
+        {
+          "char_id": "dung",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "trang",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tieng_gia_cam",
+          "delivery": "whisper_eerie",
+          "text": "Trang ơi... quay lại hang đi... Dũng bị kẹt ở đây... nắng sắp tắt rồi..."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Giọng nói thì thầm trong đoạn ghi âm nghe giống hệt giọng của Dũng từng âm sắc... dù suốt chặng chạy thoát anh chưa từng thốt ra một lời nào như thế. Hang Đá Cấm sau hôm ấy đã bị kiểm lâm niêm phong vĩnh viễn, nhưng sâu dưới lòng núi đá vôi tối đen không ánh nắng kia, thứ sinh vật săn tiếng người ấy giờ đã thuộc nằm lòng thêm ba giọng nói mới!"
+        }
+      ]
+    }
+  ]
+}

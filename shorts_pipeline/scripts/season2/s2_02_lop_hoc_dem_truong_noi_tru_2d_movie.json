@@ -1,0 +1,2428 @@
+{
+  "title": "Lớp Học Đêm Trường Nội Trú — Sĩ Số 37/36 Sau Tiếng Chuông 0 Giờ",
+  "story_theme": "school_horror",
+  "motif": "free_narrative",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thanh Bình",
+  "output_file": "output/season2/s2_02_lop_hoc_dem_truong_noi_tru/full_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thanh Bình",
+      "fx": "narrator"
+    },
+    "linh": {
+      "voice": "Mai Anh",
+      "fx": "female",
+      "delivery": "conversational",
+      "char_id": "linh"
+    },
+    "duc": {
+      "voice": "Minh Đức",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "duc"
+    },
+    "bac_hung": {
+      "voice": "Xuân Vĩnh",
+      "fx": "elder_male",
+      "delivery": "stern",
+      "char_id": "bac_hung"
+    },
+    "minh_an_ma": {
+      "voice": "Trúc Ly",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "minh_an_ma"
+    },
+    "minh_an_sau_cua": {
+      "voice": "Trúc Ly",
+      "fx": "behind_door",
+      "delivery": "whisper_eerie"
+    },
+    "minh_an_xua": {
+      "voice": "Ngọc Linh",
+      "fx": "female",
+      "delivery": "urgent",
+      "char_id": "minh_an_xua"
+    },
+    "nhom_bat_nat": {
+      "voice": "Kim Thanh",
+      "fx": "female",
+      "delivery": "stern",
+      "char_id": "nhom_bat_nat"
+    }
+  },
+  "characters": {
+    "linh": {
+      "name": "Linh",
+      "skin": "#dbb7a0",
+      "eye_color": "#231a18",
+      "hair_color": "#17161e",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#23334c",
+      "inner_color": "#e4e8ec",
+      "accent_color": "#7a222c",
+      "pants_color": "#1a202c",
+      "shoe_color": "#12151c",
+      "face_features": [],
+      "prop": "flashlight",
+      "scale": 0.96
+    },
+    "duc": {
+      "name": "Đức",
+      "skin": "#d2ac94",
+      "eye_color": "#221a16",
+      "hair_color": "#1d1c24",
+      "hair_style": "parted_youth",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#283546",
+      "inner_color": "#dfe4ea",
+      "accent_color": "#1a2430",
+      "pants_color": "#1b212a",
+      "shoe_color": "#13161b",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "backpack",
+      "scale": 0.98
+    },
+    "bac_hung": {
+      "name": "Bác Hưng",
+      "skin": "#b48a72",
+      "eye_color": "#221814",
+      "hair_color": "#6e747c",
+      "hair_style": "buzz_grey",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#2b3d38",
+      "inner_color": "#1c2824",
+      "accent_color": "#c6a44e",
+      "pants_color": "#18211f",
+      "shoe_color": "#111514",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "lantern",
+      "scale": 1.04
+    },
+    "minh_an_ma": {
+      "name": "Oan Hồn Minh An",
+      "skin": "#9eaab6",
+      "eye_color": "#cfe8ff",
+      "hair_color": "#0c0f14",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#d4dce2",
+      "inner_color": "#a8b4be",
+      "accent_color": "#6b2226",
+      "pants_color": "#9aa6b0",
+      "shoe_color": "#242830",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": null,
+      "scale": 0.96
+    },
+    "minh_an_xua": {
+      "name": "Minh An (Năm 2014)",
+      "skin": "#d8b49e",
+      "eye_color": "#241914",
+      "hair_color": "#19171f",
+      "hair_style": "bun_pin",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#2d3f54",
+      "inner_color": "#eaece8",
+      "accent_color": "#1d2b3a",
+      "pants_color": "#1f2732",
+      "shoe_color": "#14171c",
+      "face_features": [
+        "freckles"
+      ],
+      "prop": "notebook",
+      "scale": 0.95
+    },
+    "nhom_bat_nat": {
+      "name": "Vy (Năm 2014)",
+      "skin": "#d0a890",
+      "eye_color": "#291818",
+      "hair_color": "#38221e",
+      "hair_style": "spiky_wind",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#4c242c",
+      "inner_color": "#241c1e",
+      "accent_color": "#823842",
+      "pants_color": "#1d1a1e",
+      "shoe_color": "#121014",
+      "face_features": [],
+      "prop": null,
+      "scale": 0.98
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "sch_rainy_gate",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "school_bell_eerie",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 3.2
+        }
+      ],
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trên sườn đồi thông mù sương, cổng sắt Trường Nội Trú Đồi Thông luôn khóa chặt mỗi đêm mưa. Thế nhưng cứ đúng không giờ, chuông tiết tự học lại ngân vang từ dãy phòng tối om... và trên bảng đen lớp mười hai A ba, sĩ số tự hiện thêm cái tên thứ ba mươi bảy!",
+          "pause_after": 0.24,
+          "delivery": "hook_dramatic"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "school_horror",
+      "title_eyebrow": "BÍ ẨN HỌC ĐƯỜNG  ·  ĐỒI THÔNG 2014",
+      "title_main": "LỚP HỌC ĐÊM TRƯỜNG NỘI TRÚ",
+      "title_sub": "SĨ SỐ 37/36 SAU TIẾNG CHUÔNG 0 GIỜ",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Lớp Học Đêm Trường Nội Trú — Sĩ Số Ba Mươi Bảy Trên Ba Mươi Sáu Sau Tiếng Chuông Không Giờ. Bí mật bị chôn vùi suốt mười năm trên ngọn tháp trống cũ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "sch_rainy_gate",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.44
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "linh",
+          "text": "Mình là Linh, lớp mười hai A ba trường nội trú Đồi Thông. Mười một giờ rưỡi đêm trước kỳ thi thử, mình hoảng hồn phát hiện để quên cuốn vở ôn thi cả năm trong ngăn bàn!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Áo khoác ướt sũng nước mưa lạnh buốt, Linh đành gọi cậu bạn thân đeo kính là Đức quay lại trường tìm vở.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "sch_rainy_gate",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "normal",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "walk",
+          "expression": "skeptical",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "duc",
+          "text": "Trời ơi mưa sầm sập thế này kính cận tớ mờ tịt rồi! Cậu chắc bác Hưng chịu mở tầng hai giờ này không?",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "linh",
+          "text": "Giúp tớ năm phút thôi Đức! Mai kiểm tra ngay tiết một, mất cuốn vở đó tớ tiêu đời luôn!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Tiếng sấm rền sau rặng thông đen. Cả hai cúi đầu chạy qua ánh đèn cổng hướng về phòng bảo vệ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "sch_guard_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "knock_glass",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "knock",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "behind_window": true
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "lean_in",
+          "expression": "suspicious",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "linh",
+          "text": "Bác Hưng ơi, cháu Linh lớp mười hai A ba! Cháu quên vở ôn thi trên lớp, bác cho tụi cháu lên lấy năm phút nhé!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Gần nửa đêm rồi hai đứa còn ra đây làm gì?! Trời mưa gió dãy phòng cũ tắt hết điện cầu thang rồi đấy!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bác Hưng giơ đèn bão qua song sắt, đôi mắt già nua thoáng ánh lên vẻ bất an khi ngước nhìn đồng hồ tường.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "sch_guard_window",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.24
+        },
+        {
+          "char_id": "duc",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.44,
+          "x_end_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_hung",
+          "text": "Được rồi, bác mở cửa phụ. Lấy xong xuống ngay trước không giờ, đừng bén mảng sang thư viện cũ hay tháp trống áp mái nghe chưa!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "duc",
+          "text": "Dạ tụi cháu lấy vở xong chạy thẳng về ký túc xá liền ạ.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bác Hưng thở dài đóng chốt phòng trực. Hai đứa không biết rằng chỉ vài phút nữa, đồng hồ sẽ điểm khoảnh khắc định mệnh.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "sch_empty_hallway",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "look_around",
+          "expression": "skeptical",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hành lang vòm cổ tầng hai hun hút trong màn mưa lạnh. Tấm biển đỏ Giữ Trật Tự Khu Nội Trú hắt bóng dưới ngọn đèn sợi tóc chập chờn.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Lạ thật... đêm nay hành lang lạnh như hầm đá. Cậu có nghe tiếng gì kéo lê dưới sân không?",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "linh",
+          "text": "Chắc gió đập cửa thôi. Lớp mình kia rồi, đi nhanh lên!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "sch_classroom_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "school_bell_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa dừng trước cửa lớp mười hai A ba, đồng hồ nhảy đúng không giờ. Bất ngờ hồi chuông trường rùng rợn ngân dài xé toạc màn đêm!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Cái gì vậy Linh?! Chuông trường ngắt cầu dao từ mười giờ rồi mà! Sao nó tự reo lúc nửa đêm?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "linh",
+          "text": "Khoan đã... trong lớp có tiếng phấn viết cọt kẹt lên bảng kìa!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "sch_classroom_door",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "duc",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Không một làn gió nào thổi qua, nhưng cánh cửa gỗ cổ cũ kỹ lại tự từ từ bật mở kẽo kẹt, để lộ khoảng tối sâu thẳm nồng nặc mùi phấn ẩm.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Đi thôi Đức... tớ thò tay lấy vở bàn hai rồi mình chạy xuống bác Hưng liền!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "sch_classroom_12a3",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.34
+        },
+        {
+          "char_id": "duc",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Những dãy bàn gỗ trống trơn xếp ngay ngắn trong bóng tối. Linh vội sờ vào ngăn bàn quen thuộc — nhưng cuốn vở ôn thi của cô đã biến mất không còn dấu vết.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Quái lạ! Rõ ràng chiều nay tớ nhét cuốn vở ngay góc trái ngăn bàn mà... sao trống trơn thế này?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "duc",
+          "text": "Linh ơi... đừng tìm nữa... nhìn lên tấm bảng xanh phía trên đi!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "sch_classroom_12a3",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đèn pin quét ngang bảng xanh. Nét phấn trắng mới tinh tự hiện lên dòng chữ rợn người: Sĩ số ba mươi bảy trên ba mươi sáu — Dư một bạn. Bàn cuối dãy ba, đừng quay xuống nhìn!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Lớp mình chỉ có ba mươi sáu đứa! Ai vừa viết dòng này lên bảng trong bóng tối vậy Linh?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "linh",
+          "text": "Suỵt... bàn cuối dãy ba có tiếng ai đang lật trang vở!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "sch_classroom_12a3",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "rain",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "object_drop",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 1.6
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "step_back",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ánh đèn tuýp trên trần bỗng chớp đỏ quạch! Từ góc cuối dãy ba, bóng một nữ sinh mặc bộ đồ trắng bạc phếch tóc dài phủ mặt chậm rãi đứng dậy, đôi mắt lạnh toát nhìn thẳng vào hai người.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "minh_an_ma",
+          "text": "Tiết tự học đêm bắt đầu rồi... sao hai bạn lại muốn bỏ về sớm thế...",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "linh",
+          "text": "Áaa! Chạy mau Đức ơi!! Ra khỏi phòng ngay!!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "sch_classroom_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "closed",
+      "offscreen_speakers": [
+        "minh_an_sau_cua"
+      ],
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "knock_3",
+          "at_sec": 2.3
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "tremble",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hai đứa lao ra hành lang đóng sập cửa gỗ lại, lấy hết sức tì lưng giữ chốt. Từ bên kia cánh cửa đóng kín, tiếng gõ chậm rãi từng nhịp vang lên hòa cùng tiếng nức nở nghẹn ngào.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "minh_an_sau_cua",
+          "text": "Đừng khóa cửa nhốt tớ một mình nữa... lạnh lắm... trả cuốn vở lại cho tớ đi...",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "duc",
+          "text": "Chạy xuống cầu thang tìm bác Hưng đi Linh! Đừng đứng đây nữa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "sch_empty_hallway",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "duc",
+          "action": "run",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.26
+        },
+        {
+          "char_id": "linh",
+          "action": "run",
+          "expression": "panic",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.76,
+          "x_end_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cả hai cắm đầu chạy dọc hành lang tối mịt về phía cầu thang xuống sân, nhưng khi chạm vào cánh cửa lưới sắt chắn lối đi, ổ khóa đã tự sập chặt từ lúc nào!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Khóa mất rồi! Tạm trốn vào nhà vệ sinh cuối hành lang đã Đức ơi, có tiếng bước chân đang tiến tới!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "sch_restroom_mirror",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "crouch",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trong nhà vệ sinh cũ lạnh buốt, vòi nước rỉ từng giọt tí tách xuống nền gạch đọng nước. Tấm gương lớn trước bồn rửa mờ đục một lớp sương dày đặc.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Linh ơi... người đó nói đừng nhốt tớ một mình nữa... Cậu có thấy đồng phục của bạn ấy khác hẳn đồng phục trường mình bây giờ không?",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "linh",
+          "text": "Đúng rồi... đó là mẫu áo khóa cũ mười năm trước. Khoan đã Đức... mặt gương đang có cái gì chảy xuống kìa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "sch_restroom_mirror",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "whisper_eerie",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 2.6
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "warn_point",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Giữa màn hơi nước lạnh ngắt, những vệt đỏ thẫm như máu tự rạch ngang mặt gương thành hàng chữ run rẩy: Ai đang đứng sau lưng bạn?",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Trời ơi... tớ cảm thấy hơi thở lạnh buốt ngay sau gáy rồi Linh ơi!!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "sch_restroom_mirror",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "rain",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "step_back",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_an_ma",
+          "text": "Đừng sợ... tớ không hại hai bạn... Sang thư viện mở kỷ yếu hai nghìn mười bốn... tìm sự thật giúp tớ...",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bóng nữ sinh tan vào sương lạnh. Linh nhận ra hồn ma không muốn hại họ — cô đang cầu cứu!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Đức ơi, bạn ấy kêu tìm kỷ yếu hai nghìn mười bốn! Cửa cầu thang khóa rồi, mình phải sang thư viện ngay!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "sch_biology_lab",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "creep",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "creep",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Để sang khu thư viện cánh Tây, cả hai buộc phải đi xuyên qua Phòng Thí Nghiệm Sinh Học tối mờ. Trên dãy kệ gỗ, hàng loạt bình thủy tinh ngâm tiêu bản phát thứ ánh sáng xanh lờ mờ bên cạnh tấm tranh bộ xương người.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Sao mùi cồn trong này nồng nặc thế... Đi nhanh lên Linh, tớ cứ có cảm giác mấy cái bình trên kệ đang rung lắc!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "sch_biology_lab",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "glass_shatter",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tia chớp xẹt qua cửa kính, một bình tiêu bản trên cao trượt rơi vỡ tan tành! Giữa đống mảnh vỡ, Linh nhặt được tấm thẻ học sinh ố vàng kẹt dưới kệ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Đức nhìn này! Thẻ học sinh lớp mười hai A ba... Nguyễn Minh An, khóa hai nghìn mười bốn! Mặt sau ghi vội: Tụi nó giấu vở của mình trên tháp trống!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "sch_empty_hallway",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "idle",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa bước ra hành lang cánh Tây, ánh đèn bão ấm áp chợt rọi tới. Bác Hưng hớt hải chạy lên vì nghe thấy hồi chuông không giờ vang vọng cả đồi thông.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Hai đứa có sao không?! Bác nghe tiếng chuông trường tự reo là biết có chuyện chẳng lành rồi! Cái thẻ gì trên tay cháu thế Linh?",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "linh",
+          "text": "Bác Hưng ơi... tụi cháu vừa gặp Minh An lớp mười hai A ba khóa hai nghìn mười bốn! Bác mở giúp tụi cháu cửa thư viện cũ được không ạ?",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "sch_old_library",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "sad",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cánh cửa Thư Viện Cũ mở ra kèm mùi giấy mục ngai ngái. Những giá sách gỗ cao kịch trần chìm trong ánh đèn bão vàng đục. Bàn tay bác Hưng khẽ run khi chạm lên gáy cuốn sổ lưu trữ khóa hai nghìn mười bốn.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Mười năm rồi... không ai dám động vào ngăn tủ kỷ yếu này kể từ cái đêm mưa bão tháng Mười một năm ấy.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "sch_old_library",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "rain",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "duc",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cuốn kỷ yếu bìa da bật mở ngay trang ảnh tập thể lớp mười hai A ba năm hai nghìn không trăm mười bốn. Khuôn mặt cô nữ sinh hàng cuối bị ai đó cào xước, bên cạnh đóng dấu mực đỏ: Học sinh mất tích — Nguyễn Minh An.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Đúng gương mặt bạn ấy rồi Đức ơi! Trong hồ sơ nhà trường ghi Minh An bỏ nhà đi giữa kỳ thi... nhưng nhìn nét chữ sợ hãi trên tấm thẻ kia, bạn ấy đâu có tự bỏ đi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "sch_old_library",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "duc",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "walk",
+          "expression": "sigh_closed",
+          "facing": -1,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "duc",
+          "text": "Bác Hưng! Hồi nãy bác cấm tụi cháu lên tháp trống... bác biết chuyện gì xảy ra với Minh An đêm năm hai nghìn mười bốn phải không?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Bác không tận mắt thấy... nhưng mười năm nay đêm mưa nào bác cũng day dứt không ngủ nổi...",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "sch_old_library",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "silence",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.45,
+      "actors": [
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_hung",
+          "text": "Đêm mưa bão mười năm trước, khi bác mới về nhận ca gác cổng... bác từng nghe vài tiếng trống trường đập yếu ớt từ trên tháp áp mái lúc nửa đêm, nhưng lại tưởng gió giật nên không leo lên kiểm tra...",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ngọn đèn bão chập chờn trong tiếng mưa rơi, mở ngược bánh xe thời gian về đêm định mệnh năm hai nghìn không trăm mười bốn.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "sch_classroom_12a3",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · ĐÊM MƯA 2014 · LỚP 12A3",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "lead_pause": 0.35,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_an_xua",
+          "action": "crouch",
+          "expression": "crying",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "nhom_bat_nat",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": -1,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mười năm trước, trong căn phòng lớp mười hai A ba vắng vẻ sau giờ tự học. Minh An ôm ngực ho sặc sụa khi bị Vy — kẻ cầm đầu nhóm bắt nạt trong lớp — giật phăng cuốn vở ôn thi.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "nhom_bat_nat",
+          "text": "Hôm nay mày dám báo cô chuyện tao quay cóp bài kiểm tra hả Minh An?! Muốn lấy lại cuốn vở này thì tối nay tự vác mặt đi tìm đi!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "minh_an_xua",
+          "text": "Vy ơi xin cậu trả vở cho tớ... mai thi rồi, cả thuốc xịt hen của tớ cũng kẹp trong cặp đó nữa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "sch_empty_hallway",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 23:40 · HÀNH LANG NỘI TRÚ",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_an_xua",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "nhom_bat_nat",
+          "action": "warn_point",
+          "expression": "creepy_smile",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Gần nửa đêm mưa gió mù mịt, Vy cười khẩy dẫn Minh An dọc hành lang tối om hướng thẳng lên cầu thang gỗ dẫn tới tháp trống áp mái bỏ hoang.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "nhom_bat_nat",
+          "text": "Vở của mày tao ném ngay cạnh cái trống trường trên kia kìa. Leo lên mà lấy đi con nhát cáy!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "minh_an_xua",
+          "text": "Trời sắp bão rồi Vy ơi... trên đó tối lắm, cậu đừng trêu tớ nữa mà...",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "sch_bell_tower",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 23:55 · THÁP TRỐNG ÁP MÁI",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "minh_an_xua",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "nhom_bat_nat",
+          "action": "lean_in",
+          "expression": "creepy_smile",
+          "facing": -1,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa thấy Minh An lao vào góc trống trường nhặt cuốn vở, Vy bất ngờ kéo sập cánh cửa gỗ dày cộp rồi bấm ổ khóa đồng bên ngoài trong tiếng sấm nổ rền trời!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "nhom_bat_nat",
+          "text": "Ở yên trong đó nghe mưa tới sáng cho chừa cái thói mách lẻo nhé!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "minh_an_xua",
+          "text": "Vy ơi mở cửa ra!! Tớ khó thở quá... tớ quên thuốc hen rồi... cứu tớ với!!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "sch_bell_tower",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "flashback": true,
+      "flashback_label": "10 NĂM TRƯỚC · 00:00 · TIẾNG TRỐNG CẦU CỨU",
+      "weather": "rain",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "school_bell_eerie",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.0
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "minh_an_xua",
+          "action": "tremble",
+          "expression": "crying",
+          "facing": 1,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đêm mưa giá lạnh, cơn hen suyễn bóp nghẹt lồng ngực cô học trò nhỏ. Minh An gắng chút sức cuối đập bàn tay vào mặt trống trường cầu cứu lúc không giờ... nhưng mưa bão nhấn chìm tất cả. Sáng hôm sau sợ tội, nhóm bắt nạt giấu kín dấu vết rồi tung tin cô bỏ trốn.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "minh_an_xua",
+          "text": "Có ai ở dưới không... làm ơn... mở cửa cho con về nhà...",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "sch_old_library",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.32,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "idle",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "sad",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "linh",
+          "text": "Trời ơi... suốt mười năm nay gia đình bạn ấy cứ tưởng con mình bỏ đi, còn Minh An thì bị bỏ lại một mình trên tháp trống lạnh lẽo đó sao?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "duc",
+          "text": "Thảo nào bạn ấy cứ lặp đi lặp lại câu đừng nhốt tớ một mình! Tụi mình phải lên tháp trống tìm cuốn vở và chứng cứ năm đó ngay đêm nay bác Hưng ạ!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Ổ khóa tháp trống bị khóa chết từ hồi đó... chiếc chìa khóa dự phòng trước đây vẫn treo trong tủ đồ giáo viên lớp mười hai A ba!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "sch_classroom_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "door_open": "closed",
+      "offscreen_speakers": [
+        "minh_an_sau_cua"
+      ],
+      "bgm_mood": "tense",
+      "sfx": "knock_3",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "lean_in",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.46
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quay lại trước cửa lớp mười hai A ba đóng kín, ba tiếng gõ nhẹ lại vang lên từ phía trong — lần này không còn dữ dội nữa mà run rẩy đầy van nài.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "minh_an_sau_cua",
+          "text": "Các bạn biết sự thật rồi đúng không... đừng bỏ mặc tớ nữa... mở cửa đi...",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "linh",
+          "text": "Minh An ơi, tụi mình không chạy nữa đâu! Tớ mở cửa ngay đây!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "sch_classroom_door",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "rain",
+      "door_open": "opening",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 1.6
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "reach",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cánh cửa gỗ từ từ mở rộng. Oan hồn nữ sinh bước chậm qua ngưỡng cửa trong làn khí lạnh buốt, ánh mắt trắng nhợt không còn giận dữ mà ầng ậng bi thương.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "minh_an_ma",
+          "text": "Chìa khóa tháp trống... tớ giấu dưới ngăn bàn cuối dãy ba... làm ơn đưa tớ ra khỏi căn gác đó...",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "sch_classroom_12a3",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "duc",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "idle",
+          "expression": "sad",
+          "facing": -1,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đức cúi xuống gầm bàn cuối dãy ba, chạm trúng chiếc chìa khóa đồng lạnh ngắt cột dây đỏ rơi ra tiếng lách cách.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Thấy chìa khóa tháp trống rồi Linh ơi! Đi theo bác Hưng lên áp mái ngay thôi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "minh_an_ma",
+          "text": "Nhanh lên... trước khi tiếng chuông cuối cùng tắt hẳn...",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "sch_biology_lab",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "sfx_events": [
+        {
+          "sfx": "glass_shatter",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "run",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "duc",
+          "action": "run",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "run",
+          "expression": "stern",
+          "facing": 1,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Gió bão giật tung cánh cửa chớp Phòng Sinh Học làm những chiếc bình tiêu bản rung lên bần bật! Ba người chạy băng qua làn kính vỡ tiến về cầu thang gỗ dẫn lên tầng áp mái.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Bám sát ánh đèn bão của bác! Cầu thang gác trống lâu năm trơn lắm đấy hai đứa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "sch_empty_hallway",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "school_bell_eerie",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "idle",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": 1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Một hồi chuông trường thứ hai lại rền vang khắp khu nội trú. Đèn hành lang tắt phụt hoàn toàn, chỉ còn luồng đèn pin của Linh và ngọn đèn bão run rẩy chiếu lên cánh cửa tháp trống ngay trước mặt.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Tới cửa tháp trống rồi! Bác Hưng giữ đèn, để cháu tra chìa khóa đồng mở ra!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "sch_bell_tower",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "look_around",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "sad",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tia chớp rọi sáng căn gác áp mái phủ đầy mạng nhện và vì kèo gỗ mục. Ở giữa gian phòng, chiếc trống trường khổng lồ sơn đỏ nằm im lìm như chứng nhân câm lặng suốt mười năm qua.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Trời đất ơi... ổ khóa bên ngoài vẫn còn nguyên dấu cào gỗ của một đứa trẻ năm nào...",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "sch_bell_tower",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "crouch",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quỳ bên giá gỗ đỡ trống, Linh bật khóc thấy mặt da trống vẫn hằn dấu tay nhỏ bé. Kẹt sâu trong khe gỗ là hộp thiếc gỉ đựng cuốn vở năm hai nghìn mười bốn và lá thư tố cáo viết bằng nước mắt.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "linh",
+          "text": "Đức ơi... trong thư bạn ấy ghi rõ tên Vy và hai kẻ khóa cửa tháp trống đêm đó! Cả lời nhắn mẹ rằng Minh An không hề bỏ nhà đi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "sch_bell_tower",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "rain",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 1.8
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "stare_eerie",
+          "expression": "crying",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đột nhiên gió bão đập sập cửa tháp rung chuyển cả mái ngói! Trong ánh chớp đỏ rực, bóng Minh An hiện lên bên chiếc trống lớn, tiếng khóc uất ức suốt mười năm bật vỡ xé lòng!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "minh_an_ma",
+          "text": "Tớ đã đập trống đau cả tay... sao không một ai nghe thấy... sao ai cũng tin là tớ bỏ trốn?!",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "sch_bell_tower",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "reach",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "idle",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "linh",
+          "text": "Minh An ơi! Tụi mình tìm thấy cuốn vở và bức thư của cậu rồi! Cậu không hề bỏ đi, cậu không còn bị nhốt một mình nữa đâu!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "linh",
+          "text": "Sáng mai tụi mình sẽ giao tận tay bức thư cho gia đình cậu và công an để chúng phải trả giá! Đừng khóc nữa nhé!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "sch_bell_tower",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bac_hung",
+          "action": "lean_in",
+          "expression": "crying",
+          "facing": 1,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.22
+        },
+        {
+          "char_id": "duc",
+          "action": "walk",
+          "expression": "sad",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.46,
+          "x_end_pct": 0.5
+        },
+        {
+          "char_id": "minh_an_ma",
+          "action": "idle",
+          "expression": "sad",
+          "facing": -1,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_hung",
+          "text": "Minh An ơi... bác xin lỗi cháu nghìn lần! Đêm mưa năm xưa bác vô tâm tưởng gió đập trống, để cháu chịu oan ức suốt mười năm trời...",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "duc",
+          "text": "Bác Hưng với tụi mình thề sẽ làm sáng tỏ mọi chuyện ngay sáng mai. Mẹ cậu nhất định sẽ biết sự thật và đón cậu về nhà!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "sch_bell_tower",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "outro",
+      "sfx": "school_bell_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.45,
+      "actors": [
+        {
+          "char_id": "minh_an_ma",
+          "action": "idle",
+          "expression": "warm_smile",
+          "facing": -1,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minh_an_ma",
+          "text": "Cảm ơn hai bạn... cảm ơn bác Hưng... Chuông hết giờ tự học rồi... tớ có thể về với mẹ được rồi...",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Lần đầu tiên sau mười năm đằng đẵng, gương mặt xanh xao của Minh An khẽ nở nụ cười thanh thản rồi hóa thành những đốm sáng trắng dịu dàng tan vào không gian.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "sch_bell_tower",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "outro",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "walk",
+          "expression": "sad",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.22,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "walk",
+          "expression": "tired",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.46,
+          "x_end_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "walk",
+          "expression": "sigh_closed",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cơn mưa gió gào thét ngoài mái ngói bỗng lặng đi nhanh chóng. Cánh cửa tháp trống tự mở nhẹ ra, đón làn gió mát lành của buổi rạng sáng ùa vào.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bac_hung",
+          "text": "Cháu nó siêu thoát rồi... Xuống dưới thôi hai đứa, trời sắp hửng sáng rồi.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "sch_classroom_12a3",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "clue_revealed": false,
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "warm_smile",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đi ngang qua lớp mười hai A ba, cả hai ngỡ ngàng thấy dòng chữ đỏ ba mươi bảy trên ba mươi sáu trên bảng xanh đã biến mất không dấu vết. Và ngay ngắn trên mặt bàn đầu là cuốn vở ôn thi của Linh.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "duc",
+          "text": "Cuốn vở của cậu kia rồi... Bạn ấy giữ hộ để dẫn tụi mình tìm tới sự thật đấy Linh ạ.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "sch_guard_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.54,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "warm_smile",
+          "facing": -1,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_hung",
+          "text": "Bác đã niêm phong bức thư năm hai nghìn mười bốn và báo ngay cho hiệu trưởng cùng công an huyện rồi. Mẹ con Minh An cuối cùng cũng có câu trả lời xứng đáng.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "linh",
+          "text": "Cảm ơn bác Hưng... Cháu nhẹ lòng lắm bác ạ.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "sch_dawn_courtyard",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.4,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sáu giờ sáng. Nắng sớm tràn qua đồi thông, sưởi ấm sân Trường Nội Trú sau cơn mưa đêm. Lá cờ đỏ bay nhẹ trên nền trời xanh, xua tan bầu không khí u ám suốt một thập kỷ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "environment": "sch_dawn_courtyard",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "walk",
+          "expression": "warm_smile",
+          "facing": 1,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.3,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "walk",
+          "expression": "relieved",
+          "facing": -1,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "duc",
+          "text": "Phù... sống sót qua đêm nay rồi! Nhưng Linh ơi, từ mai có đánh chết tớ cũng không quay lại lấy vở sau mười giờ đêm nữa đâu nhé!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "linh",
+          "text": "Cảm ơn cậu đã không bỏ chạy bỏ lại tớ một mình nha Đức. Tớ tin Minh An cũng đang mỉm cười nhìn tụi mình đấy.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "environment": "sch_dawn_courtyard",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "warm_smile",
+          "facing": 1,
+          "x_pct": 0.22,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": 1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "walk",
+          "expression": "warm_smile",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bac_hung",
+          "text": "Gia đình bé Minh An đang trên đường lên trường nhận lại kỷ vật rồi hai đứa ạ. Tội ác che giấu suốt mười năm cuối cùng cũng bị đưa ra ánh sáng.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "environment": "sch_dawn_courtyard",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "sad",
+          "facing": 1,
+          "x_pct": 0.22,
+          "prop": "notebook"
+        },
+        {
+          "char_id": "duc",
+          "action": "idle",
+          "expression": "sad",
+          "facing": 1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "bac_hung",
+          "action": "idle",
+          "expression": "warm_smile",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cả ba lặng lẽ ngước nhìn ô cửa sổ lớp mười hai A ba và mái ngói đỏ tháp trống sáng bừng trong nắng mai. Đồi thông rì rào gió sớm như lời tiễn biệt dịu dàng.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "environment": "sch_dawn_courtyard",
+      "camera_shot": "closeup_center",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "school_bell_eerie",
+      "lead_pause": 0.3,
+      "tail_pause": 0.65,
+      "actors": [
+        {
+          "char_id": "linh",
+          "action": "idle",
+          "expression": "sad",
+          "facing": 1,
+          "x_pct": 0.5,
+          "prop": "notebook"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Linh nhẹ nhàng mở trang cuối cuốn vở ôn thi của mình. Ở góc giấy trắng tinh, một dòng chữ mảnh mai viết bằng mực tím vừa hiện ra: Cảm ơn cậu đã quay lại tìm tớ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Từ hôm ấy, tiếng chuông không giờ ở trường nội trú Đồi Thông vĩnh viễn dừng lại... Nhưng nếu đêm mưa bạn đi ngang lớp học trống mà nghe tiếng phấn viết, hãy dừng lại lắng nghe — biết đâu có ai đó đang chờ được đưa về nhà.",
+          "pause_after": 0.24,
+          "delivery": "hook_dramatic"
+        }
+      ]
+    }
+  ]
+}

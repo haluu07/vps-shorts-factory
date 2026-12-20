@@ -41,6 +41,14 @@ export const VALID_PROPS = new Set([
   "cane",
   "incense",
   "shovel",
+  // Season 2 realistic props
+  "smartphone",
+  "crowbar",
+  "medical_bag",
+  "talisman",
+  "camera_rig",
+  "backpack",
+  "oil_lamp",
 ]);
 
 export const VALID_EXPRESSIONS = new Set([
@@ -55,6 +63,15 @@ export const VALID_EXPRESSIONS = new Set([
   "terrified",
   "relieved",
   "ghost_stare",
+  // Season 2 expressive anime horror emotions
+  "angry",
+  "crying",
+  "sad",
+  "creepy_smile",
+  "suspicious",
+  "zombie",
+  "warm_smile",
+  "panic",
 ]);
 
 export const CHIBI_FOOT_Y = 302;

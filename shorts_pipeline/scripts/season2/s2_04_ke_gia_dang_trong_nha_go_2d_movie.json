@@ -1,0 +1,2118 @@
+{
+  "title": "Kẻ Giả Dạng Trong Nhà Gỗ Đồi Mù Sương — Nụ Cười Trong Gương Và Giọng Chị Gái Sau Cửa Hầm",
+  "story_theme": "mimic_cabin",
+  "motif": "free_narrative",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Đức Trí",
+  "output_file": "output/season2/s2_04_ke_gia_dang_trong_nha_go/full_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Đức Trí",
+      "fx": "narrator"
+    },
+    "tung": {
+      "voice": "Hải Đăng",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "tung"
+    },
+    "bo_thanh": {
+      "voice": "Thanh Bình",
+      "fx": "elder_male",
+      "delivery": "stern",
+      "char_id": "bo_thanh"
+    },
+    "thao_that": {
+      "voice": "Trúc Ly",
+      "fx": "female",
+      "delivery": "conversational",
+      "char_id": "thao_that"
+    },
+    "thao_gia": {
+      "voice": "Trúc Ly",
+      "fx": "whisper_reverb",
+      "delivery": "whisper_eerie",
+      "char_id": "thao_gia"
+    },
+    "ke_gia_dang": {
+      "voice": "Đoan Trang",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "ke_gia_dang"
+    },
+    "thao_ngoai_cua": {
+      "voice": "Trúc Ly",
+      "fx": "behind_door",
+      "delivery": "urgent"
+    },
+    "radio_cuu_ho": {
+      "voice": "Xuân Vĩnh",
+      "fx": "radio_static",
+      "delivery": "radio_static"
+    }
+  },
+  "characters": {
+    "tung": {
+      "name": "Tùng",
+      "skin": "#cfa68c",
+      "eye_color": "#221a16",
+      "hair_color": "#171820",
+      "hair_style": "spiky_wind",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#30424a",
+      "inner_color": "#c8b89e",
+      "accent_color": "#a85c38",
+      "pants_color": "#1c2028",
+      "shoe_color": "#12151a",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "bo_thanh": {
+      "name": "Bố Thành",
+      "skin": "#ba9076",
+      "eye_color": "#231a15",
+      "hair_color": "#6c727a",
+      "hair_style": "swept_mature",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#4a3626",
+      "inner_color": "#261c16",
+      "accent_color": "#c4944e",
+      "pants_color": "#1e1b18",
+      "shoe_color": "#141210",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "radio",
+      "scale": 1.05
+    },
+    "thao_that": {
+      "name": "Chị Thảo",
+      "skin": "#d6ae94",
+      "eye_color": "#251a16",
+      "hair_color": "#1a171e",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#7a362c",
+      "inner_color": "#d4c4b0",
+      "accent_color": "#d8a85c",
+      "pants_color": "#1e1c22",
+      "shoe_color": "#141216",
+      "face_features": [],
+      "prop": "lantern",
+      "scale": 0.96
+    },
+    "thao_gia": {
+      "name": "Chị Thảo (?)",
+      "skin": "#c5a99c",
+      "eye_color": "#2a1214",
+      "hair_color": "#18151c",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#76332a",
+      "inner_color": "#c9b8a6",
+      "accent_color": "#c8964e",
+      "pants_color": "#1e1c22",
+      "shoe_color": "#141216",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "lantern",
+      "scale": 0.96
+    },
+    "ke_gia_dang": {
+      "name": "Kẻ Giả Dạng",
+      "skin": "#9ba4ae",
+      "eye_color": "#cc2222",
+      "hair_color": "#101218",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#2c1c20",
+      "inner_color": "#180c0e",
+      "accent_color": "#b82e2a",
+      "pants_color": "#161216",
+      "shoe_color": "#0e0a0e",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": null,
+      "scale": 1.06
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "mim_storm_trail",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Giữa rừng thông Đồi Mù Sương trong đêm bão lớn... có một thứ không bao giờ phá cửa xông vào nhà gỗ. Nó chỉ đợi một người thân của bạn bước ra ngoài kho củi, đánh cắp khuôn mặt cùng giọng nói ấy, rồi mỉm cười bước ngược vào phòng khách ngồi cạnh bạn!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "mimic_cabin",
+      "title_eyebrow": "KINH DỊ TÂM LÝ  ·  ĐỒI MÙ SƯƠNG",
+      "title_main": "KẺ GIẢ DẠNG TRONG NHÀ GỖ",
+      "title_sub": "NỤ CƯỜI TRONG GƯƠNG & GIỌNG NÓI SAU CỬA HẦM",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "storm",
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Kẻ Giả Dạng Trong Nhà Gỗ Đồi Mù Sương. Cơn ác mộng bị cô lập giữa rừng bão khi người chị gái bước về từ nhà kho lại không phải chị mình."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "mim_storm_trail",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "normal",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Tôi tên Tùng, hai mươi tuổi, sinh viên năm hai. Cuối tuần này tôi cùng bố Thành và chị Thảo lái xe lên dọn căn nhà gỗ số 04 cũ kỹ của gia đình trên Đồi Mù Sương. Cả ngọn đồi vắng bóng người, bao quanh toàn rừng thông cổ thụ. Ngờ đâu bão núi ập xuống bất ngờ làm sạt lở đường mòn, ba bố con đành trú lại qua đêm nay."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "mim_cabin_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "opening",
+      "bgm_mood": "normal",
+      "sfx": "door_slam",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "walk",
+          "expression": "tired",
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "stern",
+          "text": "Vào mau đi Tùng, kéo thanh chốt sắt cửa chính lại cho chắc chắn! Điện lưới trên đồi mất sạch từ chiều rồi, máy phát dự phòng chỉ đủ thắp vài bóng đèn yếu ớt. Đêm nay gió rét buốt xương, nhà mình phải giữ lửa lò sưởi cháy suốt đêm mới trụ nổi."
+        },
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Con kiểm tra đường dốc rồi bố ạ, cây thông đổ chắn kín lối xe. Đành chờ kiểm lâm gọi bộ đàm sáng mai thôi."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "warm_smile",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "neutral",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_that",
+          "delivery": "conversational",
+          "text": "Nhìn lò sưởi đá này chị lại nhớ hồi nhỏ nhà mình dẫn con Mực lên đây nghỉ hè. Con chó lông đen tuyền tai phải bị sứt đó cứ thích nằm khoanh tròn ngay trước bếp lửa!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Hồi đó chị chiều nó nhất nhà còn gì. Mà củi trong sọt gần hết rồi, để em ra kho lấy thêm."
+        },
+        {
+          "speaker": "thao_that",
+          "delivery": "conversational",
+          "text": "Thôi em ở đây chỉnh lại đèn pin đi, mới bảy giờ tối, chị xách đèn lồng chạy ù ra nhà kho ngay sau hiên lấy một ôm củi khô rồi vào liền."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "mim_cabin_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "open",
+      "bgm_mood": "normal",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "talk_radio",
+          "expression": "stern",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "warm_smile",
+          "x_pct": 0.48,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "stern",
+          "text": "Thảo ra kho cẩn thận trơn đấy con! Đứng dưới bóng đèn vàng trước mái kho thôi, lấy xong vào ngay kẻo gió giật mạnh."
+        },
+        {
+          "speaker": "thao_that",
+          "delivery": "conversational",
+          "text": "Vâng ạ, ngay sát vách nhà chứ xa xôi gì đâu bố. Con vào ngay bây giờ!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "mim_woodshed_storm",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_that",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng mười chín giờ, Thảo bước tới nhà kho gỗ xếp đầy củi dưới ánh bóng đèn vàng chập chờn. Hàng thông đen kịt xung quanh gào rít từng hồi. Bỗng từ góc tối sau đống củi vang lên tiếng cành cây gãy rắc rất gần..."
+        },
+        {
+          "speaker": "thao_that",
+          "delivery": "conversational",
+          "text": "Ai đấy? Tùng ơi, em chạy theo chị đấy à?"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "mim_living_window",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "knock_glass",
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "look_around",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "stare_eerie",
+          "expression": "neutral",
+          "behind_window": true,
+          "win_x_pct": 0.5,
+          "facing": 1,
+          "wet": true,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai mươi phút trôi qua dài đằng đẵng mà vẫn chưa thấy Thảo quay lại. Lo lắng, Tùng tiến lại gần khung cửa sổ phòng khách nhìn ra màn mưa — và giật thót tim khi thấy bóng chị gái đang đứng sát ngoài ô kính, đôi mắt mở trừng nhìn thẳng vào trong không chớp!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Chị Thảo! Sao chị đứng im ngoài cửa kính thế, không gọi em mở cửa vào?"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "mim_cabin_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_wet",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "walk",
+          "expression": "eerie_smile",
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tùng vội rút chốt sắt mở cửa. Người chị gái bước vào trong bộ áo khoác ướt sũng nhỏ nước xuống sàn gỗ, tay cầm đèn lồng nhưng tuyệt nhiên chẳng mang theo lấy một thanh củi nào."
+        },
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Củi... ngoài đó ẩm hết rồi Tùng ạ... Chị thấy hơi lạnh nên vào trước... Không sao đâu."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "talk_radio",
+          "expression": "worried",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "suspicious",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "radio_cuu_ho",
+          "delivery": "radio_static",
+          "text": "Trạm kiểm lâm Đồi Mù Sương gọi nhà gỗ 04... Đề nghị các hộ trú bão giữ chốt sắt cửa chính và tuyệt đối không đi lẻ ra rừng thông... Đêm nay gió lớn kèm sạt lở, đã có tin báo người leo núi mất tích quanh khu nhà kho gỗ..."
+        },
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Bố ơi... nãy giờ chị Thảo đứng im trong bếp mà chẳng chịu thay bộ áo khoác lạnh cóng, mặt tái nhợt, giọng nói cũng cứng đờ đều đều như đọc thuộc lòng ấy. Con thấy có gì đó không ổn chút nào."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "mim_dark_kitchen",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "lean_in",
+          "expression": "suspicious",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "stare_eerie",
+          "expression": "creepy_smile",
+          "x_pct": 0.7,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Chị Thảo, sao chị cứ đứng chằm chằm nhìn hàng chảo sắt trên tường mà không bật bếp nấu nước nóng thế? Mà... chị còn nhớ con chó cũ hồi nhỏ nhà mình nuôi tên gì không? Cái con hay cuộn tròn ngủ dưới gầm bếp gỗ này này?"
+        },
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Con chó ấy à... tất nhiên chị nhớ chứ... Con chó lông trắng muốt ấy mà... đúng không Tùng?"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "mim_dark_kitchen",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_gia",
+          "action": "stare_eerie",
+          "expression": "creepy_smile",
+          "x_pct": 0.5,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sống lưng Tùng lạnh toát. Con Mực nhà cậu có bộ lông đen tuyền từ đầu đến đuôi! Vậy mà người đối diện vẫn nghiêng cổ cứng đờ, giữ nguyên nụ cười kéo rộng rợn người không hề chớp mắt."
+        },
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Sao em nhìn chị lâu thế Tùng? Chị buồn ngủ rồi... chị lên phòng trên gác nghỉ trước đây."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "storm",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "idle",
+          "expression": "skeptical",
+          "x_pct": 0.7,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Bố ơi! Chị Thảo vừa quên sạch tên con Mực, còn nói nó lông trắng! Bố nhìn khung ảnh gia đình trên bệ lò sưởi kia đi — ảnh nhà mình có bốn người mà sao góc tối sau lưng lại hiện lờ mờ tới năm cái bóng?!"
+        },
+        {
+          "speaker": "bo_thanh",
+          "delivery": "stern",
+          "text": "Bình tĩnh nào Tùng! Chắc chị con đi ngoài bão bị nhiễm lạnh nên lẫn chút thôi, còn khung ảnh cũ mốc meo nên con nhìn gà hóa cuốc đấy!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "mim_upper_hallway",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "creep",
+          "expression": "worried",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bố Thành gạt phắt nỗi nghi ngờ, nhưng linh cảm mách bảo Tùng có thứ gì đó cực kỳ đáng sợ đang ở chung một mái nhà. Cậu siết chặt cây đèn pin, rón rén bước dọc hành lang gỗ tầng trên đi qua ba cánh cửa phòng ngủ tối om ghi biển phòng bố, phòng mẹ và phòng em. Từ phòng cuối hành lang bỗng vọng ra tiếng móng tay gõ nhịp đều đều kỳ dị."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "mim_upper_hallway",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "creep",
+          "expression": "eerie_smile",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.68,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Tùng... sao em lại tắt tiếng rón rén lên đây? Vào phòng ngồi nói chuyện với chị đi..."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Từ bóng tối cuối hành lang, người mang dáng hình chị Thảo lướt tới không một tiếng động, mái tóc và vạt áo khoác vẫn ướt đẫm nhỏ nước dù đã vào nhà hơn hai tiếng đồng hồ!"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "mim_bedroom_mirror",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "suspicious",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "stare_eerie",
+          "expression": "creepy_smile",
+          "x_pct": 0.66,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Chị Thảo... áo khoác chị đứng cạnh lò sưởi cháy rừng rực suốt cả tiếng đồng hồ mà sao vẫn lạnh toát như mới bước từ rừng mưa về thế? Chị không nhớ tên con Mực, không chớp mắt, cũng không hề run vì lạnh... Rốt cuộc chị là ai?!"
+        },
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Rốt cuộc chị là ai... rốt cuộc chị là ai... Chị là chị Thảo của em mà Tùng..."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "mim_bedroom_mirror",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "clue_revealed": true,
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 1.8
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "lean_in",
+          "expression": "creepy_smile",
+          "x_pct": 0.66,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một tia chớp sáng lòa xé rách bầu trời! Tùng lia tia đèn pin qua chiếc gương bầu dục cổ phía sau lưng cô ta và chết điếng: trong mặt gương không hề có khuôn mặt chị Thảo, mà chỉ là cái bóng đen ngòm với hai đốm mắt đỏ rực đang nhìn chằm chằm vào cậu!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Trong gương... đôi mắt đỏ rực! Cô không phải chị Thảo!"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "mim_upper_hallway",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "sfx_events": [
+        {
+          "sfx": "door_slam",
+          "at_sec": 2.0
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "run",
+          "expression": "panic",
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.34,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Bố ơi! Chạy xuống sảnh chính mau bố ơi! Cái thứ đang đứng trước gương trên tầng hai tuyệt đối không phải chị Thảo đâu! Nó vừa nhìn con bằng đôi mắt đỏ quạch trong gương đấy!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.2,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Gì mà hốt hoảng thế Tùng?! Mặt con cắt không còn giọt máu rồi!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Bố nghe con! Con vừa soi gương phòng ngủ, bóng của nó trong gương chỉ có hai con mắt đỏ! Nó nhái giọng lặp lại từng câu con nói! Chị Thảo thật đâu rồi?!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "mim_cabin_door",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "closed",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 3.0
+        }
+      ],
+      "offscreen_speakers": [
+        "thao_ngoai_cua"
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "shocked",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_ngoai_cua",
+          "delivery": "urgent",
+          "text": "Bố ơi! Tùng ơi cứu chị với! Đừng tin cái con đang ở trên nhà! Nó đánh tráo chị từ bảy giờ tối, nhốt chị dưới hầm thông ra hiên cửa rồi!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiếng đập cửa dữ dội dội thẳng vào cánh cửa gỗ đóng kín cùng giọng kêu gào khản đặc của chị Thảo thật vọng qua khe thông gió hầm!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "mim_cabin_door",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "door_open": "closed",
+      "bgm_mood": "climax",
+      "sfx": "knock_2",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.4
+        }
+      ],
+      "offscreen_speakers": [
+        "thao_ngoai_cua"
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.46,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_ngoai_cua",
+          "delivery": "urgent",
+          "text": "Bố hỏi gì con cũng trả lời được! Con Mực nhà mình lông đen tuyền, tai phải bị sứt một mẩu! Hồi năm ngoái bố còn sửa nắp hầm gỗ trong bếp! Mau mở nắp hầm cứu con với!"
+        },
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Đúng là tiếng con Thảo thật rồi! Vậy suốt ba tiếng vừa qua... cái thứ ăn ở trong nhà mình chính là quái vật giả dạng!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "mim_woodshed_storm",
+      "flashback": true,
+      "flashback_label": "3 TIẾNG TRƯỚC · 19:00",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "thunder_distant",
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_that",
+          "action": "crouch",
+          "expression": "worried",
+          "x_pct": 0.34,
+          "facing": 1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ba tiếng trước, đúng mười chín giờ tối. Dưới mái kho củi chập chờn ánh đèn vàng giữa cơn bão giật, chị Thảo đang cúi xuống ôm từng khúc gỗ khô thì bỗng nghe giọng nói giống hệt cậu em trai Tùng vang lên ngoài đường mòn rừng thông kêu bị trẹo chân."
+        },
+        {
+          "speaker": "thao_that",
+          "delivery": "urgent",
+          "text": "Tùng ơi! Đã bảo đừng chạy ra đường mòn trơn trượt mà! Đợi chị một giây, chị cầm đèn ra ngay!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "mim_storm_trail",
+      "flashback": true,
+      "flashback_label": "3 TIẾNG TRƯỚC · 19:00",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_that",
+          "action": "step_back",
+          "expression": "shocked",
+          "x_pct": 0.3,
+          "facing": 1,
+          "wet": true
+        },
+        {
+          "char_id": "ke_gia_dang",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "x_pct": 0.7,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh tia chớp giáng xuống đường mòn lầy lội cạnh biển gỗ nhà 04, rọi rõ một thân hình cao lênh khênh da xám ngoét với đôi mắt đỏ ngầu đang bắt chước giọng Tùng rồi méo mó đổi sang chính giọng của Thảo!"
+        },
+        {
+          "speaker": "ke_gia_dang",
+          "delivery": "ghost",
+          "text": "Đợi chị một giây... chị cầm đèn ra ngay... Giọng cô ấm áp lắm... cho tôi mượn đêm nay nhé..."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "mim_woodshed_storm",
+      "flashback": true,
+      "flashback_label": "3 TIẾNG TRƯỚC · 19:00",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "storm",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "object_drop",
+          "at_sec": 1.6
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_that",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "x_pct": 0.3,
+          "facing": 1,
+          "wet": true
+        },
+        {
+          "char_id": "ke_gia_dang",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "x_pct": 0.66,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_that",
+          "delivery": "urgent",
+          "text": "Không! Tránh xa tôi ra! Bố ơi cứu con với!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Thảo đánh rơi chiếc đèn lồng định chạy về nhà, nhưng Kẻ Giả Dạng lao tới chặn ngang lối kho củi, lôi tuột cô xuống cửa hầm chứa củi bên hông nhà rồi gài chặt chốt sắt nhốt kín bên trong!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "mim_storm_trail",
+      "flashback": true,
+      "flashback_label": "3 TIẾNG TRƯỚC · 19:00",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 2.6
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "thao_gia",
+          "action": "walk",
+          "expression": "creepy_smile",
+          "x_start_pct": 0.28,
+          "x_end_pct": 0.54,
+          "facing": 1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Giữa màn mưa bão tối đen như mực, con quái vật cúi xuống nhặt chiếc đèn lồng lên, vặn bẻ khớp vai khớp cổ phát ra tiếng răng rắc rùng rợn để biến hình thành y hệt chị Thảo. Nó tập kéo khóe miệng thành nụ cười gượng gạo, nhẩm đi nhẩm lại giọng nói vừa đánh cắp rồi lững thững đi về phía nhà gỗ."
+        },
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Củi ẩm hết rồi... chị vào nhà đây..."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "stern",
+          "text": "Nắp hầm gỗ thông thẳng xuống căn bếp tối! Bố cầm sẵn cây củi đang cháy từ lò sưởi, còn Tùng giữ chắc đèn pin. Hai bố con xuống bếp cứu chị Thảo ngay trước khi thứ kia phát hiện!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Đi nhẹ thôi bố! Con sợ nó vẫn đang nghe lén trên cầu thang đấy!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "mim_dark_kitchen",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "knock_3",
+      "offscreen_speakers": [
+        "thao_ngoai_cua"
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "crouch",
+          "expression": "worried",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "look_around",
+          "expression": "stern",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_ngoai_cua",
+          "delivery": "urgent",
+          "text": "Tùng ơi! Bố ơi! Con nghe tiếng bước chân trên sàn bếp rồi! Kéo thanh chốt gỉ mở nắp hầm ra mau đi!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Chị Thảo cố đợi một giây! Cái chốt sắt này bị nó bẻ cong rồi, em đang cố nạy ra đây!"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "mim_dark_kitchen",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "metal_drop",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.48,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "stare_eerie",
+          "expression": "creepy_smile",
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_gia",
+          "delivery": "whisper_eerie",
+          "text": "Bố với Tùng định cạy nắp hầm gỗ làm gì thế... Dưới căn hầm tối om đó chỉ toàn mạng nhện với mấy con chuột bẩn thỉu thôi mà... Chị gái của em đang đứng ngay trước mặt hai bố con đây cơ mà... Sao lại đi tin lời gió bão ngoài cửa?"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bóng người giả dạng lù lù bước vào cửa bếp, nước lạnh từ vạt áo khoác vẫn nhỏ tong tỏng xuống nền gỗ tối om!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "mim_dark_kitchen",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "angry",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.48,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_gia",
+          "action": "lean_in",
+          "expression": "angry",
+          "x_pct": 0.74,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Đừng diễn kịch nữa đồ quái vật! Con gái tao không bao giờ quên con Mực, cũng không bao giờ mang đôi mắt đỏ trong gương!"
+        },
+        {
+          "speaker": "thao_gia",
+          "delivery": "ghost",
+          "text": "Mực... đen... không phải trắng sao... Tiếc thật... tôi đã gần học giống hệt cô ta rồi!"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "storm",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 1.9
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "panic",
+          "x_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "ke_gia_dang",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bị lật tẩy hoàn toàn, lớp vỏ giả dạng chị Thảo nứt toác vỡ tan! Con Kẻ Giả Dạng hiện nguyên hình cao lênh khênh, da xám tái và đôi mắt đỏ rực rượt đuổi hai bố con lao ra sảnh lò sưởi. Bố Thành vung thanh củi cháy phừng phực quật thẳng về phía trước — ánh lửa bùng lên khiến con quái vật ré lên đau đớn!"
+        },
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Nó sợ lửa mạnh và ánh sáng chói! Tùng ơi vòng lại mở hầm cứu chị, để bố dụ nó lên gác!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "mim_upper_hallway",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.18,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "run",
+          "expression": "panic",
+          "x_start_pct": 0.44,
+          "x_end_pct": 0.2,
+          "facing": -1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_start_pct": 0.68,
+          "x_end_pct": 0.78,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Này đồ quái vật! Mục tiêu của mày ở trên này cơ mà! Đuổi theo tao đi!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Bố cẩn thận nhé! Con xuống kéo chị Thảo lên ngay bây giờ!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "mim_bedroom_mirror",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "glass_shatter",
+      "sfx_events": [
+        {
+          "sfx": "radio_static",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "ke_gia_dang",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "x_pct": 0.7,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bị dồn vào phòng ngủ tối mờ, bố Thành nhanh trí vặn hết công suất tiếng nhiễu bộ đàm chói tai rồi đập vỡ tan tấm gương bầu dục cổ phản chiếu đôi mắt đỏ! Tiếng kính vỡ choang cùng sóng nhiễu rít liên hồi khiến Kẻ Giả Dạng ôm đầu gầm gừ lảo đảo lùi sát góc tường!"
+        },
+        {
+          "speaker": "ke_gia_dang",
+          "delivery": "ghost",
+          "text": "Tắt tiếng ồn đó đi! Tao sẽ xé xác cả nhà mày!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "mim_cellar_trap",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "storm",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "crouch",
+          "expression": "crying",
+          "x_pct": 0.68,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trong khi đó, Tùng đã nạy bung nắp hầm và trèo xuống chiếc thang gỗ. Ánh đèn pin rọi vào căn hầm đá lạnh lẽo: chị Thảo thật đang co ro, quần áo ướt sũng vì bị nhốt dưới hầm tối từ lúc mười chín giờ!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Chị Thảo ơi! Đúng là chị thật rồi! Em xin lỗi vì mãi mới nhận ra nó là đồ giả!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "mim_cellar_trap",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.2,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "reach",
+          "expression": "worried",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "tremble",
+          "expression": "crying",
+          "x_pct": 0.68,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_that",
+          "delivery": "urgent",
+          "text": "Tùng ơi chị lạnh cóng rồi... Con quái vật đó không chịu nổi lửa lớn với âm thanh chói tai đâu! Lúc kéo chị xuống hầm, nghe tiếng xẻng sắt va nhau nó đã giật mình buông tay!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Bố đang chặn nó trên tầng hai! Chị bám chắc vào thang leo lên ngay với em!"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "mim_cellar_trap",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_run",
+          "at_sec": 2.0
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.3,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.68,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiếng bước chân nặng nề rầm rập rung chuyển cả trần hầm gỗ phía trên! Tùng vội đỡ chị Thảo bám chắc từng bậc thang gỗ trèo vọt lên tầng trệt trước khi cánh nắp hầm kịp bị con quái vật sập khóa xuống thêm một lần nữa."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.2,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.78,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Thảo! Con lên được rồi! Đứng sát sau lưng bố! Cả nhà hợp sức đẩy nó ra khỏi cửa chính ngay lập tức!"
+        },
+        {
+          "speaker": "thao_that",
+          "delivery": "urgent",
+          "text": "Bố bật hết loa nhiễu bộ đàm đi! Em Tùng rọi thẳng đèn pin vào hai mắt nó, con châm thêm đuốc lửa lò sưởi!"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "crimson_twist": true,
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "radio_static",
+          "at_sec": 1.8
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "angry",
+          "x_pct": 0.48,
+          "facing": 1
+        },
+        {
+          "char_id": "ke_gia_dang",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ke_gia_dang",
+          "delivery": "ghost",
+          "text": "Bố ơi đừng đánh con... Tùng ơi cứu chị... Sao các người lại đốt tôi?!"
+        },
+        {
+          "speaker": "tung",
+          "delivery": "urgent",
+          "text": "Đừng hòng lừa bọn tao bằng giọng chị Thảo nữa! Đẩy nó ra cửa chính đi bố!"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "mim_cabin_door",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "open",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "angry",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "bo_thanh",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Chịu không nổi luồng đèn pin chói lòa, tiếng bộ đàm rít điếc tai cùng ngọn đuốc rừng rực, Kẻ Giả Dạng thét lên tiếng hú man rợ rồi lùi văng qua khung cửa chính mở toang ra ngoài cơn bão!"
+        },
+        {
+          "speaker": "bo_thanh",
+          "delivery": "urgent",
+          "text": "Nó văng ra hiên rồi! Đẩy mạnh cánh cửa gỗ lại ngay Tùng ơi!"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "mim_cabin_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "storm",
+      "door_open": "closed",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "sfx_events": [
+        {
+          "sfx": "door_slam",
+          "at_sec": 3.0
+        }
+      ],
+      "offscreen_speakers": [
+        "thao_ngoai_cua"
+      ],
+      "lead_pause": 0.18,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "tremble",
+          "expression": "stern",
+          "x_pct": 0.2,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "x_start_pct": 0.42,
+          "x_end_pct": 0.48,
+          "facing": 1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_ngoai_cua",
+          "delivery": "urgent",
+          "text": "Bố ơi mở cửa cho con vào đi! Ngoài này lạnh quá! Con là Thảo đây mà!"
+        },
+        {
+          "speaker": "thao_that",
+          "delivery": "urgent",
+          "text": "Kinh tởm quá... nó vẫn đang nhái đúng giọng của con bên ngoài cánh cửa đóng kín kia bố ơi!"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "mim_living_window",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "storm",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_glass",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "x_pct": 0.56,
+          "facing": -1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "angry",
+          "x_pct": 0.8,
+          "facing": -1,
+          "wet": true
+        },
+        {
+          "char_id": "ke_gia_dang",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "win_x_pct": 0.48,
+          "facing": 1,
+          "wet": true,
+          "scale": 1.04
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lần cuối cùng, gương mặt trắng bệch không chút cảm xúc của Kẻ Giả Dạng áp sát ngoài khung cửa sổ phòng khách trong ánh tia chớp chói lòa. Tùng gồng tay giữ chặt luồng đèn pin chiếu thẳng vào đôi mắt đỏ rực của nó cho tới khi cái bóng dị hợm ấy rít khe khẽ rồi lùi sâu mất hút vào rừng thông tối đen."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "mim_cabin_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.48,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "conversational",
+          "text": "Hết tiếng đập rồi... Gió bão bên ngoài cũng đang dịu dần. Hai bố con mình thức canh trước lò sưởi cho tới khi trời sáng hẳn nhé."
+        },
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Vâng bố... Đêm nay nhất định không để ai tách khỏi nhau thêm một bước nào nữa."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "mim_fireplace_hall",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "normal",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "talk_radio",
+          "expression": "worried",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "tired",
+          "x_pct": 0.5,
+          "facing": -1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.78,
+          "facing": -1,
+          "wet": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "radio_cuu_ho",
+          "delivery": "radio_static",
+          "text": "Kiểm lâm gọi nhà gỗ 04! Đường mòn Đồi Mù Sương vừa được thông xe, đội cứu hộ đang lên đỉnh đồi đón gia đình ngay rạng sáng nay!"
+        },
+        {
+          "speaker": "bo_thanh",
+          "delivery": "conversational",
+          "text": "Nghe rõ rồi! Cả ba bố con tôi đều an toàn, cảm ơn các anh rất nhiều!"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "mim_dark_kitchen",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "normal",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.3,
+          "facing": 1,
+          "wet": true
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "warm_smile",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_that",
+          "delivery": "conversational",
+          "text": "Cảm ơn em Tùng... Nếu em không tinh ý thử nó chuyện con Mực rồi soi đèn vào gương, chắc chị không sống nổi tới sáng mất."
+        },
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Kẻ giả dạng có thể nhái mặt, nhái áo khoác, nhưng không bao giờ nhái được ký ức thật của nhà mình đâu chị."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "mim_cabin_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "open",
+      "bgm_mood": "outro",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.48,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh sáng đầu ngày cuối cùng cũng xuyên qua hàng thông sau cơn bão. Bố Thành kéo thanh chốt sắt mở cánh cửa gỗ — bầu trời bên ngoài đã tạnh hẳn, chỉ còn biển sương sớm trôi lững lờ dưới thung lũng."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "environment": "mim_dawn_hilltop",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trên đỉnh Đồi Mù Sương ngập tràn ánh nắng bình minh trong trẻo, dấu vết đêm bão kinh hoàng chỉ còn lại vài cành thông gãy ngổn ngang và biển mây trắng xóa trôi lững lờ ôm lấy lưng đồi im ắng."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "environment": "mim_dawn_hilltop",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "tung",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "walk",
+          "expression": "warm_smile",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thao_that",
+          "delivery": "conversational",
+          "text": "Cuối cùng cũng được hít thở không khí bình minh rồi... Chắc cả đời chị không dám quay lại căn nhà gỗ số 04 này nữa đâu."
+        },
+        {
+          "speaker": "tung",
+          "delivery": "conversational",
+          "text": "Xe cứu hộ đang leo dốc phía dưới kìa chị. Mình rời khỏi ngọn đồi này càng sớm càng tốt thôi!"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "environment": "mim_dawn_hilltop",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bo_thanh",
+          "action": "walk",
+          "expression": "warm_smile",
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "tung",
+          "action": "idle",
+          "expression": "warm_smile",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "thao_that",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.78,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bo_thanh",
+          "delivery": "conversational",
+          "text": "Bố khóa chặt cổng nhà gỗ rồi, sau hôm nay mình sẽ bán bỏ mảnh đất này luôn. Quan trọng nhất là ba bố con mình vẫn còn nguyên vẹn bên nhau!"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "environment": "mim_dawn_hilltop",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.3,
+      "tail_pause": 0.8,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Gia đình Tùng đã thoát khỏi Đồi Mù Sương khi mặt trời lên cao. Nhưng sâu trong rừng thông mù sương phía sau nhà kho gỗ, Kẻ Giả Dạng vẫn chưa hề biến mất... Lần tới nếu người thân của bạn bước từ ngoài mưa về mà bỗng quên mất một kỷ niệm nhỏ, hãy thử liếc nhanh vào tấm gương phía sau lưng họ!"
+        }
+      ]
+    }
+  ]
+}

@@ -31,6 +31,24 @@ import {
   RiverFerryBackdrop,
   RiverFerryTitleSkyline,
 } from "./backdrops/theme09_10";
+import {
+  SchoolHorrorBackdrop,
+  SchoolHorrorTitleSkyline,
+  ZombieLockdownBackdrop,
+  ZombieLockdownTitleSkyline,
+} from "./backdrops/s2_theme01_02";
+import {
+  MimicCabinBackdrop,
+  MimicCabinTitleSkyline,
+  VillageFolkloreBackdrop,
+  VillageFolkloreTitleSkyline,
+} from "./backdrops/s2_theme03_04";
+import {
+  AnalogLivestreamBackdrop,
+  AnalogLivestreamTitleSkyline,
+  CaveCryptidBackdrop,
+  CaveCryptidTitleSkyline,
+} from "./backdrops/s2_theme05_06";
 
 export const THEMED_ENV_SET = new Set([
   "weigh_highway_night", "weigh_scale_pad", "weigh_booth_window", "weigh_booth_entry", "weigh_control_console", "weigh_truck_cargo", "weigh_dawn_highway",
@@ -43,6 +61,13 @@ export const THEMED_ENV_SET = new Set([
   "lighthouse_cliff_sea", "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave", "lighthouse_dawn_ocean",
   "barber_foggy_alley", "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom", "barber_dawn_alley",
   "ferry_muddy_pier", "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_open_deck", "ferry_engine_desk", "ferry_lower_hull", "ferry_dawn_riverbank",
+  // Season 2: 6 diverse horror sub-genres (60 brand-new environments)
+  "zmb_quarantine_street", "zmb_lobby_window", "zmb_stairwell_door", "zmb_flooded_stairs", "zmb_dark_corridor", "zmb_apt_livingroom", "zmb_pharmacy_room", "zmb_radio_booth", "zmb_rooftop_storm", "zmb_dawn_evac_road",
+  "sch_rainy_gate", "sch_guard_window", "sch_classroom_door", "sch_classroom_12a3", "sch_empty_hallway", "sch_biology_lab", "sch_old_library", "sch_restroom_mirror", "sch_bell_tower", "sch_dawn_courtyard",
+  "flk_village_gate", "flk_ancestral_window", "flk_wooden_door", "flk_altar_hall", "flk_mud_kitchen", "flk_stone_well", "flk_communal_yard", "flk_bamboo_dike", "flk_abandoned_shrine", "flk_dawn_paddy",
+  "mim_storm_trail", "mim_living_window", "mim_cabin_door", "mim_fireplace_hall", "mim_dark_kitchen", "mim_upper_hallway", "mim_bedroom_mirror", "mim_cellar_trap", "mim_woodshed_storm", "mim_dawn_hilltop",
+  "anl_mansion_gate", "anl_parlor_window", "anl_foyer_door", "anl_grand_staircase", "anl_draped_salon", "anl_portrait_hall", "anl_vhs_archive", "anl_doll_attic", "anl_wine_cellar", "anl_dawn_garden",
+  "cav_misty_jungle", "cav_camp_tent", "cav_mouth_arch", "cav_crystal_window", "cav_narrow_tunnel", "cav_glowing_lake", "cav_ancient_tombs", "cav_collapsed_shaft", "cav_cliff_slide", "cav_dawn_exit",
 ]);
 
 // Matches continuity_rules.py (exterior vs interior): b4_ramp_entrance is exterior rainy courtyard ramp
@@ -57,6 +82,13 @@ export const THEMED_INTERIOR_SET = new Set([
   "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave",
   "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom",
   "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_engine_desk", "ferry_lower_hull",
+  // Season 2 interiors
+  "zmb_lobby_window", "zmb_stairwell_door", "zmb_flooded_stairs", "zmb_dark_corridor", "zmb_apt_livingroom", "zmb_pharmacy_room", "zmb_radio_booth",
+  "sch_guard_window", "sch_classroom_door", "sch_classroom_12a3", "sch_empty_hallway", "sch_biology_lab", "sch_old_library", "sch_restroom_mirror", "sch_bell_tower",
+  "flk_ancestral_window", "flk_wooden_door", "flk_altar_hall", "flk_mud_kitchen", "flk_abandoned_shrine",
+  "mim_living_window", "mim_cabin_door", "mim_fireplace_hall", "mim_dark_kitchen", "mim_upper_hallway", "mim_bedroom_mirror", "mim_cellar_trap",
+  "anl_parlor_window", "anl_foyer_door", "anl_grand_staircase", "anl_draped_salon", "anl_portrait_hall", "anl_vhs_archive", "anl_doll_attic", "anl_wine_cellar",
+  "cav_crystal_window", "cav_mouth_arch", "cav_narrow_tunnel", "cav_glowing_lake", "cav_ancient_tombs", "cav_collapsed_shaft",
 ]);
 
 export const THEMED_WINDOW_SET = new Set([
@@ -70,6 +102,13 @@ export const THEMED_WINDOW_SET = new Set([
   "lighthouse_porthole_view",
   "barber_shop_window",
   "ferry_wheelhouse_window",
+  // Season 2 windows
+  "zmb_lobby_window",
+  "sch_guard_window",
+  "flk_ancestral_window",
+  "mim_living_window",
+  "anl_parlor_window",
+  "cav_crystal_window",
 ]);
 
 export const THEMED_DOOR_SET = new Set([
@@ -83,6 +122,13 @@ export const THEMED_DOOR_SET = new Set([
   "lighthouse_iron_hatch",
   "barber_glass_door",
   "ferry_cabin_door",
+  // Season 2 doors
+  "zmb_stairwell_door",
+  "sch_classroom_door",
+  "flk_wooden_door",
+  "mim_cabin_door",
+  "anl_foyer_door",
+  "cav_mouth_arch",
 ]);
 
 export function getThemedLayoutSpec(env: string, W: number, H: number, camX = 0) {
@@ -92,7 +138,7 @@ export function getThemedLayoutSpec(env: string, W: number, H: number, camX = 0)
     if (env === "lighthouse_porthole_view") {
       const d = Math.min(W * 0.34, H * 0.40);
       windowRect = { x: W * 0.10 - ox, y: H * 0.15, w: d, h: d, shape: "circle" };
-    } else if (env === "barber_shop_window") {
+    } else if (env === "barber_shop_window" || env === "anl_parlor_window") {
       windowRect = { x: W * 0.08 - ox, y: H * 0.15, w: W * 0.34, h: H * 0.40, shape: "arch" };
     } else if (env === "coldroom_viewport") {
       windowRect = { x: W * 0.11 - ox, y: H * 0.17, w: W * 0.28, h: H * 0.34, shape: "rect", rx: 16 };
@@ -133,6 +179,12 @@ export function getThemedRimColor(env: string, crimson: boolean): string {
   if (env.startsWith("barber_") || env.startsWith("workshop_")) return "rgba(255, 212, 140, 0.48)";
   if (env.startsWith("b4_")) return "rgba(222, 232, 165, 0.44)";
   if (env.startsWith("lighthouse_") || env.startsWith("ferry_")) return "rgba(175, 218, 245, 0.46)";
+  if (env.startsWith("zmb_")) return "rgba(165, 224, 175, 0.46)";
+  if (env.startsWith("sch_")) return "rgba(218, 232, 172, 0.46)";
+  if (env.startsWith("flk_")) return "rgba(255, 168, 92, 0.50)";
+  if (env.startsWith("mim_")) return "rgba(255, 198, 126, 0.48)";
+  if (env.startsWith("anl_")) return "rgba(182, 165, 245, 0.48)";
+  if (env.startsWith("cav_")) return "rgba(110, 242, 226, 0.48)";
   if (env.endsWith("_dawn") || env.includes("_dawn_")) return "rgba(255, 220, 175, 0.48)";
   return "rgba(255, 210, 138, 0.46)";
 }
@@ -159,6 +211,18 @@ export const ThemedTitleSkyline: React.FC<{ titleTheme: string; W: number; H: nu
       return <BarbershopTitleSkyline W={W} H={H} />;
     case "foggy_river_ferry":
       return <RiverFerryTitleSkyline W={W} H={H} />;
+    case "zombie_lockdown":
+      return <ZombieLockdownTitleSkyline W={W} H={H} />;
+    case "school_horror":
+      return <SchoolHorrorTitleSkyline W={W} H={H} />;
+    case "village_folklore":
+      return <VillageFolkloreTitleSkyline W={W} H={H} />;
+    case "mimic_cabin":
+      return <MimicCabinTitleSkyline W={W} H={H} />;
+    case "analog_livestream":
+      return <AnalogLivestreamTitleSkyline W={W} H={H} />;
+    case "cave_cryptid":
+      return <CaveCryptidTitleSkyline W={W} H={H} />;
     default:
       return null;
   }
@@ -207,5 +271,11 @@ export const ThemedBackdropLayer: React.FC<{
   if (env.startsWith("lighthouse_")) return <LighthouseBackdrop {...common} />;
   if (env.startsWith("barber_")) return <MidnightBarbershopBackdrop {...common} />;
   if (env.startsWith("ferry_")) return <RiverFerryBackdrop {...common} />;
+  if (env.startsWith("zmb_")) return <ZombieLockdownBackdrop {...common} />;
+  if (env.startsWith("sch_")) return <SchoolHorrorBackdrop {...common} />;
+  if (env.startsWith("flk_")) return <VillageFolkloreBackdrop {...common} />;
+  if (env.startsWith("mim_")) return <MimicCabinBackdrop {...common} />;
+  if (env.startsWith("anl_")) return <AnalogLivestreamBackdrop {...common} />;
+  if (env.startsWith("cav_")) return <CaveCryptidBackdrop {...common} />;
   return null;
 };

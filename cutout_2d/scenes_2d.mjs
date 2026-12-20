@@ -53,6 +53,13 @@ export const VALID_ENVIRONMENTS = new Set([
   "lighthouse_cliff_sea", "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave", "lighthouse_dawn_ocean",
   "barber_foggy_alley", "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom", "barber_dawn_alley",
   "ferry_muddy_pier", "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_open_deck", "ferry_engine_desk", "ferry_lower_hull", "ferry_dawn_riverbank",
+  // Season 2: 6 diverse non-rule horror worlds (60 brand-new unique environments)
+  "zmb_quarantine_street", "zmb_lobby_window", "zmb_stairwell_door", "zmb_flooded_stairs", "zmb_dark_corridor", "zmb_apt_livingroom", "zmb_pharmacy_room", "zmb_radio_booth", "zmb_rooftop_storm", "zmb_dawn_evac_road",
+  "sch_rainy_gate", "sch_guard_window", "sch_classroom_door", "sch_classroom_12a3", "sch_empty_hallway", "sch_biology_lab", "sch_old_library", "sch_restroom_mirror", "sch_bell_tower", "sch_dawn_courtyard",
+  "flk_village_gate", "flk_ancestral_window", "flk_wooden_door", "flk_altar_hall", "flk_mud_kitchen", "flk_stone_well", "flk_communal_yard", "flk_bamboo_dike", "flk_abandoned_shrine", "flk_dawn_paddy",
+  "mim_storm_trail", "mim_living_window", "mim_cabin_door", "mim_fireplace_hall", "mim_dark_kitchen", "mim_upper_hallway", "mim_bedroom_mirror", "mim_cellar_trap", "mim_woodshed_storm", "mim_dawn_hilltop",
+  "anl_mansion_gate", "anl_parlor_window", "anl_foyer_door", "anl_grand_staircase", "anl_draped_salon", "anl_portrait_hall", "anl_vhs_archive", "anl_doll_attic", "anl_wine_cellar", "anl_dawn_garden",
+  "cav_misty_jungle", "cav_camp_tent", "cav_mouth_arch", "cav_crystal_window", "cav_narrow_tunnel", "cav_glowing_lake", "cav_ancient_tombs", "cav_collapsed_shaft", "cav_cliff_slide", "cav_dawn_exit",
 ]);
 
 function _clamp01(x) {

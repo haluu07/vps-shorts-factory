@@ -46,6 +46,13 @@ _INTERIOR_ENV_NAMES = {
     "lighthouse_porthole_view", "lighthouse_iron_hatch", "lighthouse_lantern_room", "lighthouse_spiral_desk", "lighthouse_sea_cave",
     "barber_shop_window", "barber_glass_door", "barber_mirror_chairs", "barber_counter_drawer", "barber_dark_backroom",
     "ferry_wheelhouse_window", "ferry_cabin_door", "ferry_engine_desk", "ferry_lower_hull",
+    # Season 2 interior environments
+    "zmb_lobby_window", "zmb_stairwell_door", "zmb_flooded_stairs", "zmb_dark_corridor", "zmb_apt_livingroom", "zmb_pharmacy_room", "zmb_radio_booth",
+    "sch_guard_window", "sch_classroom_door", "sch_classroom_12a3", "sch_empty_hallway", "sch_biology_lab", "sch_old_library", "sch_restroom_mirror", "sch_bell_tower",
+    "flk_ancestral_window", "flk_wooden_door", "flk_altar_hall", "flk_mud_kitchen", "flk_abandoned_shrine",
+    "mim_living_window", "mim_cabin_door", "mim_fireplace_hall", "mim_dark_kitchen", "mim_upper_hallway", "mim_bedroom_mirror", "mim_cellar_trap",
+    "anl_parlor_window", "anl_foyer_door", "anl_grand_staircase", "anl_draped_salon", "anl_portrait_hall", "anl_vhs_archive", "anl_doll_attic", "anl_wine_cellar",
+    "cav_crystal_window", "cav_mouth_arch", "cav_narrow_tunnel", "cav_glowing_lake", "cav_ancient_tombs", "cav_collapsed_shaft",
 }
 
 
@@ -148,8 +155,13 @@ def generate_horror_bgm(
     wind_r *= 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2.0 * np.pi * 0.07 * t + 0.9))
 
     rain_swell = 0.78 + 0.22 * np.sin(2.0 * np.pi * 0.19 * t)
-    rain_l = (_smooth_lowpass(noise_l, 0.22) - _smooth_lowpass(noise_l, 0.03)) * rain_swell
-    rain_r = (_smooth_lowpass(noise_r, 0.22) - _smooth_lowpass(noise_r, 0.03)) * (
+    # Crisp layered stereo rainfall (broad splash + delicate high droplet sizzle)
+    rain_mid_l = _smooth_lowpass(noise_l, 0.26) - _smooth_lowpass(noise_l, 0.032)
+    rain_mid_r = _smooth_lowpass(noise_r, 0.26) - _smooth_lowpass(noise_r, 0.032)
+    drop_mask_l = (rng.random(n) > 0.9992).astype(np.float32) * rng.uniform(0.35, 0.95, size=n).astype(np.float32)
+    drop_mask_r = (rng.random(n) > 0.9992).astype(np.float32) * rng.uniform(0.35, 0.95, size=n).astype(np.float32)
+    rain_l = (rain_mid_l * 1.18 + _smooth_lowpass(drop_mask_l, 0.18) * 1.8) * rain_swell
+    rain_r = (rain_mid_r * 1.18 + _smooth_lowpass(drop_mask_r, 0.18) * 1.8) * (
         0.78 + 0.22 * np.sin(2.0 * np.pi * 0.19 * t + 1.1)
     )
 
@@ -199,12 +211,14 @@ def generate_horror_bgm(
             piano_env[s_idx:e_idx] = 0.22 if mood == "tense" else 0.26
 
         if weather == "rain":
-            rain_env[s_idx:e_idx] = 0.065 if env_name in _INTERIOR_ENV_NAMES else 0.14
+            rain_env[s_idx:e_idx] = 0.115 if env_name in _INTERIOR_ENV_NAMES else 0.215
+        elif weather == "storm":
+            rain_env[s_idx:e_idx] = 0.165 if env_name in _INTERIOR_ENV_NAMES else 0.285
 
         if env_name.startswith("train_") or env_name == "railway_cliff_storm":
             train_env[s_idx:e_idx] = 0.095 if env_name.startswith("train_") else 0.11
 
-        if env_name.startswith(("coldroom_", "laundry_", "ferry_", "lighthouse_", "pool_")):
+        if env_name.startswith(("coldroom_", "laundry_", "ferry_", "lighthouse_", "pool_", "zmb_", "anl_", "sch_", "cav_")):
             hum_env[s_idx:e_idx] = 0.075
 
     mood_env = _envelope_smooth(mood_env, 0.55, sample_rate)
@@ -479,6 +493,244 @@ def generate_sfx(name: str, sample_rate: int = SAMPLE_RATE) -> np.ndarray | None
         stereo = np.stack([mono, np.roll(mono, 45) * 0.92], axis=1)
         return (stereo * 0.76).astype(np.float32)
 
+    # --- Season 2 Horror Foley & Atmosphere SFX ---
+    if name == "object_drop":
+        dur = 1.25
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(401)
+        noise = rng.standard_normal(n).astype(np.float32)
+        mono = np.zeros(n, dtype=np.float32)
+        for hit_t, amp, f0 in [(0.0, 1.0, 128.0), (0.19, 0.48, 165.0), (0.33, 0.22, 198.0)]:
+            dt = np.maximum(0.0, t - hit_t)
+            gate = (t >= hit_t).astype(np.float32)
+            thud = (0.68 * np.sin(2.0 * np.pi * f0 * dt) + 0.32 * np.sin(2.0 * np.pi * (f0 * 2.4) * dt)) * np.exp(-dt * 24.0)
+            clack = _smooth_lowpass(noise, 0.20) * np.exp(-dt * 65.0) * 0.55
+            mono += (thud + clack) * gate * amp
+        return _to_stereo_pan(mono * 0.80, pan=-0.16)
+
+    if name == "metal_drop":
+        dur = 1.6
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(402)
+        noise = rng.standard_normal(n).astype(np.float32)
+        mono = np.zeros(n, dtype=np.float32)
+        for hit_t, amp in [(0.0, 1.0), (0.16, 0.52), (0.29, 0.28), (0.41, 0.15)]:
+            dt = np.maximum(0.0, t - hit_t)
+            gate = (t >= hit_t).astype(np.float32)
+            ring = (
+                0.35 * np.sin(2.0 * np.pi * 1140.0 * dt) * np.exp(-dt * 7.5)
+                + 0.28 * np.sin(2.0 * np.pi * 2380.0 * dt) * np.exp(-dt * 11.0)
+                + 0.22 * np.sin(2.0 * np.pi * 3890.0 * dt) * np.exp(-dt * 14.0)
+                + 0.40 * np.sin(2.0 * np.pi * 190.0 * dt) * np.exp(-dt * 22.0)
+            )
+            clink = (_smooth_lowpass(noise, 0.35) - _smooth_lowpass(noise, 0.08)) * np.exp(-dt * 42.0) * 0.45
+            mono += (ring + clink) * gate * amp
+        return _to_stereo_pan(mono * 0.78, pan=0.20)
+
+    if name == "radio_static":
+        dur = 1.45
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(403)
+        raw_n = rng.standard_normal(n).astype(np.float32)
+        bp = _smooth_lowpass(raw_n, 0.30) - _smooth_lowpass(raw_n, 0.045)
+        pops = (rng.random(n) > 0.994).astype(np.float32) * rng.uniform(-0.85, 0.85, size=n).astype(np.float32)
+        env = np.minimum(1.0, t / 0.04) * np.minimum(1.0, (dur - t) / 0.08)
+        sq1 = 0.45 * np.sin(2.0 * np.pi * 1480.0 * t) * np.exp(-((t - 0.05) / 0.020) ** 2)
+        sq2 = 0.42 * np.sin(2.0 * np.pi * 1120.0 * t) * np.exp(-((t - (dur - 0.09)) / 0.025) ** 2)
+        mono = (bp * 0.72 + pops * 0.40) * env + sq1 + sq2
+        return _to_stereo_pan(mono * 0.72, pan=0.14)
+
+    if name == "door_slam":
+        dur = 1.65
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(404)
+        noise = rng.standard_normal(n).astype(np.float32)
+        sub = 0.88 * np.sin(2.0 * np.pi * (44.0 + 36.0 * np.exp(-t * 14.0)) * t) * np.exp(-t * 4.5)
+        crack = _smooth_lowpass(noise, 0.16) * np.exp(-t * 22.0) * 1.15
+        rattle = _smooth_lowpass(noise, 0.08) * np.exp(-((t - 0.12) / 0.07) ** 2) * 0.55
+        mono = (sub + crack + rattle) * np.minimum(1.0, t / 0.004)
+        mono = np.tanh(mono * 0.72) * 0.85
+        stereo = np.stack([mono, np.roll(mono, 32) * 0.94], axis=1)
+        return stereo.astype(np.float32)
+
+    if name == "knock_glass":
+        dur = 1.65
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(405)
+        noise = rng.standard_normal(n).astype(np.float32)
+        mono = np.zeros(n, dtype=np.float32)
+        for hit_t, f0, amp in [(0.0, 620.0, 0.92), (0.34, 605.0, 0.96), (0.68, 590.0, 1.08)]:
+            dt = np.maximum(0.0, t - hit_t)
+            gate = (t >= hit_t).astype(np.float32)
+            tap = (
+                0.55 * np.sin(2.0 * np.pi * f0 * dt) * np.exp(-dt * 42.0)
+                + 0.36 * np.sin(2.0 * np.pi * (f0 * 2.18) * dt) * np.exp(-dt * 55.0)
+                + 0.25 * _smooth_lowpass(noise, 0.25) * np.exp(-dt * 120.0)
+            )
+            mono += tap * gate * amp
+        return _to_stereo_pan(mono * 0.78, pan=-0.26)
+
+    if name in ("footsteps_wet", "footsteps_run"):
+        is_run = name == "footsteps_run"
+        step_times = [0.0, 0.24, 0.47, 0.70, 0.92, 1.14] if is_run else [0.0, 0.52, 1.05, 1.58]
+        dur = step_times[-1] + 0.45
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(406 if is_run else 407)
+        noise = rng.standard_normal(n).astype(np.float32)
+        left = np.zeros(n, dtype=np.float32)
+        right = np.zeros(n, dtype=np.float32)
+        for idx, st in enumerate(step_times):
+            dt = np.maximum(0.0, t - st)
+            gate = (t >= st).astype(np.float32)
+            thud = 0.65 * np.sin(2.0 * np.pi * (78.0 if is_run else 64.0) * dt) * np.exp(-dt * 24.0)
+            splash_rate = 28.0 if is_run else 16.0
+            splash = (_smooth_lowpass(noise, 0.28) - _smooth_lowpass(noise, 0.05)) * np.exp(-dt * splash_rate) * (0.45 if is_run else 0.72)
+            step_sig = (thud + splash) * gate * (0.92 if idx % 2 == 0 else 0.78)
+            pan = -0.18 if idx % 2 == 0 else 0.18
+            ang = (pan + 1.0) * 0.25 * np.pi
+            left += step_sig * float(np.cos(ang))
+            right += step_sig * float(np.sin(ang))
+        return (np.stack([left, right], axis=1) * 0.76).astype(np.float32)
+
+    if name == "zombie_groan":
+        dur = 2.4
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(408)
+        f0 = 76.0 - 18.0 * (t / dur) + 6.0 * np.sin(2.0 * np.pi * 3.1 * t)
+        phase = 2.0 * np.pi * np.cumsum(f0) / float(sample_rate)
+        vocal = np.tanh(2.8 * np.sin(phase) + 1.1 * np.sin(2.0 * phase) + 0.7 * np.sin(3.0 * phase))
+        rasp = (_smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.12) - _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.02))
+        env = np.minimum(1.0, t / 0.25) * np.exp(-((t - 0.85) / 0.95) ** 2)
+        mono = (_smooth_lowpass(vocal, 0.06) * 0.65 + rasp * 0.45) * env
+        echo = np.roll(mono, int(0.14 * sample_rate)) * 0.35
+        echo[: int(0.14 * sample_rate)] = 0.0
+        stereo = np.stack([mono + echo * 0.3, np.roll(mono, 60) + echo * 0.7], axis=1)
+        return (np.tanh(stereo * 0.78) * 0.78).astype(np.float32)
+
+    if name == "school_bell_eerie":
+        dur = 3.0
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        # Rapid metallic clapper tremor decaying into haunting detuned ring
+        clapper = (0.55 + 0.45 * np.sin(2.0 * np.pi * 17.5 * t)) * (t < 1.35).astype(np.float32) + np.exp(-np.maximum(0.0, t - 1.35) * 1.9) * (t >= 1.35).astype(np.float32)
+        bell = (
+            0.48 * np.sin(2.0 * np.pi * 688.0 * t)
+            + 0.34 * np.sin(2.0 * np.pi * 1342.0 * t)
+            + 0.24 * np.sin(2.0 * np.pi * 2065.0 * t)
+            + 0.20 * np.sin(2.0 * np.pi * 344.0 * t)
+        )
+        mono = bell * clapper * np.minimum(1.0, t / 0.02) * 0.44
+        stereo = np.stack([mono, np.roll(mono, int(0.016 * sample_rate)) * 0.92], axis=1)
+        return stereo.astype(np.float32)
+
+    if name == "ritual_drum":
+        dur = 2.6
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        mono = np.zeros(n, dtype=np.float32)
+        # Deep Vietnamese temple drum (tùng) + hollow wooden clapper (mõ gỗ: cắc)
+        for dt0, amp in [(0.0, 1.0), (0.95, 0.92), (1.75, 1.12)]:
+            dt = np.maximum(0.0, t - dt0)
+            gate = (t >= dt0).astype(np.float32)
+            freq = 64.0 + 28.0 * np.exp(-dt * 12.0)
+            ph = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+            mono += 0.72 * np.sin(ph) * np.exp(-dt * 3.8) * gate * amp
+        for ct0, amp in [(0.45, 0.65), (1.35, 0.70)]:
+            dt = np.maximum(0.0, t - ct0)
+            gate = (t >= ct0).astype(np.float32)
+            clack = (0.55 * np.sin(2.0 * np.pi * 490.0 * dt) + 0.35 * np.sin(2.0 * np.pi * 965.0 * dt)) * np.exp(-dt * 32.0)
+            mono += clack * gate * amp
+        stereo = np.stack([mono, np.roll(mono, 75) * 0.94], axis=1)
+        return (stereo * 0.76).astype(np.float32)
+
+    if name == "camera_glitch":
+        dur = 0.85
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(409)
+        raw_n = rng.standard_normal(n).astype(np.float32)
+        buzz = 0.45 * np.tanh(3.2 * np.sin(2.0 * np.pi * 60.0 * t)) * np.exp(-t * 2.8)
+        tear = (_smooth_lowpass(raw_n, 0.42) - _smooth_lowpass(raw_n, 0.06)) * (0.5 + 0.5 * np.sign(np.sin(2.0 * np.pi * 24.0 * t))) * np.exp(-t * 3.2)
+        chirp = 0.32 * np.sin(2.0 * np.pi * (1800.0 * np.exp(-t * 5.0)) * t) * np.exp(-t * 5.5)
+        mono = (buzz + tear * 0.85 + chirp) * np.minimum(1.0, t / 0.008)
+        return _to_stereo_pan(mono * 0.72, pan=0.05)
+
+    if name == "whisper_eerie":
+        dur = 2.2
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(410)
+        raw_n = rng.standard_normal(n).astype(np.float32)
+        sibilance = _smooth_lowpass(raw_n, 0.35) - _smooth_lowpass(raw_n, 0.05)
+        syllables = (0.30 + 0.70 * np.maximum(0.0, np.sin(2.0 * np.pi * 2.9 * t))) * np.sin(np.pi * t / dur) ** 0.7
+        mono = sibilance * syllables * 0.95
+        # Swooshes eerily from left ear across to right ear
+        pan_curve = np.linspace(-0.85, 0.85, n, dtype=np.float32)
+        ang = (pan_curve + 1.0) * 0.25 * np.pi
+        return (np.stack([mono * np.cos(ang), mono * np.sin(ang)], axis=1) * 0.62).astype(np.float32)
+
+    if name == "heartbeat_fast":
+        dur = 3.2
+        n = int(dur * sample_rate)
+        buf = np.zeros(n, dtype=np.float32)
+        bn = int(0.18 * sample_rate)
+        bt = np.arange(bn, dtype=np.float32) / float(sample_rate)
+        lub = 0.82 * np.sin(2.0 * np.pi * np.cumsum(64.0 - 16.0 * (bt / 0.18)) / float(sample_rate)) * np.exp(-bt * 19.0) * np.minimum(1.0, bt / 0.006)
+        dub = 0.64 * np.sin(2.0 * np.pi * np.cumsum(54.0 - 14.0 * (bt / 0.18)) / float(sample_rate)) * np.exp(-bt * 19.0) * np.minimum(1.0, bt / 0.006)
+        for beat_t in (0.0, 0.46, 0.92, 1.38, 1.84, 2.30, 2.74):
+            i1 = int(beat_t * sample_rate)
+            i2 = i1 + int(0.16 * sample_rate)
+            if i1 + bn < n:
+                buf[i1 : i1 + bn] += lub
+            if i2 + bn < n:
+                buf[i2 : i2 + bn] += dub
+        return _to_stereo_pan(buf * 0.74, pan=0.0)
+
+    if name == "scream_distant":
+        dur = 2.4
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        rng = np.random.default_rng(411)
+        freq = 920.0 + 180.0 * np.sin(2.0 * np.pi * 5.2 * t) - 240.0 * (t / dur)
+        ph = 2.0 * np.pi * np.cumsum(freq) / float(sample_rate)
+        raw = (0.58 * np.sin(ph) + 0.28 * np.sin(2.0 * ph) + 0.22 * _smooth_lowpass(rng.standard_normal(n).astype(np.float32), 0.18))
+        env = np.minimum(1.0, t / 0.16) * np.exp(-t * 1.35)
+        mono = _smooth_lowpass(raw * env, 0.16) * 0.48
+        d1 = np.roll(mono, int(0.22 * sample_rate)) * 0.42
+        d1[: int(0.22 * sample_rate)] = 0.0
+        stereo = np.stack([mono * 0.65 + d1 * 0.5, mono * 0.45 + d1 * 0.7], axis=1)
+        return (stereo * 0.62).astype(np.float32)
+
+    if name == "phone_vibrate":
+        dur = 1.85
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        buzz = (0.55 * np.sin(2.0 * np.pi * 155.0 * t) + 0.35 * np.sin(2.0 * np.pi * 310.0 * t) + 0.20 * np.sin(2.0 * np.pi * 465.0 * t))
+        gate = (((t > 0.05) & (t < 0.48)) | ((t > 0.85) & (t < 1.28))).astype(np.float32)
+        gate = _envelope_smooth(gate, 0.015, sample_rate)
+        return _to_stereo_pan(buzz * gate * 0.55, pan=0.22)
+
+    if name == "phone_ring_eerie":
+        dur = 2.6
+        n = int(dur * sample_rate)
+        t = np.arange(n, dtype=np.float32) / float(sample_rate)
+        trill = (0.5 + 0.5 * np.sin(2.0 * np.pi * 20.0 * t)) * (
+            0.52 * np.sin(2.0 * np.pi * 880.0 * t) + 0.48 * np.sin(2.0 * np.pi * 1108.7 * t)
+        )
+        gate = (((t > 0.04) & (t < 0.85)) | ((t > 1.35) & (t < 2.15))).astype(np.float32)
+        gate = _envelope_smooth(gate, 0.018, sample_rate)
+        mono = trill * gate * 0.40
+        echo = np.roll(mono, int(0.16 * sample_rate)) * 0.38
+        echo[: int(0.16 * sample_rate)] = 0.0
+        return np.stack([mono + echo * 0.3, mono * 0.85 + echo * 0.6], axis=1).astype(np.float32)
+
     return None
 
 
@@ -568,7 +820,7 @@ def mix_master_audio(
             if v_end > v_start:
                 voice_bus[v_start:v_end] += clip[: v_end - v_start]
 
-        # Place SFX
+        # Place primary scene SFX
         sfx_name = sc.get("sfx", "none")
         sfx_clip = generate_sfx(sfx_name, sample_rate)
         if sfx_clip is not None:
@@ -582,6 +834,17 @@ def mix_master_audio(
             s_end = min(n, s_start + len(sfx_clip))
             if s_end > s_start:
                 sfx_bus[s_start:s_end] += sfx_clip[: s_end - s_start]
+
+        # Place optional timed multi-SFX foley events within the scene (e.g. drop -> radio -> door_slam)
+        for ev in sc.get("sfx_events") or []:
+            ev_name = str(ev.get("sfx") or "none")
+            ev_clip = generate_sfx(ev_name, sample_rate)
+            if ev_clip is not None:
+                at_sec = float(ev.get("at_sec", 0.4))
+                ev_start = max(0, int(round((start_sec + at_sec) * sample_rate)))
+                ev_end = min(n, ev_start + len(ev_clip))
+                if ev_end > ev_start:
+                    sfx_bus[ev_start:ev_end] += ev_clip[: ev_end - ev_start] * float(ev.get("gain", 0.95))
 
     bgm_bus = generate_horror_bgm(total_sec, scene_audio_specs, sample_rate)
     if len(bgm_bus) != n:

@@ -1,0 +1,2070 @@
+{
+  "title": "Phong Tục Đám Cưới Đêm Làng Gò — Kiệu Đỏ Rằm Tháng Bảy Và Cô Dâu Không Tên Năm 1968",
+  "story_theme": "village_folklore",
+  "motif": "free_narrative",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiện Minh",
+  "output_file": "output/season2/s2_03_phong_tuc_dam_cuoi_lang_go/full_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "huy": {
+      "voice": "Minh Đức",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "huy"
+    },
+    "ba_mui": {
+      "voice": "Kim Thanh",
+      "fx": "female",
+      "delivery": "stern",
+      "char_id": "ba_mui"
+    },
+    "thay_tin": {
+      "voice": "Thái Sơn",
+      "fx": "elder_male",
+      "delivery": "stern",
+      "char_id": "thay_tin"
+    },
+    "co_dau_lua": {
+      "voice": "Ngọc Huyền",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "co_dau_lua"
+    },
+    "co_dau_ngoai_cua": {
+      "voice": "Ngọc Huyền",
+      "fx": "behind_door",
+      "delivery": "whisper_eerie"
+    },
+    "lua_xua": {
+      "voice": "Mai Anh",
+      "fx": "female",
+      "delivery": "conversational",
+      "char_id": "lua_xua"
+    },
+    "tin_xua": {
+      "voice": "Hải Đăng",
+      "fx": "young_male",
+      "delivery": "urgent",
+      "char_id": "tin_xua"
+    },
+    "mui_xua": {
+      "voice": "Thùy Dung",
+      "fx": "female",
+      "delivery": "urgent",
+      "char_id": "mui_xua"
+    }
+  },
+  "characters": {
+    "huy": {
+      "name": "Huy",
+      "skin": "#cfa78d",
+      "eye_color": "#231a15",
+      "hair_color": "#171820",
+      "hair_style": "parted_youth",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#31423a",
+      "inner_color": "#d4ccb8",
+      "accent_color": "#9a7444",
+      "pants_color": "#1e2228",
+      "shoe_color": "#14161a",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "oil_lamp",
+      "scale": 1.0
+    },
+    "ba_mui": {
+      "name": "Bà Ngoại Mùi",
+      "skin": "#bf977d",
+      "eye_color": "#221a16",
+      "hair_color": "#8a8f96",
+      "hair_style": "bun_pin",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#4c382c",
+      "inner_color": "#d9c6a3",
+      "accent_color": "#a87e48",
+      "pants_color": "#1d1a18",
+      "shoe_color": "#151210",
+      "face_features": [
+        "wrinkles"
+      ],
+      "prop": "incense",
+      "scale": 0.96
+    },
+    "thay_tin": {
+      "name": "Thầy Cúng Tín",
+      "skin": "#b88f74",
+      "eye_color": "#201814",
+      "hair_color": "#7a8088",
+      "hair_style": "swept_mature",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#3d221c",
+      "inner_color": "#261410",
+      "accent_color": "#d8a846",
+      "pants_color": "#1b1614",
+      "shoe_color": "#120f0d",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "talisman",
+      "scale": 1.04
+    },
+    "co_dau_lua": {
+      "name": "Cô Dâu Lụa",
+      "skin": "#b2bcc4",
+      "eye_color": "#1a1418",
+      "hair_color": "#111218",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#7e1d1c",
+      "inner_color": "#2b0a0a",
+      "accent_color": "#d8a648",
+      "pants_color": "#240c0c",
+      "shoe_color": "#140808",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": null,
+      "scale": 0.98
+    },
+    "lua_xua": {
+      "name": "Lụa (1968)",
+      "skin": "#d8b097",
+      "eye_color": "#241916",
+      "hair_color": "#18161c",
+      "hair_style": "bun_pin",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#9a2d28",
+      "inner_color": "#e6cfa4",
+      "accent_color": "#d4a64c",
+      "pants_color": "#1e1718",
+      "shoe_color": "#141010",
+      "face_features": [],
+      "prop": "lantern",
+      "scale": 0.96
+    },
+    "tin_xua": {
+      "name": "Tín (1968)",
+      "skin": "#c99f84",
+      "eye_color": "#221814",
+      "hair_color": "#1a181e",
+      "hair_style": "slick_short",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#4a3326",
+      "inner_color": "#2c1e16",
+      "accent_color": "#c69a4a",
+      "pants_color": "#1b1816",
+      "shoe_color": "#12100e",
+      "face_features": [
+        "stubble"
+      ],
+      "prop": "talisman",
+      "scale": 1.02
+    },
+    "mui_xua": {
+      "name": "Mùi (1968)",
+      "skin": "#d3aa91",
+      "eye_color": "#241a16",
+      "hair_color": "#1b181e",
+      "hair_style": "bob_wavy",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#5c4a38",
+      "inner_color": "#dfd0b2",
+      "accent_color": "#a88856",
+      "pants_color": "#1d1a18",
+      "shoe_color": "#141210",
+      "face_features": [],
+      "prop": "oil_lamp",
+      "scale": 0.96
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "flk_village_gate",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "ritual_drum",
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Ở Làng Gò cổ bên triền đê tre... cứ đến đêm rằm tháng Bảy, cả làng lại tắt đèn dầu, cài chặt cửa bức bàn trước nửa đêm. Hễ tiếng trống chầu mõ gỗ vang lên trong sương mù, chiếc kiệu cưới đỏ lại rước cô dâu không tên đi đòi món nợ từ năm 1968!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "village_folklore",
+      "title_eyebrow": "TRUYỆN DÂN GIAN KINH DỊ  ·  LÀNG GÒ CỔ",
+      "title_main": "PHONG TỤC ĐÁM CƯỚI ĐÊM",
+      "title_sub": "KIỆU ĐỎ RẰM THÁNG BẢY & CÔ DÂU KHÔNG TÊN 1968",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Phong Tục Đám Cưới Đêm Làng Gò. Khi lời ru oan nghiệt từ gần sáu mươi năm trước gõ cửa nhà ngoại giữa đêm rằm tháng Bảy."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "flk_village_gate",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "crickets_night",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "tired",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.44,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Tôi tên Huy, hai mươi hai tuổi, sinh viên ngành Văn hóa dân gian. Chiều rằm tháng Bảy, tôi về quê ngoại Làng Gò thăm bà ngoại Mùi và ghi chép phong tục cổ. Lạ thật... trời tối mịt mà cổng làng lại treo đôi đèn lồng cưới đỏ rực thế kia?"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "flk_bamboo_dike",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Men theo con đê tre ngoằn ngoèo, Huy giơ cao đèn dầu. Gió rằm thổi ràn rạt qua những rặng tre cong vút. Phía xa trong sương đục, ba đốm đèn lồng đỏ trôi lơ lửng không tiếng bước chân, mang theo mùi hương trầm lạnh buốt."
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Quái lạ... giờ này trong làng làm gì có nhà nào đón dâu ban đêm đâu nhỉ?"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "flk_wooden_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "reach",
+          "expression": "worried",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "neutral",
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_mui",
+          "delivery": "urgent",
+          "text": "Trời đất ơi Huy! Sao giờ này cháu mới lò dò về tới cổng? Mau bước qua bậc cửa vào nhà ngay đi! Đứng ngoài sương giờ Tý làm gì hả con!"
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Bà ngoại cứ bình tĩnh, xe khách dọc đường bị nổ lốp nên cháu về trễ. Mà sao trên khung cửa nhà mình năm nay bà lại dán lá bùa vàng vẽ chữ đỏ thế ạ?"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "flk_mud_kitchen",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "skeptical",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trong gian bếp đất nung đỏ than củi, bà ngoại Mùi rót cho Huy chén nước gừng nóng, bàn tay gầy guộc vẫn khẽ run vì bất an."
+        },
+        {
+          "speaker": "ba_mui",
+          "delivery": "stern",
+          "text": "Huy nghe bà dặn đây. Đêm nay là rằm tháng Bảy của Làng Gò. Lát nữa nghe tiếng trống chầu mõ gỗ rước dâu ngoài đê tre, cháu tuyệt đối không được mở cửa bức bàn, cũng đừng hé mắt nhìn ra ngoài!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "flk_altar_hall",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "lean_in",
+          "expression": "sad",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "look_around",
+          "expression": "suspicious",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Khoan đã bà ơi... sao trên gian thờ tổ tiên nhà mình lại treo bức trướng đỏ chữ Song Hỷ kia? Nhà mình có ai cưới hỏi đâu, mà hôm nay lại là ngày lễ cúng cô hồn cơ mà?"
+        },
+        {
+          "speaker": "ba_mui",
+          "delivery": "whisper_eerie",
+          "text": "Đừng hỏi to thế con... Bức trướng đó treo từ đời cụ để làm dịu lòng người khuất mặt. Cứ mỗi lần đến rằm tháng Bảy, người ta vẫn nhớ đường tìm về tận bậc thềm nhà mình."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "flk_wooden_door",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "ritual_drum",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_wet",
+          "at_sec": 3.4
+        }
+      ],
+      "lead_pause": 0.28,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "tremble",
+          "expression": "worried",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đồng hồ điểm mười hai tiếng chậm rãi. Ngoài đê tre bỗng dội về hồi trống chầu trầm đục xen nhịp mõ gỗ cộc cộc. Không khí lạnh toát, bà Mùi vội sập chốt ngang cánh cửa bức bàn."
+        },
+        {
+          "speaker": "ba_mui",
+          "delivery": "urgent",
+          "text": "Đám cưới ma vào tới đầu ngõ rồi! Vặn nhỏ đèn dầu lại ngay Huy ơi! Đừng lên tiếng!"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "flk_ancestral_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.66,
+          "facing": -1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "win_x_pct": 0.48,
+          "facing": 1,
+          "scale": 1.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Sự tò mò lấn át lời dặn. Bất chấp tấm biển đỏ cấm nhìn ra, Huy liếc qua khe song cửa. Dưới ánh đèn lồng đỏ quạch, một cô dâu tóc xõa dài, khoác áo bào tang đỏ thẫm đang đứng sát bên ngoài song gỗ!"
+        },
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Trời ơi... cô ấy... cô ấy đang nhìn thẳng vào mắt tôi!"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "flk_ancestral_window",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_glass",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.56,
+          "facing": -1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "behind_window": true,
+          "win_x_pct": 0.52,
+          "facing": 1,
+          "scale": 1.06
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_dau_lua",
+          "delivery": "ghost",
+          "text": "Cậu trai trẻ ơi... kiệu đỏ đã ghé trước sân rồi... Sao nhà họ Trần còn đóng cửa không ra đón dâu hả cậu?"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đôi môi tái nhợt của Cô Dâu Lụa cong lên thành nụ cười rợn người. Móng tay lạnh lẽo gõ lạch cạch lên song gỗ khiến Huy giật nảy mình lùi vội về phía sau, tim đập như muốn vỡ tung lồng ngực."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "flk_wooden_door",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "sfx_events": [
+        {
+          "sfx": "door_slam",
+          "at_sec": 3.2
+        }
+      ],
+      "offscreen_speakers": [
+        "co_dau_ngoai_cua"
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "step_back",
+          "expression": "panic",
+          "x_pct": 0.46,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_dau_ngoai_cua",
+          "delivery": "whisper_eerie",
+          "text": "Mở cửa ra đi mà... Đêm rằm lạnh lắm... Các người hứa đón tôi vào nhà, sao lại chốt cửa bỏ mặc tôi giữa sương thế này?"
+        },
+        {
+          "speaker": "ba_mui",
+          "delivery": "urgent",
+          "text": "Đừng trả lời! Bịt tai lại Huy ơi! Cháu mà đáp một câu là lá bùa trên khung cửa hết linh ngay đấy!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "flk_wooden_door",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "tremble",
+          "expression": "crying",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.46,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lá bùa vàng phía trên cánh cửa bức bàn chợt bốc lên một vệt khói khét lẹt rồi cháy xém nửa góc. Tiếng gõ cửa đột ngột im bặt, nhường chỗ cho nhịp trống chầu xa dần về phía đình làng."
+        },
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Bà ngoại! Cô ta gọi đích danh nhà họ Trần mình! Rốt cuộc nhà mình đã làm gì cô ấy? Bà phải nói thật cho cháu nghe!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "flk_altar_hall",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "lean_in",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Không giấu được nữa, bà Mùi mở ngăn tủ bàn thờ, đặt cuốn gia phả ố vàng lên án gian. Trang ghi chép năm 1968 bị gạch xóa nhem nhuốc, chỉ còn dòng chữ son: Cô dâu không có tên."
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Năm 1968... Bác trai cả mất trẻ chưa kịp lấy vợ, vậy cô dâu không tên trong gia phả này là ai hả bà?"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "flk_mud_kitchen",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "tremble",
+          "expression": "crying",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_mui",
+          "delivery": "storyteller",
+          "text": "Hồi đó bà mới đôi mươi... Anh cả mất vì cơn sốt ác tính ngay trước tháng Bảy. Các bô lão bảo phải cưới một cô gái nghèo làm dâu thế mạng để giữ hương khói dòng họ. Nhưng người hiểu rõ đầu đuôi nghi lễ oan nghiệt đêm đó nhất chỉ có thầy cúng Tín."
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Gả thế mạng cho người chết sao? Thảo nào oán khí gần sáu mươi năm rồi vẫn chưa tan!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "flk_wooden_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "tense",
+      "sfx": "knock_2",
+      "sfx_events": [
+        {
+          "sfx": "creak",
+          "at_sec": 1.4
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "walk",
+          "expression": "stern",
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai tiếng gõ cửa ngắn, chắc nịch vang lên cùng giọng gọi quen thuộc. Huy hé chốt mở cửa: thầy cúng Tín tay cầm xấp bùa chu sa vội vã bước vào, gương mặt nghiêm nghị phủ đầy vẻ âu lo."
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Bà Mùi, cậu Huy! Tôi thấy kiệu cưới đỏ vừa dừng ngay trước cổng nhà mình rồi mới rẽ ra sân đình. Lá bùa trên cửa đã cháy xém mất rồi phải không?"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "flk_altar_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "stinger",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "stern",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_mui",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.5,
+          "facing": -1
+        },
+        {
+          "char_id": "huy",
+          "action": "lean_in",
+          "expression": "suspicious",
+          "x_pct": 0.78,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Hương trên bát đồng uốn ngược về phía cửa, nến đỏ nhỏ giọt như máu. Đêm nay đúng tròn một hoa giáp âm lịch... Lại đúng lúc Huy là cháu trai duy nhất mang dòng máu nhà họ Trần trở về. Cô Dâu Lụa đã đánh dấu cậu rồi!"
+        },
+        {
+          "speaker": "ba_mui",
+          "delivery": "urgent",
+          "text": "Thầy Tín ơi, làm sao cứu thằng Huy bây giờ? Nó mới hai mươi hai tuổi, nó có biết chuyện năm xưa đâu!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "flk_altar_hall",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.5,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thay_tin",
+          "delivery": "storyteller",
+          "text": "Bùa chú chỉ cản được xác chứ không xóa được oan tình. Muốn phá bỏ lời nguyền trước khi mặt trời mọc, cậu Huy phải hiểu rõ tội lỗi mà cả Làng Gò đã chôn vùi vào đêm rằm tháng Bảy năm 1968..."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "flk_stone_well",
+      "flashback": true,
+      "flashback_label": "RẰM THÁNG BẢY · NĂM 1968",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "ritual_drum",
+      "lead_pause": 0.3,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "lua_xua",
+          "action": "tremble",
+          "expression": "crying",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "mui_xua",
+          "action": "reach",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đêm rằm tháng Bảy năm 1968, bên giếng đá cổ sau lũy tre. Cô Lụa — cô gái mồ côi mười chín tuổi — bị ép mặc áo cưới đỏ để gả thế mạng cho người con trai đã khuất của dòng họ Trần."
+        },
+        {
+          "speaker": "lua_xua",
+          "delivery": "urgent",
+          "text": "Chị Mùi ơi, em xin chị... Em không muốn lấy bài vị gỗ đâu! Họ bảo gả em làm dâu ma rồi gạch luôn tên em khỏi sổ làng... Chị thả em chạy khỏi đây đi!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "flk_stone_well",
+      "flashback": true,
+      "flashback_label": "RẰM THÁNG BẢY · NĂM 1968",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 3.8
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "lua_xua",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "tin_xua",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tin_xua",
+          "delivery": "urgent",
+          "text": "Lụa ơi chạy lối bờ đê không kịp nữa rồi! Đám người khiêng kiệu đã chặn kín cổng làng, họ đang tiến thẳng xuống giếng đá đây này!"
+        },
+        {
+          "speaker": "lua_xua",
+          "delivery": "urgent",
+          "text": "Anh Tín... chiếc trâm bạc của mẹ em rơi cạnh miệng giếng rồi! Đừng để họ xóa tên em... em tên là Nguyễn Thị Lụa, không phải cô dâu ma!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "flk_abandoned_shrine",
+      "flashback": true,
+      "flashback_label": "RẰM THÁNG BẢY · NĂM 1968",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "object_drop",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "lua_xua",
+          "action": "panic_shake",
+          "expression": "panic",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "tin_xua",
+          "action": "reach",
+          "expression": "shocked",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đám chức sắc kéo Lụa vào miếu hoang đầu làng ép bái đường với bài vị lạnh ngắt. Trong cơn tuyệt vọng, đèn lồng rơi vỡ, cô gục xuống cạnh bia đá nứt nẻ, tay siết chặt mảnh khăn voan đỏ."
+        },
+        {
+          "speaker": "tin_xua",
+          "delivery": "urgent",
+          "text": "Dừng tay lại đi! Các người giết cô ấy mất rồi! Lụa ơi... tỉnh lại đi Lụa!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "flk_abandoned_shrine",
+      "flashback": true,
+      "flashback_label": "RẰM THÁNG BẢY · NĂM 1968",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "tin_xua",
+          "action": "crouch",
+          "expression": "sad",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "mui_xua",
+          "action": "tremble",
+          "expression": "crying",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mui_xua",
+          "delivery": "whisper_eerie",
+          "text": "Anh Tín ơi... các cụ bắt em phải gạch xóa tên Lụa trong gia phả để che giấu chuyện đêm nay... Nhưng mảnh khăn cưới đỏ của em ấy vẫn còn mắc lại trên bia miếu."
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Để bịt kín miệng thiên hạ, cả làng dựng vội tấm bia không tên rồi bỏ hoang ngôi miếu đầu làng. Nhưng từ đêm rằm tháng Bảy ấy, cứ mỗi năm tiếng trống chầu lại nổi lên, đưa kiệu cưới đỏ đi đòi lại cái tên bị cướp mất."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "flk_altar_hall",
+      "camera_shot": "medium_left",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "ba_mui",
+          "action": "idle",
+          "expression": "crying",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.78,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Thật quá tàn nhẫn! Suốt gần sáu mươi năm, cả làng chỉ biết sợ hãi đóng chặt cửa mà không ai dám đứng ra nhận lỗi hay trả lại tên cho cô Lụa! Cháu không trốn trong nhà nữa đâu!"
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Cậu Huy nói đúng. Muốn giải oan tận gốc trước bình minh, ta phải tìm lại kỷ vật của Lụa ở giếng đá, rồi mang tờ hôn ước ma ra miếu cổ đốt bỏ!"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "flk_ancestral_window",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "ritual_drum",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "look_around",
+          "expression": "shocked",
+          "x_pct": 0.56,
+          "facing": -1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "stern",
+          "x_pct": 0.8,
+          "facing": -1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "behind_window": true,
+          "win_x_pct": 0.48,
+          "facing": 1,
+          "scale": 1.02
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngoài khung cửa sổ song gỗ, vầng sáng đỏ quạch lại bừng lên. Bóng dáng Cô Dâu Lụa thoáng hiện rồi tan vào màn sương như đang dẫn lối về phía sân đình."
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Không còn nhiều thời gian nữa! Trống rước dâu đang giục ngoài sân đình. Cậu Huy cầm chắc đèn dầu đi theo tôi!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "flk_wooden_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "open",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "reach",
+          "expression": "worried",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.48,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_mui",
+          "delivery": "urgent",
+          "text": "Huy cầm lấy bó hương trầm và tờ gia phả năm 1968 này đi con. Bà già yếu không chạy theo nổi, cháu nhớ thay bà xin lỗi em Lụa một câu... nhất định phải bình an trở về nhé!"
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Bà yên tâm ở trong nhà đợi cháu. Cháu hứa đêm nay sẽ chấm dứt phong tục đáng sợ này mãi mãi!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "flk_bamboo_dike",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "ritual_drum",
+      "sfx_events": [
+        {
+          "sfx": "crickets_night",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.42,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "walk",
+          "expression": "stern",
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.68,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hai ông cháu bước ra đê tre mờ mịt sương đêm. Những ngọn tre kẽo kẹt như tiếng than khóc, còn ba ngọn đèn lồng đỏ vẫn lập lòe dẫn lối phía trước."
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Giữ chắc ngọn đèn dầu đừng để tắt! Rẽ xuống lối giếng đá cổ trước, ta phải lấy lại kỷ vật của Lụa!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "flk_bamboo_dike",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "whisper_eerie",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bất thình lình, từ rặng tre tối đen bên đường đê, bóng áo đỏ của Cô Dâu Lụa lướt ra chắn ngang lối đi. Không khí đặc quánh mùi khói hương lạnh ngắt khiến Huy loạng choạng lùi lại."
+        },
+        {
+          "speaker": "co_dau_lua",
+          "delivery": "ghost",
+          "text": "Cậu mang hương nhà họ Trần đi đâu giữa đêm khuya thế? Kiệu cưới đang chờ cậu ngoài sân đình kia kìa..."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "flk_bamboo_dike",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "stare_eerie",
+          "expression": "creepy_smile",
+          "x_pct": 0.72,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thay_tin",
+          "delivery": "urgent",
+          "text": "Lụa ơi! Dừng lại! Thằng bé không phải kẻ năm xưa hại em! Anh Tín đây... anh vẫn nhớ tên em là Nguyễn Thị Lụa!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Nghe tiếng gọi đích danh tên thật của mình, nụ cười lạnh lẽo trên gương mặt Cô Dâu Lụa chợt khựng lại. Ánh đèn lồng đỏ chao đảo một nhịp rồi cả bóng hình ấy tan biến vào màn sương dày đặc."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "flk_stone_well",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "creep",
+          "expression": "worried",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.36,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "look_around",
+          "expression": "stern",
+          "x_start_pct": 0.58,
+          "x_end_pct": 0.7,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Huy và thầy cúng Tín nhanh chóng rẽ xuống khoảng đất trống bên chiếc giếng đá cổ. Mặt nước sâu thẳm dưới thành giếng rêu phong bỗng ánh lên thứ sắc xanh ma mị, còn sợi dây gầu đung đưa khe khẽ dù trời lặng gió."
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Chính chỗ khe đá dưới cột gỗ này! Năm 1968 lúc giằng co, Lụa đã đánh rơi chiếc trâm bạc mẹ để lại. Cậu soi đèn dầu tìm kỹ xem!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "flk_stone_well",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "metal_drop",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "crouch",
+          "expression": "shocked",
+          "x_pct": 0.32,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "worried",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Thấy rồi thầy ơi! Nó kẹt sâu dưới kẽ đá đầy rêu đây này... Chiếc trâm bạc nhỏ có khắc một chữ Lụa mờ mờ trên đầu trâm!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Vừa lúc bàn tay Huy rút chiếc trâm bạc ra khỏi khe đá, mặt nước trong giếng bỗng gợn sóng đỏ lòm như máu, kèm theo hồi trống chầu dồn dập nổ vang từ phía sân đình!"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "flk_stone_well",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "ritual_drum",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "reach",
+          "expression": "ghost_stare",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.62,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_dau_lua",
+          "delivery": "ghost",
+          "text": "Trả lại cho tôi! Đừng ai động vào kỷ vật của mẹ tôi nữa!"
+        },
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Cô Lụa ơi nghe cháu nói đã! Cháu không cướp của cô — cháu tìm chiếc trâm này để trả lại cho cô, để trả lại cả tên thật của cô đêm nay!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "flk_communal_yard",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "ritual_drum",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lời hô vang khiến oán hồn thoáng sững lại rồi lao về sân đình. Dưới mái ngói cong rêu phong, chiếc kiệu cưới đỏ án ngữ sừng sững giữa sân, rèm nhung lay động trong ánh trăng lạnh."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "flk_communal_yard",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "worried",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "stern",
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Chiếc kiệu cưới đỏ này... nó thực sự tồn tại ngay giữa sân đình! Nhưng chung quanh chẳng hề có lấy một người khiêng kiệu nào cả!"
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Đó là chiếc kiệu cũ năm 1968 bị khóa trong kho đình suốt mấy chục năm nay. Oán khí đã kéo nó ra tận đây... Muốn cắt đứt sợi dây trói buộc này, ta phải đối diện với cô ấy rồi vào thẳng miếu cổ!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "flk_communal_yard",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "ritual_drum",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "step_back",
+          "expression": "terrified",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "reach",
+          "expression": "angry",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_dau_lua",
+          "delivery": "ghost",
+          "text": "Gần sáu mươi năm qua cả làng này gọi tôi là con ma không tên! Xóa sổ tôi trong gia phả, khóa cửa xua đuổi tôi mỗi đêm rằm! Giờ cậu mang một tờ giấy rách ra đây định xóa sạch tội lỗi sao?"
+        },
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Không ai đòi xóa tội đâu cô Lụa! Cháu đến để thay cả nhà họ Trần cúi đầu xin lỗi cô! Đừng để hận thù trói cô vào chiếc kiệu đỏ này thêm một năm nào nữa!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "flk_communal_yard",
+      "camera_shot": "over_shoulder",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "stern",
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "x_pct": 0.76,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Lụa ơi, anh Tín cũng có tội vì năm xưa quá hèn nhát không cứu nổi em. Hãy theo hai ông cháu anh vào Miếu Cô Đầu Làng ngay lúc này... để anh tự tay hóa tờ hôn ước ma và khắc lại tên em lên bia!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Tiếng trống chầu ngoài sân đình bỗng chững lại một nhịp. Cô Dâu Lụa im lặng nhìn chiếc trâm bạc lấp lánh trên tay Huy, rồi khẽ xoay người dẫn về phía ngôi miếu hoang đầu làng."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trong Miếu Cô Đầu Làng ẩm mốc, ánh nến bập bùng hắt lên tấm bia đá nứt đôi. Bên cạnh bia, mảnh khăn voan cưới đỏ tơi tả từ năm 1968 vẫn vắt lặng lẽ như chưa hề mục nát."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "creep",
+          "expression": "worried",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.34,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "walk",
+          "expression": "stern",
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.66,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Trên tấm bia này quả nhiên chẳng có nổi một dòng tên họ... Mảnh khăn cưới của cô ấy suốt mấy chục năm vẫn bị bỏ lại trong góc miếu lạnh lẽo thế này sao?"
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Mau đặt chiếc trâm bạc và tờ gia phả lên bệ đá đi Huy! Canh năm sắp tàn rồi, oán khí trong miếu đang dồn lại cực điểm đấy!"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "tremble",
+          "expression": "terrified",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "angry",
+          "x_pct": 0.48,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một cơn gió âm hàn quét qua khiến cánh cửa miếu đóng sập lại. Sắc đỏ rực ngập tràn gian miếu nhỏ! Cô Dâu Lụa hiện rõ ngay trước bệ bia, cơn oán hận tích tụ nửa thế kỷ như muốn nhấn chìm tất cả trước khi lời giải oan kịp hoàn thành!"
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "urgent",
+          "text": "Vững tâm lên Huy ơi! Đọc to tên thật của cô ấy và xé bỏ hôn ước ma ngay đi!"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "lean_in",
+          "expression": "stern",
+          "x_pct": 0.5,
+          "facing": 1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "huy",
+          "delivery": "urgent",
+          "text": "Cháu là hậu duệ nhà họ Trần! Hôm nay trước miếu cổ, cháu xin xé bỏ hôn ước gả thế mạng oan trái năm 1968! Cô không phải dâu ma của ai cả — cô là Nguyễn Thị Lụa, người con gái tự do của Làng Gò!"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "warn_point",
+          "expression": "stern",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "stern",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "tremble",
+          "expression": "shocked",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.76,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thay_tin",
+          "delivery": "stern",
+          "text": "Âm dương đôi ngả, oán kết tiêu tan! Hôn ước năm 1968 từ giờ hóa tro bụi! Trả tự do cho linh hồn Nguyễn Thị Lụa!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ngọn lửa đèn dầu thiêu rụi tờ hôn ước cũ. Ngay khi tàn tro bay lên, sắc đỏ trong miếu tắt lịm, ánh nhìn ma quái của Cô Dâu Lụa dần tan biến."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.38,
+      "actors": [
+        {
+          "char_id": "thay_tin",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.22,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.48,
+          "facing": 1
+        },
+        {
+          "char_id": "co_dau_lua",
+          "action": "idle",
+          "expression": "crying",
+          "x_pct": 0.76,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "co_dau_lua",
+          "delivery": "whisper_eerie",
+          "text": "Nguyễn Thị Lụa... Đã lâu lắm rồi mới có người gọi đúng tên tôi mà không sợ hãi... Tôi chưa từng muốn bắt ai lên kiệu đỏ... Tôi chỉ muốn được nhớ tên để trở về với mẹ thôi..."
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Từ nay không ai quên tên cô nữa đâu, cô Lụa ạ. Cô đi thanh thản nhé."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "flk_abandoned_shrine",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "worried",
+          "x_pct": 0.28,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "idle",
+          "expression": "sad",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Một tiếng chuông chùa ngân dài trong tĩnh lặng. Bóng áo đỏ khẽ cúi đầu tạ ơn rồi hòa tan vào làn khói hương trầm mỏng manh. Chiếc trâm bạc nằm yên bình bên bệ đá, và luồng gió buốt giá suốt đêm qua cũng lặng hẳn."
+        },
+        {
+          "speaker": "thay_tin",
+          "delivery": "storyteller",
+          "text": "Xong rồi Huy ơi... Cuối cùng cô ấy cũng buông bỏ được gánh nặng năm 1968 rồi."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "flk_communal_yard",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "normal",
+      "sfx": "crickets_night",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trở ngang qua sân đình Làng Gò khi chân trời phương Đông bắt đầu ửng sáng, tiếng trống chầu mõ gỗ đã tắt ngấm hoàn toàn. Chiếc kiệu đỏ cũ kỹ nằm im lìm giữa sương sớm, chẳng còn chút hơi lạnh nào của đám cưới ma."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "flk_wooden_door",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "door_open": "opening",
+      "bgm_mood": "normal",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "reach",
+          "expression": "crying",
+          "x_pct": 0.26,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "tired",
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_mui",
+          "delivery": "conversational",
+          "text": "Huy ơi! Cháu về rồi! Bà ngồi chờ suốt đêm mà ruột gan như lửa đốt... Mọi chuyện ngoài miếu ổn cả rồi chứ con?"
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Ổn rồi bà ngoại ạ. Cô Lụa đã nhận lại tên thật và không còn oán hận nhà mình nữa đâu."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "flk_altar_hall",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "bell",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "lean_in",
+          "expression": "sad",
+          "x_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "warm_smile",
+          "x_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Trước bàn thờ tổ tiên, bà ngoại Mùi tự tay thắp ba nén nhang thơm, nắn nót viết lại dòng tên Nguyễn Thị Lụa vào trang sổ gia phả năm 1968 như một lời tạ lỗi muộn màng nhưng thành khẩn nhất."
+        },
+        {
+          "speaker": "ba_mui",
+          "delivery": "storyteller",
+          "text": "Gần sáu mươi năm rồi, hôm nay bà mới thấy lòng mình nhẹ nhõm được một chút, con ạ."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "environment": "flk_dawn_paddy",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.28,
+      "tail_pause": 0.4,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Bình minh rực rỡ cuối cùng cũng lan khắp những thửa ruộng bậc thang quanh Làng Gò. Làn sương mù u ám đêm rằm tháng Bảy tan biến dưới nắng mai ấm áp, trả lại vẻ yên bình nguyên sơ cho vùng quê cổ."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "environment": "flk_dawn_paddy",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "huy",
+          "action": "walk",
+          "expression": "warm_smile",
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.3,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "walk",
+          "expression": "relieved",
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.68,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "thay_tin",
+          "delivery": "conversational",
+          "text": "Cảm ơn cậu Huy nhiều lắm. Cả đời tôi học bùa phép mà suýt quên mất một điều giản dị: thứ giải được oán khí không phải lá bùa vàng, mà là sự thật và lòng trắc ẩn."
+        },
+        {
+          "speaker": "huy",
+          "delivery": "conversational",
+          "text": "Bọn cháu sẽ cùng dân làng sửa sang lại miếu cổ và dựng tấm bia mới khắc rõ tên cô Nguyễn Thị Lụa, để lịch sử không bao giờ bị lãng quên nữa."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "environment": "flk_dawn_paddy",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "ba_mui",
+          "action": "walk",
+          "expression": "warm_smile",
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.24,
+          "facing": 1
+        },
+        {
+          "char_id": "huy",
+          "action": "idle",
+          "expression": "relieved",
+          "x_pct": 0.5,
+          "facing": 1
+        },
+        {
+          "char_id": "thay_tin",
+          "action": "idle",
+          "expression": "warm_smile",
+          "x_pct": 0.78,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ba_mui",
+          "delivery": "conversational",
+          "text": "Từ mùa rằm tháng Bảy sang năm, Làng Gò mình sẽ không còn phải treo đèn đỏ hay chốt kín cửa nữa rồi. Nào, về nhà bà nấu nồi cháo nóng cho hai ông cháu ăn sáng thôi!"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "environment": "flk_dawn_paddy",
+      "camera_shot": "slow_push_in",
+      "transition": "dip_black",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "bell",
+      "lead_pause": 0.3,
+      "tail_pause": 0.8,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Hủ tục sinh ra từ nỗi ích kỷ mới tạo nên những hồn ma đáng sợ nhất. Đêm rằm tháng Bảy ở Làng Gò khép lại trong nắng sớm, để lại cho Huy bài học khó quên — về một cô dâu không tên cuối cùng đã tìm được đường về nhà."
+        }
+      ]
+    }
+  ]
+}

@@ -37,8 +37,14 @@ def _short_folder_slug(script_stem: str) -> str:
 
 
 def _extract_episode_label(script_stem: str, cfg: dict[str, Any]) -> tuple[str, str]:
+    m_s2 = re.match(r"s2_(\d+)", script_stem)
     m = re.match(r"movie_(\d+)", script_stem)
-    ep_prefix = f"TẬP {m.group(1)}" if m else "TRUYỆN MA"
+    if m_s2:
+        ep_prefix = f"MÙA 2 · TẬP {m_s2.group(1)}"
+    elif m:
+        ep_prefix = f"TẬP {m.group(1)}"
+    else:
+        ep_prefix = "TRUYỆN MA"
     ep_title = ""
     for sc in cfg.get("scenes") or []:
         if sc.get("environment") == "intro_title_card" and sc.get("title_main"):
@@ -308,6 +314,7 @@ def _ensure_cache(
     vieneu_python: str | None,
     tts_engine: str,
     gpu_id: int,
+    unified_dir: Path | None = None,
 ) -> tuple[Path, Path]:
     cache_dir = pipeline_dir / "output" / "_shorts_cache" / script_path.stem
     tl_path = cache_dir / "movie_timeline.json"
@@ -322,12 +329,17 @@ def _ensure_cache(
 
         # Fast recovery: if cached audio was truncated (e.g. interrupted write), recover audio directly from completed 16:9 MP4 in ~1s!
         cfg = json.loads(script_path.read_text(encoding="utf-8"))
+        recovery_candidates: list[Path] = []
+        if unified_dir:
+            recovery_candidates.append(unified_dir / "full_16x9.mp4")
         out_raw = cfg.get("output_file")
         if out_raw:
-            p16 = Path(out_raw)
-            p16 = p16.with_stem(f"{p16.stem}_16x9")
-            if not p16.is_absolute():
-                p16 = pipeline_dir / p16
+            p_raw = Path(out_raw)
+            if not p_raw.is_absolute():
+                p_raw = pipeline_dir / p_raw
+            recovery_candidates.append(p_raw)
+            recovery_candidates.append(p_raw.with_stem(f"{p_raw.stem}_16x9"))
+        for p16 in recovery_candidates:
             if _audio_is_valid(p16):
                 print(f"[shorts] Recovering intact audio for {script_path.stem} directly from {p16.name}...")
                 tmp_m4a = cache_dir / "master_audio.tmp.m4a"
@@ -372,6 +384,7 @@ def render_movie_shorts(
     max_sec: float = 175.0,
     min_sec: float = 90.0,
     out_root: Path | None = None,
+    unified_dir: Path | None = None,
     vieneu_python: str | None = None,
     tts_engine: str = "vieneu",
     gpu_id: int = 0,
@@ -384,13 +397,18 @@ def render_movie_shorts(
     node_exe = _discover_node_bin(repo_root)
 
     cfg = json.loads(script_path.read_text(encoding="utf-8"))
-    tl_path, audio_src = _ensure_cache(script_path, pipeline_dir, vieneu_python, tts_engine, gpu_id)
+    tl_path, audio_src = _ensure_cache(script_path, pipeline_dir, vieneu_python, tts_engine, gpu_id, unified_dir=unified_dir)
     full_tl = json.loads(tl_path.read_text(encoding="utf-8"))
     fps = int(full_tl.get("fps", 24))
 
     folder_slug = _short_folder_slug(script_path.stem)
     ep_prefix, ep_title = _extract_episode_label(script_path.stem, cfg)
-    out_dir = (out_root or (pipeline_dir / "output" / "shorts_9x16")) / folder_slug
+    if unified_dir is not None:
+        out_dir = unified_dir if unified_dir.is_absolute() else (pipeline_dir / unified_dir)
+        part_prefix = "short"
+    else:
+        out_dir = (out_root or (pipeline_dir / "output" / "shorts_9x16")) / folder_slug
+        part_prefix = folder_slug
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp_dir = pipeline_dir / "build" / f"_short_tmp_{folder_slug}"
     tmp_dir.mkdir(parents=True, exist_ok=True)
@@ -401,6 +419,7 @@ def render_movie_shorts(
 
     # Clear stale parts if previous run used a different max_sec / part count (e.g. 58s -> 175s)
     manifest_path = out_dir / "shorts_manifest.json"
+    part_glob = f"{part_prefix}_part_*_9x16.mp4"
     stale_run = False
     if manifest_path.exists():
         try:
@@ -409,14 +428,14 @@ def render_movie_shorts(
                 stale_run = True
         except Exception:
             stale_run = True
-    elif any(out_dir.glob(f"{folder_slug}_part_*_9x16.mp4")):
+    elif any(out_dir.glob(part_glob)):
         # Incomplete prior run without manifest: clear if extra parts beyond total_parts exist
-        existing_parts = list(out_dir.glob(f"{folder_slug}_part_*_9x16.mp4"))
+        existing_parts = list(out_dir.glob(part_glob))
         if len(existing_parts) > total_parts:
             stale_run = True
     if stale_run:
         print(f"[shorts:{folder_slug}] Clearing old Shorts from previous split setting before rendering {total_parts} balanced parts...")
-        for old_mp4 in out_dir.glob(f"{folder_slug}_part_*_9x16.mp4"):
+        for old_mp4 in out_dir.glob(part_glob):
             old_mp4.unlink(missing_ok=True)
         manifest_path.unlink(missing_ok=True)
 
@@ -428,7 +447,7 @@ def render_movie_shorts(
             full_tl, part_scenes, p_idx, total_parts, ep_prefix, ep_title, 1080, 1920
         )
         p_dur = max(0.5, part_tl["total_frames"] / float(fps))
-        part_file = out_dir / f"{folder_slug}_part_{p_idx:02d}_9x16.mp4"
+        part_file = out_dir / f"{part_prefix}_part_{p_idx:02d}_9x16.mp4"
         scene_ids = sorted({int(s.get("id", 0)) for s in part_scenes})
         yt_title = f"{ep_title} — Phần {p_idx}/{total_parts} | Truyện Ma Đêm Khuya #shorts"
 
@@ -527,6 +546,7 @@ def main() -> int:
     parser.add_argument("--max-sec", type=float, default=175.0, help="Max duration per YouTube Short in seconds (default: 175, <3 min YT Shorts limit)")
     parser.add_argument("--min-sec", type=float, default=90.0, help="Min duration target per Short part (default: 90)")
     parser.add_argument("--out-root", help="Root folder for 9:16 Shorts output (default: output/shorts_9x16)")
+    parser.add_argument("--unified-dir", help="Write short_part_01..N_9x16.mp4 directly into this movie folder alongside full_16x9.mp4")
     parser.add_argument("--vieneu-python", help="Path to vieneu virtualenv python (used only if cache missing)")
     parser.add_argument("--tts-engine", default="vieneu", help="TTS engine fallback if cache missing")
     parser.add_argument("--gpu", type=int, default=0, help="GPU index fallback if cache missing")
@@ -538,6 +558,7 @@ def main() -> int:
         max_sec=args.max_sec,
         min_sec=args.min_sec,
         out_root=Path(args.out_root) if args.out_root else None,
+        unified_dir=Path(args.unified_dir) if args.unified_dir else None,
         vieneu_python=args.vieneu_python,
         tts_engine=args.tts_engine,
         gpu_id=args.gpu,

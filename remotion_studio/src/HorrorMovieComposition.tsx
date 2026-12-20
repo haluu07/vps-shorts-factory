@@ -182,7 +182,13 @@ const SceneFrameView: React.FC<{
       }
 
       if (a.x_start_pct !== undefined && a.x_end_pct !== undefined) {
-        x = stageW * (Number(a.x_start_pct) + (Number(a.x_end_pct) - Number(a.x_start_pct)) * smoothstep(p));
+        const sx = Number(a.x_start_pct);
+        const ex = Number(a.x_end_pct);
+        x = stageW * (sx + (ex - sx) * smoothstep(p));
+        if (a.facing === undefined && Math.abs(ex - sx) > 0.01) {
+          const moveDir = ex >= sx ? 1 : -1;
+          facing = a.action === "step_back" ? -moveDir : moveDir;
+        }
       } else if (a.x_pct !== undefined) {
         x = stageW * Number(a.x_pct);
       }
@@ -225,32 +231,50 @@ const SceneFrameView: React.FC<{
     } else if (winActors.length > 0 && layout.windowRect) {
       const wr = layout.windowRect;
       vbX = clamp(wr.x - 18, 0, stageW - vbW);
-      const rightMin = Math.max(wr.x + wr.w + 26, vbX + vbW * 0.72);
-      const rightMax = vbX + vbW - 148;
+      const rightMin = Math.max(wr.x + wr.w + 26, vbX + vbW * 0.70);
+      const rightMax = vbX + vbW - 178;
       if (standing.length === 1) {
         standing[0].x = clamp(standing[0].x, Math.min(rightMin, rightMax), rightMax);
       } else if (standing.length >= 2) {
+        // Pan gently right so window remains visible on left while giving 2 standing actors >= 285px separation
+        vbX = clamp(wr.x + 70, 0, stageW - vbW);
         const ordered = [...standing].sort((a, b) => a.x - b.x);
-        const spanLo = Math.max(vbX + 185, wr.x + wr.w * 0.52);
-        const spanHi = vbX + vbW - 148;
+        const spanLo = Math.max(vbX + 185, wr.x + wr.w * 0.45);
+        const spanHi = vbX + vbW - 172;
         ordered.forEach((a, idx) => {
           const frac = ordered.length === 1 ? 0.5 : idx / (ordered.length - 1);
-          a.x = spanLo + (spanHi - spanLo) * frac;
+          a.x = spanLo + Math.max(285, spanHi - spanLo) * frac;
+          a.scale *= 0.90;
         });
       }
     } else if (layout.doorRect) {
       const dr = layout.doorRect;
-      vbX = clamp(dr.x + dr.w - vbW + 58, 0, stageW - vbW);
-      const leftLo = vbX + 145;
-      const leftHi = Math.min(dr.x - 65, vbX + 410);
-      if (standing.length === 1) {
-        standing[0].x = clamp(standing[0].x, leftLo, Math.max(leftLo, leftHi));
-      } else if (standing.length >= 2) {
+      const hasDoorEntry = placed.some((a) => a.isDoorEntry);
+      if (standing.length >= 2 && !hasDoorEntry) {
+        // Keep door clearly visible on right while panning left enough for clean >= 295px two-actor spacing
+        vbX = clamp(dr.x - 560, 0, stageW - vbW);
+        const leftLo = vbX + 178;
+        const leftHi = Math.min(dr.x - 76, vbX + 520);
         const ordered = [...standing].sort((a, b) => a.x - b.x);
         ordered.forEach((a, idx) => {
           const frac = idx / (ordered.length - 1);
-          a.x = leftLo + Math.max(140, leftHi - leftLo) * frac;
+          a.x = leftLo + Math.max(295, leftHi - leftLo) * frac;
+          a.scale *= 0.88;
         });
+      } else {
+        vbX = clamp(dr.x + dr.w - vbW + 58, 0, stageW - vbW);
+        const leftLo = vbX + 168;
+        const leftHi = Math.min(dr.x - 65, vbX + 430);
+        if (standing.length === 1) {
+          standing[0].x = clamp(standing[0].x, leftLo, Math.max(leftLo, leftHi));
+        } else if (standing.length >= 2) {
+          const ordered = [...standing].sort((a, b) => a.x - b.x);
+          ordered.forEach((a, idx) => {
+            const frac = idx / (ordered.length - 1);
+            a.x = leftLo + Math.max(255, leftHi - leftLo) * frac;
+            a.scale *= 0.85;
+          });
+        }
       }
     } else {
       let focusX = stageW * 0.5;
@@ -364,6 +388,8 @@ const SceneFrameView: React.FC<{
                   rimColor="rgba(170, 210, 245, 0.45)"
                   phase={idx * 1.4}
                   sceneFrame={localFrame}
+                  propOverride={actor.prop}
+                  rigUid={`s${scene.id}-w${idx}-${actor.char_id}`}
                 />
               );
             })
@@ -388,6 +414,8 @@ const SceneFrameView: React.FC<{
                     rimColor={rimColor}
                     phase={idx * 1.4}
                     sceneFrame={localFrame}
+                    propOverride={actor.prop}
+                    rigUid={`s${scene.id}-d${idx}-${actor.char_id}`}
                   />
                 </g>
               );
@@ -417,6 +445,8 @@ const SceneFrameView: React.FC<{
               rimColor={rimColor}
               phase={idx * 1.4}
               sceneFrame={localFrame}
+              propOverride={actor.prop}
+              rigUid={`s${scene.id}-m${idx}-${actor.char_id}`}
             />
           );
         })}
@@ -500,7 +530,7 @@ const SceneFrameView: React.FC<{
             style={{
               position: "absolute",
               left: Math.round(W * 0.04),
-              top: Math.round(H * (isVertical ? (timeline.short_header ? 0.115 : 0.05) : 0.06)),
+              top: Math.round(H * (isVertical ? (timeline.short_header ? 0.132 : 0.05) : 0.06)),
               padding: "6px 16px",
               border: "2px solid rgba(240,210,150,0.85)",
               color: "rgba(246,222,170,0.95)",
@@ -516,6 +546,102 @@ const SceneFrameView: React.FC<{
         </div>
       )}
       <SceneAtmosphereOverlay scene={scene} W={W} H={H} />
+      {scene.livestream_hud && !scene.flashback && (
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          {/* Diegetic Livestream Top-Right REC + Viewer Counter */}
+          <div
+            style={{
+              position: "absolute",
+              top: Math.round(H * (isVertical ? (timeline.short_header ? 0.125 : 0.045) : 0.045)),
+              right: Math.round(W * 0.035),
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
+                padding: "5px 14px",
+                borderRadius: 8,
+                background: "rgba(204, 24, 34, 0.90)",
+                color: "#ffffff",
+                fontWeight: 900,
+                fontSize: Math.round(isVertical ? W * 0.028 : (22 * W) / 1920),
+                letterSpacing: 1.2,
+              }}
+            >
+              <span
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: "50%",
+                  background: Math.sin(t * 7.5) > 0 ? "#ffffff" : "#ffb3b8",
+                  display: "inline-block",
+                }}
+              />
+              LIVE
+            </div>
+            <div
+              style={{
+                padding: "5px 14px",
+                borderRadius: 8,
+                background: "rgba(10, 14, 22, 0.72)",
+                border: "1.5px solid rgba(255,255,255,0.22)",
+                color: "#f2f5fa",
+                fontWeight: 800,
+                fontSize: Math.round(isVertical ? W * 0.026 : (21 * W) / 1920),
+              }}
+            >
+              {`👁 ${scene.livestream_hud.viewers || "18.4K"} · ${scene.livestream_hud.rec_time || "00:14:29"}`}
+            </div>
+          </div>
+
+          {/* Scrolling Live Viewer Warning Chat */}
+          {Array.isArray(scene.livestream_hud.comments) && scene.livestream_hud.comments.length > 0 && (
+            <div
+              style={{
+                position: "absolute",
+                left: Math.round(W * 0.032),
+                bottom: Math.round(H * (isVertical ? 0.24 : 0.165)),
+                maxWidth: Math.round(W * (isVertical ? 0.72 : 0.34)),
+                display: "flex",
+                flexDirection: "column",
+                gap: 7,
+                fontFamily: '"Segoe UI", "Noto Sans", sans-serif',
+              }}
+            >
+              {scene.livestream_hud.comments.slice(0, 3).map((msg, ci) => {
+                const showAfter = ci * 0.22;
+                const alpha = smoothstep((p - showAfter) / 0.12);
+                if (alpha <= 0.02) return null;
+                return (
+                  <div
+                    key={ci}
+                    style={{
+                      opacity: alpha * 0.92,
+                      transform: `translateY(${((1 - alpha) * 12).toFixed(1)}px)`,
+                      padding: "6px 12px",
+                      borderRadius: 10,
+                      background: "rgba(8, 12, 18, 0.66)",
+                      borderLeft: "3px solid #ff4757",
+                      color: "#eef3fa",
+                      fontWeight: 700,
+                      fontSize: Math.round(isVertical ? W * 0.026 : (20 * W) / 1920),
+                      textShadow: "0 2px 6px rgba(0,0,0,0.9)",
+                    }}
+                  >
+                    {msg}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
       {scene.rule_card && <RuleCardOverlay rc={scene.rule_card} W={W} H={H} tSec={localFrame / fps} />}
       <SubtitlesOverlay scene={scene} width={W} height={H} />
       {overlayColor && <div style={{ position: "absolute", inset: 0, backgroundColor: overlayColor }} />}

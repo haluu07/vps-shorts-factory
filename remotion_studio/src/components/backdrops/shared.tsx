@@ -168,7 +168,14 @@ export type InteriorMaterial =
   | "raw_brick"
   | "granite_stone"
   | "vintage_barber_wood"
-  | "riveted_hull";
+  | "riveted_hull"
+  // Season 2 architectural interior materials
+  | "quarantine_concrete"
+  | "school_plaster_tile"
+  | "ancient_wood_brick"
+  | "log_cabin_timber"
+  | "decayed_mansion_damask"
+  | "cavern_limestone";
 
 export const TexturedInteriorShell: React.FC<{
   material: InteriorMaterial;
@@ -486,6 +493,160 @@ export const TexturedInteriorShell: React.FC<{
             </g>
           );
         })}
+      </g>
+    );
+  }
+
+  if (material === "quarantine_concrete") {
+    return (
+      <g>
+        <rect x={-160} y={-40} width={W + 320} height={wallBot + 40} fill={crimson ? "#2b1012" : "#222926"} />
+        {Array.from({ length: 10 }).map((_, i) => {
+          const jx = -120 + i * 230 - (camX * 0.34) % 230;
+          return (
+            <g key={i}>
+              <line x1={jx} y1={-20} x2={jx} y2={wallBot} stroke="rgba(10,14,12,0.45)" strokeWidth={3} />
+              <path d={`M ${jx + 42} ${H * 0.22} L ${jx + 74} ${H * 0.34} L ${jx + 56} ${H * 0.44}`} fill="none" stroke="rgba(12,16,14,0.52)" strokeWidth={2.4} />
+            </g>
+          );
+        })}
+        <rect x={-160} y={dadoTop} width={W + 320} height={wallBot - dadoTop} fill={crimson ? "#1f0b0d" : "#18211d"} />
+        <rect x={-160} y={dadoTop - 8} width={W + 320} height={10} fill="#a82626" opacity="0.82" />
+        <rect x={-160} y={wallBot} width={W + 320} height={H - wallBot + 60} fill="#1b201e" />
+        {[-6, -4, -2, 0, 2, 4, 6].map((i) => (
+          <line key={i} x1={W * 0.5 + i * W * 0.085 - camX * 0.35} y1={wallBot} x2={W * 0.5 + i * W * 0.19 - camX * 0.65} y2={H + 40} stroke="rgba(8,10,9,0.58)" strokeWidth={2.2} />
+        ))}
+        <ellipse cx={W * 0.36 - camX * 0.48} cy={H * 0.88} rx={118} ry={18} fill="rgba(54, 72, 66, 0.36)" />
+      </g>
+    );
+  }
+
+  if (material === "school_plaster_tile") {
+    return (
+      <g>
+        {/* Classic Vietnamese school weathered yellow-olive plaster upper + dark teal-green lower */}
+        <rect x={-160} y={-40} width={W + 320} height={dadoTop + 40} fill={crimson ? "#2f1416" : "#2f3328"} />
+        <rect x={-160} y={dadoTop} width={W + 320} height={wallBot - dadoTop} fill={crimson ? "#210c0e" : "#1a2e28"} />
+        <rect x={-160} y={dadoTop - 6} width={W + 320} height={8} fill="#14221d" />
+        {Array.from({ length: 8 }).map((_, i) => (
+          <ellipse key={i} cx={-40 + i * 280 - (camX * 0.3) % 280} cy={H * 0.25 + (i % 2) * 45} rx={58} ry={40} fill="rgba(16,20,14,0.22)" />
+        ))}
+        {/* Vintage floral cement tile floor */}
+        <rect x={-160} y={wallBot} width={W + 320} height={H - wallBot + 60} fill="#252320" />
+        {[-6, -4, -2, 0, 2, 4, 6].map((i) => (
+          <line key={i} x1={W * 0.5 + i * W * 0.08 - camX * 0.35} y1={wallBot} x2={W * 0.5 + i * W * 0.19 - camX * 0.65} y2={H + 40} stroke="rgba(180,170,145,0.14)" strokeWidth={2} />
+        ))}
+        <line x1={-160} y1={H * 0.81} x2={W + 160} y2={H * 0.81} stroke="rgba(180,170,145,0.14)" strokeWidth={2} />
+        <line x1={-160} y1={H * 0.90} x2={W + 160} y2={H * 0.90} stroke="rgba(180,170,145,0.14)" strokeWidth={2} />
+      </g>
+    );
+  }
+
+  if (material === "ancient_wood_brick") {
+    return (
+      <g>
+        {/* Old Vietnamese village lime-brick wall + dark ironwood (gỗ lim) columns */}
+        <rect x={-160} y={-40} width={W + 320} height={wallBot + 40} fill={crimson ? "#2f110f" : "#2b221a"} />
+        {Array.from({ length: 7 }).map((_, i) => {
+          const cx = -40 + i * 330 - (camX * 0.34) % 330;
+          return (
+            <g key={i}>
+              <rect x={cx} y={-40} width={34} height={wallBot + 40} fill="#1b120c" stroke="#0d0805" strokeWidth={3} />
+              <rect x={cx + 8} y={-40} width={6} height={wallBot + 40} fill="rgba(145,98,58,0.16)" />
+            </g>
+          );
+        })}
+        <rect x={-160} y={H * 0.05} width={W + 320} height={24} fill="#18100b" stroke="#0b0604" strokeWidth={3} />
+        {/* Terracotta Bat Trang brick floor */}
+        <rect x={-160} y={wallBot} width={W + 320} height={H - wallBot + 60} fill="#2a1914" />
+        {[-6, -4, -2, 0, 2, 4, 6].map((i) => (
+          <line key={i} x1={W * 0.5 + i * W * 0.08 - camX * 0.35} y1={wallBot} x2={W * 0.5 + i * W * 0.19 - camX * 0.65} y2={H + 40} stroke="rgba(14,8,6,0.52)" strokeWidth={2.5} />
+        ))}
+        <line x1={-160} y1={H * 0.82} x2={W + 160} y2={H * 0.82} stroke="rgba(14,8,6,0.45)" strokeWidth={2.5} />
+      </g>
+    );
+  }
+
+  if (material === "log_cabin_timber") {
+    return (
+      <g>
+        <rect x={-160} y={-40} width={W + 320} height={wallBot + 40} fill={crimson ? "#2d110e" : "#2b1d14"} />
+        {Array.from({ length: 12 }).map((_, r) => {
+          const ly = -20 + r * 66;
+          return (
+            <g key={r}>
+              <rect x={-160} y={ly} width={W + 320} height={64} fill={r % 2 === 0 ? "rgba(56,36,22,0.45)" : "rgba(38,24,14,0.45)"} />
+              <line x1={-160} y1={ly + 64} x2={W + 160} y2={ly + 64} stroke="#120b07" strokeWidth={4} />
+            </g>
+          );
+        })}
+        {/* Wide plank pine floor */}
+        <rect x={-160} y={wallBot} width={W + 320} height={H - wallBot + 60} fill="#23160f" />
+        {[-5, -3, -1, 1, 3, 5].map((i) => (
+          <line key={i} x1={W * 0.5 + i * W * 0.095 - camX * 0.35} y1={wallBot} x2={W * 0.5 + i * W * 0.21 - camX * 0.65} y2={H + 40} stroke="rgba(10,6,4,0.62)" strokeWidth={3} />
+        ))}
+      </g>
+    );
+  }
+
+  if (material === "decayed_mansion_damask") {
+    return (
+      <g>
+        <rect x={-160} y={-40} width={W + 320} height={wallBot + 40} fill={crimson ? "#2b0d18" : "#1d1b2b"} />
+        {/* Ornate faded damask vertical stripes & diamond motifs */}
+        {Array.from({ length: 16 }).map((_, i) => {
+          const sx = -120 + i * 140 - (camX * 0.32) % 140;
+          return (
+            <g key={i}>
+              <rect x={sx} y={-40} width={32} height={dadoTop + 40} fill="rgba(128,108,162,0.08)" />
+              {[0.16, 0.32, 0.48].map((yr, k) => (
+                <polygon
+                  key={k}
+                  points={`${sx + 16},${H * yr - 14} ${sx + 28},${H * yr} ${sx + 16},${H * yr + 14} ${sx + 4},${H * yr}`}
+                  fill="rgba(165,142,196,0.10)"
+                />
+              ))}
+            </g>
+          );
+        })}
+        <rect x={-160} y={dadoTop} width={W + 320} height={14} fill="#34263a" stroke="#0d0a12" strokeWidth={2.5} />
+        <rect x={-160} y={dadoTop + 14} width={W + 320} height={wallBot - dadoTop - 14} fill="#14111c" />
+        {/* Aged mansion dark parquet floor */}
+        <rect x={-160} y={wallBot} width={W + 320} height={H - wallBot + 60} fill="#17121b" />
+        {[-6, -4, -2, 0, 2, 4, 6].map((i) => (
+          <line key={i} x1={W * 0.5 + i * W * 0.085 - camX * 0.35} y1={wallBot} x2={W * 0.5 + i * W * 0.2 - camX * 0.65} y2={H + 40} stroke="rgba(6,4,8,0.62)" strokeWidth={2.5} />
+        ))}
+      </g>
+    );
+  }
+
+  if (material === "cavern_limestone") {
+    return (
+      <g>
+        <rect x={-160} y={-40} width={W + 320} height={wallBot + 40} fill={crimson ? "#270e10" : "#151a1f"} />
+        {/* Hanging limestone stalactites across ceiling */}
+        {Array.from({ length: 14 }).map((_, i) => {
+          const sx = -80 + i * 165 - (camX * 0.28) % 165;
+          const sh = 75 + (i % 3) * 48;
+          return <polygon key={i} points={`${sx - 44},-20 ${sx + 44},-20 ${sx + (i % 2 ? 12 : -10)},${sh}`} fill="#0d1115" stroke="#080a0d" strokeWidth={2} />;
+        })}
+        {/* Craggy wet limestone wall strata */}
+        {Array.from({ length: 7 }).map((_, i) => {
+          const rx = -100 + i * 310 - (camX * 0.36) % 310;
+          return (
+            <polygon
+              key={i}
+              points={`${rx},${wallBot} ${rx + 46},${H * 0.24} ${rx + 148},${H * 0.16} ${rx + 230},${H * 0.32} ${rx + 265},${wallBot}`}
+              fill={i % 2 === 0 ? "rgba(32,42,50,0.42)" : "rgba(22,30,36,0.48)"}
+              stroke="rgba(8,12,16,0.65)"
+              strokeWidth={3}
+            />
+          );
+        })}
+        {/* Damp rocky cavern floor */}
+        <rect x={-160} y={wallBot} width={W + 320} height={H - wallBot + 60} fill="#14191d" />
+        <ellipse cx={W * 0.44 - camX * 0.46} cy={H * 0.87} rx={180} ry={24} fill="rgba(48, 92, 108, 0.32)" />
+        <ellipse cx={W * 0.72 - camX * 0.52} cy={H * 0.91} rx={125} ry={16} fill="rgba(42, 80, 96, 0.26)" />
       </g>
     );
   }

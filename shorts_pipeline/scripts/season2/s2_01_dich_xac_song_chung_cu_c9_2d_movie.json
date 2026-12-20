@@ -1,0 +1,2481 @@
+{
+  "title": "Dịch Xác Sống Chung Cư C9 — Đêm Phong Tỏa Khẩn Cấp",
+  "story_theme": "zombie_lockdown",
+  "motif": "free_narrative",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiện Minh",
+  "output_file": "output/season2/s2_01_dich_xac_song_chung_cu_c9/full_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "quan": {
+      "voice": "Phạm Tuyên",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "quan"
+    },
+    "chi_ha": {
+      "voice": "Ngọc Huyền",
+      "fx": "female",
+      "delivery": "urgent",
+      "char_id": "chi_ha"
+    },
+    "ong_tam": {
+      "voice": "Thanh Bình",
+      "fx": "elder_male",
+      "delivery": "stern",
+      "char_id": "ong_tam"
+    },
+    "ong_tam_radio": {
+      "voice": "Thanh Bình",
+      "fx": "radio_static",
+      "delivery": "radio_static"
+    },
+    "hung_zombie": {
+      "voice": "Thái Sơn",
+      "fx": "zombie",
+      "delivery": "ghost",
+      "char_id": "hung_zombie"
+    },
+    "hung_sau_cua": {
+      "voice": "Thái Sơn",
+      "fx": "behind_door",
+      "delivery": "whisper_eerie"
+    },
+    "bs_kien_radio": {
+      "voice": "Đức Trí",
+      "fx": "radio_static",
+      "delivery": "radio_static"
+    },
+    "bs_kien_xua": {
+      "voice": "Đức Trí",
+      "fx": "clean",
+      "delivery": "urgent",
+      "char_id": "bs_kien_xua"
+    },
+    "bn_so_0": {
+      "voice": "Minh Đức",
+      "fx": "zombie",
+      "delivery": "urgent",
+      "char_id": "bn_so_0"
+    }
+  },
+  "characters": {
+    "quan": {
+      "name": "Quân",
+      "skin": "#d1aa91",
+      "eye_color": "#211915",
+      "hair_color": "#161920",
+      "hair_style": "spiky_wind",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#1f4e52",
+      "inner_color": "#d6e2e4",
+      "accent_color": "#143438",
+      "pants_color": "#1d242b",
+      "shoe_color": "#121519",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "flashlight",
+      "scale": 1.0
+    },
+    "chi_ha": {
+      "name": "Chị Hà",
+      "skin": "#d6b09a",
+      "eye_color": "#261b18",
+      "hair_color": "#221917",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#5a2b34",
+      "inner_color": "#d4c8c0",
+      "accent_color": "#8c484e",
+      "pants_color": "#201e24",
+      "shoe_color": "#141216",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "crowbar",
+      "scale": 0.96
+    },
+    "ong_tam": {
+      "name": "Ông Tám",
+      "skin": "#b48a72",
+      "eye_color": "#221914",
+      "hair_color": "#6d747c",
+      "hair_style": "buzz_grey",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#25374a",
+      "inner_color": "#1a2430",
+      "accent_color": "#c9a84c",
+      "pants_color": "#181f28",
+      "shoe_color": "#111317",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee"
+      ],
+      "prop": "radio",
+      "scale": 1.02
+    },
+    "hung_zombie": {
+      "name": "Anh Hùng (Nhiễm Bệnh)",
+      "skin": "#8d9b87",
+      "eye_color": "#8a9660",
+      "hair_color": "#1b1d1a",
+      "hair_style": "curly_puff",
+      "outfit_style": "flannel_vest",
+      "outfit_color": "#3a3630",
+      "inner_color": "#5e2222",
+      "accent_color": "#241f1b",
+      "pants_color": "#22201d",
+      "shoe_color": "#141311",
+      "face_features": [
+        "eyebags",
+        "scar"
+      ],
+      "prop": null,
+      "scale": 1.04
+    },
+    "bs_kien_xua": {
+      "name": "Bác Sĩ Kiên (6 tiếng trước)",
+      "skin": "#cca68e",
+      "eye_color": "#1f1916",
+      "hair_color": "#20242c",
+      "hair_style": "swept_mature",
+      "outfit_style": "ranger_jacket",
+      "outfit_color": "#c8d4d8",
+      "inner_color": "#294552",
+      "accent_color": "#4f6874",
+      "pants_color": "#1e262e",
+      "shoe_color": "#13171b",
+      "face_features": [
+        "eyebags",
+        "stubble"
+      ],
+      "prop": "medical_bag",
+      "scale": 1.02
+    },
+    "bn_so_0": {
+      "name": "Bệnh Nhân Số 0",
+      "skin": "#9ba498",
+      "eye_color": "#8c9868",
+      "hair_color": "#181a18",
+      "hair_style": "hoodie_up",
+      "outfit_style": "raincoat",
+      "outfit_color": "#2c3228",
+      "inner_color": "#1d211b",
+      "accent_color": "#4c2222",
+      "pants_color": "#1b1e1a",
+      "shoe_color": "#111310",
+      "face_features": [
+        "eyebags",
+        "scar"
+      ],
+      "prop": null,
+      "scale": 1.04
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "zmb_quarantine_street",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 4.0
+        }
+      ],
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mười giờ rưỡi đêm mưa bão xé trời... chung cư cũ C9 bất ngờ bị rào thép gai và xe quân y phong tỏa không báo trước! Đèn báo động đỏ quét qua những ô cửa tối om. Từ cầu thang bộ tầng bốn, tiếng gào khàn đặc không còn giống giọng người bắt đầu vọng xuống lạnh sống lưng!",
+          "pause_after": 0.24,
+          "delivery": "hook_dramatic"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "zombie_lockdown",
+      "title_eyebrow": "HỒ SƠ DỊCH BỆNH ĐÊM BÃO  ·  CHUNG CƯ C9",
+      "title_main": "DỊCH XÁC SỐNG CHUNG CƯ C9",
+      "title_sub": "ĐÊM PHONG TỎA KHẨN CẤP",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "lightning": false,
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.65,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Dịch Xác Sống Chung Cư C9 — Đêm Phong Tỏa Khẩn Cấp. Sáu tiếng sinh tồn rùng rợn bên trong tòa nhà bị cắt đứt hoàn toàn với thế giới bên ngoài.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "zmb_quarantine_street",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "normal",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "walk",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.2,
+          "x_end_pct": 0.44
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "quan",
+          "text": "Tôi là Quân, điều dưỡng khoa cấp cứu. Đêm bão ấy, tôi vừa tan ca chạy vội về chung cư C9 lấy thuốc cho mẹ thì chết lặng thấy rào cách ly dựng kín mặt đường!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Áo khoác ướt sũng nước mưa, Quân chỉ kịp lách qua cửa phụ bên hông trước khi còi phong tỏa hú vang khắp phố.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "zmb_lobby_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "door_slam",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "look_around",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.56
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tam",
+          "text": "Cậu Quân! Sao giờ này còn chui vô đây?! Ngoài kia khóa chốt cách ly rồi, vào phòng trực lẹ lên!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chú Tám! Có chuyện gì mà xe cứu thương đậu kín sân, còn sảnh lại báo động đỏ thế này?",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ánh đèn đỏ ngoài song sắt hắt lên gương mặt tái mét của ông bảo vệ già, bàn tay gân guốc siết chặt chiếc bộ đàm đang rè từng hồi. Ngoài sân, tiếng còi xe cấp cứu vọng lại giữa mưa gió như lời cảnh báo tử thần.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "zmb_radio_booth",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "talk_radio",
+          "expression": "stern",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trong phòng trực kênh không chín, bốn màn hình camera nhấp nháy lạnh lẽo. Camera số ba đã mất tín hiệu, chỉ còn nhiễu đỏ rực.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Chiều nay có gã lạ mặt bê bết máu lao vào sảnh... hai tiếng sau, mấy người tầng trệt bỗng phát điên cắn xé nhau loạn xạ!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "quan",
+          "text": "Cắn xé nhau?! Không lẽ là ổ dịch biến đổi thần kinh cấp tính?",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "zmb_radio_booth",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "talk_radio",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Kênh không chín nghe rõ không! Tôi là bác sĩ Kiên đội ứng phó dịch tễ! Người bị cắn chỉ mất mười lăm phút là hoàn toàn mất lý trí!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        },
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Giữ kín chốt sảnh! Nếu tầng dưới vỡ tuyến, đưa người sống sót lên sân thượng đón trực thăng lúc hai giờ bốn mươi lăm!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Trời ơi... từ tầng một tới tầng ba toàn tiếng đập phá, điện thang máy cũng tắt ngấm rồi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "zmb_radio_booth",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "phone_vibrate",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "hold_phone",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5,
+          "prop": "smartphone"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Điện thoại trong túi áo Quân bỗng rung dồn dập. Một tin nhắn cầu cứu hiện lên từ chị Hà ở căn hộ bốn lẻ năm.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chú Tám! Bé Bi con chị Hà tầng bốn đang sốt co giật gần bốn mươi độ, mà ngoài hành lang có người cào cửa rợn lắm! Cháu phải lên ngay!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "zmb_flooded_stairs",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 3.4
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.4
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "x_start_pct": 0.54,
+          "x_end_pct": 0.72
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ánh đèn vàng vọt rọi xuống cầu thang bộ ngập nước mưa tạt. Mỗi bước chân hai người khuấy động vũng nước đục lạnh buốt. Trên tường bê tông ẩm mốc, bóng đèn chập chờn kéo dài hai cái bóng run rẩy.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Khẽ chân thôi cậu Quân! Tiếng hét vừa rồi vọng từ tầng ba lên đấy... tụi nó thính tiếng động lắm!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "quan",
+          "text": "Sắp tới tầng bốn rồi. Chú giữ chặt bộ đàm theo sát sau lưng cháu!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "zmb_stairwell_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "closed",
+      "bgm_mood": "tense",
+      "sfx": "knock_3",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "idle",
+          "expression": "terrified",
+          "facing": 1,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Trước cửa thép tầng bốn, cả hai chợt khựng lại không dám thở mạnh. Ba tiếng móng tay cào khô khốc trượt dài trên mặt sơn sắt rồi im bặt, để lại khoảng lặng nặng nề đến nghẹt thở.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Có ai đó vừa lảo đảo đi qua bên kia cửa. Đếm tới ba cháu hé khe nhìn thử nhé.",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Cẩn thận... hễ thấy tròng mắt trắng dã là đóng sập lại liền nghe chưa!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "zmb_dark_corridor",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "creep",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hành lang tầng bốn tối om dưới bóng đèn tuýp chớp tắt liên hồi, tỏa thứ ánh sáng xanh xám ma quái. Đèn pin Quân chiếu trúng cửa phòng bốn lẻ bốn — chi chít dấu móng tay cào toạc lớp gỗ, thấm những vệt máu khô sẫm màu.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Nhà anh Hùng đây mà... Cửa bị cào nát cả tay nắm, nhưng bên trong không có ai trả lời!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Đi nhanh! Nhà cô Hà ngay đối diện, gõ khẽ gọi cô ấy mở cửa đi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "zmb_dark_corridor",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "metal_drop",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "step_back",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "warn_point",
+          "expression": "worried",
+          "facing": -1,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chi_ha",
+          "text": "Quân! Chú Tám! Vào mau! Cuối hành lang vừa có bóng người lết qua đấy!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Chị Hà tay siết thanh xà beng sắt, mắt thâm quầng, vội kéo thốc cả hai vào phòng bốn lẻ năm rồi cài xích cửa.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "zmb_apt_livingroom",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "normal",
+      "sfx": "door_slam",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "tremble",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "talk_radio",
+          "expression": "stern",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cửa sổ phòng khách đóng kín ván gỗ. Màn hình tivi vẫn chớp đỏ dòng chữ: Khẩn cấp C9, giữ nguyên trong nhà.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Quân ơi cứu bé Bi với! Cháu sốt mê man mà nhà hết sạch thuốc rồi... Còn anh Hùng bốn lẻ bốn, hồi chiều xuống nhà thuốc bị cắn rách vai, tối về nhốt cửa rồi gào rú kinh khủng lắm!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "quan",
+          "text": "Để em kiểm tra cho cháu. Anh Hùng đã phát bệnh rồi... tuyệt đối đừng ai bén mảng gần cửa bốn lẻ bốn!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "zmb_apt_livingroom",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "quan",
+          "text": "Cháu sốt cao co giật thế này, không có ống thuốc hạ sốt cấp cứu trong một tiếng nữa sẽ nguy kịch. Em phải xuống nhà thuốc tầng trệt!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Dưới đó toàn xác sống, em đi một mình sao nổi! Để chú Tám canh bé Bi, chị cầm xà beng đi cùng em!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ông Tám đành gật đầu ở lại chốt cửa giữ bé Bi, dúi vào tay Quân chiếc bộ đàm dự phòng chung tần số không chín.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "zmb_dark_corridor",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "zombie_groan",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_wet",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "creep",
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "zombie_shamble",
+          "expression": "zombie",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Vừa hé cửa bước ra hành lang, ánh đèn pin Quân lập tức đóng băng trên bóng người đổ nghiêng trước cửa bốn lẻ hai. Cổ hắn ngoẹo hẳn sang một bên, đôi vai giật giật bất thường, còn tròng mắt đục ngầu không hề chớp lấy một lần.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Trời ơi... là anh Hùng! Áo anh ấy ướt đẫm máu rồi Quân ơi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "quan",
+          "text": "Đừng rọi thẳng mặt hắn... đó không còn là anh Hùng nữa rồi!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "zmb_dark_corridor",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "zombie_groan",
+          "at_sec": 1.6
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "step_back",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "zombie_shamble",
+          "expression": "zombie",
+          "facing": -1,
+          "x_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "hung_zombie",
+          "text": "Khàaa... nóng quá... tao đói lắm... đứng lại!!",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chạy về cửa cầu thang bộ ngay chị Hà! Hắn lao tới kìa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Tránh ra!! Đừng lại gần đây!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "zmb_stairwell_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "closed",
+      "offscreen_speakers": [
+        "hung_sau_cua"
+      ],
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "knock_3",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "lean_in",
+          "expression": "stern",
+          "facing": 1,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Hai người lao qua cửa thép cầu thang, dồn hết sức giật chốt khóa kín mít. Ngay tích tắc sau, thân người nặng nề đập rầm rầm vào mặt cửa rung chuyển cả bức tường bê tông, tiếng răng nghiến lách cách vọng xuyên qua khe sắt.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "hung_sau_cua",
+          "text": "Grừừừ... mở ra... cho tao vào... khàaa...",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Chốt này không giữ được lâu đâu! Xuống tầng trệt lẹ lên Quân ơi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "zmb_flooded_stairs",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "chi_ha",
+          "action": "run",
+          "expression": "stern",
+          "facing": -1,
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.28
+        },
+        {
+          "char_id": "quan",
+          "action": "run",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.76,
+          "x_end_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Bước chân dồn dập nện xuống cầu thang ngập nước. Mùi tanh ẩm bốc lên từ tầng trệt ngày càng nồng nặc.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Bám sát tường phải chị Hà! Nhà thuốc ngay góc sảnh, mình chỉ có hai phút thôi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "zmb_lobby_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "knock_glass",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bn_so_0",
+          "action": "knock",
+          "expression": "zombie",
+          "facing": 1,
+          "wet": true,
+          "behind_window": true
+        },
+        {
+          "char_id": "quan",
+          "action": "step_back",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.56
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tia chớp xanh xé rách bầu trời ngoài sảnh! Sát song sắt cửa kính, khuôn mặt xám ngoét của kẻ mặc áo mưa ướt sũng áp chặt, đập điên cuồng lên mặt kính.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Áaa! Hắn đang nhìn chằm chằm vào tụi mình kìa Quân!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "quan",
+          "text": "Có song sắt rồi, hắn không vào được đâu! Cúi thấp lách sang nhà thuốc mau!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "zmb_pharmacy_room",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "glass_shatter",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "crouch",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Nhà thuốc tầng trệt tan hoang như vừa trải qua trận càn quét, mảnh chai vỡ lạo xạo dưới sàn lạnh. Trên dãy kệ trống trơn, toàn bộ kháng sinh đã bị vơ vét sạch, chỉ còn vỏn vẹn một ống tiêm dự phòng nằm lăn sâu trong khay giữ nhiệt.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Quân ơi nhìn dưới quầy này! Tờ bệnh án dính máu ký tên bác sĩ Kiên, ghi rõ Bệnh Nhân Số Không lúc mười sáu giờ ba mươi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chính bác sĩ Kiên ngoài bộ đàm đã tiếp xúc với nguồn lây đầu tiên ngay trong căn phòng này sao?!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "zmb_pharmacy_room",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "talk_radio",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32,
+          "prop": "radio"
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "quan",
+          "text": "Bác sĩ Kiên trả lời đi! Tôi đang cầm hồ sơ Bệnh Nhân Số Không trong nhà thuốc tầng trệt! Tại sao cả khu C9 lại bị kẹt chết trong ổ dịch này?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Rèè... cậu vào được nhà thuốc rồi sao... thôi được, tôi không giấu nữa...",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "zmb_pharmacy_room",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "silence",
+      "sfx": "heartbeat",
+      "lead_pause": 0.25,
+      "tail_pause": 0.45,
+      "actors": [
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": -1,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Sáu tiếng trước... chính tôi trực ở tầng trệt. Tôi đã mắc sai lầm chết người khi mềm lòng mở chốt cửa sảnh cho gã tài xế đó bước vào...",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Giọng bác sĩ Kiên nghẹn đặc tiếng rè sóng, kéo ngược ký ức về bốn rưỡi chiều — khoảnh khắc cơn ác mộng C9 bùng phát.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "zmb_lobby_window",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "flashback": true,
+      "flashback_label": "6 TIẾNG TRƯỚC · 16:30 · SẢNH CHUNG CƯ C9",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "knock_glass",
+      "lead_pause": 0.35,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bn_so_0",
+          "action": "knock",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "behind_window": true
+        },
+        {
+          "char_id": "bs_kien_xua",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.64
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mười sáu giờ ba mươi chiều, cơn mưa bão đầu mùa trút xuống trắng xóa mặt đường. Một gã tài xế khoác áo mưa rách bươm, người ướt sũng lạnh run đập liên hồi lên ô kính sảnh chung cư C9 cầu cứu.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bn_so_0",
+          "text": "Bác sĩ ơi... cứu tôi! Tôi bị cắn trên bến cảng... người tôi nóng ran như lửa đốt rồi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bs_kien_xua",
+          "text": "Vết thương tím đen nặng quá... Để tôi mở cửa phụ đưa anh vào nhà thuốc sát trùng gấp!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "zmb_pharmacy_room",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "flashback": true,
+      "flashback_label": "6 TIẾNG TRƯỚC · 16:45 · NHÀ THUỐC TẦNG TRỆT",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bs_kien_xua",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "bn_so_0",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mười lăm phút sau, nhiệt kế nhảy vọt bốn mươi mốt độ rưỡi. Mạch gã tài xế giật loạn rồi đột ngột tắt lịm.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bs_kien_xua",
+          "text": "Không thể nào! Mạch ngưng đập, đồng tử giãn trắng xóa toàn bộ! Anh gì ơi, nghe tôi nói không?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bn_so_0",
+          "text": "Khộc... lạnh... ngứa trong xương quá... đừng lại gần...",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "zmb_pharmacy_room",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "flashback": true,
+      "flashback_label": "6 TIẾNG TRƯỚC · 16:52 · CA BIẾN ĐỔI ĐẦU TIÊN",
+      "weather": "rain",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "zombie_groan",
+      "sfx_events": [
+        {
+          "sfx": "glass_shatter",
+          "at_sec": 2.0
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "bs_kien_xua",
+          "action": "step_back",
+          "expression": "panic",
+          "facing": 1,
+          "x_pct": 0.26
+        },
+        {
+          "char_id": "bn_so_0",
+          "action": "zombie_shamble",
+          "expression": "zombie",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Năm giây sau khi nhịp tim tắt hẳn, gã đàn ông bất thần bật dậy như lò xo với hàm răng nghiến ken két, hất tung tủ thuốc thủy tinh lao thẳng ra cửa quầy bằng tốc độ điên dại!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bn_so_0",
+          "text": "GRÀOOO!! THỊT... MÁU!!",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "bs_kien_xua",
+          "text": "Chạy mau đi! Anh ngoài quầy tránh ra!! Hắn cắn người kìa!!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "zmb_lobby_window",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "flashback": true,
+      "flashback_label": "6 TIẾNG TRƯỚC · 17:10 · LỆNH PHONG TỎA C9",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "thunder_crack",
+          "at_sec": 2.6
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "bn_so_0",
+          "action": "stare_eerie",
+          "expression": "zombie",
+          "facing": 1,
+          "wet": true,
+          "behind_window": true
+        },
+        {
+          "char_id": "bs_kien_xua",
+          "action": "panic_shake",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.64
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Người bị cắn ngay cửa nhà thuốc chiều ấy chính là anh Hùng tầng bốn. Bác sĩ Kiên chỉ kịp thoát ra ngoài gọi quân y phong tỏa toàn tòa C9 giữa cơn sấm nổ rền trời.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bs_kien_xua",
+          "text": "Khóa chốt cấp độ đỏ ngay! Đừng để mầm bệnh lọt ra phố... Cầu trời cho cư dân tầng trên còn sống sót!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "zmb_pharmacy_room",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.32,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "idle",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3,
+          "prop": "medical_bag"
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quân giật vội ống tiêm duy nhất bỏ vào túi y tế, ánh mắt kiên nghị nhìn chị Hà đang rùng mình trước sự thật khủng khiếp.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Đúng hai giờ bốn mươi lăm, trực thăng sẽ hạ thấp trên sân thượng C9 chín mươi giây! Cứu cháu bé rồi kéo tất cả lên mái ngay!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        },
+        {
+          "speaker": "quan",
+          "text": "Đã rõ! Chúng tôi quay lên tầng bốn đón bé Bi và chú Tám ngay đây!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "zmb_radio_booth",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_burst",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2,
+          "prop": "medical_bag"
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "terrified",
+          "facing": 1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "talk_radio",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ghé phòng trực lấy chìa khóa mái nhà chỗ ông Tám, cả ba chết lặng nhìn camera số hai: đàn xác sống vừa húc đổ chốt tầng hai đang tràn lên cầu thang bộ!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Nguy rồi! Tôi vừa chạy xuống lấy chìa khóa sân thượng thì bọn dưới hầm đã phá vỡ cửa tầng hai!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Bé Bi đang nằm một mình trên phòng bốn lẻ năm! Nếu tụi nó lên tầng bốn trước mình thì sao Quân ơi?!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "zmb_radio_booth",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "ong_tam",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tam",
+          "text": "Cửa sân thượng khóa bằng ổ chìa cơ này! Chạy cầu thang thoát hiểm phía Đông vượt mặt tụi nó lên đón cháu bé rồi phóng thẳng lên mái!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "zmb_flooded_stairs",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "run",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2,
+          "prop": "medical_bag"
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "run",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "run",
+          "expression": "tired",
+          "facing": 1,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ba bóng người hổn hển lao ngược những bậc thang bê tông ướt nhẹp trong ánh đèn pin rung lắc. Phía dưới giếng thang tối đen, hàng chục tiếng gầm rít hòa tiếng bước chân kéo lê rùng rợn mỗi lúc một áp sát.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Cố lên chú Tám! Một nhịp nữa là tới cửa thép tầng bốn rồi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "zmb_stairwell_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "closed",
+      "offscreen_speakers": [
+        "hung_sau_cua"
+      ],
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "sfx_events": [
+        {
+          "sfx": "zombie_groan",
+          "at_sec": 2.3
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": 1,
+          "x_pct": 0.46
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chưa kịp chạm tay nắm tầng bốn, hơi thở khò khè ghê rợn đã rít lên ngay sát bên kia khe cửa thép đóng kín.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "hung_sau_cua",
+          "text": "Khàaa... mùi người sống... mở cửa ra... tao ngửi thấy rồi!!",
+          "pause_after": 0.24,
+          "delivery": "whisper_eerie"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Lùi lại cậu Quân! Cái chốt cũ sắp gãy bung ra rồi kìa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "zmb_stairwell_door",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "door_open": "opening",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "zombie_groan",
+          "at_sec": 1.1
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "step_back",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "zombie_shamble",
+          "expression": "zombie",
+          "facing": -1,
+          "through_door": true,
+          "x_start_pct": 0.74,
+          "x_end_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "RẦM! Cánh cửa thép bật tung hất văng bụi vữa mù mịt! Gã hàng xóm biến dạng lảo đảo xồ thẳng vào chiếu nghỉ, đôi tay gân xanh vươn dài chụp thẳng tới cổ Quân trong ánh đèn đỏ lập lòe!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "hung_zombie",
+          "text": "GRÀOOO!! ĐỨNG LẠI!!",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chị Hà!! Đập ngang vai hắn đi!!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "zmb_dark_corridor",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "metal_drop",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "chi_ha",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "stumble",
+          "expression": "zombie",
+          "facing": -1,
+          "x_pct": 0.72
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chị Hà lao lên vung thanh xà beng giáng mạnh vào vai gã xác sống, hất văng hắn lảo đảo dúi dụi vào cánh cửa bốn lẻ hai!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Đừng hòng động vào con tôi! Quân ơi vào tiêm cho bé Bi đi, chị cản hắn ngoài này!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "zmb_apt_livingroom",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "crouch",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28,
+          "prop": "medical_bag"
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "lean_in",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đôi tay điều dưỡng của Quân vẫn chuẩn xác lạ kỳ giữa cơn run rẩy. Liều thuốc hạ sốt vừa truyền xong, hơi thở bé Bi dần dịu lại.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Thuốc ngấm rồi chị Hà! Quấn chặt áo mưa cho cháu, mình rút khỏi tầng bốn ngay!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Cảm ơn em Quân... chị bế chặt cháu rồi, đi thôi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "zmb_apt_livingroom",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "sfx_events": [
+        {
+          "sfx": "radio_static",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1,
+          "x_pct": 0.48
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "talk_radio",
+          "expression": "terrified",
+          "facing": -1,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tam",
+          "text": "Quân! Cô Hà! Chạy mau! Đám tầng dưới phá cầu thang tràn kín hành lang rồi kìa!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Trực thăng còn bốn phút nữa áp sát nóc C9! Không thấy tín hiệu đèn là tổ bay buộc phải quay đầu đấy!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "zmb_dark_corridor",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "storm",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 2.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "run",
+          "expression": "panic",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "run",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.5
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "zombie_shamble",
+          "expression": "zombie",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đèn hành lang chuyển đỏ cấp cứu chớp tắt điên cuồng! Quân dìu chị Hà chạy thục mạng về thang lên mái, trong khi anh Hùng gào rú đuổi sát sau lưng.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Đừng ngoái lại chị Hà! Lao thẳng tới cửa thang đi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "hung_zombie",
+          "text": "KHÀAAA... ĐỪNG CHẠY... ĐỨNG LẠI!!",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "zmb_flooded_stairs",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "sfx_events": [
+        {
+          "sfx": "metal_drop",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "reach",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "warn_point",
+          "expression": "stern",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Đến bậc cuối lên mái, ông Tám bất ngờ trượt ngã trẹo mắt cá trên vũng nước trơn trượt. Nén cơn đau buốt, người bảo vệ già lập tức ném thẳng chùm chìa khóa sắt sáng loáng lên tay Quân.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Cầm chìa khóa đưa mẹ con cô Hà lên mái! Tôi kéo cổng lưới chặn bọn nó rồi nấp vào buồng máy phát điện dưới này!",
+          "pause_after": 0.24,
+          "delivery": "stern"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chú Tám!! Không được, cháu quay lại dìu chú!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "zmb_stairwell_door",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "storm",
+      "door_open": "open",
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "step_back",
+          "expression": "crying",
+          "facing": 1,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quân run tay tra chìa mở toang cửa thép lối ra sân thượng. Gió bão tạt rát mặt, hòa tiếng bộ đàm ông Tám vọng lên từ tầng dưới.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Chú Tám ơi... chú phải giữ an toàn chờ cứu hộ nhé!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "zmb_stairwell_door",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "storm",
+      "door_open": "open",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.32,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "talk_radio",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.42,
+          "prop": "radio"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ong_tam_radio",
+          "text": "Lên sân thượng đi cậu Quân! Cứu lấy đứa nhỏ! Già này chui lọt vào hầm kỹ thuật rồi, chạy mau đi!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        },
+        {
+          "speaker": "quan",
+          "text": "Chú nhất định phải sống chờ bình minh đấy chú Tám! Chị Hà, ra ngoài ngay!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "zmb_rooftop_storm",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "storm",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.26
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sân thượng tầng cao chìm trong cuồng phong gào thét, mưa quất rát mặt tối tăm đất trời. Một tia chớp rạch ngang bầu trời đêm, và giữa màn mưa trắng xóa, luồng đèn pha trực thăng cứu hộ bất ngờ quét sáng rực bồn nước inox!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Đèn trực thăng kìa Quân ơi!! Họ tới thật rồi! Vẫy đèn pin lên đi em!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "zmb_rooftop_storm",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "storm",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "talk_radio",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34,
+          "prop": "radio"
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "crouch",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "quan",
+          "text": "Bác sĩ Kiên! Tôi đang vẫy đèn cạnh bồn nước góc Tây sân thượng C9! Có hai người lớn và một em bé, thả dây tời xuống ngay!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        },
+        {
+          "speaker": "bs_kien_radio",
+          "text": "Đã thấy ánh đèn pin! Giữ chặt cháu bé, tổ bay hạ dây cứu hộ trong ba mươi giây!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "zmb_rooftop_storm",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "storm",
+      "crimson_twist": true,
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "zombie_groan",
+          "at_sec": 1.5
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.46
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "zombie_shamble",
+          "expression": "zombie",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngay lúc sợi dây tời cứu hộ sắp chạm mặt sàn, nắp cửa thông gió mái nhà bật tung lên! Anh Hùng ướt đẫm máu mưa trườn ra như con thú điên mất hết nhân tính, lao thẳng về phía chị Hà!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "hung_zombie",
+          "text": "GRÀOOO!! KHÔNG AI ĐƯỢC ĐI!!",
+          "pause_after": 0.24,
+          "delivery": "ghost"
+        },
+        {
+          "speaker": "quan",
+          "text": "Đưa xà beng cho em! Chị lùi ra bồn nước đón dây tời đi!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "zmb_rooftop_storm",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "climax",
+      "sfx": "metal_drop",
+      "sfx_events": [
+        {
+          "sfx": "thunder_distant",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3,
+          "prop": "crowbar"
+        },
+        {
+          "char_id": "hung_zombie",
+          "action": "stumble",
+          "expression": "zombie",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.72
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Quân né cú vồ sượt vai, vung xà beng gạt ngang hất gã xác sống trượt dài trên sàn trơn, kẹt cứng vào lưới thép bồn nước!",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "quan",
+          "text": "Xin lỗi anh Hùng... tôi không thể để anh hại mẹ con chị ấy!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "zmb_rooftop_storm",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "storm",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "sfx_events": [
+        {
+          "sfx": "radio_burst",
+          "at_sec": 2.5
+        }
+      ],
+      "lead_pause": 0.22,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "reach",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "walk",
+          "expression": "crying",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cánh quạt trực thăng gầm vang át tiếng bão. Quân khóa chặt móc dây cứu hộ quanh eo chị Hà và bé Bi, ra hiệu kéo cả hai lên khoang trước.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "chi_ha",
+          "text": "Quân ơi bám chắc dây lên theo chị nhé! Đừng buông tay đấy!",
+          "pause_after": 0.24,
+          "delivery": "urgent"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "zmb_rooftop_storm",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "storm",
+      "lightning": true,
+      "radio_static_fx": true,
+      "bgm_mood": "tense",
+      "sfx": "radio_static",
+      "lead_pause": 0.22,
+      "tail_pause": 0.42,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "talk_radio",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5,
+          "prop": "radio"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ngay khi Quân rời khỏi sân thượng giữa tia chớp cuối cơn bão, bộ đàm bên hông bỗng vang lên giọng khàn quen thuộc.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "ong_tam_radio",
+          "text": "Cậu Quân... già này khóa kín cửa hầm máy phát điện rồi... sáng mai quân y vào đón tôi ra uống cà phê nhé!",
+          "pause_after": 0.24,
+          "delivery": "radio_static"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "environment": "zmb_dawn_evac_road",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.4,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sáu giờ mười lăm sáng. Cơn bão dữ đã tan, nhường chỗ cho dải nắng hồng nhạt chiếu xuống trạm cứu hộ quân y trước cổng chung cư C9. Đội đặc nhiệm y tế mặc đồ bảo hộ tiến vào kiểm soát từng tầng lầu sau một đêm dài tưởng chừng không bao giờ thấy mặt trời.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "environment": "zmb_dawn_evac_road",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "walk",
+          "expression": "warm_smile",
+          "facing": 1,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.3
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "walk",
+          "expression": "relieved",
+          "facing": -1,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.7,
+          "prop": null
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "chi_ha",
+          "text": "Bác sĩ báo bé Bi đã hạ sốt hoàn toàn và âm tính rồi Quân ạ... Không có em liều mạng đêm qua, mẹ con chị chẳng biết ra sao nữa.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        },
+        {
+          "speaker": "quan",
+          "text": "Hai mẹ con bình an là tốt nhất rồi chị Hà. Giờ em chỉ mong chú Tám sớm bước ra khỏi cánh cổng kia thôi.",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "environment": "zmb_dawn_evac_road",
+      "camera_shot": "medium_right",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "reach",
+          "expression": "relieved",
+          "facing": 1,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "warm_smile",
+          "facing": 1,
+          "x_pct": 0.48,
+          "prop": null
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "walk",
+          "expression": "warm_smile",
+          "facing": -1,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Từ phía rào quân y, bóng dáng quen thuộc khập khiễng bước ra trong sương sớm, tay vẫn kẹp chặt chiếc bộ đàm cũ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "ong_tam",
+          "text": "Haha... tôi bảo già này sống dai lắm mà! Cậu Quân nợ tôi ly cà phê sữa nóng đấy nhé!",
+          "pause_after": 0.24,
+          "delivery": "conversational"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "environment": "zmb_dawn_evac_road",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "outro",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.3,
+      "tail_pause": 0.65,
+      "actors": [
+        {
+          "char_id": "quan",
+          "action": "idle",
+          "expression": "worried",
+          "facing": 1,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "chi_ha",
+          "action": "idle",
+          "expression": "sad",
+          "facing": 1,
+          "x_pct": 0.5,
+          "prop": null
+        },
+        {
+          "char_id": "ong_tam",
+          "action": "idle",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ba người sống sót lặng lẽ ngoái nhìn khối bê tông chung cư C9 im lìm dưới nắng mai. Rào phong tỏa rồi sẽ được gỡ bỏ, nhưng ký ức đêm bão ấy mãi không thể xóa nhòa. Bởi tít trên khung cửa sổ tối om tầng bốn... một bàn tay tái xám vẫn chậm rãi áp lên mặt kính dõi theo họ.",
+          "pause_after": 0.24,
+          "delivery": "storyteller"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Nếu một đêm mưa bão có người lạ gõ cửa khu nhà bạn với tròng mắt trắng dã... hãy nhớ thật kỹ tiếng còi phong tỏa của chung cư C9.",
+          "pause_after": 0.24,
+          "delivery": "hook_dramatic"
+        }
+      ]
+    }
+  ]
+}

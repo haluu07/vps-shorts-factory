@@ -1,0 +1,2567 @@
+{
+  "title": "Livestream 0 Giờ Tại Biệt Thự Số 19 — Khán Giả Thấy Người Thứ Ba Đứng Sau Lưng",
+  "story_theme": "analog_livestream",
+  "motif": "free_narrative",
+  "title_overlay": "",
+  "subtitle_overlay": "",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "tts_engine": "vieneu",
+  "tts_tempo": 0.94,
+  "voice": "Thiện Minh",
+  "output_file": "output/season2/s2_05_livestream_biet_thu_so_19/full_16x9.mp4",
+  "cast": {
+    "narrator": {
+      "voice": "Thiện Minh",
+      "fx": "narrator"
+    },
+    "phong": {
+      "voice": "Phạm Tuyên",
+      "fx": "young_male",
+      "delivery": "conversational",
+      "char_id": "phong"
+    },
+    "my": {
+      "voice": "Mai Anh",
+      "fx": "female",
+      "delivery": "conversational",
+      "char_id": "my"
+    },
+    "yen_am": {
+      "voice": "Trúc Ly",
+      "fx": "ghost",
+      "delivery": "ghost",
+      "char_id": "yen_am"
+    },
+    "yen_sau_cua": {
+      "voice": "Trúc Ly",
+      "fx": "behind_door",
+      "delivery": "whisper_eerie"
+    },
+    "giong_bang_vhs": {
+      "voice": "Thanh Bình",
+      "fx": "radio_static",
+      "delivery": "stern"
+    },
+    "giong_dien_thoai": {
+      "voice": "Quốc Tuấn",
+      "fx": "phone",
+      "delivery": "urgent"
+    },
+    "dao_dien_bao_1998": {
+      "voice": "Thanh Bình",
+      "fx": "elder_male",
+      "delivery": "stern",
+      "char_id": "dao_dien_bao_1998"
+    },
+    "yen_1998": {
+      "voice": "Trúc Ly",
+      "fx": "female",
+      "delivery": "urgent",
+      "char_id": "yen_1998"
+    }
+  },
+  "characters": {
+    "phong": {
+      "name": "Phong",
+      "skin": "#d1aa91",
+      "eye_color": "#231b17",
+      "hair_color": "#181a24",
+      "hair_style": "spiky_wind",
+      "outfit_style": "open_jacket",
+      "outfit_color": "#273345",
+      "inner_color": "#d8dce4",
+      "accent_color": "#c63846",
+      "pants_color": "#171c24",
+      "shoe_color": "#111319",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": "camera_rig",
+      "scale": 1.0
+    },
+    "my": {
+      "name": "My",
+      "skin": "#dfbda8",
+      "eye_color": "#261b18",
+      "hair_color": "#211822",
+      "hair_style": "bob_wavy",
+      "outfit_style": "coat_scarf",
+      "outfit_color": "#542a3d",
+      "inner_color": "#dfd6d0",
+      "accent_color": "#9c445c",
+      "pants_color": "#1d1820",
+      "shoe_color": "#151218",
+      "face_features": [],
+      "prop": "smartphone",
+      "scale": 0.95
+    },
+    "yen_am": {
+      "name": "Hồn Ma Nữ Diễn Viên Yên",
+      "skin": "#9ea8b6",
+      "eye_color": "#d8eeff",
+      "hair_color": "#0c0d14",
+      "hair_style": "long_ghost",
+      "outfit_style": "shroud_robe",
+      "outfit_color": "#d4dae4",
+      "inner_color": "#a8b2be",
+      "accent_color": "#7a1f2c",
+      "pants_color": "#181a22",
+      "shoe_color": "#101218",
+      "face_features": [
+        "eyebags"
+      ],
+      "prop": null,
+      "scale": 0.98
+    },
+    "dao_dien_bao_1998": {
+      "name": "Đạo Diễn Bảo (1998)",
+      "skin": "#b48d75",
+      "eye_color": "#211814",
+      "hair_color": "#696f78",
+      "hair_style": "swept_mature",
+      "outfit_style": "dark_shirt_buttons",
+      "outfit_color": "#28232d",
+      "inner_color": "#c6bfb6",
+      "accent_color": "#6e563a",
+      "pants_color": "#1b1820",
+      "shoe_color": "#121015",
+      "face_features": [
+        "wrinkles",
+        "mustache_goatee",
+        "glasses"
+      ],
+      "prop": "camera_rig",
+      "scale": 1.04
+    },
+    "yen_1998": {
+      "name": "Diễn Viên Yên (1998)",
+      "skin": "#dcbaa5",
+      "eye_color": "#261b17",
+      "hair_color": "#18141a",
+      "hair_style": "bun_pin",
+      "outfit_style": "ao_ba_ba",
+      "outfit_color": "#7a3044",
+      "inner_color": "#eaded6",
+      "accent_color": "#4e1b28",
+      "pants_color": "#1e1a20",
+      "shoe_color": "#151216",
+      "face_features": [],
+      "prop": null,
+      "scale": 0.96
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "environment": "anl_mansion_gate",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "tense",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 5.5
+        }
+      ],
+      "lead_pause": 0.35,
+      "tail_pause": 0.45,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Giữa con dốc vắng ngập sương mưa... Biệt Thự Số Mười Chín đã đóng kín suốt hai mươi tám năm, từ đêm nữ diễn viên chính một đoàn phim kinh dị bỗng mất tích năm một chín chín tám. Đúng không giờ đêm nay, hai bạn trẻ mở livestream ngay trước cổng sắt... không ngờ hàng vạn khán giả sắp thấy người thứ ba đứng ngay sau lưng họ!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "environment": "intro_title_card",
+      "title_theme": "analog_livestream",
+      "title_eyebrow": "HỒ SƠ BĂNG TỪ 1998  ·  BIỆT THỰ BỎ HOANG SỐ 19",
+      "title_main": "LIVESTREAM 0 GIỜ TẠI BIỆT THỰ SỐ 19",
+      "title_sub": "ĐỪNG TẮT MÁY QUAY KHI NGƯỜI THỨ BA BƯỚC VÀO KHUNG HÌNH",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "mist",
+      "bgm_mood": "silence",
+      "sfx": "midnight_chime",
+      "lead_pause": 0.4,
+      "tail_pause": 0.7,
+      "actors": [],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Livestream không giờ tại Biệt Thự Số Mười Chín... Cuộn băng bị cấm chiếu gần ba thập kỷ, và buổi phát sóng không thể bấm nút dừng."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "environment": "anl_mansion_gate",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "2.4K",
+        "rec_time": "00:00:12",
+        "comments": [
+          "@minh_vlog: Chỗ này nổi tiếng ma ám đó anh ơi!",
+          "@huy_dem: Mưa to thế này vào thật hả Phong?"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "walk",
+          "expression": "neutral",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.18,
+          "x_end_pct": 0.36
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Chào mọi người trên kênh Đêm Không Ngủ! Mình là Phong. Đúng không giờ đêm mưa, mình đứng trước cổng Biệt Thự Số Mười Chín... nơi năm chín tám từng xảy ra vụ mất tích bí ẩn của nữ diễn viên Yên!"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "environment": "anl_mansion_gate",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "normal",
+      "sfx": "phone_vibrate",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "4.6K",
+        "rec_time": "00:01:28",
+        "comments": [
+          "@trang_98: Nhìn lên cửa sổ tầng hai kìa, có ánh đèn!",
+          "@nam99: Về đi hai bạn ơi, lạnh sống lưng quá!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "skeptical",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "my",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.82,
+          "x_end_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "conversational",
+          "text": "Phong ơi, áo tụi mình ướt sũng rồi, mà bình luận đang bảo trên cửa sổ tầng hai vừa có ánh đèn đỏ lóe lên kìa! Hay mình quay ngoài cổng thôi?"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Bốn nghìn rưỡi mắt xem rồi My ơi! Toàn hiệu ứng ánh chớp phản chiếu thôi... Cổng không khóa, vào đại sảnh quay mười lăm phút rồi ra liền!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "environment": "anl_foyer_door",
+      "camera_shot": "medium_left",
+      "door_open": "opening",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "7.3K",
+        "rec_time": "00:03:09",
+        "comments": [
+          "@linh_hn: Tiếng bản lề nghe ghê quá trời ơi!",
+          "@tuan_mod: Sóng bên đó hơi nhiễu nha Phong!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "walk",
+          "expression": "suspicious",
+          "facing": -1,
+          "wet": true,
+          "through_door": true,
+          "x_start_pct": 0.76,
+          "x_end_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa gỗ lim rít lên khô khốc như có bàn tay vô hình đã nhấc chốt sẵn. Làn hơi ẩm mốc lạnh buốt phả thẳng vào mặt Phong ngay khi anh bước vào đại sảnh."
+        },
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Mọi người nghe tiếng gỗ kêu không? Ở đây nồng mùi vôi cũ với mùi băng từ ẩm mốc... My ơi, bước vào nhanh đi, ngoài đó mưa lớn quá!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "environment": "anl_foyer_door",
+      "camera_shot": "two_shot_dialogue",
+      "door_open": "opening",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "9.8K",
+        "rec_time": "00:04:15",
+        "comments": [
+          "@khoi_it: Này sao hình tự nhiên bị sọc ngang vậy?",
+          "@vy_ng: Đóng cửa lại kẻo gió lùa kìa!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "neutral",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "my",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "through_door": true,
+          "x_start_pct": 0.76,
+          "x_end_pct": 0.58
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "conversational",
+          "text": "Trời ơi, trong này lạnh hơn ngoài trời mưa nữa... mà điện thoại mình tự dưng nhảy sọc nhiễu, đồng hồ hiển thị không giờ không bốn phút rồi đứng im luôn!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Tường biệt thự Pháp cổ dày cả nửa mét nên sóng yếu thôi. Giữ vững máy phụ đọc bình luận cho anh nha!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "environment": "anl_foyer_door",
+      "camera_shot": "shake_horror",
+      "door_open": "closed",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "13.5K",
+        "rec_time": "00:05:22",
+        "comments": [
+          "@nam99: GIÓ ĐÂU MÀ ĐÓNG RẦM THẾ?!",
+          "@linh_hn: CÁNH CỬA TỰ KHÓA RỒI KÌA!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "phong",
+          "action": "reach",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Á! Cánh cửa gỗ vừa tự sập mạnh đóng kín rồi Phong ơi! Không hề có gió lùa từ ngoài vào!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Khoan đã... tay nắm bằng đồng bị kẹt cứng ngắc rồi! Chốt khóa bên trong tự xoay ngang luôn... Sao chuyện vô lý thế này có thể xảy ra được?!"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "environment": "anl_grand_staircase",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "16.2K",
+        "rec_time": "00:07:10",
+        "comments": [
+          "@ha_my: Đèn chùm trên cao tự đung đưa kìa!",
+          "@dat_pro: Thảm đỏ nhìn như vết máu khô vậy..."
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "my",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Không mở được cửa chính, cả hai buộc phải tiến sâu vào trong tìm lối ra sau vườn. Giữa cầu thang thảm đỏ mục nát, chiếc đèn chùm phủ mạng nhện đang tự lắc lư từng nhịp... như vừa có ai nhảy xuống từ tầng hai."
+        },
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Bình tĩnh nào My... biệt thự cổ thế nào cũng có cửa hậu thông ra vườn. Mình đi qua dãy phòng khách kiểm tra trước."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "environment": "anl_grand_staircase",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "object_drop",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_wet",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "19.7K",
+        "rec_time": "00:08:41",
+        "comments": [
+          "@linh_hn: SAU LƯNG ANH CÓ AI KÌA!!",
+          "@nam99: CHẠY NGAY ĐI PHONG ƠI!",
+          "@tuan_mod: CÓ BÓNG TRẮNG TRÊN BẬC THANG!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Tiếng gì vừa rơi trên chiếu nghỉ vậy Phong?! Nghe như tiếng chân ai bước lẹp xẹp trên bậc thang ấy! Khán giả đang gào lên bảo sau lưng tụi mình vừa lướt qua một bóng áo trắng!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh đèn máy quay quét vội lên đầu cầu thang... chỉ còn lại khoảng tối đặc quánh và một làn bụi mịn vẫn đang rơi lả tả xuống tấm thảm đỏ."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "environment": "anl_draped_salon",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "23.4K",
+        "rec_time": "00:10:18",
+        "comments": [
+          "@an_khang: Tấm vải phủ ghế sao phồng lên như có người ngồi?",
+          "@vy_ng: Đồng hồ quả lắc chỉ đúng 0 giờ kìa!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "suspicious",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Đây là phòng khách lớn... toàn bộ bàn ghế đều trùm vải trắng như mới dọn đi hôm qua vậy. Mà lạ thật, chiếc đồng hồ quả lắc gỗ kia kim ngắn lẫn kim dài đều đứng cứng ở số mười hai..."
+        },
+        {
+          "speaker": "my",
+          "delivery": "whisper_eerie",
+          "text": "Phong ơi... sao mình nghe như có ai đó đang thở rất chậm ngay dưới tấm vải phủ ghế bành góc trái kìa..."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "environment": "anl_draped_salon",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "phone_ring_eerie",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "28.9K",
+        "rec_time": "00:11:54",
+        "comments": [
+          "@tuan_mod: NGHE MÁY ĐI MY ƠI ANH GỌI NÃY GIỜ!!",
+          "@linh_hn: ĐỪNG QUAY LẠI ĐẰNG SAU!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "giong_dien_thoai",
+          "delivery": "urgent",
+          "text": "My! Phong! Nghe anh Tuấn nói rõ không? Hai đứa đừng quay đầu lại ngay lúc này! Trên màn hình livestream, tấm vải trắng sau lưng Phong vừa nhúc nhích... có bàn tay gầy guộc đang vén mép vải lên!"
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Anh Tuấn ơi, đừng dọa em! Tụi em bị khóa cửa chính không ra được, mà máy quay của Phong đang tự bật chế độ ghi hình không tắt được luôn!"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "environment": "anl_parlor_window",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "rain",
+      "lightning": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_glass",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "36.4K",
+        "rec_time": "00:13:42",
+        "comments": [
+          "@nam99: NGOÀI CỬA SỔ VÒM CÓ NGƯỜI ĐỨNG KÌA!!",
+          "@huy_dem: MẶT TRẮNG BỆCH LUÔN TRỜI ƠI!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "yen_am",
+          "action": "stare_eerie",
+          "expression": "ghost_stare",
+          "facing": 1,
+          "wet": true,
+          "behind_window": true,
+          "win_x_pct": 0.5
+        },
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.54
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cộc... cộc... cộc! Tiếng móng tay gõ lạnh buốt lên ô kính vòm phòng tiếp khách khiến cuộc gọi đột ngột tắt ngấm. Ánh trăng xuyên màn mưa rọi rõ gương mặt xanh xám của một cô gái tóc xõa ướt đẫm đang áp sát bên ngoài khung cửa kính!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Khoan... ngoài vườn làm gì có ai giờ này?! Cô ấy không hề chớp mắt, ánh nhìn đang chằm chằm thẳng vào ống kính máy quay của anh!"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "environment": "anl_parlor_window",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "rain",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "45.8K",
+        "rec_time": "00:14:19",
+        "comments": [
+          "@linh_hn: CÔ ẤY ĐANG MẤP MÁY MIỆNG NÓI GÌ KÌA!!",
+          "@trang_98: GIỐNG HỆT NỮ DIỄN VIÊN YÊN NĂM 1998!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "yen_am",
+          "action": "reach",
+          "expression": "creepy_smile",
+          "facing": 1,
+          "wet": true,
+          "behind_window": true,
+          "win_x_pct": 0.5
+        },
+        {
+          "char_id": "phong",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.56
+        },
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.8
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_am",
+          "delivery": "ghost",
+          "text": "Máy quay... sáng đèn đỏ rồi... Đừng tắt máy nhé... Đến lượt cảnh của tôi rồi..."
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Tia chớp vừa lóe lên... cô ta biến đi đâu rồi?! Phong ơi, tim em sắp nhảy ra khỏi lồng ngực rồi, đó không phải người sống đâu!"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "environment": "anl_parlor_window",
+      "camera_shot": "wide_establishing",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "49.2K",
+        "rec_time": "00:15:08",
+        "comments": [
+          "@khoi_it: Mắt xem nhảy gần 50K rồi, hai bạn tìm cửa sau mau!",
+          "@dat_pro: Đừng tắt livestream, tắt là không ai biết tụi bạn ở đâu!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "look_around",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.52
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "crying",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Ngoại trừ màn mưa trên kính thì không còn ai... Nhưng My à, tuyệt đối không được tắt livestream! Gần năm mươi nghìn người đang xem, họ sẽ làm chứng và gọi cứu hộ nếu tụi mình gặp chuyện!"
+        },
+        {
+          "speaker": "my",
+          "delivery": "conversational",
+          "text": "Ừ... cửa sổ này gắn song sắt kiên cố quá không trèo ra được... Đi men theo hành lang tranh bên kia xem có cầu thang phụ không đi!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "environment": "anl_portrait_hall",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_wet",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "54.6K",
+        "rec_time": "00:17:02",
+        "comments": [
+          "@minh_vlog: Ba bức tranh sơn dầu kia nhìn ghê quá...",
+          "@ha_my: Bức ở giữa giống cô gái ngoài cửa sổ nãy ghê!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "suspicious",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Dọc hành lang lát gỗ tối, ba bức chân dung sơn dầu khung vàng treo thẳng hàng như ba ô cửa nhìn trộm người sống. Đi tới góc nào, những đôi mắt sơn dầu đặc quánh vẫn xoay theo ánh đèn máy quay."
+        },
+        {
+          "speaker": "my",
+          "delivery": "whisper_eerie",
+          "text": "Phong... dừng lại nhìn tấm biển đồng dưới bức tranh giữa đi. Khắc chữ: Nữ diễn viên Yên... vai chính phim Đêm Số Mười Chín, năm một chín chín tám."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "environment": "anl_portrait_hall",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "67.1K",
+        "rec_time": "00:18:36",
+        "comments": [
+          "@linh_hn: MẮT BA BỨC TRANH PHÁT SÁNG ĐỎ KÌA!!",
+          "@nam99: KHÔNG PHẢI ĐÈN ĐÂU, CHÚNG NÓ ĐANG NHÌN PHONG ĐÓ!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Trời đất ơi! Trong ống kính máy quay... sáu con mắt của cả ba bức tranh đều đang rực lên màu đỏ máu! Mắt thường chỉ thấy tối om, vậy mà qua cảm biến quay đêm chúng đỏ lòm như lửa!"
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Khoan đã Phong... mặt sau khung tranh có dây cáp đen chạy xuyên qua tường! Có tiếng máy móc ù ù phát ra từ căn phòng cuối hành lang!"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "environment": "anl_portrait_hall",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "76.4K",
+        "rec_time": "00:19:48",
+        "comments": [
+          "@tuan_mod: BỨC TRANH Ở GIỮA VỪA CHỚP MẮT!!",
+          "@vy_ng: EM XỈU MẤT THÔI, ĐỪNG NHÌN VÀO TRANH NỮA!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Mấy chục nghìn người đang nhắn bức tranh giữa vừa chớp mắt kìa Phong! Đi khỏi hành lang này ngay đi, phía cuối phòng kia có ánh sáng xanh hắt ra dưới khe cửa!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cả hai vội lao về phía vệt sáng xanh kỳ dị, không hay biết ngay khi họ quay lưng đi, giọt nước ẩm đen từ khóe mắt bức chân dung giữa vừa lăn dài xuống nền gỗ."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "environment": "anl_vhs_archive",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "camera_glitch",
+      "sfx_events": [
+        {
+          "sfx": "radio_static",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "84.9K",
+        "rec_time": "00:21:44",
+        "comments": [
+          "@khoi_it: Nhà bỏ hoang 28 năm sao 6 cái TV CRT vẫn bật?!",
+          "@minh_vlog: Ôi phòng băng VHS cổ giống phim kinh dị Nhật vậy!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "look_around",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa bật mở, lộ ra phòng lưu trữ băng từ kín mít. Sáu chiếc tivi thùng đời cổ đang đồng loạt sáng xanh rè rè... dù cầu dao điện căn biệt thự đã bị cắt đứt gần ba mươi năm."
+        },
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Cái gì đây... phòng dựng phim của đoàn năm chín tám sao? Dây điện bị cắt đứt hết rồi mà cả sáu màn hình đều đang chạy điện!"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "environment": "anl_vhs_archive",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "98.2K",
+        "rec_time": "00:23:12",
+        "comments": [
+          "@linh_hn: MÀN HÌNH GIỮA ĐANG QUAY CHÍNH HAI BẠN KÌA!!",
+          "@nam99: GÓC QUAY ĐÓ ĐẶT NGAY SAU LƯNG PHONG ĐÓ!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "shocked",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Phong ơi nhìn màn hình đỏ trên kia! Dòng chữ Băng Số Mười Chín... không giờ không phút... Nó đang chiếu chính tụi mình trong phòng này, góc quay ngay sau gáy tụi mình!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Làm gì có camera nào gắn đằng sau?! Anh vừa giơ tay lên... cái bóng trên tivi cũng giơ tay chậm hơn anh đúng hai giây! Rồi có thêm một bóng người nữa đứng sát vai em trên màn hình!"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "environment": "anl_vhs_archive",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "radio_static_fx": true,
+      "bgm_mood": "climax",
+      "sfx": "radio_static",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "112K",
+        "rec_time": "00:24:39",
+        "comments": [
+          "@trang_98: Giọng ông già nào phát ra từ loa tivi ghê quá!",
+          "@tuan_mod: 112 nghìn người xem rồi! Ghi lại hết bằng chứng đi Phong!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "panic",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "giong_bang_vhs",
+          "delivery": "stern",
+          "text": "Giữ nguyên khung hình! Đừng đứa nào được tắt máy quay! Nỗi sợ thật... tiếng kêu cứu thật... chỉ khi không còn đường lui thì Băng Số Mười Chín mới trở thành kiệt tác bất tử!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Giọng ai trong cuộn băng vậy?! Nghe như giọng ông đạo diễn Bảo mất tích cùng vụ án năm chín tám! Sợi dây tín hiệu chính từ đầu băng này đang dẫn ngược lên trần gác mái!"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "environment": "anl_grand_staircase",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "119K",
+        "rec_time": "00:26:15",
+        "comments": [
+          "@dat_pro: Đừng lên gác mái trời ơi, nguy hiểm lắm!",
+          "@ha_my: Nghe tiếng nhạc hộp hay tiếng kéo vật gì trên lầu kìa!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "walk",
+          "expression": "stern",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.56,
+          "x_end_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "walk",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.6
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Lần theo đường dây cáp bám đầy mạng nhện chạy dọc tay vịn cầu thang lớn, cả hai bước vội lên tầng áp mái trong tiếng rên rỉ của từng bậc gỗ mục."
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Phong ơi, có tiếng cười khúc khích khe khẽ vọng xuống từ trên gác mái... Hay mình đừng lên nữa, tìm cách đập cửa kính tầng trệt đi!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "stern",
+          "text": "Song sắt tầng trệt hàn đặc rồi! Trên gác mái có cửa sổ tròn thông ra mái hiên, lên xem vừa tìm lối thoát vừa coi sợi dây cáp này nối tới đâu!"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "environment": "anl_doll_attic",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "126K",
+        "rec_time": "00:28:04",
+        "comments": [
+          "@linh_hn: TRỜI ƠI MỘT KỆ BÚP BÊ SỨ NHÌN THẲNG VÀO CAM!!",
+          "@minh_vlog: Gác mái đạo cụ của đoàn phim năm 1998 đây rồi!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "suspicious",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.72
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh trăng lạnh từ ô cửa tròn trên đỉnh mái hắt xuống căn gác chật hẹp. Dọc kệ gỗ bên trái, bốn con búp bê sứ mặc váy cổ điển ngồi thẳng tắp, đôi mắt đen láy bóng loáng hướng trọn về phía bậc thang."
+        },
+        {
+          "speaker": "my",
+          "delivery": "whisper_eerie",
+          "text": "Trời ơi... toàn bộ đạo cụ cũ của bộ phim kinh dị năm chín tám chất ở đây hết. Nhìn mấy con búp bê sứ kìa... sao đầu chúng đều xoay chung một hướng nhìn tụi mình?"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "environment": "anl_doll_attic",
+      "camera_shot": "medium_left",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "object_drop",
+      "sfx_events": [
+        {
+          "sfx": "metal_drop",
+          "at_sec": 3.2
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "138K",
+        "rec_time": "00:29:27",
+        "comments": [
+          "@nam99: CON BÚP BÊ TỰ NGÃ XUỐNG SÀN KÌA!!",
+          "@khoi_it: Hộp phim sắt lăn ra kìa, trên nắp ghi chữ gì vậy?"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "crouch",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.36
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Á! Con búp bê ngoài cùng vừa đổ sập xuống, kéo theo chiếc hộp cuộn phim bằng sắt rỉ lăn thẳng tới trước mặt anh! Nhìn tờ nhãn dán ố vàng này đi My: Cảnh quay cuối... Hầm rượu... Đêm mười chín tháng mười một năm một chín chín tám!"
+        },
+        {
+          "speaker": "my",
+          "delivery": "whisper_eerie",
+          "text": "Hầm rượu... nghĩa là nữ diễn viên Yên không hề bỏ trốn như báo chí hồi đó đăng sao?! Phong... sau lưng em có luồng khí lạnh thổi sát cổ!"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "environment": "anl_doll_attic",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 1.8
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "152K",
+        "rec_time": "00:30:44",
+        "comments": [
+          "@linh_hn: CÔ ẤY ĐỨNG TRONG GÁC MÁI RỒI!! CHẠY NGAY!!",
+          "@tuan_mod: 152K NGƯỜI ĐỀU THẤY RÕ MỒN MỘT!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.44
+        },
+        {
+          "char_id": "yen_am",
+          "action": "creep",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.8,
+          "x_end_pct": 0.66
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_am",
+          "delivery": "ghost",
+          "text": "Xuống hầm rượu đi... Máy quay vẫn đang chạy ở đó... Hai mươi tám năm rồi... sao vẫn chưa ai hô cắt máy..."
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Trời ơi, cô ấy bước ra ngay từ bóng tối góc gác mái! My, nắm chặt tay anh, chạy xuống cầu thang ngay lập tức!"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "environment": "anl_grand_staircase",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "161K",
+        "rec_time": "00:31:52",
+        "comments": [
+          "@nam99: CHẠY XUỐNG PHÁ CỬA CHÍNH ĐI HAI BẠN ƠI!",
+          "@vy_ng: Tim muốn rớt ra ngoài luôn, chạy nhanh lên!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.26,
+          "x_end_pct": 0.5
+        },
+        {
+          "char_id": "my",
+          "action": "run",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.52,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Nhanh lên Phong ơi! Đèn chùm trên đầu đang rung lắc như sắp đứt dây rơi xuống rồi! Ra thẳng cửa đại sảnh phá khóa đi!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Đừng nhìn lại! Xuống hết bậc thang rồi rẽ phải thẳng ra cửa chính!"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "environment": "anl_foyer_door",
+      "camera_shot": "two_shot_dialogue",
+      "door_open": "closed",
+      "transition": "crossfade",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.4
+        }
+      ],
+      "offscreen_speakers": [
+        "yen_sau_cua"
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "169K",
+        "rec_time": "00:33:16",
+        "comments": [
+          "@linh_hn: TIẾNG GÕ TỪ BÊN KIA CÁNH CỬA!!",
+          "@tuan_mod: Cô ấy muốn hai đứa xuống hầm rượu quay sự thật!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "reach",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_sau_cua",
+          "delivery": "whisper_eerie",
+          "text": "Đừng đẩy nữa... Cửa đại sảnh sẽ không bao giờ mở đâu... nếu ống kính của các người chưa quay xuống hầm rượu..."
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Trời ơi, giọng cô ấy vọng ngay từ bên kia khe cửa gỗ khóa kín mít! Cô ấy không hại tụi mình ngay trên gác mái... cô ấy đang ép tụi mình phải xuống hầm rượu quay thứ gì đó!"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "wide_establishing",
+      "transition": "crossfade",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "178K",
+        "rec_time": "00:36:05",
+        "comments": [
+          "@dat_pro: Hầm rượu tối om, nhìn mấy thùng gỗ mục lạnh quá!",
+          "@khoi_it: Mùi xi măng mới hay sao mà vòm giữa nứt lạ thế?"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "worried",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Không còn lối thoát, Phong và My lần xuống cầu thang đá trơn trượt tới tầng hầm rượu sâu dưới móng nhà. Không khí đặc quánh hơi ẩm, những thùng gỗ sồi mục nát xếp dọc hai bên vòm gạch lạnh."
+        },
+        {
+          "speaker": "phong",
+          "delivery": "whisper_eerie",
+          "text": "Lạ thật... hai ô vòm hai bên đều thông sâu vào kho, riêng vòm gạch chính giữa lại bị ai đó xây bít bằng một lớp xi măng nham nhở khác hẳn màu gạch cổ..."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "stinger",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "194K",
+        "rec_time": "00:37:44",
+        "comments": [
+          "@linh_hn: CÓ VẾT CÀO MÓNG TAY TRÊN XI MĂNG KHÔ KÌA!!",
+          "@nam99: TRỜI ĐẤT ƠI PHÍA SAU BỨC TƯỜNG CÓ ỐNG KÍNH MÁY QUAY 1998!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "My soi đèn lại đây! Trên lớp vữa xi măng nứt có đầy vết cào móng tay từ lúc vữa còn ướt... và khoét giữa tường là chiếc máy quay năm chín tám chĩa ngược vào bên trong!"
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Chĩa ngược vào trong bức tường bít kín?! Không lẽ... năm đó có người đã bị xây sống bên trong bức tường xi măng này sao?!"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "closeup_center",
+      "transition": "cut",
+      "weather": "mist",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 3.5
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.4,
+      "livestream_hud": {
+        "viewers": "203K",
+        "rec_time": "00:39:08",
+        "comments": [
+          "@tuan_mod: MÀN HÌNH LIVESTREAM ĐANG TỰ CHUYỂN SANG MÀU BĂNG CŨ!!",
+          "@trang_98: NÓ ĐANG PHÁT LẠI ĐÊM NĂM 1998 KÌA!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "lean_in",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Đúng lúc tay Phong chạm vào cuộn băng gốc Số Mười Chín dưới chân tường, bóng đèn hầm chớp tắt liên hồi... luồng phát trực tiếp bỗng nhiễu trắng, kéo ngược về đêm định mệnh hai mươi tám năm trước."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "environment": "anl_draped_salon",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "dip_black",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "NĂM 1998 · 22:15 · PHIM TRƯỜNG SỐ 19",
+      "bgm_mood": "tense",
+      "sfx": "camera_glitch",
+      "lead_pause": 0.3,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dao_dien_bao_1998",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "yen_1998",
+          "action": "step_back",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_1998",
+          "delivery": "urgent",
+          "text": "Đạo diễn Bảo, tôi không quay cảnh bị chôn trong hầm rượu nữa đâu! Cả đoàn đã rút về hết rồi, sao chú lại giữ mình tôi ở lại căn biệt thự này giữa đêm khuya?"
+        },
+        {
+          "speaker": "dao_dien_bao_1998",
+          "delivery": "stern",
+          "text": "Cô nhìn kỹ đi Yên! Nhà sản xuất sắp cắt vốn bộ phim cuối đời của tôi chỉ vì diễn xuất của cô quá giả tạo! Chỉ cần quay đúng mười phút cuối dưới hầm, tên tuổi cả hai chúng ta sẽ đi vào lịch sử điện ảnh!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "environment": "anl_vhs_archive",
+      "camera_shot": "medium_left",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "NĂM 1998 · 23:30 · PHÒNG BĂNG TỪ",
+      "bgm_mood": "tense",
+      "sfx": "creak",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dao_dien_bao_1998",
+          "action": "lean_in",
+          "expression": "creepy_smile",
+          "facing": 1,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "yen_1998",
+          "action": "look_around",
+          "expression": "skeptical",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dao_dien_bao_1998",
+          "delivery": "conversational",
+          "text": "Tôi đã nối sẵn đường truyền từ máy quay hầm rượu lên sáu màn hình này để kiểm tra ánh sáng. Toàn bộ gạch bên dưới đều là xốp đạo cụ nhẹ hều, tôi hứa quay xong một đúp là mở ra ngay!"
+        },
+        {
+          "speaker": "yen_1998",
+          "delivery": "conversational",
+          "text": "Thật là gạch xốp chứ chú? Tôi mệt lắm rồi... quay đúng một lần cuối này thôi rồi chú phải trả giấy tờ cho tôi về!"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "crossfade",
+      "weather": "mist",
+      "flashback": true,
+      "flashback_label": "NĂM 1998 · 00:00 · HẦM RƯỢU",
+      "bgm_mood": "climax",
+      "sfx": "object_drop",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat",
+          "at_sec": 3.0
+        }
+      ],
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "dao_dien_bao_1998",
+          "action": "point_flashlight",
+          "expression": "eerie_smile",
+          "facing": 1,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "yen_1998",
+          "action": "panic_shake",
+          "expression": "crying",
+          "facing": -1,
+          "x_pct": 0.66
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_1998",
+          "delivery": "urgent",
+          "text": "Khoan đã chú Bảo! Đây đâu phải gạch xốp?! Là gạch đặc với vữa xi măng thật mà! Chú đang xây kín lối ra thật sao?! Thả tôi ra!"
+        },
+        {
+          "speaker": "dao_dien_bao_1998",
+          "delivery": "stern",
+          "text": "Tuyệt vời! Chính ánh mắt hoảng loạn đó! Chính tiếng khóc xé họng đó! Cô cứ gào lên đi Yên, ống kính đang thu trọn từng giọt nước mắt thật nhất đời cô vào Băng Số Mười Chín!"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "flashback": true,
+      "flashback_label": "NĂM 1998 · 00:19 · BĂNG #19",
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "heartbeat_fast",
+          "at_sec": 2.6
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.45,
+      "actors": [
+        {
+          "char_id": "dao_dien_bao_1998",
+          "action": "point_flashlight",
+          "expression": "creepy_smile",
+          "facing": 1,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "yen_1998",
+          "action": "reach",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_1998",
+          "delivery": "urgent",
+          "text": "Đừng... làm ơn đừng đặt viên gạch cuối cùng! Tôi không thở được... Cứu tôi với... ai đó tắt máy quay cứu tôi ra khỏi đây..."
+        },
+        {
+          "speaker": "dao_dien_bao_1998",
+          "delivery": "stern",
+          "text": "Hoàn hảo... Im lặng nào. Cứ nằm lại trong khung hình mãi mãi đi. Mười năm hay ba mươi năm sau, bộ phim của tôi vẫn sẽ là tuyệt tác đẫm máu nhất!"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "medium_right",
+      "transition": "dip_black",
+      "weather": "mist",
+      "clue_revealed": true,
+      "bgm_mood": "tense",
+      "sfx": "camera_glitch",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "218K",
+        "rec_time": "00:43:21",
+        "comments": [
+          "@tuan_mod: ANH ĐÃ GHI MÀN HÌNH VÀ BÁO CÔNG AN RỒI!!",
+          "@linh_hn: TRỜI ƠI CHÔN SỐNG NGƯỜI TA THẬT KÌA!! KHỔ THÂN CÔ YÊN QUÁ!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "crying",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Phong ơi... anh vừa thấy gì trên màn hình không?! Cuộn băng năm chín tám vừa tự phát đè lên livestream của mình! Hơn hai trăm nghìn khán giả đều chứng kiến lão đạo diễn Bảo chôn sống chị Yên sau bức tường này!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "stern",
+          "text": "Hèn gì lão Bảo dựng chuyện chị Yên bỏ trốn rồi bỏ hoang biệt thự suốt gần ba mươi năm... Đèn hầm đang chuyển sang màu đỏ kìa My, lùi lại!"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "shake_horror",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "scream_distant",
+          "at_sec": 2.6
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "231K",
+        "rec_time": "00:44:38",
+        "comments": [
+          "@nam99: CHỊ YÊN BƯỚC RA TỪ BỨC TƯỜNG XI MĂNG KÌA!!",
+          "@trang_98: PHONG ĐỪNG TẮT MÁY, QUAY RÕ BỨC TƯỜNG LÀM BẰNG CHỨNG!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "my",
+          "action": "tremble",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.42
+        },
+        {
+          "char_id": "yen_am",
+          "action": "creep",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.66
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Từ những khe nứt rớm ẩm trên mảng tường xi măng, bóng hình lạnh lẽo của nữ diễn viên Yên từ từ bước ra dưới quầng sáng đỏ rực, đôi mắt vô hồn nhìn thẳng vào chấm đèn đỏ đang nhấp nháy trên máy quay của Phong."
+        },
+        {
+          "speaker": "yen_am",
+          "delivery": "ghost",
+          "text": "Hai trăm nghìn người... đã nhìn thấy bức tường này rồi sao? Hay các người cũng định cất cuộn băng đi... bỏ tôi lại trong bóng tối như ông ta?"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "tense",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "242K",
+        "rec_time": "00:45:52",
+        "comments": [
+          "@tuan_mod: CÔNG AN ĐÃ NHẬN TIN BÁO VÀ ĐANG LÊN ĐƯỜNG RỒI!!",
+          "@vy_ng: Tội nghiệp chị Yên quá, yên nghỉ đi chị ơi!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "crying",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.2
+        },
+        {
+          "char_id": "phong",
+          "action": "point_flashlight",
+          "expression": "stern",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.44
+        },
+        {
+          "char_id": "yen_am",
+          "action": "stare_eerie",
+          "expression": "sad",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Không đâu chị Yên! Em không tắt máy quay! Hơn hai trăm bốn mươi nghìn người vừa lưu cảnh quay năm chín tám, cảnh sát đang tới phá bức tường này ngay sáng nay!"
+        },
+        {
+          "speaker": "yen_am",
+          "delivery": "ghost",
+          "text": "Vậy thì... mang cuộn băng gốc ra khỏi đây ngay... Trước khi thứ oán khí ông ta khóa trong phòng tivi kéo sập cả hầm này xuống..."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "environment": "anl_wine_cellar",
+      "camera_shot": "slow_push_in",
+      "transition": "cut",
+      "weather": "mist",
+      "lightning": true,
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "thunder_crack",
+      "sfx_events": [
+        {
+          "sfx": "metal_drop",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "249K",
+        "rec_time": "00:47:06",
+        "comments": [
+          "@khoi_it: Hầm rượu sắp sập rồi, chạy lên trên mau Phong My ơi!!",
+          "@linh_hn: Giọng lão đạo diễn lại réo lên trong loa kìa!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "warn_point",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.3
+        },
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "giong_bang_vhs",
+          "delivery": "stern",
+          "text": "Không ai được phép mang Băng Số Mười Chín ra khỏi biệt thự! Đóng kín tất cả các cửa lại! Cảnh quay vẫn chưa kết thúc!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Bóng đèn lồng sắt nổ vỡ rồi, bụi vữa trên trần đang trút xuống! Ôm chặt cuộn băng gốc đi My, chạy ngược qua phòng lưu trữ đập tan đầu phát ngay!"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "environment": "anl_vhs_archive",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "camera_glitch",
+      "sfx_events": [
+        {
+          "sfx": "footsteps_run",
+          "at_sec": 1.6
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "255K",
+        "rec_time": "00:48:19",
+        "comments": [
+          "@dat_pro: SÁU CÁI TIVI NỔ TIA LỬA ĐỎ HẾT RỒI!!",
+          "@nam99: ĐẬP NÁT ĐẦU BĂNG ĐI PHONG ƠI!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "run",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.46
+        },
+        {
+          "char_id": "my",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.54,
+          "x_end_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Tất cả sáu màn hình đều đỏ rực rồi! Đứng nép sang bên đi My, anh dùng chân máy đập nát ổ đầu băng chính này!"
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Khói đen bốc lên mù mịt rồi! Chạy thẳng qua hành lang tranh, đừng dừng lại một giây nào nữa!"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "environment": "anl_portrait_hall",
+      "camera_shot": "shake_horror",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "clue_revealed": true,
+      "bgm_mood": "climax",
+      "sfx": "scream_distant",
+      "sfx_events": [
+        {
+          "sfx": "object_drop",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "262K",
+        "rec_time": "00:49:11",
+        "comments": [
+          "@linh_hn: KHUNG TRANH RƠI LOẠN XẠ SAU LƯNG HAI BẠN KÌA!!",
+          "@ha_my: CỐ LÊN SẮP TỚI PHÒNG KHÁCH RỒI!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.44
+        },
+        {
+          "char_id": "my",
+          "action": "run",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.52,
+          "x_end_pct": 0.76
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Dọc hành lang tranh sơn dầu, những khung gỗ mạ vàng đập bầm bập vào tường rồi rơi vỡ tung tóe ngay sát bước chân hai người đang lao đi bán sống bán chết."
+        },
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Cẩn thận mảnh kính dưới sàn Phong ơi! Em nghe tiếng cánh cửa gỗ ngoài đại sảnh rung bần bật!"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "environment": "anl_draped_salon",
+      "camera_shot": "medium_right",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "heartbeat_fast",
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "269K",
+        "rec_time": "00:50:04",
+        "comments": [
+          "@nam99: MY BỊ VẤP NGÃ RỒI PHONG QUAY LẠI ĐỠ MAU!!",
+          "@tuan_mod: Đồng hồ quả lắc đang tự điểm chuông!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "reach",
+          "expression": "angry",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.28
+        },
+        {
+          "char_id": "my",
+          "action": "stumble",
+          "expression": "terrified",
+          "facing": -1,
+          "wet": true,
+          "x_pct": 0.56
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Á! Chân em vướng mép tấm vải trắng! Chiếc đồng hồ quả lắc vừa tự ngân chuông điên loạn kìa!"
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Đưa tay đây! Anh không bỏ em lại đâu! Đứng dậy, chỉ còn qua chân cầu thang lớn là ra tới cửa chính rồi!"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "environment": "anl_grand_staircase",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "mist",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "creak",
+      "sfx_events": [
+        {
+          "sfx": "whisper_eerie",
+          "at_sec": 2.4
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "275K",
+        "rec_time": "00:50:50",
+        "comments": [
+          "@vy_ng: CỐ LÊN HAI BẠN ƠI, CHỈ CÒN MỘT CHÚT NỮA THÔI!!",
+          "@khoi_it: Đèn chùm sắp rơi rồi né sang phải!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.22,
+          "x_end_pct": 0.42
+        },
+        {
+          "char_id": "my",
+          "action": "run",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.52,
+          "x_end_pct": 0.74
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Cúi đầu xuống né đèn chùm! Chạy thẳng ra đại sảnh, cho dù phải dùng vai phá cửa thì đêm nay tụi mình cũng phải thoát ra!"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "environment": "anl_foyer_door",
+      "camera_shot": "medium_left",
+      "door_open": "closed",
+      "transition": "crossfade",
+      "weather": "rain",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "knock_3",
+      "offscreen_speakers": [
+        "yen_sau_cua"
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "282K",
+        "rec_time": "00:51:34",
+        "comments": [
+          "@linh_hn: CHỐT KHÓA CỬA ĐANG TỰ XOAY KÌA!!",
+          "@tuan_mod: AI ĐANG MỞ CỬA TỪ BÊN NGOÀI VẬY?!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "reach",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.22
+        },
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.48
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "urgent",
+          "text": "Cửa vẫn khóa cứng... không đẩy nổi Phong ơi! Khoan... có tiếng chốt đồng đang xoay cạch một cái từ bên kia!"
+        },
+        {
+          "speaker": "yen_sau_cua",
+          "delivery": "whisper_eerie",
+          "text": "Các người đã giữ lời hứa... Hãy để tôi mở cánh cửa cuối cùng này..."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "environment": "anl_foyer_door",
+      "camera_shot": "shake_horror",
+      "door_open": "opening",
+      "transition": "cut",
+      "weather": "rain",
+      "crimson_twist": true,
+      "bgm_mood": "climax",
+      "sfx": "door_slam",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 2.2
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "289K",
+        "rec_time": "00:52:10",
+        "comments": [
+          "@nam99: CÁNH CỬA BẬT MỞ RỒI!!",
+          "@trang_98: CHỊ YÊN ĐANG ĐỨNG NGAY NGƯỠNG CỬA!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "step_back",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.18
+        },
+        {
+          "char_id": "my",
+          "action": "panic_shake",
+          "expression": "panic",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.4
+        },
+        {
+          "char_id": "yen_am",
+          "action": "creep",
+          "expression": "ghost_stare",
+          "facing": -1,
+          "wet": true,
+          "through_door": true,
+          "x_start_pct": 0.78,
+          "x_end_pct": 0.64
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Cánh cửa gỗ lim nặng nề đột ngột bật tung trước luồng gió đêm lạnh buốt. Từ khoảng tối ngoài ngưỡng cửa, bóng dáng ướt đẫm của Yên chậm rãi lướt vào giữa ánh sáng đỏ rực khiến cả hai chết lặng ép sát vào vách tường."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "environment": "anl_foyer_door",
+      "camera_shot": "two_shot_dialogue",
+      "door_open": "open",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "tense",
+      "sfx": "whisper_eerie",
+      "lead_pause": 0.2,
+      "tail_pause": 0.35,
+      "livestream_hud": {
+        "viewers": "294K",
+        "rec_time": "00:52:55",
+        "comments": [
+          "@linh_hn: CHỊ ẤY ĐANG NHƯỜNG LỐI CHO HAI BẠN CHẠY RA!!",
+          "@vy_ng: Rớt nước mắt luôn... chạy mau đi Phong My ơi!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "idle",
+          "expression": "shocked",
+          "facing": 1,
+          "wet": true,
+          "x_pct": 0.24
+        },
+        {
+          "char_id": "yen_am",
+          "action": "step_back",
+          "expression": "sad",
+          "facing": -1,
+          "wet": true,
+          "x_start_pct": 0.64,
+          "x_end_pct": 0.54
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "yen_am",
+          "delivery": "ghost",
+          "text": "Ra đi... Đưa cuộn băng đó ra ánh sáng mặt trời... Cuối cùng bộ phim năm chín tám... cũng có thể hô tiếng cắt máy rồi..."
+        },
+        {
+          "speaker": "phong",
+          "delivery": "urgent",
+          "text": "Cảm ơn chị Yên... Em hứa sáng nay mọi người sẽ đưa chị ra khỏi bức tường đó!"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "environment": "anl_foyer_door",
+      "camera_shot": "wide_establishing",
+      "door_open": "open",
+      "transition": "cut",
+      "weather": "rain",
+      "bgm_mood": "climax",
+      "sfx": "footsteps_run",
+      "sfx_events": [
+        {
+          "sfx": "camera_glitch",
+          "at_sec": 2.8
+        }
+      ],
+      "lead_pause": 0.15,
+      "tail_pause": 0.45,
+      "livestream_hud": {
+        "viewers": "0 · MẤT TÍN HIỆU",
+        "rec_time": "00:53:40",
+        "comments": [
+          "@tuan_mod: RA KHỎI NHÀ RỒI!! TÍN HIỆU CẮT RỒI!!"
+        ]
+      },
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "run",
+          "expression": "worried",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.24,
+          "x_end_pct": 0.52
+        },
+        {
+          "char_id": "my",
+          "action": "run",
+          "expression": "terrified",
+          "facing": 1,
+          "wet": true,
+          "x_start_pct": 0.48,
+          "x_end_pct": 0.78
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Phong nắm chặt tay My lao vút qua khung cửa đang mở rộng ra ngoài màn đêm. Đúng khoảnh khắc đôi chân họ rời khỏi thềm đá Biệt Thự Số Mười Chín, pin máy quay tụt về không và màn hình livestream gần ba trăm nghìn người xem vụt tắt tối đen."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "environment": "anl_dawn_garden",
+      "camera_shot": "wide_establishing",
+      "transition": "dip_black",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "crickets_night",
+      "lead_pause": 0.35,
+      "tail_pause": 0.4,
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "idle",
+          "expression": "tired",
+          "facing": 1,
+          "x_pct": 0.32
+        },
+        {
+          "char_id": "my",
+          "action": "idle",
+          "expression": "relieved",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "delivery": "storyteller",
+          "text": "Ánh bình minh vàng dịu dần xua tan sương mù quanh đài phun nước đổ nát. Mưa đã tạnh hẳn, chỉ còn tiếng còi xe cảnh sát vang vọng từ chân đồi tiến lên con dốc."
+        },
+        {
+          "speaker": "my",
+          "delivery": "conversational",
+          "text": "Trời sáng thật rồi Phong ơi... Em vẫn không tin nổi hai đứa mình còn đứng sống sót ở ngoài vườn này..."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "environment": "anl_dawn_garden",
+      "camera_shot": "two_shot_dialogue",
+      "transition": "cut",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "none",
+      "lead_pause": 0.25,
+      "tail_pause": 0.35,
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "idle",
+          "expression": "sad",
+          "facing": 1,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "worried",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "phong",
+          "delivery": "conversational",
+          "text": "Bản ghi livestream của khán giả và cuộn băng gốc trong ba lô đủ để cơ quan điều tra đập bức tường hầm rượu ngay hôm nay. Vụ án năm chín tám cuối cùng cũng được khép lại, chị Yên không còn phải ở trong bóng tối nữa."
+        },
+        {
+          "speaker": "my",
+          "delivery": "conversational",
+          "text": "Từ giờ mình bỏ hẳn mấy kèo quay nhà hoang lúc nửa đêm nhé Phong... Khoan đã, điện thoại em vừa báo có bản phát lại livestream tự động lưu trên máy chủ..."
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "environment": "anl_dawn_garden",
+      "camera_shot": "slow_push_in",
+      "transition": "crossfade",
+      "weather": "clear",
+      "bgm_mood": "outro",
+      "sfx": "phone_vibrate",
+      "sfx_events": [
+        {
+          "sfx": "stinger",
+          "at_sec": 4.5
+        }
+      ],
+      "lead_pause": 0.25,
+      "tail_pause": 0.65,
+      "actors": [
+        {
+          "char_id": "phong",
+          "action": "lean_in",
+          "expression": "shocked",
+          "facing": 1,
+          "x_pct": 0.34
+        },
+        {
+          "char_id": "my",
+          "action": "hold_phone",
+          "expression": "terrified",
+          "facing": -1,
+          "x_pct": 0.68
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "my",
+          "delivery": "whisper_eerie",
+          "text": "Phong ơi nhìn giây cuối bản phát lại đi... Tiêu đề tự đổi thành Đã Đóng Máy... Chị Yên mỉm cười thanh thản rồi biến mất, nhưng ngay phía sau đài phun nước này có bóng một ông lão đeo kính cầm máy quay đang nhìn thẳng vào tụi mình!"
+        },
+        {
+          "speaker": "narrator",
+          "delivery": "hook_dramatic",
+          "text": "Bức tường hầm rượu đã bị đập bỏ trưa hôm ấy, nhưng thi thể đạo diễn Bảo từ năm chín tám đến nay vẫn biệt tăm. Nếu đêm khuya bạn thấy một buổi livestream từ Biệt Thự Số Mười Chín... đừng bấm vào xem, ống kính của ông ta vẫn đang tìm diễn viên tiếp theo!"
+        }
+      ]
+    }
+  ]
+}

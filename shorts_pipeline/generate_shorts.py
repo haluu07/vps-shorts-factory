@@ -97,6 +97,19 @@ VOICE_FX_FILTERS: dict[str, str] = {
         "highpass=f=350,lowpass=f=3200,"
         "acompressor=threshold=-20dB:ratio=4.0:attack=5:release=80"
     ),
+    "behind_door": (
+        "highpass=f=105,lowpass=f=1020,"
+        "equalizer=f=240:t=q:w=1.2:g=3.6,"
+        "aecho=0.78:0.65:38|84:0.28|0.14,"
+        "acompressor=threshold=-20dB:ratio=3.2:attack=8:release=105:makeup=3.5dB"
+    ),
+    "zombie": (
+        "aresample=48000,asetrate=41280,aresample=48000,atempo=1.163,"
+        "highpass=f=85,lowpass=f=3400,"
+        "acrusher=level_in=1:level_out=1:bits=9:mode=log:aa=1,"
+        "aecho=0.80:0.70:36|85:0.35|0.18,"
+        "acompressor=threshold=-21dB:ratio=3.6:attack=6:release=90:makeup=3.0dB"
+    ),
 }
 
 DELIVERY_PROFILES: dict[str, dict[str, Any]] = {
@@ -247,9 +260,48 @@ def _postprocess_tts_audio(
     stereo = arr.reshape(-1, 2).copy()
 
     target_rms = float(prof.get("target_rms", 0.218))
-    if fx == "elder_male" and target_rms < 0.232:
-        target_rms = 0.232
+    if fx in ("elder_male", "behind_door", "zombie") and target_rms < 0.228:
+        target_rms = 0.228
     normed = active_speech_rms_normalize(stereo, target_rms=target_rms, sample_rate=48000, max_gain=14.0)
+
+    # Authentic walkie-talkie static crackle + PTT squelch for radio_static voices
+    if fx == "radio_static" and len(normed) > 2400:
+        sr = 48000
+        n_samp = len(normed)
+        seed = int(hashlib.md5(f"{final_mp3.name}_{n_samp}".encode("utf-8")).hexdigest()[:8], 16)
+        rng = np.random.default_rng(seed)
+        raw_n = rng.standard_normal(n_samp).astype(np.float32)
+        # Band-limit static hiss to 700Hz-3600Hz via fast box-difference filter
+        k_lo = np.ones(14, dtype=np.float32) / 14.0
+        k_hi = np.ones(64, dtype=np.float32) / 64.0
+        bp = np.convolve(raw_n, k_lo, mode="same") - np.convolve(raw_n, k_hi, mode="same")
+        # Random crackle pops + PTT opening/closing squelch tail
+        crackle_mask = (rng.random(n_samp) > 0.9965).astype(np.float32)
+        crackle = crackle_mask * rng.uniform(-0.35, 0.35, size=n_samp).astype(np.float32)
+        env = np.full(n_samp, 0.042, dtype=np.float32)
+        sq_in = min(int(0.065 * sr), n_samp // 4)
+        sq_out = min(int(0.11 * sr), n_samp // 3)
+        if sq_in > 10:
+            t_in = np.linspace(0.0, 1.0, sq_in, dtype=np.float32)
+            env[:sq_in] += 0.16 * np.exp(-t_in * 4.5)
+        if sq_out > 10:
+            t_out = np.linspace(0.0, 1.0, sq_out, dtype=np.float32)
+            env[-sq_out:] += 0.20 * np.sin(t_out * np.pi) * np.exp(-t_out * 2.2)
+        static_layer = np.clip(bp * env + crackle * 0.22, -0.30, 0.30)
+        # Subtle 1.8kHz roger-beep chirp right at the tail
+        if sq_out > 800:
+            beep_n = min(1800, sq_out // 2)
+            tb = np.arange(beep_n, dtype=np.float32) / float(sr)
+            beep = (0.045 * np.sin(2.0 * np.pi * 1780.0 * tb) * np.hanning(beep_n)).astype(np.float32)
+            static_layer[n_samp - beep_n : n_samp] += beep
+        normed[:, 0] = np.clip(normed[:, 0] + static_layer, -0.98, 0.98)
+        normed[:, 1] = np.clip(normed[:, 1] + static_layer, -0.98, 0.98)
+    elif fx == "phone" and len(normed) > 2400:
+        n_samp = len(normed)
+        rng = np.random.default_rng(n_samp % 99991)
+        hiss = rng.standard_normal(n_samp).astype(np.float32) * 0.008
+        normed[:, 0] = np.clip(normed[:, 0] + hiss, -0.98, 0.98)
+        normed[:, 1] = np.clip(normed[:, 1] + hiss, -0.98, 0.98)
 
     if abs(pan) > 1e-3:
         pan_clamped = max(-0.45, min(0.45, float(pan)))

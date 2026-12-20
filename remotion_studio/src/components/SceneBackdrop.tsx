@@ -987,12 +987,13 @@ export const SceneAtmosphereOverlay: React.FC<{ scene: SceneSpec; W: number; H: 
 
   return (
     <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {weather === "rain" && !indoor && (
-        <g stroke="rgba(188, 220, 245, 0.28)" strokeWidth={1.8}>
-          {Array.from({ length: 45 }).map((_, i) => {
-            const rx = ((i * 193 + t * 230) % (W + 80)) - 40;
-            const ry = ((i * 227 + t * 980) % (H + 80)) - 40;
-            return <line key={i} x1={rx} y1={ry} x2={rx - 15} y2={ry + 36} />;
+      {(weather === "rain" || weather === "storm") && !indoor && (
+        <g stroke={weather === "storm" ? "rgba(198, 228, 250, 0.36)" : "rgba(188, 220, 245, 0.28)"} strokeWidth={weather === "storm" ? 2.1 : 1.8}>
+          {Array.from({ length: weather === "storm" ? 72 : 45 }).map((_, i) => {
+            const rx = ((i * 193 + t * (weather === "storm" ? 340 : 230)) % (W + 80)) - 40;
+            const ry = ((i * 227 + t * (weather === "storm" ? 1240 : 980)) % (H + 80)) - 40;
+            const slant = weather === "storm" ? 24 : 15;
+            return <line key={i} x1={rx} y1={ry} x2={rx - slant} y2={ry + (weather === "storm" ? 44 : 36)} />;
           })}
         </g>
       )}

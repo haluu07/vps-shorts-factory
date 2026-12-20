@@ -9,12 +9,14 @@ import re
 from typing import Any
 
 EXTERIOR_RE = re.compile(
-    r"(_(rainy_street|highway_night|scale_pad|dawn_[a-z]+|rainy_entrance|dawn_deck|rainy_marquee|dawn_lobby|alley_rain|"
+    r"(_(rainy_street|highway_night|scale_pad|dawn_[a-z_]+|rainy_entrance|dawn_deck|rainy_marquee|dawn_lobby|alley_rain|"
     r"dawn_yard|cliff_sea|dawn_ocean|foggy_alley|dawn_alley|muddy_pier|open_deck|dawn_riverbank|market_rain|market_dawn|"
-    r"ramp_entrance|dawn_courtyard|dawn_street|dawn_highway)$|^flower_market_)"
+    r"ramp_entrance|dawn_courtyard|dawn_street|dawn_highway|"
+    r"quarantine_street|rooftop_storm|rainy_gate|village_gate|stone_well|communal_yard|bamboo_dike|"
+    r"storm_trail|woodshed_storm|mansion_gate|misty_jungle|camp_tent|cliff_slide)$|^flower_market_)"
 )
 TRANSITIONAL_RE = re.compile(
-    r"(window|glass_front|viewport|porthole_view|projection_glass|glass_partition|_door|_entry|barrier_gate|iron_hatch|roller_door)"
+    r"(window|glass_front|viewport|porthole_view|projection_glass|glass_partition|_door|_entry|barrier_gate|iron_hatch|roller_door|_arch)"
 )
 DAWN_RE = re.compile(r"dawn")
 SOFT_TRANSITIONS = {"crossfade", "dip_black", "flash_white"}
@@ -35,18 +37,35 @@ def audit_continuity(cfg: dict[str, Any]) -> list[tuple[int, str, str]]:
     prev_present: dict[str, Any] | None = None
     prev_any: dict[str, Any] | None = None
 
+    # Free-narrative (Season 2) strict narrator lip-sync rule: narrator must NOT bind char_id
+    if cfg.get("motif") == "free_narrative" and (cast.get("narrator") or {}).get("char_id"):
+        issues.append(
+            (0, "NARRATOR_LIPSYNC", "free_narrative scripts must NOT set char_id on narrator (prevents character mouth flapping during narration)")
+        )
+
     for sc in scenes:
         sid = int(sc.get("id", 0))
         env = sc.get("environment", "")
         is_fb = bool(sc.get("flashback"))
         actors = sc.get("actors") or []
         ids = {a.get("char_id") for a in actors}
+        indoor_ids = {a.get("char_id") for a in actors if not a.get("behind_window")}
+        offscreen_spks = set(sc.get("offscreen_speakers") or [])
         spk = [ln.get("speaker", "narrator") for ln in (sc.get("lines") or [])]
 
-        # Speakers must be on screen (radio/loud-speaker voices excepted)
+        # Offscreen speakers (e.g. ghost speaking behind closed door) must NEVER also stand indoors!
+        for os_spk in offscreen_spks:
+            os_cid = (cast.get(os_spk) or {}).get("char_id", os_spk)
+            if os_cid in indoor_ids:
+                issues.append(
+                    (sid, "OFFSCREEN_DOOR_CONFLICT", f"'{os_spk}' is listed in offscreen_speakers yet '{os_cid}' is standing indoors in actors")
+                )
+
+        # Speakers must be on screen (radio/phone/behind-door/offscreen_speakers excepted)
         if env != "intro_title_card":
             for s in set(spk):
-                if s == "narrator" or (cast.get(s) or {}).get("fx") == "radio_static":
+                s_fx = (cast.get(s) or {}).get("fx")
+                if s == "narrator" or s_fx in ("radio_static", "phone", "behind_door") or s in offscreen_spks:
                     continue
                 cid = (cast.get(s) or {}).get("char_id", s)
                 if cid not in ids:
@@ -109,13 +128,30 @@ def audit_continuity(cfg: dict[str, Any]) -> list[tuple[int, str, str]]:
 
 
 def audit_story_structure(cfg: dict[str, Any]) -> list[tuple[int, str, str]]:
-    """Flashback + three-rule structure checks (themed scripts)."""
+    """Flashback + story structure checks (supports both Season 1 3-rule and Season 2 free_narrative)."""
     scenes = cfg.get("scenes") or []
     issues: list[tuple[int, str, str]] = []
+    motif = str(cfg.get("motif") or "").strip().lower()
 
     fb_ids = [int(s.get("id", 0)) for s in scenes if s.get("flashback")]
-    if len(fb_ids) < 2:
-        issues.append((0, "FLASHBACK_MISSING", "movie needs a flashback block (>= 2 scenes with flashback=true) that SHOWS the past incident"))
+    min_fb = 3 if motif == "free_narrative" else 2
+    if len(fb_ids) < min_fb:
+        issues.append((0, "FLASHBACK_MISSING", f"movie needs a flashback block (>= {min_fb} scenes with flashback=true) that SHOWS the past incident"))
+
+    if motif == "free_narrative":
+        non_title_envs = {
+            s.get("environment") for s in scenes if s.get("environment") and s.get("environment") != "intro_title_card"
+        }
+        if len(non_title_envs) < 10:
+            issues.append(
+                (0, "ENV_DIVERSITY", f"free_narrative movie uses only {len(non_title_envs)} unique environments (minimum 10 required)")
+            )
+        for s in scenes:
+            if s.get("rule_card"):
+                issues.append(
+                    (int(s.get("id", 0)), "NO_RULE_CARD", "free_narrative Season 2 script must NOT use rule_card motif")
+                )
+        return issues
 
     first_rule: dict[int, int] = {}
     first_violation: dict[int, int] = {}
